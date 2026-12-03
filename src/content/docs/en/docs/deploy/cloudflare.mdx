@@ -1,34 +1,39 @@
 ---
 title: "Cloudflare deployment"
-description: "Use the bootstrap flow for Proxy, Admin and shared D1, then verify the client operations you need."
+description: "Deploy the gateway on Workers Free with D1, sign in to Admin, and check the Proxy endpoint."
 gatewayRef: v2.21.0
 ---
 
-In this deployment Proxy and Admin each run as a Worker and share D1. Cloudflare is one supported option; resource limits and charges depend on the plan and actual usage.
+Start with a Cloudflare account and a computer with Git, Node.js 22, and npm installed. You can use Workers Free and the included `workers.dev` addresses for your first deployment.
 
-## Bootstrap
-
-Prepare a Cloudflare account, Node.js and npm. In the target Gateway release checkout run:
+## Download the gateway and sign in to Cloudflare
 
 ```bash
-npm install
+git clone --branch v2.21.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+cd octafuse-gateway
+npm ci
 npx wrangler login
+```
+
+Authorize Wrangler in your browser. Back in the terminal, run `npx wrangler whoami` to check which Cloudflare account will own the deployment.
+
+## Deploy the gateway
+
+Run the bootstrap script from the repository root:
+
+```bash
 npm run bootstrap:cloudflare
 ```
 
-Follow the prompts to create or select resources and set Admin credentials. Record the resulting Proxy and Admin URLs. Use the [Cloudflare quick deployment reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/operators/deployment/cloudflare-quickstart.md) for exact resource settings and troubleshooting.
+1. Enter an instance name, such as `production`. The script saves your local configuration in `cloudflare-worker/production.env`.
+2. Choose an unused resource prefix for the new deployment. For example, `my-gateway` names the shared D1 database and gives the Workers the names `my-gateway-proxy` and `my-gateway-admin`.
+3. At the custom domain prompt, press Enter to use `workers.dev`. Check the database name and confirm the migrations.
+4. Set your Admin password when prompted. Save the two Worker URLs Wrangler prints during deployment.
 
-## Configure and verify
+## Sign in and verify
 
-1. Sign in to Admin, configure providers, models and routes, then create a test user and key.
-2. Test a normal model request followed by the image, audio, embedding or MCP operations your application needs.
-3. For realtime capabilities, verify native WebSocket connection and returned events.
-4. Inspect request flows and account changes rather than relying on `/health` alone.
+Open the **Admin** URL and sign in with the username `admin` and the password you just set. Then open the **Proxy** URL with `/health` appended. A healthy Proxy returns HTTP 200 with `"status":"ok"` in the response.
 
-## Upgrades and migrations
+Continue with [Configure one model](/en/docs/quick-start/#2-configure-one-model) to add a provider, model, and route, then create a user API key. When you send the example request, replace the localhost URL with your Proxy URL.
 
-Pin the target version and read [Upgrades](/en/docs/deploy/upgrades/). Back up D1, apply all pending release migrations, then deploy matching Proxy and Admin versions. Follow an existing Workers Builds or Git integration flow rather than accidentally deploying duplicate resources.
-
-Store credentials as platform secrets or protected deployment values. Use the [deployment overview](/en/docs/deploy/overview/) and database cutover reference before changing to Postgres or MySQL.
-
-See the [Cloudflare operations reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/operators/deployment/cloudflare.md) for build and configuration details.
+To update an existing instance, back up D1 and follow the [upgrade guide](/en/docs/deploy/upgrades/) for both Workers. For Git deployments and custom domains, see the [Cloudflare operations guide](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/operators/deployment/cloudflare.md).

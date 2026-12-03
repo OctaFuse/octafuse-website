@@ -1,34 +1,39 @@
 ---
 title: "Cloudflare 部署"
-description: "使用官方引导脚本部署 Proxy、Admin 与共享 D1，并验证模型、工具和实时链路。"
+description: "用 Workers Free 和 D1 部署网关，登录管理后台并检查代理服务。"
 gatewayRef: v2.21.0
 ---
 
-Cloudflare 形态下，Proxy 和 Admin 分别运行在 Worker，共享同一 D1。它是一种受支持的部署选择；资源限制和运行费用取决于所选平台套餐与实际用量。
+准备一个 Cloudflare 账号和一台装有 Git、Node.js 22、npm 的电脑。首次部署可以使用 Workers Free 套餐和免费的 `workers.dev` 地址。
 
-## 使用引导脚本
-
-准备 Cloudflare 账号、Node.js 与 npm，在目标 Gateway 版本的仓库中运行：
+## 下载网关并登录 Cloudflare
 
 ```bash
-npm install
+git clone --branch v2.21.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+cd octafuse-gateway
+npm ci
 npx wrangler login
+```
+
+在浏览器中授权，然后回到终端，运行 `npx wrangler whoami` 核对部署账号。
+
+## 部署网关
+
+在仓库根目录运行引导脚本：
+
+```bash
 npm run bootstrap:cloudflare
 ```
 
-按脚本提示创建或选择资源、设置管理后台密码，并记录输出的 Proxy 与 Admin 地址。完整的资源、变量和故障处理以 [Cloudflare 快速部署参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/operators/deployment/cloudflare-quickstart.md) 为准。
+1. 输入实例名，例如 `production`。脚本会把本地配置保存到 `cloudflare-worker/production.env`。
+2. 为新部署选择一个尚未使用的资源前缀，例如 `my-gateway`。脚本会用它命名共享的 D1 数据库、代理服务 `my-gateway-proxy` 和管理后台 `my-gateway-admin`。
+3. 询问是否绑定自定义域名时，按回车使用 `workers.dev`。核对数据库名称，确认执行迁移。
+4. 按提示设置管理后台密码，保存 Wrangler 输出的两个 Worker 地址。
 
-## 部署后配置
+## 登录并验证
 
-1. 登录 Admin，配置供应商、模型与路由，创建测试用户和用户密钥。
-2. 先验证普通请求，再验证业务使用的图片、音频、向量或 MCP 操作。
-3. 使用实时能力时，检查对应原生 WebSocket 连接和回传事件。
-4. 查看请求流程与账户变化，避免只根据 `/health` 判断业务可用。
+打开 **Admin** 地址，用用户名 `admin` 和刚设置的密码登录。再将 **Proxy** 地址末尾加上 `/health`，在浏览器中打开。代理服务就绪时会返回 HTTP 200，响应中包含 `"status":"ok"`。
 
-## 更新版本与迁移
+接下来按[配置一个模型](/zh/docs/quick-start/#2-配置一个模型)添加供应商、模型和路由，创建用户密钥。发送示例请求时，将示例中的本地地址换成你的 Proxy 地址。
 
-固定目标版本，先阅读[升级与迁移](/zh/docs/deploy/upgrades/)。备份 D1，执行该目标版本尚未应用的迁移，再更新匹配版本的 Proxy 和 Admin。已有 Workers Builds 或其他 Git 集成部署按各自配置执行，不要额外重复发布一套资源。
-
-密钥放入平台 Secret 或部署配置，生产资源标识不要写入公开文档。需要改用 Postgres 或 MySQL 时，先阅读[部署模式](/zh/docs/deploy/overview/)与数据库切换参考。
-
-运维配置与构建路径见 [Cloudflare 运维参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/operators/deployment/cloudflare.md)。
+更新已有实例时，先备份 D1，再按[升级与迁移](/zh/docs/deploy/upgrades/)更新两个 Worker。要通过 Git 自动部署或绑定自定义域名，请参阅 [Cloudflare 运维指南](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/operators/deployment/cloudflare.md)。
