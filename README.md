@@ -86,7 +86,7 @@ src/content/docs/
 
 ### 供应商和模型模板
 
-Gateway 管理后台通过目录 API 读取「导入」和「同步」使用的模板，默认访问 `https://octafuse.dev`。两类模板都在本仓库维护。内网镜像配置见 [Gateway 目录说明](https://github.com/OctaFuse/octafuse-gateway/blob/main/docs/developers/reference/provider-import-presets.md#数据来源)。
+Gateway 管理后台通过目录 API 读取「导入」和「同步」使用的模板，默认访问 `https://octafuse.dev`。两类模板都在本仓库维护，Gateway 仓库不再保存副本。Gateway 的单元测试和生图文档直接读取本仓库 `catalog/`：把两个仓库克隆到同一级目录，或设置 `OCTAFUSE_WEBSITE_ROOT` 指向本仓库根目录。内网镜像配置见 [Gateway 目录说明](https://github.com/OctaFuse/octafuse-gateway/blob/main/docs/developers/reference/provider-import-presets.md#数据来源)。
 
 | 修改内容 | 编辑位置 |
 | --- | --- |
