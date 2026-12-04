@@ -64,16 +64,36 @@ for (const path of pairs) {
   }
 }
 for (const path of en) errors.push(`Missing Chinese page: ${path}`);
-const manifest = JSON.parse(read(join(root, 'sync/manifest.json')));
+const modelTemplateDir = join(root, 'catalog/models');
+const modelTemplateIds = readdirSync(modelTemplateDir)
+  .filter((file) => file.endsWith('.json'))
+  .sort()
+  .flatMap((file) => JSON.parse(read(join(modelTemplateDir, file))).map((row) => row.id));
+const providerTemplates = JSON.parse(read(join(root, 'catalog/providers.json')));
+const vendorKeys = new Set(JSON.parse(read(join(root, 'catalog/vendors.json'))).map((row) => row.key));
+const modelKinds = new Set(['llm', 'image', 'asr', 'tts', 'embedding']);
+const expected = {
+  models: { count: modelTemplateIds.length, ids: modelTemplateIds, key: (item) => item.id },
+  providers: { count: providerTemplates.length, ids: providerTemplates.map((row) => row.name.trim()), key: (item) => item.name },
+};
 for (const name of ['models', 'providers']) {
-  const catalog = JSON.parse(read(join(root, `src/data/catalog/${name}.json`)));
+  const aliases = {};
   for (const alias of [`api/catalog/${name}`, `catalog/${name}.json`]) {
     if (!existsSync(join(dist, alias))) { errors.push(`Missing public JSON alias: ${alias}`); continue; }
-    const result = JSON.parse(read(join(dist, alias)));
-    if (JSON.stringify(result) !== JSON.stringify(catalog)) errors.push(`Catalog differs: ${alias}`);
+    aliases[alias] = JSON.parse(read(join(dist, alias)));
   }
-  if (catalog.source.ref !== manifest.ref || catalog.source.commit !== manifest.commit || catalog.count !== catalog.items.length) errors.push(`Catalog source/count mismatch: ${name}`);
-  if (name === 'providers') for (const item of catalog.items) {
+  const [first, ...rest] = Object.values(aliases);
+  for (const other of rest) if (JSON.stringify(other) !== JSON.stringify(first)) errors.push(`Catalog aliases differ: ${name}`);
+  if (!first) continue;
+  const want = expected[name];
+  if (first.catalog !== name) errors.push(`Catalog envelope name mismatch: ${name}`);
+  if (first.count !== first.items.length || first.count !== want.count) errors.push(`Catalog count mismatch: ${name} (${first.count}/${first.items.length}, templates ${want.count})`);
+  if (JSON.stringify(first.items.map(want.key)) !== JSON.stringify(want.ids)) errors.push(`Catalog items differ from catalog/ templates: ${name}`);
+  if (name === 'models') for (const item of first.items) {
+    if (!modelKinds.has(item.kind)) errors.push(`Unknown model kind: ${item.id}`);
+    if (!vendorKeys.has(item.vendor)) errors.push(`Model vendor missing from catalog/vendors.json: ${item.id} (${item.vendor})`);
+  }
+  if (name === 'providers') for (const item of first.items) {
     if (Object.keys(item.endpoints).some((protocol) => !item.protocols.includes(protocol))) errors.push(`Omitted provider protocol: ${item.name}`);
   }
 }
