@@ -18,13 +18,7 @@
 					"minimum_seconds": 1
 				}
 			},
-			"cny": {
-				"audio_billing_mode": "per_second",
-				"audio": {
-					"price_per_second": 0.00042777,
-					"minimum_seconds": 1
-				}
-			}
+			"cny": null
 		},
 		"modalities": {
 			"input": [
@@ -54,13 +48,7 @@
 					"minimum_seconds": 1
 				}
 			},
-			"cny": {
-				"audio_billing_mode": "per_second",
-				"audio": {
-					"price_per_second": 0.00042777,
-					"minimum_seconds": 1
-				}
-			}
+			"cny": null
 		},
 		"modalities": {
 			"input": [
@@ -90,13 +78,7 @@
 					"minimum_seconds": 1
 				}
 			},
-			"cny": {
-				"audio_billing_mode": "per_second",
-				"audio": {
-					"price_per_second": 0.00075833,
-					"minimum_seconds": 1
-				}
-			}
+			"cny": null
 		},
 		"modalities": {
 			"input": [
