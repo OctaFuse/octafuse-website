@@ -2595,17 +2595,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 56,
-              "output_price": 280,
-              "cache_read_price": 1.4,
-              "cache_write_price": 70
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -2647,17 +2637,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 14,
-              "output_price": 70,
-              "cache_read_price": 0.7,
-              "cache_write_price": 17.5
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -2706,24 +2686,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 100000,
-              "input_price": 0.7,
-              "output_price": 3.5,
-              "cache_read_price": 0.07,
-              "cache_write_price": 0.875
-            },
-            {
-              "upto": null,
-              "input_price": 3.5,
-              "output_price": 17.5,
-              "cache_read_price": 0.35,
-              "cache_write_price": 4.375
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -2764,17 +2727,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 28,
-              "output_price": 140,
-              "cache_read_price": 1.4,
-              "cache_write_price": 35
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -2816,17 +2769,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 70,
-              "output_price": 350,
-              "cache_read_price": 1.75,
-              "cache_write_price": 87.5
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -2868,17 +2811,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 70,
-              "output_price": 350,
-              "cache_read_price": 7,
-              "cache_write_price": 87.5
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -2920,17 +2853,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 14,
-              "output_price": 70,
-              "cache_read_price": 1.4,
-              "cache_write_price": 17.5
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -2972,17 +2895,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 35,
-              "output_price": 175,
-              "cache_read_price": 3.5,
-              "cache_write_price": 43.75
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -3024,17 +2937,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 35,
-              "output_price": 175,
-              "cache_read_price": 3.5,
-              "cache_write_price": 43.75
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -3076,17 +2979,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 35,
-              "output_price": 175,
-              "cache_read_price": 3.5,
-              "cache_write_price": 43.75
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -3128,17 +3021,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 35,
-              "output_price": 175,
-              "cache_read_price": 3.5,
-              "cache_write_price": 43.75
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -3180,17 +3063,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 21,
-              "output_price": 105,
-              "cache_read_price": 2.1,
-              "cache_write_price": 26.25
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -3232,17 +3105,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 7,
-              "output_price": 35,
-              "cache_read_price": 0.7,
-              "cache_write_price": 8.75
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -3845,6 +3708,7 @@
       "context_window": 1000000,
       "max_tokens": 256000,
       "pricing": {
+        "usd": null,
         "cny": {
           "tiers": [
             {
@@ -3886,6 +3750,7 @@
       "context_window": 1000000,
       "max_tokens": 256000,
       "pricing": {
+        "usd": null,
         "cny": {
           "tiers": [
             {
@@ -4395,13 +4260,7 @@
             "minimum_seconds": 1
           }
         },
-        "cny": {
-          "audio_billing_mode": "per_second",
-          "audio": {
-            "price_per_second": 0.00042777,
-            "minimum_seconds": 1
-          }
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -4434,13 +4293,7 @@
             "minimum_seconds": 1
           }
         },
-        "cny": {
-          "audio_billing_mode": "per_second",
-          "audio": {
-            "price_per_second": 0.00042777,
-            "minimum_seconds": 1
-          }
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -4473,13 +4326,7 @@
             "minimum_seconds": 1
           }
         },
-        "cny": {
-          "audio_billing_mode": "per_second",
-          "audio": {
-            "price_per_second": 0.00075833,
-            "minimum_seconds": 1
-          }
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -4512,13 +4359,7 @@
             "minimum_characters": 0
           }
         },
-        "cny": {
-          "audio_billing_mode": "per_character",
-          "audio": {
-            "price_per_character": 0.00056,
-            "minimum_characters": 0
-          }
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -4551,13 +4392,7 @@
             "minimum_characters": 0
           }
         },
-        "cny": {
-          "audio_billing_mode": "per_character",
-          "audio": {
-            "price_per_character": 0.00028,
-            "minimum_characters": 0
-          }
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -4590,13 +4425,7 @@
             "minimum_characters": 0
           }
         },
-        "cny": {
-          "audio_billing_mode": "per_character",
-          "audio": {
-            "price_per_character": 0.00056,
-            "minimum_characters": 0
-          }
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -4629,13 +4458,7 @@
             "minimum_characters": 0
           }
         },
-        "cny": {
-          "audio_billing_mode": "per_character",
-          "audio": {
-            "price_per_character": 0.00028,
-            "minimum_characters": 0
-          }
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -4668,13 +4491,7 @@
             "minimum_characters": 0
           }
         },
-        "cny": {
-          "audio_billing_mode": "per_character",
-          "audio": {
-            "price_per_character": 0.00056,
-            "minimum_characters": 0
-          }
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -4707,13 +4524,7 @@
             "minimum_characters": 0
           }
         },
-        "cny": {
-          "audio_billing_mode": "per_character",
-          "audio": {
-            "price_per_character": 0.00028,
-            "minimum_characters": 0
-          }
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -4746,13 +4557,7 @@
             "minimum_characters": 0
           }
         },
-        "cny": {
-          "audio_billing_mode": "per_character",
-          "audio": {
-            "price_per_character": 0.00028,
-            "minimum_characters": 0
-          }
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -4785,13 +4590,7 @@
             "minimum_characters": 0
           }
         },
-        "cny": {
-          "audio_billing_mode": "per_character",
-          "audio": {
-            "price_per_character": 0.00028,
-            "minimum_characters": 0
-          }
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -4830,17 +4629,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 1.4,
-              "output_price": 0,
-              "cache_read_price": null,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -4883,21 +4672,7 @@
             }
           ]
         },
-        "cny": {
-          "image_billing_mode": "token",
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 10.5,
-              "output_price": 52.5,
-              "cache_read_price": null,
-              "cache_write_price": null,
-              "image_input_price": 10.5,
-              "image_input_cache_price": null,
-              "image_output_price": 210
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -4942,21 +4717,7 @@
             }
           ]
         },
-        "cny": {
-          "image_billing_mode": "token",
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 3.5,
-              "output_price": 21,
-              "cache_read_price": null,
-              "cache_write_price": null,
-              "image_input_price": 3.5,
-              "image_input_cache_price": null,
-              "image_output_price": 420
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -5061,21 +4822,7 @@
             }
           ]
         },
-        "cny": {
-          "image_billing_mode": "token",
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 1.75,
-              "output_price": 10.5,
-              "cache_read_price": null,
-              "cache_write_price": null,
-              "image_input_price": 1.75,
-              "image_input_cache_price": null,
-              "image_output_price": 210
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -5120,21 +4867,7 @@
             }
           ]
         },
-        "cny": {
-          "image_billing_mode": "token",
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 14,
-              "output_price": 84,
-              "cache_read_price": null,
-              "cache_write_price": null,
-              "image_input_price": 14,
-              "image_input_cache_price": null,
-              "image_output_price": 840
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -5175,17 +4908,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 21,
-              "output_price": 105,
-              "cache_read_price": 1.05,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -5229,17 +4952,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 10.5,
-              "output_price": 52.5,
-              "cache_read_price": 0.525,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -5283,17 +4996,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 28,
-              "output_price": 140,
-              "cache_read_price": 1.4,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -5337,17 +5040,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 28,
-              "output_price": 140,
-              "cache_read_price": 1.4,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -5391,17 +5084,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 10.5,
-              "output_price": 52.5,
-              "cache_read_price": 1.05,
-              "cache_write_price": 0.58331
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -5445,17 +5128,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 10.5,
-              "output_price": 52.5,
-              "cache_read_price": 1.05,
-              "cache_write_price": 0.58331
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -5499,17 +5172,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 10.5,
-              "output_price": 52.5,
-              "cache_read_price": 1.05,
-              "cache_write_price": 0.58331
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -5560,24 +5223,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 200000,
-              "input_price": 14,
-              "output_price": 84,
-              "cache_read_price": 1.4,
-              "cache_write_price": 2.625
-            },
-            {
-              "upto": null,
-              "input_price": 28,
-              "output_price": 126,
-              "cache_read_price": 2.8,
-              "cache_write_price": 2.625
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -5621,17 +5267,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 3.5,
-              "output_price": 21,
-              "cache_read_price": 0.35,
-              "cache_write_price": 0.58331
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -5675,17 +5311,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 10.5,
-              "output_price": 63,
-              "cache_read_price": 1.05,
-              "cache_write_price": 0.58331
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -5729,17 +5355,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 2.1,
-              "output_price": 17.5,
-              "cache_read_price": 0.21,
-              "cache_write_price": 0.58331
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -5783,17 +5399,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 1.75,
-              "output_price": 10.5,
-              "cache_read_price": 0.175,
-              "cache_write_price": 0.58331
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -5962,17 +5568,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 0.7,
-              "output_price": 2.8,
-              "cache_read_price": 0.07,
-              "cache_write_price": 0.58331
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -7007,13 +6603,7 @@
             "minimum_seconds": 1
           }
         },
-        "cny": {
-          "audio_billing_mode": "per_second",
-          "audio": {
-            "price_per_second": 0.0007,
-            "minimum_seconds": 1
-          }
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -7053,16 +6643,7 @@
             }
           ]
         },
-        "cny": {
-          "audio_billing_mode": "token",
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 8.75,
-              "output_price": 35
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -7103,16 +6684,7 @@
             }
           ]
         },
-        "cny": {
-          "audio_billing_mode": "token",
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 17.5,
-              "output_price": 70
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -7153,16 +6725,7 @@
             }
           ]
         },
-        "cny": {
-          "audio_billing_mode": "token",
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 17.5,
-              "output_price": 70
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -7200,13 +6763,7 @@
             "minimum_seconds": 1
           }
         },
-        "cny": {
-          "audio_billing_mode": "per_second",
-          "audio": {
-            "price_per_second": 0.00196,
-            "minimum_seconds": 1
-          }
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -7240,13 +6797,7 @@
             "minimum_seconds": 1
           }
         },
-        "cny": {
-          "audio_billing_mode": "per_second",
-          "audio": {
-            "price_per_second": 0.001981,
-            "minimum_seconds": 1
-          }
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -7280,13 +6831,7 @@
             "minimum_seconds": 1
           }
         },
-        "cny": {
-          "audio_billing_mode": "per_second",
-          "audio": {
-            "price_per_second": 0.000525,
-            "minimum_seconds": 1
-          }
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -7326,17 +6871,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 0.14,
-              "output_price": 0,
-              "cache_read_price": null,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -7375,17 +6910,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 0.91,
-              "output_price": 0,
-              "cache_read_price": null,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -7424,17 +6949,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 0.7,
-              "output_price": 0,
-              "cache_read_price": null,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -7477,21 +6992,7 @@
             }
           ]
         },
-        "cny": {
-          "image_billing_mode": "token",
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 35,
-              "output_price": 0,
-              "cache_read_price": 8.75,
-              "cache_write_price": null,
-              "image_input_price": 56,
-              "image_input_cache_price": 14,
-              "image_output_price": 210
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -7536,21 +7037,7 @@
             }
           ]
         },
-        "cny": {
-          "image_billing_mode": "token",
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 35,
-              "output_price": 0,
-              "cache_read_price": 8.75,
-              "cache_write_price": null,
-              "image_input_price": 56,
-              "image_input_cache_price": 14,
-              "image_output_price": 210
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -7595,21 +7082,7 @@
             }
           ]
         },
-        "cny": {
-          "image_billing_mode": "token",
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 35,
-              "output_price": 0,
-              "cache_read_price": 8.75,
-              "cache_write_price": null,
-              "image_input_price": 56,
-              "image_input_cache_price": 14,
-              "image_output_price": 210
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -7654,21 +7127,7 @@
             }
           ]
         },
-        "cny": {
-          "image_billing_mode": "token",
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 35,
-              "output_price": 0,
-              "cache_read_price": 8.75,
-              "cache_write_price": null,
-              "image_input_price": 56,
-              "image_input_cache_price": 14,
-              "image_output_price": 210
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -7713,21 +7172,7 @@
             }
           ]
         },
-        "cny": {
-          "image_billing_mode": "token",
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 35,
-              "output_price": 0,
-              "cache_read_price": 8.75,
-              "cache_write_price": null,
-              "image_input_price": 56,
-              "image_input_cache_price": 14,
-              "image_output_price": 210
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -7895,24 +7340,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 272000,
-              "input_price": 70,
-              "output_price": 350,
-              "cache_read_price": 7,
-              "cache_write_price": 87.5
-            },
-            {
-              "upto": null,
-              "input_price": 140,
-              "output_price": 525,
-              "cache_read_price": 14,
-              "cache_write_price": 175
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -7960,24 +7388,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 272000,
-              "input_price": 14,
-              "output_price": 70,
-              "cache_read_price": 1.4,
-              "cache_write_price": 17.5
-            },
-            {
-              "upto": null,
-              "input_price": 28,
-              "output_price": 105,
-              "cache_read_price": 2.8,
-              "cache_write_price": 35
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -8025,24 +7436,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 272000,
-              "input_price": 14,
-              "output_price": 70,
-              "cache_read_price": 0.7,
-              "cache_write_price": 17.5
-            },
-            {
-              "upto": null,
-              "input_price": 28,
-              "output_price": 105,
-              "cache_read_price": 1.4,
-              "cache_write_price": 35
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -8090,24 +7484,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 272000,
-              "input_price": 7,
-              "output_price": 35,
-              "cache_read_price": 0.35,
-              "cache_write_price": 8.75
-            },
-            {
-              "upto": null,
-              "input_price": 14,
-              "output_price": 52.5,
-              "cache_read_price": 0.7,
-              "cache_write_price": 17.5
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -8155,24 +7532,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 272000,
-              "input_price": 56,
-              "output_price": 280,
-              "cache_read_price": 2.8,
-              "cache_write_price": 70
-            },
-            {
-              "upto": null,
-              "input_price": 112,
-              "output_price": 420,
-              "cache_read_price": 5.6,
-              "cache_write_price": 140
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -8220,24 +7580,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 272000,
-              "input_price": 14,
-              "output_price": 70,
-              "cache_read_price": 0.7,
-              "cache_write_price": 17.5
-            },
-            {
-              "upto": null,
-              "input_price": 28,
-              "output_price": 105,
-              "cache_read_price": 1.4,
-              "cache_write_price": 35
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -8285,24 +7628,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 272000,
-              "input_price": 0.7,
-              "output_price": 3.5,
-              "cache_read_price": 0.07,
-              "cache_write_price": 0.875
-            },
-            {
-              "upto": null,
-              "input_price": 1.4,
-              "output_price": 5.25,
-              "cache_read_price": 0.14,
-              "cache_write_price": 1.75
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -8343,17 +7669,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 12.25,
-              "output_price": 98,
-              "cache_read_price": 1.225,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -8401,24 +7717,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 272000,
-              "input_price": 17.5,
-              "output_price": 105,
-              "cache_read_price": 1.75,
-              "cache_write_price": null
-            },
-            {
-              "upto": null,
-              "input_price": 35,
-              "output_price": 157.5,
-              "cache_read_price": 3.5,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -8459,17 +7758,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 5.25,
-              "output_price": 31.5,
-              "cache_read_price": 0.525,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -8510,17 +7799,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 1.4,
-              "output_price": 8.75,
-              "cache_read_price": 0.14,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -8569,24 +7848,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 272000,
-              "input_price": 35,
-              "output_price": 210,
-              "cache_read_price": 3.5,
-              "cache_write_price": null
-            },
-            {
-              "upto": null,
-              "input_price": 70,
-              "output_price": 315,
-              "cache_read_price": 7,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -8634,24 +7896,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 272000,
-              "input_price": 35,
-              "output_price": 210,
-              "cache_read_price": 3.5,
-              "cache_write_price": 43.75
-            },
-            {
-              "upto": null,
-              "input_price": 70,
-              "output_price": 315,
-              "cache_read_price": 7,
-              "cache_write_price": 87.5
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -8699,24 +7944,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 272000,
-              "input_price": 35,
-              "output_price": 210,
-              "cache_read_price": 3.5,
-              "cache_write_price": 43.75
-            },
-            {
-              "upto": null,
-              "input_price": 70,
-              "output_price": 315,
-              "cache_read_price": 7,
-              "cache_write_price": 87.5
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -8764,24 +7992,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 272000,
-              "input_price": 14,
-              "output_price": 84,
-              "cache_read_price": 1.4,
-              "cache_write_price": 17.5
-            },
-            {
-              "upto": null,
-              "input_price": 28,
-              "output_price": 126,
-              "cache_read_price": 2.8,
-              "cache_write_price": 35
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -8829,24 +8040,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 272000,
-              "input_price": 1.4,
-              "output_price": 8.4,
-              "cache_read_price": 0.14,
-              "cache_write_price": 1.75
-            },
-            {
-              "upto": null,
-              "input_price": 2.8,
-              "output_price": 12.6,
-              "cache_read_price": 0.28,
-              "cache_write_price": 3.5
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -8894,24 +8088,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 272000,
-              "input_price": 210,
-              "output_price": 1260,
-              "cache_read_price": null,
-              "cache_write_price": null
-            },
-            {
-              "upto": null,
-              "input_price": 420,
-              "output_price": 1890,
-              "cache_read_price": null,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -8959,24 +8136,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 272000,
-              "input_price": 210,
-              "output_price": 1260,
-              "cache_read_price": null,
-              "cache_write_price": null
-            },
-            {
-              "upto": null,
-              "input_price": 420,
-              "output_price": 1890,
-              "cache_read_price": null,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -9017,17 +8177,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": null,
-              "input_price": 147,
-              "output_price": 1176,
-              "cache_read_price": null,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -9555,33 +8705,7 @@
             "uncertain_result_policy": "requested"
           }
         },
-        "cny": {
-          "image_billing_mode": "per_image",
-          "image": {
-            "default": 0.28,
-            "by_quality": {
-              "low": 0.28,
-              "medium": 0.42
-            },
-            "by_size": {
-              "1k": 0.28,
-              "1.5k": 0.35,
-              "2k": 0.42
-            },
-            "by_quality_size": {
-              "low:1k": 0.28,
-              "low:1.5k": 0.35,
-              "low:2k": 0.42,
-              "medium:1k": 0.42,
-              "medium:1.5k": 0.49,
-              "medium:2k": 0.56
-            },
-            "input": {
-              "default": 0.07
-            },
-            "uncertain_result_policy": "requested"
-          }
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -9689,24 +8813,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 200000,
-              "input_price": 7,
-              "output_price": 14,
-              "cache_read_price": 1.4,
-              "cache_write_price": null
-            },
-            {
-              "upto": null,
-              "input_price": 14,
-              "output_price": 28,
-              "cache_read_price": 2.8,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -9753,24 +8860,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 200000,
-              "input_price": 8.75,
-              "output_price": 17.5,
-              "cache_read_price": 1.4,
-              "cache_write_price": null
-            },
-            {
-              "upto": null,
-              "input_price": 17.5,
-              "output_price": 35,
-              "cache_read_price": 2.8,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -9818,24 +8908,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 200000,
-              "input_price": 8.75,
-              "output_price": 17.5,
-              "cache_read_price": 1.4,
-              "cache_write_price": null
-            },
-            {
-              "upto": null,
-              "input_price": 17.5,
-              "output_price": 35,
-              "cache_read_price": 2.8,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -9882,24 +8955,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 200000,
-              "input_price": 14,
-              "output_price": 42,
-              "cache_read_price": 3.5,
-              "cache_write_price": null
-            },
-            {
-              "upto": null,
-              "input_price": 28,
-              "output_price": 84,
-              "cache_read_price": 7,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -9947,24 +9003,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 200000,
-              "input_price": 14,
-              "output_price": 42,
-              "cache_read_price": 3.5,
-              "cache_write_price": null
-            },
-            {
-              "upto": null,
-              "input_price": 28,
-              "output_price": 84,
-              "cache_read_price": 7,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -10012,24 +9051,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 200000,
-              "input_price": 14,
-              "output_price": 42,
-              "cache_read_price": 2.1,
-              "cache_write_price": null
-            },
-            {
-              "upto": null,
-              "input_price": 28,
-              "output_price": 84,
-              "cache_read_price": 4.2,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -10077,24 +9099,7 @@
             }
           ]
         },
-        "cny": {
-          "tiers": [
-            {
-              "upto": 200000,
-              "input_price": 8.75,
-              "output_price": 17.5,
-              "cache_read_price": 1.4,
-              "cache_write_price": null
-            },
-            {
-              "upto": null,
-              "input_price": 17.5,
-              "output_price": 35,
-              "cache_read_price": 2.8,
-              "cache_write_price": null
-            }
-          ]
-        }
+        "cny": null
       },
       "modalities": {
         "input": [
@@ -10986,6 +9991,7 @@
       "context_window": 200000,
       "max_tokens": 128000,
       "pricing": {
+        "usd": null,
         "cny": {
           "tiers": [
             {

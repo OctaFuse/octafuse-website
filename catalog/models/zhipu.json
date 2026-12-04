@@ -415,6 +415,7 @@
 		"context_window": 200000,
 		"max_tokens": 128000,
 		"pricing": {
+			"usd": null,
 			"cny": {
 				"tiers": [
 					{

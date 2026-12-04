@@ -24,17 +24,7 @@
 					}
 				]
 			},
-			"cny": {
-				"tiers": [
-					{
-						"upto": null,
-						"input_price": 1.4,
-						"output_price": 0,
-						"cache_read_price": null,
-						"cache_write_price": null
-					}
-				]
-			}
+			"cny": null
 		},
 		"modalities": {
 			"input": [

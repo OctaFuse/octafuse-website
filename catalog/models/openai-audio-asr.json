@@ -20,13 +20,7 @@
 					"minimum_seconds": 1
 				}
 			},
-			"cny": {
-				"audio_billing_mode": "per_second",
-				"audio": {
-					"price_per_second": 0.0007,
-					"minimum_seconds": 1
-				}
-			}
+			"cny": null
 		},
 		"modalities": {
 			"input": ["audio"],
@@ -59,16 +53,7 @@
 					}
 				]
 			},
-			"cny": {
-				"audio_billing_mode": "token",
-				"tiers": [
-					{
-						"upto": null,
-						"input_price": 8.75,
-						"output_price": 35
-					}
-				]
-			}
+			"cny": null
 		},
 		"modalities": {
 			"input": ["audio", "text"],
@@ -101,16 +86,7 @@
 					}
 				]
 			},
-			"cny": {
-				"audio_billing_mode": "token",
-				"tiers": [
-					{
-						"upto": null,
-						"input_price": 17.5,
-						"output_price": 70
-					}
-				]
-			}
+			"cny": null
 		},
 		"modalities": {
 			"input": ["audio", "text"],
@@ -143,16 +119,7 @@
 					}
 				]
 			},
-			"cny": {
-				"audio_billing_mode": "token",
-				"tiers": [
-					{
-						"upto": null,
-						"input_price": 17.5,
-						"output_price": 70
-					}
-				]
-			}
+			"cny": null
 		},
 		"modalities": {
 			"input": ["audio", "text"],
@@ -182,13 +149,7 @@
 					"minimum_seconds": 1
 				}
 			},
-			"cny": {
-				"audio_billing_mode": "per_second",
-				"audio": {
-					"price_per_second": 0.00196,
-					"minimum_seconds": 1
-				}
-			}
+			"cny": null
 		},
 		"modalities": {
 			"input": ["audio", "text"],
@@ -214,13 +175,7 @@
 					"minimum_seconds": 1
 				}
 			},
-			"cny": {
-				"audio_billing_mode": "per_second",
-				"audio": {
-					"price_per_second": 0.001981,
-					"minimum_seconds": 1
-				}
-			}
+			"cny": null
 		},
 		"modalities": {
 			"input": ["audio", "text"],
@@ -246,13 +201,7 @@
 					"minimum_seconds": 1
 				}
 			},
-			"cny": {
-				"audio_billing_mode": "per_second",
-				"audio": {
-					"price_per_second": 0.000525,
-					"minimum_seconds": 1
-				}
-			}
+			"cny": null
 		},
 		"modalities": {
 			"input": ["audio", "text"],

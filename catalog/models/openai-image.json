@@ -28,21 +28,7 @@
 					}
 				]
 			},
-			"cny": {
-				"image_billing_mode": "token",
-				"tiers": [
-					{
-						"upto": null,
-						"input_price": 35,
-						"output_price": 0,
-						"cache_read_price": 8.75,
-						"cache_write_price": null,
-						"image_input_price": 56,
-						"image_input_cache_price": 14,
-						"image_output_price": 210
-					}
-				]
-			}
+			"cny": null
 		},
 		"modalities": {
 			"input": [
@@ -84,21 +70,7 @@
 					}
 				]
 			},
-			"cny": {
-				"image_billing_mode": "token",
-				"tiers": [
-					{
-						"upto": null,
-						"input_price": 35,
-						"output_price": 0,
-						"cache_read_price": 8.75,
-						"cache_write_price": null,
-						"image_input_price": 56,
-						"image_input_cache_price": 14,
-						"image_output_price": 210
-					}
-				]
-			}
+			"cny": null
 		},
 		"modalities": {
 			"input": [
@@ -140,21 +112,7 @@
 					}
 				]
 			},
-			"cny": {
-				"image_billing_mode": "token",
-				"tiers": [
-					{
-						"upto": null,
-						"input_price": 35,
-						"output_price": 0,
-						"cache_read_price": 8.75,
-						"cache_write_price": null,
-						"image_input_price": 56,
-						"image_input_cache_price": 14,
-						"image_output_price": 210
-					}
-				]
-			}
+			"cny": null
 		},
 		"modalities": {
 			"input": [
@@ -196,21 +154,7 @@
 					}
 				]
 			},
-			"cny": {
-				"image_billing_mode": "token",
-				"tiers": [
-					{
-						"upto": null,
-						"input_price": 35,
-						"output_price": 0,
-						"cache_read_price": 8.75,
-						"cache_write_price": null,
-						"image_input_price": 56,
-						"image_input_cache_price": 14,
-						"image_output_price": 210
-					}
-				]
-			}
+			"cny": null
 		},
 		"modalities": {
 			"input": [
@@ -252,21 +196,7 @@
 					}
 				]
 			},
-			"cny": {
-				"image_billing_mode": "token",
-				"tiers": [
-					{
-						"upto": null,
-						"input_price": 35,
-						"output_price": 0,
-						"cache_read_price": 8.75,
-						"cache_write_price": null,
-						"image_input_price": 56,
-						"image_input_cache_price": 14,
-						"image_output_price": 210
-					}
-				]
-			}
+			"cny": null
 		},
 		"modalities": {
 			"input": [
