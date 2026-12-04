@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import catalog from '../../../data/catalog/models.json';
+import { modelCatalog as catalog } from '../../../lib/catalog';
 
 export const prerender = true;
 

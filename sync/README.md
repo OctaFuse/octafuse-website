@@ -24,7 +24,7 @@ npm run sync:gateway:check -- --gateway-dir ../octafuse-gateway
 
 ## GitHub 同步
 
-`.github/workflows/sync-from-gateway.yml` 可手动触发，从所选官网分支的 `catalog/` 读取模板并重新生成公开目录。传入的 Gateway ref 用于技术参考页和厂商名称映射。工作流同时更新 `sync/manifest.json`，有差异时可创建 PR。
+`.github/workflows/sync-from-gateway.yml` 可手动触发，生成技术参考页。传入的 Gateway ref 只用于技术参考页，供应商和模型目录不经过这个脚本。工作流同时更新 `sync/manifest.json`，有差异时可创建 PR。
 
 ## 维护规则
 
@@ -40,4 +40,4 @@ npm run sync:gateway:check -- --gateway-dir ../octafuse-gateway
 
 ## 目录数据
 
-目录生成时，厂商名称映射来自所选 Gateway 版本的 `packages/admin/lib/model-vendors.json`。模板编辑与发布步骤见 [README「供应商和模型模板」](../README.md#供应商和模型模板)。
+供应商和模型目录不经过同步脚本：构建时直接读取 `catalog/`，厂商显示名在 `catalog/vendors.json`。模板编辑与发布步骤见 [README「供应商和模型模板」](../README.md#供应商和模型模板)。
