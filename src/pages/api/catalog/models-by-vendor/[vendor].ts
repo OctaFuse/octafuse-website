@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import catalog from '../../../../data/catalog/models.json';
+import { modelCatalog as catalog } from '../../../../lib/catalog';
 
 export const prerender = true;
 
@@ -15,7 +15,6 @@ export const GET: APIRoute = ({ params }) => {
 		`${JSON.stringify({
 			schema_version: catalog.schema_version,
 			catalog: catalog.catalog,
-			source: catalog.source,
 			source_path: catalog.source_path,
 			count: items.length,
 			items,

@@ -5,9 +5,7 @@
   "contract": "sync/contract.json",
   "targets": [
     "src/content/docs/zh/docs/github-reference.mdx",
-    "src/content/docs/en/docs/github-reference.mdx",
-    "src/data/catalog/providers.json",
-    "src/data/catalog/models.json"
+    "src/content/docs/en/docs/github-reference.mdx"
   ],
   "files": [
     "docs/README.md",
@@ -55,11 +53,6 @@
     "docs/operators/migrations/0035-oauth-access-tokens.md",
     "docs/maintainers/release-versioning.md",
     "docs/CONVENTIONS.md",
-    "examples/quick-curl.md",
-    "packages/admin/lib/model-vendors.json"
-  ],
-  "local_files": [
-    "catalog/providers.json",
-    "catalog/models/*.json"
+    "examples/quick-curl.md"
   ]
 }

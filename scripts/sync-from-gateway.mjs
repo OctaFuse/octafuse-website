@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 
@@ -17,13 +17,6 @@ const ownedGatewayDirs = new Set();
 process.on('exit', () => {
 	for (const dir of ownedGatewayDirs) rmSync(dir, { recursive: true, force: true });
 });
-const localInputs = { providers: join(root, contract.catalog.providerSource), models: join(root, contract.catalog.modelSourceDir) };
-for (const path of Object.values(localInputs)) {
-	if (!existsSync(path)) {
-		console.error(`Missing local catalog input: ${path}`);
-		process.exit(1);
-	}
-}
 const gatewayDir = resolveGatewayDir(args.gatewayDir, ref);
 const commit = git(gatewayDir, ['rev-parse', 'HEAD']).trim();
 const blobBase = `https://github.com/${repo}/blob/${ref}`;
@@ -33,7 +26,6 @@ for (const item of allItems(contract)) {
 	const file = join(gatewayDir, item.path);
 	if (!existsSync(file)) missing.push(item.path);
 }
-if (!existsSync(join(gatewayDir, contract.catalog.modelVendors))) missing.push(contract.catalog.modelVendors);
 
 if (missing.length) {
 	console.error(`Gateway sync contract references missing files at ${gatewayDir}:`);
@@ -50,7 +42,6 @@ const outputs = [
 		target: contract.pages.en.target,
 		content: renderPage('en', contract, { ref, commit, blobBase }),
 	},
-	...renderCatalogOutputs(contract, gatewayDir, localInputs, { repo, ref, commit }),
 	{
 		target: 'sync/manifest.json',
 		content: `${JSON.stringify(
@@ -59,14 +50,8 @@ const outputs = [
 				ref,
 				commit,
 				contract: 'sync/contract.json',
-				targets: [
-					contract.pages.zh.target,
-					contract.pages.en.target,
-					contract.catalog.targets.providers,
-					contract.catalog.targets.models,
-				],
-				files: [...allItems(contract).map((item) => item.path), contract.catalog.modelVendors],
-				local_files: [contract.catalog.providerSource, `${contract.catalog.modelSourceDir}/*.json`],
+				targets: [contract.pages.zh.target, contract.pages.en.target],
+				files: allItems(contract).map((item) => item.path),
 			},
 			null,
 			2,
@@ -150,132 +135,6 @@ function git(cwd, argv, options = {}) {
 
 function allItems(data) {
 	return data.sections.flatMap((section) => section.items);
-}
-
-function renderCatalogOutputs(data, gatewayPath, localPath, source) {
-	const vendorRows = readArray(join(gatewayPath, data.catalog.modelVendors));
-	const vendorLabels = new Map(vendorRows.map((row) => [row.key, row.label]));
-
-	const providerRows = readArray(localPath.providers).map((row, index) => ({
-		catalog_key: String(index),
-		name: String(row.name ?? '').trim(),
-		vendor_key: String(row.vendor_key ?? 'other').trim() || 'other',
-		vendor_label: vendorLabels.get(row.vendor_key) ?? row.vendor_key ?? 'Other',
-		i18n: row.catalog?.i18n ?? {
-			zh: {
-				name: String(row.name ?? '').trim(),
-				description:
-					row.description != null && String(row.description).trim()
-						? String(row.description).trim()
-						: '可直接导入的 Gateway Provider 预设。',
-			},
-			en: {
-				name: String(row.name ?? '').trim(),
-				description:
-					row.description != null && String(row.description).trim()
-						? String(row.description).trim()
-						: 'A ready-to-import Gateway Provider preset.',
-			},
-		},
-		links: row.catalog?.links ?? {},
-		protocols: Object.keys(row.endpoints ?? {}).filter((protocol) => Boolean(row.endpoints[protocol])).sort(),
-		endpoints: row.endpoints ?? {},
-		description: row.description != null && String(row.description).trim() ? String(row.description).trim() : null,
-		source_path: data.catalog.providerSource,
-	}));
-
-	const modelFiles = readdirSync(localPath.models)
-		.filter((file) => file.endsWith('.json'))
-		.sort();
-	if (modelFiles.length === 0) throw new Error(`No model preset JSON found in ${localPath.models}`);
-	const modelRows = modelFiles.flatMap((file) =>
-		readArray(join(localPath.models, file), { allowEmpty: true }).map((row) => ({
-			...row,
-			description: row.description ?? row.i18n?.en ?? null,
-			i18n: row.i18n ?? null,
-			vendor_label: vendorLabels.get(row.vendor) ?? row.vendor ?? 'Other',
-			kind: resolveModelKind(row),
-			source_path: `${data.catalog.modelSourceDir}/${file}`,
-		})),
-	);
-	if (modelRows.length === 0) throw new Error(`Empty model catalog at ${localPath.models}`);
-
-	return [
-		{
-			target: data.catalog.targets.providers,
-			content: stableJson({
-				schema_version: 2,
-				catalog: 'providers',
-				source,
-				source_path: data.catalog.providerSource,
-				count: providerRows.length,
-				items: providerRows,
-			}),
-		},
-		{
-			target: data.catalog.targets.models,
-			content: stableJson({
-				schema_version: 2,
-				catalog: 'models',
-				source,
-				source_path: data.catalog.modelSourceDir,
-				count: modelRows.length,
-				items: modelRows,
-			}),
-		},
-	];
-}
-
-/**
- * Mirrors `resolveModelKind` in octafuse-gateway `packages/core/src/db/model-kind.ts`:
- * embedding > image > valid audio billing > modality signature > llm.
- */
-function resolveModelKind(row) {
-	const input = Array.isArray(row.modalities?.input) ? row.modalities.input : null;
-	const output = Array.isArray(row.modalities?.output) ? row.modalities.output : null;
-	if (output?.includes('embedding')) return 'embedding';
-	if (output?.includes('image')) return 'image';
-
-	for (const profile of Object.values(row.pricing ?? {})) {
-		switch (profile?.audio_billing_mode) {
-			case 'per_second':
-				if (profile.audio != null) return 'asr';
-				break;
-			case 'token':
-				if (Array.isArray(profile.tiers) && profile.tiers.length > 0) return 'asr';
-				break;
-			case 'per_character':
-				if (profile.audio?.price_per_character != null) return 'tts';
-				break;
-			default:
-				break;
-		}
-	}
-
-	if (output != null) {
-		const onlyOutput = (modality) => output.length === 1 && output[0] === modality;
-		if (onlyOutput('audio') && (input == null || input.every((m) => m === 'text'))) return 'tts';
-		if (onlyOutput('text') && input != null && input.includes('audio') && input.every((m) => m === 'audio' || m === 'text')) {
-			return 'asr';
-		}
-	}
-	return 'llm';
-}
-
-function readArray(path, { allowEmpty = false } = {}) {
-	let value;
-	try {
-		value = JSON.parse(readFileSync(path, 'utf8'));
-	} catch (error) {
-		throw new Error(`Failed to read JSON at ${path}: ${error.message}`);
-	}
-	if (!Array.isArray(value)) throw new Error(`Expected a JSON array at ${path}`);
-	if (!allowEmpty && value.length === 0) throw new Error(`Empty JSON array at ${path}`);
-	return value;
-}
-
-function stableJson(value) {
-	return `${JSON.stringify(value, null, 2)}\n`;
 }
 
 function renderPage(locale, data, meta) {

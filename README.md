@@ -55,7 +55,7 @@ npm run preview
 | --- | --- | --- |
 | [`.github/workflows/site-ci.yml`](.github/workflows/site-ci.yml) | `pull_request`、推送到 `main` | `npm ci` + `npm run build`，校验静态站 |
 | [`.github/workflows/pages-deploy.yml`](.github/workflows/pages-deploy.yml) | 仅 `workflow_dispatch` | 可选：用 Wrangler 将 `dist/` 推到 Pages（需仓库 Secrets，见下） |
-| [`.github/workflows/sync-from-gateway.yml`](.github/workflows/sync-from-gateway.yml) | 手动 | 按指定 Gateway 版本刷新技术参考和厂商名称映射，从官网模板生成公开目录 |
+| [`.github/workflows/sync-from-gateway.yml`](.github/workflows/sync-from-gateway.yml) | 手动 | 按指定 Gateway 版本刷新技术参考页（不涉及供应商和模型目录） |
 
 在 GitHub 本仓库 **Settings → Secrets and variables → Actions** 中按需配置（仅在使用 Wrangler 手动部署时需要）：
 
@@ -93,16 +93,15 @@ Gateway 管理后台通过目录 API 读取「导入」和「同步」使用的�
 | 供应商名称、协议端点、多语言介绍和链接 | [catalog/providers.json](catalog/providers.json) |
 | 模型 ID、上下文、输入输出模态和价格 | [catalog/models/](catalog/models/) 下对应厂商和模型类型的 JSON 文件，例如 [DeepSeek 模型](catalog/models/deepseek.json) |
 
-**生成与检查。** 修改模板后，在官网仓库根目录执行以下命令。仅更新目录条目时，沿用 [同步清单](sync/manifest.json) 中的 Gateway 版本。生成脚本从该版本读取厂商名称映射和技术参考资料，从官网工作区读取模板。
+**检查。** 目录没有生成步骤：构建时由 [src/lib/catalog.ts](src/lib/catalog.ts) 直接读取模板，补上 `vendor_label`、`kind`、`source_path` 和 `count`。厂商显示名在 [catalog/vendors.json](catalog/vendors.json)，新增厂商时一并补充。修改后在官网仓库根目录执行：
 
 ```bash
-gateway_ref=$(node -p "require('./sync/manifest.json').ref")
-npm run sync:gateway -- --ref "$gateway_ref"
-npm run sync:gateway:check -- --ref "$gateway_ref"
 npm run build && npm run check:site
 ```
 
-**发布。** 将模板源文件与 [src/data/catalog/](src/data/catalog/) 下对应的生成文件一起提交到官网 PR。使用 Cloudflare Pages Git 集成时，合并到配置的生产分支后会自动构建发布。采用手动部署时，在 GitHub Actions 选择 [Pages deploy (Wrangler)](.github/workflows/pages-deploy.yml)，从生产分支运行并指定对应的 Pages 项目。
+`check:site` 会核对接口条数和条目与 `catalog/` 一致、模型类型有效、厂商都在 `catalog/vendors.json` 中。
+
+**发布。** 把 `catalog/` 下改动的源文件提交到官网 PR。使用 Cloudflare Pages Git 集成时，合并到配置的生产分支后会自动构建发布。采用手动部署时，在 GitHub Actions 选择 [Pages deploy (Wrangler)](.github/workflows/pages-deploy.yml)，从生产分支运行并指定对应的 Pages 项目。
 
 部署成功后，在对应 API 的 `items` 中按供应商 `name` 或模型 `id` 找到条目，核对本次改动。[供应商目录 API](https://octafuse.dev/api/catalog/providers) · [模型目录 API](https://octafuse.dev/api/catalog/models)
 
@@ -115,12 +114,12 @@ Agent 指令见 [AGENTS.md](AGENTS.md)。
 
 ## 内容维护与验收
 
-长期指南以 `gatewayRef` 标记核验过的正式版本；`sync/manifest.json` 记录生成官网目录与技术参考时使用的 Gateway 版本。发布新版本时，同时检查首页能力、受影响任务指南、中英文内容和截图，不能只增加更新文章。
+长期指南以 `gatewayRef` 标记核验过的正式版本；`sync/manifest.json` 记录生成技术参考页时使用的 Gateway 版本。发布新版本时，同时检查首页能力、受影响任务指南、中英文内容和截图，不能只增加更新文章。
 
 - 技术行为、字段与迁移先更新 Gateway 文档；官网保留任务摘要和对应版本的参考入口。
 - 更新 `sync/contract.json` 的正式版 ref。同步脚本会从该 ref 的独立快照读取，既不切换开发工作区，也不读取未提交文件。
-- 执行 `npm run sync:gateway`，检查目录数量、协议和参考变更；再执行 `npm run sync:gateway:check` 确认无漂移。
+- 执行 `npm run sync:gateway`，检查参考变更；再执行 `npm run sync:gateway:check` 确认无漂移。
 - 执行 `npm run build && npm run check:site`。检查器逐页验证语言配对、唯一标题、站内链接、锚点、静态资源、目录协议与四个 JSON 地址的一致性。
 - 启动 `npm run dev`，逐页确认内容与截图，并在桌面和手机宽度检查导航、表格、代码块与目录筛选。
 
-公共目录 API `/api/catalog/models`、`/api/catalog/providers` 与 `/catalog/models.json`、`/catalog/providers.json` 在构建时生成同一份静态数据，不依赖运行时限流绑定。跨域与缓存头由 `public/_headers` 提供；客户端应缓存公开快照。响应中的 `source` 记录生成时引用的 Gateway 版本。
+公共目录 API `/api/catalog/models`、`/api/catalog/providers` 与 `/catalog/models.json`、`/catalog/providers.json` 在构建时由同一份模板生成静态响应，不依赖运行时限流绑定。跨域与缓存头由 `public/_headers` 提供；客户端应缓存公开快照。
