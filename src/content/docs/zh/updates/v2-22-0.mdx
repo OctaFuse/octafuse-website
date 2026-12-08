@@ -1,0 +1,86 @@
+---
+title: OctaFuse 2.22.0：管理后台上线 RBAC 角色与权限审计，日志与分析查询彻底解耦，自定义供应商支持随机几何图标
+description: 管理后台上线「角色与账号」及「权限审计」，四项敏感明文权限各自独立；请求日志与分析查询解耦业务表关联并记录 provider_kind 快照，分析页新增定时刷新；官网目录统一加载并支持按 USD_TO_CNY_RATE 自动汇率换算；支持停用供应商快速测试与自定义供应商几何图标。升级需先依次执行迁移 0039 和 0040。
+publishDate: 2026-12-08
+updateLabel: VERSION 2.22.0
+featuredUpdate: true
+template: splash
+prev: false
+next: false
+lastUpdated: false
+sidebar:
+  hidden: true
+---
+
+OctaFuse Gateway 2.22.0 的重点有四件事：管理后台正式建立完整的角色、管理账号与权限审计体系（RBAC）；请求日志与用量、可靠性分析查询彻底解耦跨表 SQL 关联并保留供应商类型快照；模型目录统一由官网加载，支持导入与同步时自动汇率换算；同时补齐了停用供应商直连测试、自定义供应商几何图标与分析页定时刷新等高频运维能力。
+
+**这一版有两条必须先按顺序执行的数据库迁移 0039 和 0040**：`0039` 建立 RBAC 表结构、扩展会话关联并改写存量集成密钥旧权限码；`0040` 为请求日志新增可空列 `provider_kind`。
+
+## 01｜管理后台权限体系（RBAC）：角色、账号与独立明文权限
+
+此前管理后台的权限主要面向集成密钥，多人协作时缺少面向后台成员的角色与操作审计能力。2.22.0 将角色与账号管理整合到一起，并收口了全站权限边界：
+
+- **角色与账号整合**：新增「角色与账号（Roles & Accounts）」与「权限审计（Permission Audit）」页面，内置拥有全部后台权限的 `administrator` 角色；环境变量配置的控制台账号仍是唯一超级管理员，负责管理账号、角色与集成密钥。
+- **权限对齐侧栏并收拢为两档**：每项功能只保留只读（`*.read`）与读写（`*.write`）两档，按侧栏菜单分组排列；角色权限矩阵采用分段按钮、分组快捷操作与「仅看已授权」筛选，按权限子集约束即可自由创建分层子管理员角色。
+- **四项敏感明文权限各自独立**：供应商（`providers.secrets.read`）、REST 服务（`rest.secrets.read`）、MCP 服务（`mcp.secrets.read`）与系统配置（`config.secrets.read`）的敏感凭据明文查看权各自独立，且仅依赖所属模块的读取权限；业务 API Key 与集成密钥分别随 `user_keys.read`、`admin_keys.read` 返回明文。
+- **维护收口与入口收敛**：系统维护功能整合进「系统配置（System Config）」并复用 `config.read` / `config.write`；调试台与模拟器改用 `routes.write`，供应商与模型导入目录改用 `providers.read` / `models.read`。
+- **权限与账户审计增强**：权限审计复用请求日志的时间范围与自适应筛选栏，支持按操作类型筛选并展开查看字段变更与权限增减；账户[审计日志](/zh/docs/guides/audit-logs/)也同步优化了变更可视化展示。
+
+![管理后台「创建角色」弹窗中的权限矩阵：按侧栏分组排列，已开启「仅看已授权」，并在供应商与系统配置下方展开独立明文开关](/screenshots/v2-22-0-rbac-role-permissions.webp)
+
+*角色与账号 → 创建角色（英文界面）。权限按侧栏模块分组排列，提供整组「全部只读 / 全部读写 / 清空」快捷操作与「仅看已授权」筛选；为「供应商（Providers）」和「系统配置（System config）」授予只读后，下方会展开各自独立的敏感凭据明文开关。*
+
+完整设计与权限边界见 [RBAC 架构参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/architecture/admin-rbac-design.md) 与 [系统集成](/zh/docs/guides/integration/)。
+
+## 02｜请求日志与分析查询解耦、分析页定时刷新
+
+此前请求日志与分析查询通过 SQL `JOIN` 关联 `providers`、`models`、`users` 与 `api_keys` 表，删除供应商后历史日志无法再保留其供应商类型信息，大表关联也带来查询耦合：
+
+- **请求日志记录 `provider_kind` 快照**：代理侧在写入 `api_key_request_logs` 时同步落库请求当时的供应商类型（覆盖对话、图像、音频与实时语音等入口）。
+- **彻底解耦跨表 SQL 关联**：D1、Postgres、MySQL 三端日志与分析查询移除跨表 `JOIN` 与子查询，改为应用层批量补全展示信息；删除供应商后，历史[请求日志](/zh/docs/guides/request-logs/)与报表仍保留供应商类型快照并支持按类型筛选。
+- **4 个分析页新增手动与自动刷新**：模型用量、供应商用量、用户用量和可靠性页面现在都配备与仪表盘一致的手动刷新与定时轮询控件（支持关闭 / 10s / 30s / 1m / 5m 间隔；快捷时间范围自动滚动至当前时刻，自定义固定区间暂停轮询），同时修正了 REST 与 MCP 服务在报表中的归类并优化了可靠性表格排版。
+
+![模型用量分析页顶部的手动刷新按钮与展开的自动刷新下拉菜单，展示关闭、10 秒、30 秒、1 分钟与 5 分钟选项](/screenshots/v2-22-0-analytics-auto-refresh.webp)
+
+*分析 → 模型用量（英文界面，时间范围「Last 30 days」）。顶部工具栏新增手动刷新按钮与自动刷新选择器，支持关闭或按 10 秒到 5 分钟间隔自动刷新。*
+
+详见 [请求流程与日志](/zh/docs/guides/request-logs/) 与 [用量与可靠性分析](/zh/docs/guides/analytics/)。
+
+## 03｜官网目录统一加载与汇率自动换算
+
+Gateway 仓内不再保留单独的模型与供应商导入模板副本，统一直接从官网目录加载，减少多处维护带来的版本漂移（已导入的模型不会被自动覆盖）：
+
+- **区域供应商发现地址与新模板**：腾讯云 TokenHub 中国站广州的模型发现改回官方 `tokenhub.tencentmaas.com`，并补齐百炼美国与香港、月之暗面与 Kimi Code 国际站、小米 Token Plan 新加坡与阿姆斯特丹、阶跃星辰国际按量与 TokenHub 各区域的模型发现地址；官网目录同步收录 `minimax-m4` 刊例模板。
+- **汇率自动换算与价格校验**：模型导入预览、导入和官方同步现在支持按 `system_config.USD_TO_CNY_RATE`（默认值 `7`，可在[系统配置](/zh/docs/guides/system-config/)中调整）自动补齐目录中缺失的 USD 或 CNY 刊例价。导入预览自动标记非法价格并拒绝写入非有限数值；本地暂无价格的模型也可在目录同步中预览并采用「新增价格」。
+
+详见 [模型与官方目录](/zh/docs/guides/models/)。
+
+## 04｜停用供应商快速测试、自定义供应商图标与体验优化
+
+- **停用供应商直连测试**：上线新渠道或排查故障时，通常希望先保持供应商处于「停用」状态以免线上流量打过去，再调通密钥、模型和参数。现在路由「快速测试」与[调试台](/zh/docs/features/playground/)放行处于停用状态的供应商进行直连连通性测试（线上代理服务仍严格隔离停用供应商）。
+- **自定义供应商随机几何图标**：新建或复制「自定义」供应商（以及存量未分类供应商）不再统一显示灰色「O」，而是基于供应商 ID 确定性生成高区分度的对称几何徽标，支持实时预览与随机切换，保存后在供应商卡片、路由拓扑与粘性会话标识间保持一致，无需改动数据库表结构。
+- **卡片与弹窗交互优化**：优化了供应商卡片、模型卡片、筛选侧栏、MCP 工具列表及导入弹窗的排版层级与加载反馈。
+
+![新建供应商弹窗选择「自定义」类型后自动生成对称几何图标，并在右侧提供「随机换一个图标」按钮](/screenshots/v2-22-0-custom-provider-icon.webp)
+
+*供应商 → 新建供应商（英文界面）。选择「自定义（Custom）」类型后会自动生成对应随机几何徽标并可点击右侧按钮实时换一个；图标由保存后的供应商 ID 确定性生成，无需额外数据库字段，且在供应商卡片、路由拓扑与粘性会话中保持一致。*
+
+## 升级须知
+
+**从 2.21.0 升级到 2.22.0 必须先按顺序执行迁移 0039 和 0040。** D1、Postgres、MySQL 均有对应脚本，详见 [0039 迁移说明](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0039-admin-rbac.md) 与 [0040 迁移说明](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0040-request-log-provider-kind.md)。
+
+1. 备份数据库后，按顺序执行 `0039`（RBAC 表结构、`admin_sessions.admin_user_id` 列及集成密钥旧权限码改写）和 `0040`（`api_key_request_logs.provider_kind` 可空列及 D1 创建时间表达式索引）。
+2. 将 `proxy`、`admin` 与 `migrate` 三个镜像更新到 `v2.22.0` 后滚动重启。
+3. 升级后抽查环境超级管理员登录、角色权限矩阵、请求日志/分析页筛选与自动刷新，以及供应商与模型导入目录。
+
+升级时还需留意：
+
+- **既有会话与集成密钥**：现有环境控制台会话（`admin_user_id IS NULL`）升级后继续有效；存量集成密钥中的 `oauth.*`、`maintenance.*`、`analytics.read` 会在 `0039` 自动改写为新权限码，`playground.execute` 不再生效，需要时请改授 `routes.write`。
+- **配置项**：无新增必填环境变量；目录汇率换算复用 `system_config.USD_TO_CNY_RATE`（默认值 `7`）。
+
+完整变更见 [GitHub Release v2.22.0](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.22.0) 和 [更新记录](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/CHANGELOG.md)，升级步骤见 [升级与迁移](/zh/docs/deploy/upgrades/)。
+
+- [OctaFuse 官网](https://octafuse.dev/zh/)
+- [GitHub 仓库](https://github.com/OctaFuse/octafuse-gateway)
+
+如果 OctaFuse 对你的项目有帮助，欢迎在 GitHub 上点一个 **Star** 支持，也欢迎提交 PR。

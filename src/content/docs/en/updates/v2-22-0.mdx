@@ -1,0 +1,86 @@
+---
+title: 'OctaFuse 2.22.0: Admin RBAC roles and audit, decoupled logs and analytics queries, and distinct custom provider icons'
+description: Admin adds Roles & Accounts and Permission Audit with independent module secret-read permissions. Request logs and analytics remove cross-table SQL joins, retain provider_kind snapshots, and add auto-refresh controls. Catalog import/sync reads directly from the website with automatic USD/CNY rate conversion, Quick Test and Playground probe disabled providers, and custom providers gain distinct deterministic geometric icons. Apply migrations 0039 and 0040 in order before upgrading.
+publishDate: 2026-12-08
+updateLabel: VERSION 2.22.0
+featuredUpdate: true
+template: splash
+prev: false
+next: false
+lastUpdated: false
+sidebar:
+  hidden: true
+---
+
+OctaFuse Gateway 2.22.0 focuses on four operational upgrades: full role- and account-based access control (RBAC) with audit logs in Admin; decoupling request logs and analytics from cross-table SQL joins while retaining provider-kind snapshots; unifying catalog imports from the website with automatic currency conversion; and quality-of-life improvements including probing disabled providers, deterministic geometric icons for custom providers, and auto-refresh on analytics views.
+
+**This release requires two database migrations in order: 0039 and 0040.** `0039` adds the RBAC schema, extends `admin_sessions`, and rewrites legacy permission codes in existing integration keys; `0040` adds the nullable `provider_kind` column on `api_key_request_logs`.
+
+## 01 | Admin RBAC: roles, accounts, and independent secret-read permissions
+
+Previously, fine-grained permissions in Admin were scoped mainly to integration keys, leaving multi-operator console access and permission audit trails uncovered. 2.22.0 introduces a unified RBAC system:
+
+- **Roles & Accounts and Permission Audit**: Admin adds **Roles & Accounts** and **Permission Audit** pages, with a built-in `administrator` role granting full console access. The environment-configured console account remains the sole super administrator for managing admin accounts, roles, and integration keys.
+- **Module-aligned read/write tiers**: Every feature uses read (`*.read`) and write (`*.write`) permissions arranged in sidebar order. The role permission matrix offers segmented buttons, section shortcuts, and an "Authorized only" filter, letting super admins build tiered sub-admin roles bounded by subset constraints.
+- **Independent per-module secret-read permissions**: Plaintext secret viewing for Providers (`providers.secrets.read`), REST services (`rest.secrets.read`), MCP servers (`mcp.secrets.read`), and System config (`config.secrets.read`) is controlled independently, each requiring only the matching module's read permission. User API keys and integration keys return plaintext under `user_keys.read` and `admin_keys.read`.
+- **Consolidated maintenance and surface permissions**: Maintenance mode moves into [System configuration](/en/docs/guides/system-config/) under `config.read` / `config.write`. Playground and Simulator now use `routes.write`, while import catalogs use `providers.read` / `models.read`.
+- **Audit enhancements**: Permission Audit reuses Request Logs' time ranges, adaptive filter bar, and expandable before/after permission diffs; account [Audit Logs](/en/docs/guides/audit-logs/) also improves change diff visualization.
+
+![The Create role permission matrix in Admin: grouped by sidebar section with Granted only enabled and subordinate plaintext-secret toggles expanded under Providers and System config](/screenshots/v2-22-0-rbac-role-permissions.webp)
+
+*Roles & Accounts → Create role. Permissions are grouped by sidebar section with section shortcuts (All read-only / All read & write / Clear) and a "Granted only" filter. Selecting Read only on Providers and System config expands each module's independent plaintext-secret toggle strip below.*
+
+See the [RBAC architecture doc](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/architecture/admin-rbac-design.md) and [System integration](/en/docs/guides/integration/) for details.
+
+## 02 | Decoupled log and analytics queries with auto-refresh
+
+Request log and analytics queries previously joined `providers`, `models`, `users`, and `api_keys` directly in SQL, which tied log queries to mutable business tables and dropped provider-type context once a provider was deleted:
+
+- **`provider_kind` snapshot in request logs**: Proxy now records `provider_kind` when writing `api_key_request_logs` across chat, image, audio, and realtime entry points.
+- **Zero cross-table SQL joins**: Across D1, Postgres, and MySQL, request-log and analytics queries remove SQL `JOIN`s and subqueries against business tables, hydrating display labels in the application layer. Deleted providers retain their `provider_kind` snapshot and stay filterable in both [Request Logs](/en/docs/guides/request-logs/) and analytics reports.
+- **Refresh and auto-refresh on all four Analytics views**: Model usage, Provider usage, User usage, and Reliability now include the same manual refresh and auto-refresh controls as the dashboard (off, or 10s / 30s / 1m / 5m; relative ranges advance to now while fixed custom ranges pause polling). REST and MCP service attribution in reports and wide-screen table layouts on Reliability are also improved.
+
+![The Model Usage analytics toolbar with the manual refresh button and open auto-refresh menu showing Auto refresh off, Every 10s, Every 30s, Every 1 minute, and Every 5 minutes](/screenshots/v2-22-0-analytics-auto-refresh.webp)
+
+*Analytics → Model Usage (Last 30 days). The top toolbar now provides manual refresh and an auto-refresh selector with off and 10-second to 5-minute intervals.*
+
+See [Request flows and logs](/en/docs/guides/request-logs/) and [Usage and reliability](/en/docs/guides/analytics/).
+
+## 03 | Unified website catalog and automatic currency conversion
+
+Gateway no longer keeps duplicate local copies of model and provider import presets, reading directly from the website catalog without overwriting already-imported models:
+
+- **Regional provider discovery endpoints and new template**: Tencent TokenHub Guangzhou restores `tokenhub.tencentmaas.com`, and regional model-discovery URLs are populated for Bailian US/HK, Moonshot & Kimi Code International, Xiaomi Token Plan Singapore/Amsterdam, StepFun International pay-as-you-go, and TokenHub regions. The website catalog also adds the `minimax-m4` list-price template.
+- **Currency conversion and price validation**: Model import preview, import, and official sync convert missing USD or CNY catalog prices using `system_config.USD_TO_CNY_RATE` (default `7`). Invalid price numbers are flagged and rejected, and models without local prices can adopt official pricing during catalog sync.
+
+See [Models and catalog sync](/en/docs/guides/models/).
+
+## 04 | Disabled-provider probing, custom provider icons, and UI polish
+
+- **Probe disabled providers safely**: Operators often keep a new or troubled provider disabled so live traffic avoids it while testing credentials, model names, and custom parameters. Route Quick Test and [Playground](/en/docs/features/playground/) now allow direct probes against disabled providers, while live Proxy traffic continues to isolate them.
+- **Distinct geometric icons for custom providers**: Custom (and unclassified) providers no longer share a uniform gray `O` badge. Admin deterministically generates a symmetric 4×4 geometric SVG icon and high-contrast palette from the provider's ID—with live preview and a randomize button when creating or duplicating—keeping the same icon consistent across provider cards, route topology, and sticky-session labels without any database schema changes.
+- **List and dialog refinements**: Improved layout hierarchy, toolbar controls, and loading states across provider cards, model cards, MCP tool lists, and import modals.
+
+![The New Provider modal with Type set to Custom, displaying the generated symmetric geometric icon next to the Randomize icon button](/screenshots/v2-22-0-custom-provider-icon.webp)
+
+*Providers → New Provider. Selecting Custom generates a deterministic symmetric geometric icon with a live preview and an adjacent Randomize icon button; once created, the icon stays tied to the provider ID across provider cards, route topology, and sticky-session labels with no database schema changes.*
+
+## Upgrade notes
+
+**Upgrading from 2.21.0 to 2.22.0 requires migrations 0039 and 0040 in order first.** D1, Postgres, and MySQL scripts are included; see [0039 migration notes](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0039-admin-rbac.md) and [0040 migration notes](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0040-request-log-provider-kind.md).
+
+1. Back up the database, then apply `0039` (RBAC tables, `admin_sessions.admin_user_id`, and legacy key permission rewrites) followed by `0040` (`api_key_request_logs.provider_kind` and the D1 UTC expression index).
+2. Update the `proxy`, `admin`, and `migrate` images to `v2.22.0` and perform a rolling restart.
+3. Spot-check super-admin sign-in, role permissions, Request Logs / Analytics filters and auto-refresh, and catalog imports.
+
+Also note:
+
+- **Existing sessions and integration keys**: Existing console sessions (`admin_user_id IS NULL`) stay valid. Legacy integration key scopes (`oauth.*`, `maintenance.*`, `analytics.read`) are rewritten automatically by `0039`; `playground.execute` is no longer effective—grant `routes.write` if needed.
+- **Configuration**: No new required environment variables; catalog rate conversion uses `system_config.USD_TO_CNY_RATE` (default `7`).
+
+See [GitHub Release v2.22.0](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.22.0) and the [changelog](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/CHANGELOG.md) for the full list, and [Upgrades and migrations](/en/docs/deploy/upgrades/) for upgrade steps.
+
+- [OctaFuse website](https://octafuse.dev/en/)
+- [GitHub repository](https://github.com/OctaFuse/octafuse-gateway)
+
+If OctaFuse helps your project, please give it a **Star** on GitHub. Your feedback helps us keep improving routing, protocol support, and the self-hosted experience.
