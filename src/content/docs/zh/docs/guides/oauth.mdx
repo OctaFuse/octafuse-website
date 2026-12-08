@@ -16,12 +16,14 @@ OAuth 适用于把 Gateway 的 MCP 服务提供给外部用户、又不希望他
 | 外部授权服务器 | 已经有一套授权服务器，并通过 Admin API 为 Gateway 签发令牌时选它。Gateway 只提供资源元数据。 |
 | 关闭 | 不公开 OAuth 发现，客户端只能用 API Key 接入。 |
 
+![MCP OAuth 2.0 授权模式、应用目录与用户授权管理](/screenshots/v2-20-0-mcp-oauth-modes.webp)
+
 OAuth 只用于 MCP 入口，不是模型接口的通用登录方式，也不会把上游服务的 OAuth 转接给客户端。业务账号需要对应到网关用户，调用费用才有明确归属。
 
 ## 使用内置授权服务器
 
 1. **准备应用目录**：在「OAuth 访问令牌」区的「应用」中点击「导入预设」，按需导入 ChatGPT、Claude、Claude Code、Codex、Cursor、VS Code、Gemini CLI、豆包、WorkBuddy 或「Local MCP clients」（兜底接住其他应用没认领的本机回环回调），也可以手工添加应用。客户端注册时按回调地址归属应用，没有匹配应用的客户端无法注册。回调规则的写法见下文。
-2. **准备登录与同意页**：在业务系统中提供一个页面，接收 Gateway 附带的 `request_id`，确认用户已登录后，用带 `oauth.consent` 权限的集成密钥把用户的同意或拒绝回传给 Gateway，再按返回的地址跳回客户端。不想接入自己的站点时，可以留空，使用内置确认页（用户用自己的 API Key 确认）。
+2. **准备登录与同意页**：在业务系统中提供一个页面，接收 Gateway 附带的 `request_id`，确认用户已登录后，用带 `mcp.write` 权限的集成密钥（升级迁移 `0039` 会将存量密钥中的 `oauth.consent` 自动改写为 `mcp.write`）把用户的同意或拒绝回传给 Gateway，再按返回的地址跳回客户端。不想接入自己的站点时，可以留空，使用内置确认页（用户用自己的 API Key 确认）。
 3. **转发授权路径**：反向代理把 `/oauth/*`、`/.well-known/oauth-authorization-server*`、`/.well-known/oauth-protected-resource*` 与 `/mcp*` 转发到 Proxy，与 `/mcp` 使用同一公开域名。
 4. **保存设置**：选择「内置授权服务器」，填写「本 Gateway 的公开地址（issuer）」和「登录与同意页（可选）」，保存。
 5. **用真实客户端验收**：逐个完成授权、工具调用、刷新和撤销，确认请求日志中显示的应用名与所属用户正确。
@@ -72,7 +74,7 @@ secret 只保存哈希，丢失后只能重置。手工客户端适合接入要�
 
 - 客户端提示无法注册：检查「应用」中是否有启用的应用，回调规则覆盖了客户端实际使用的地址。注册被拒时，Proxy 日志会记一条 `registration rejected`，包含客户端名称和回调，可据此补充应用规则。
 - 客户端报「OAuth 发现失败」：用 `curl` 逐个确认 `/.well-known/oauth-authorization-server`、`/.well-known/oauth-protected-resource` 和 `/mcp` 的 401 响应都经由公开域名到达 Proxy，且元数据里的 `issuer` 与 Admin 中填写的一致。
-- 跳转后停在同意页：确认同意页能读取 `request_id`，集成密钥具有 `oauth.consent` 权限；授权请求 10 分钟内有效，过期后需要从客户端重新发起。
+- 跳转后停在同意页：确认同意页能读取 `request_id`，集成密钥具有 `mcp.write` 权限；授权请求 10 分钟内有效，过期后需要从客户端重新发起。
 - 401 表示需要重新取得或刷新令牌；用 MCP 令牌调用聊天等其他接口会因作用域不匹配被拒绝（403）。
 
 端点、对象模型和同意页接口见 [OAuth 技术参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/architecture/mcp-gateway.md#oauth-授权)。

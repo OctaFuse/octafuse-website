@@ -14,9 +14,9 @@ gatewayRef: v2.22.0
 | `GATEWAY_MASTER_URL` | Admin 根地址，服务端在其下调用 `/api/admin/*` |
 | `GATEWAY_MASTER_KEY` | 具名 Admin 集成密钥；变量名沿用历史约定，不表示使用旧的共享 Master Key |
 
-在系统 → 集成密钥（Integration Keys）中，由环境超级管理员为不同业务创建最小权限密钥。它们只放在受信任服务端，不作为浏览器或普通 SDK 的模型调用密钥。
+在系统 → 集成密钥（Integration Keys）中，由环境超级管理员或内置 `administrator` 角色通过浏览器会话为不同业务创建最小权限密钥（`/api/admin/rbac/*` 与 `/api/admin/integration-keys/*` 仅限浏览器会话操作，不接受集成密钥调用）。它们只放在受信任服务端，不作为浏览器或普通 SDK 的模型调用密钥。
 
-权限按侧栏模块分为只读（`*.read`）与读写（`*.write`）两档；供应商（`providers.secrets.read`）、REST 服务（`rest.secrets.read`）、MCP 服务（`mcp.secrets.read`）与系统配置（`config.secrets.read`）各自提供独立的敏感凭据明文权限。业务 API Key 随 `user_keys.read` 返回明文；调试台与模拟器使用 `routes.write`；升级迁移 `0039` 会自动将存量密钥中的 `oauth.*`、`maintenance.*` 与 `analytics.read` 改写为对应新权限码。
+权限按侧栏模块分为只读（`*.read`）与读写（`*.write`）两档；供应商（`providers.secrets.read`）、REST 服务（`rest.secrets.read`）、MCP 服务（`mcp.secrets.read`）与系统配置（`config.secrets.read`）各自提供独立的敏感凭据明文权限。业务 API Key 随 `user_keys.read` 返回明文；调试台与模拟器使用 `routes.write`；升级迁移 `0039` 会自动将存量密钥中的 `oauth.*`、`maintenance.*` 与 `analytics.read` 改写为对应新权限码，详见[角色、账号与 RBAC 权限](/zh/docs/guides/rbac/)。
 
 ## 常见业务流程
 

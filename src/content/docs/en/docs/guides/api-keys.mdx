@@ -17,10 +17,6 @@ Create calling credentials under **API Keys**. Clients send `Authorization: Bear
 
 Configure requests per minute for a user and for an individual key. Both layers must allow the request; extra keys do not bypass the user limit. Quota exhaustion and rate limiting require different responses: inspect the quota pools for the former and reduce request frequency for the latter.
 
-![User RPM settings](/screenshots/v2-9-0-user-rate-limit.webp)
-
-![API key RPM settings](/screenshots/v2-9-0-api-key-rate-limit.webp)
-
 Model listing and user quota queries do not consume key/user RPM and can support read-only diagnostics. See the [user API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/api/user.md) for endpoint-specific counting.
 
 ## Four credential types

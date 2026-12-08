@@ -14,8 +14,6 @@ gatewayRef: v2.22.0
 4. In the request panel, compare the JSON you entered with the request the gateway actually handled and check the model, route group and authentication source. After a language-model call completes, you can also view a redacted upstream request snapshot and the effective custom parameters by request ID. Then find the call in [request logs](/en/docs/guides/request-logs/) and inspect attempts, usage and accounting.
 5. Reconcile quota deductions with user and audit records.
 
-![Client model and request surface selection](/screenshots/v2-6-0-simulator-routing-target.webp)
-
 While a request is in flight the Simulator locks its connection and target. The request still produces real charges and logs.
 
 Simulator constructs the **client-side** request. It does not send the final upstream protocol directly. For example, the gateway converts OpenAI Images to a Gemini upstream when configured with that adapter.

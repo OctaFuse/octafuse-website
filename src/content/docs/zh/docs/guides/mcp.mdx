@@ -20,9 +20,9 @@ gatewayRef: v2.22.0
 
 打开「客户端接入」分区，先选择接入方式：「API Key 接入」使用网关用户 API Key，「OAuth 2.0 授权接入」让客户端通过浏览器登录授权、无需填写 Key。再选择全部服务或单个服务，复制对应客户端的配置；接入文档直接展开在下方。默认 Proxy 地址取自部署配置（Admin 的 `GATEWAY_PROXY_URL`），也可在浏览器中临时覆盖。服务详情中能直接打开当前服务的接入方式，服务、视图和接入范围会随地址恢复。需要登录授权的客户端请先完成 [OAuth 配置](/zh/docs/guides/oauth/)。
 
-![MCP 接入指南](/screenshots/v2-15-0-mcp-connection-guide.webp)
+![MCP 客户端接入与 OAuth 预设菜单](/screenshots/v2-21-0-oauth-presets.webp)
 
-「对外目录测试」只查询目录和协议能力，不执行工具，也不验证实际工具结果。完成配置后，应再用真实客户端调用一个工具并核对请求日志。
+「对外目录测试」只查询目录和协议能力，不执行工具，也不验证实际工具结果。查看已保存 MCP 服务的上游地址与鉴权请求头明文需具备 `mcp.read` 与独立的 `mcp.secrets.read` 权限（见[角色、账号与 RBAC 权限](/zh/docs/guides/rbac/)）。完成配置后，应再用真实客户端调用一个工具并核对请求日志。
 
 ## 收费与观察
 

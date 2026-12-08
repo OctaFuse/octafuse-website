@@ -17,10 +17,6 @@ gatewayRef: v2.22.0
 
 用户和密钥可以分别设置每分钟请求限制。两层均需满足；多个密钥不能绕过用户级上限。额度不足与速率超限是不同问题：前者检查额度池，后者需降低频率或等待后重试。
 
-![用户级限流配置](/screenshots/v2-9-0-user-rate-limit.webp)
-
-![密钥级限流配置](/screenshots/v2-9-0-api-key-rate-limit.webp)
-
 模型列表和用户额度查询不消耗用户/密钥 RPM，可用于错误后的只读诊断。具体计数入口与返回字段见 [用户 API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/api/user.md)。
 
 ## 四种凭证的用途

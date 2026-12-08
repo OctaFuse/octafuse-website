@@ -20,9 +20,9 @@ Use **MCP Servers** to connect remote Streamable HTTP services. Clients use `/mc
 
 Open Client access & authorization and pick a connection method: API Key access uses a gateway user API key, while OAuth 2.0 authorization lets the client sign in through the browser without a key. Then choose all servers or one server and copy the client configuration; the connection documentation is expanded below. The default Proxy address comes from the deployment (Admin's `GATEWAY_PROXY_URL`) and can be overridden in the browser. A service's details can open its connection method directly, and the server, view and scope are restored from the URL. For sign-in clients, complete the [OAuth setup](/en/docs/guides/oauth/) first.
 
-![MCP connection guide](/screenshots/v2-15-0-mcp-connection-guide.webp)
+![MCP client access and OAuth preset menu](/screenshots/v2-21-0-oauth-presets.webp)
 
-The public catalog test reads lists and protocol capabilities only. It does not execute a tool or validate its result. Test a real tool call from a client and check request logs afterward.
+The public catalog test reads lists and protocol capabilities only. It does not execute a tool or validate its result. Viewing plaintext upstream URLs and auth headers for saved MCP servers requires both `mcp.read` and the independent `mcp.secrets.read` permission (see [Roles, Accounts & RBAC](/en/docs/guides/rbac/)). Test a real tool call from a client and check request logs afterward.
 
 ## Pricing and observability
 
