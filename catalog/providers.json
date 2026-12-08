@@ -247,6 +247,46 @@
 		}
 	},
 	{
+		"name": "BytePlus ModelArk (Agent Plan)",
+		"vendor_key": "volcengine",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://ark.ap-southeast.bytepluses.com/api/plan/v3/chat/completions",
+					"responses": "https://ark.ap-southeast.bytepluses.com/api/plan/v3/responses"
+				}
+			},
+			"anthropic": {
+				"base": "https://ark.ap-southeast.bytepluses.com/api/plan"
+			}
+		},
+		"description": "BytePlus ModelArk Agent Plan–only endpoints (/api/plan…). OpenAI Chat and Responses share /api/plan/v3; Anthropic Messages uses /api/plan. Use the Agent Plan key. Do not mix with /api/v3 or Coding Plan /api/coding.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "BytePlus ModelArk（Agent Plan）",
+					"description": "BytePlus ModelArk Agent Plan 专用端点，支持 OpenAI Chat、Responses 与 Anthropic Messages。"
+				},
+				"en": {
+					"name": "BytePlus ModelArk (Agent Plan)",
+					"description": "Agent Plan endpoints for OpenAI Chat, Responses, and Anthropic Messages."
+				},
+				"ja": {
+					"name": "BytePlus ModelArk（Agent Plan）",
+					"description": "BytePlus ModelArk の Agent Plan 専用エンドポイント。OpenAI Chat、Responses、Anthropic Messages に対応しています。"
+				},
+				"ko": {
+					"name": "BytePlus ModelArk (Agent Plan)",
+					"description": "BytePlus ModelArk Agent Plan 전용 엔드포인트. OpenAI Chat, Responses, Anthropic Messages를 지원합니다."
+				}
+			},
+			"links": {
+				"platform": "https://console.byteplus.com/ark/",
+				"api_keys": "https://console.byteplus.com/ark/region:ark+ap-southeast-1/apiKey"
+			}
+		}
+	},
+	{
 		"name": "Alibaba Cloud Bailian",
 		"vendor_key": "aliyun",
 		"icon_key": "bailian",
@@ -265,7 +305,7 @@
 				"base": "https://dashscope.aliyuncs.com/apps/anthropic"
 			}
 		},
-		"description": "China-region Model Studio pay-as-you-go on dashscope.aliyuncs.com: OpenAI chat + responses, Anthropic Messages, and DashScope base. No openai.base, so Images and Audio stay on dashscope. Workspace-dedicated hosts ({WorkspaceId}.cn-beijing.maas.aliyuncs.com) are not a preset. Do not mix with Qwen AI Platform maas.qianwenaiapi.com or Coding Plan coding.dashscope.aliyuncs.com.",
+		"description": "China-region Model Studio pay-as-you-go on dashscope.aliyuncs.com: OpenAI chat + responses, Anthropic Messages, and DashScope base. No openai.base, so Images and Audio stay on dashscope. Workspace-dedicated hosts ({WorkspaceId}.cn-beijing.maas.aliyuncs.com) are not a preset. Do not mix with Qwen AI Platform maas.qianwenaiapi.com, QwenCloud *.maas.qwencloudapi.com, or Coding Plan coding.dashscope.aliyuncs.com.",
 		"catalog": {
 			"i18n": {
 				"zh": {
@@ -415,6 +455,172 @@
 		}
 	},
 	{
+		"name": "Alibaba Cloud Bailian (Token Plan)",
+		"vendor_key": "aliyun",
+		"icon_key": "bailian",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1/chat/completions"
+				}
+			},
+			"anthropic": {
+				"base": "https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic"
+			}
+		},
+		"description": "China Model Studio Token Plan, Beijing only. OpenAI Chat at /compatible-mode/v1/chat/completions and Anthropic base /apps/anthropic. The official table does not list Responses, so this preset omits it. Dedicated Token Plan key for coding tools; do not use it on dashscope.aliyuncs.com or coding.dashscope.aliyuncs.com.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "阿里云百炼（Token Plan）",
+					"description": "阿里云百炼 Token Plan 北京端点，支持 OpenAI Chat 与 Anthropic Messages。使用套餐专用 Key。"
+				},
+				"en": {
+					"name": "Alibaba Cloud Model Studio (Token Plan)",
+					"description": "Beijing Token Plan endpoints for OpenAI Chat and Anthropic Messages. Uses a plan-specific key."
+				},
+				"ja": {
+					"name": "Alibaba Cloud Model Studio（Token Plan）",
+					"description": "Alibaba Cloud Model Studio Token Plan の北京エンドポイント。OpenAI Chat と Anthropic Messages に対応し、プラン専用キーを使います。"
+				},
+				"ko": {
+					"name": "Alibaba Cloud Model Studio (Token Plan)",
+					"description": "Alibaba Cloud Model Studio Token Plan 베이징 엔드포인트. OpenAI Chat과 Anthropic Messages를 지원하며 플랜 전용 키를 사용합니다."
+				}
+			},
+			"links": {
+				"platform": "https://bailian.console.aliyun.com/"
+			}
+		}
+	},
+	{
+		"name": "Alibaba Cloud Bailian (Token Plan International)",
+		"vendor_key": "aliyun",
+		"icon_key": "bailian",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://token-plan.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1/chat/completions"
+				}
+			},
+			"anthropic": {
+				"base": "https://token-plan.ap-southeast-1.maas.aliyuncs.com/apps/anthropic"
+			}
+		},
+		"description": "International Model Studio Token Plan, Singapore only. OpenAI Chat at /compatible-mode/v1/chat/completions and Anthropic base /apps/anthropic. The official table does not list Responses, so this preset omits it. Dedicated Token Plan key; do not use it on dashscope-intl.aliyuncs.com or coding-intl.dashscope.aliyuncs.com.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "阿里云百炼（Token Plan 国际）",
+					"description": "阿里云百炼国际站 Token Plan 新加坡端点，支持 OpenAI Chat 与 Anthropic Messages。使用套餐专用 Key。"
+				},
+				"en": {
+					"name": "Alibaba Cloud Model Studio (Token Plan International)",
+					"description": "Singapore Token Plan endpoints for OpenAI Chat and Anthropic Messages. Uses a plan-specific key."
+				},
+				"ja": {
+					"name": "Alibaba Cloud Model Studio（Token Plan 国際）",
+					"description": "Alibaba Cloud Model Studio 国際サイト Token Plan のシンガポールエンドポイント。OpenAI Chat と Anthropic Messages に対応し、プラン専用キーを使います。"
+				},
+				"ko": {
+					"name": "Alibaba Cloud Model Studio (Token Plan 국제)",
+					"description": "Alibaba Cloud Model Studio 국제 사이트 Token Plan 싱가포르 엔드포인트. OpenAI Chat과 Anthropic Messages를 지원하며 플랜 전용 키를 사용합니다."
+				}
+			},
+			"links": {
+				"platform": "https://modelstudio.console.alibabacloud.com/"
+			}
+		}
+	},
+	{
+		"name": "Alibaba Cloud Bailian (US)",
+		"vendor_key": "aliyun",
+		"icon_key": "bailian",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://dashscope-us.aliyuncs.com/compatible-mode/v1/chat/completions",
+					"responses": "https://dashscope-us.aliyuncs.com/compatible-mode/v1/responses",
+					"embeddings": "https://dashscope-us.aliyuncs.com/compatible-mode/v1/embeddings"
+				}
+			},
+			"dashscope": {
+				"base": "https://dashscope-us.aliyuncs.com/api/v1"
+			},
+			"anthropic": {
+				"base": "https://dashscope-us.aliyuncs.com/apps/anthropic"
+			}
+		},
+		"description": "US (Virginia) Model Studio pay-as-you-go on dashscope-us.aliyuncs.com: OpenAI chat, responses, and embeddings, Anthropic Messages, and DashScope base. Keys are region-scoped. No openai.base, so Images and Audio stay on dashscope. Do not mix with Singapore dashscope-intl.aliyuncs.com or China dashscope.aliyuncs.com.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "阿里云百炼（美国）",
+					"description": "阿里云百炼美国（弗吉尼亚）按量端点，提供 OpenAI Chat / Responses、Anthropic Messages，以及 DashScope 原生语音与生图。"
+				},
+				"en": {
+					"name": "Alibaba Cloud Model Studio (US)",
+					"description": "US (Virginia) pay-as-you-go endpoints for OpenAI Chat/Responses, Anthropic Messages, and native DashScope audio and image generation."
+				},
+				"ja": {
+					"name": "Alibaba Cloud Model Studio（米国）",
+					"description": "Alibaba Cloud Model Studio 米国（バージニア）の従量課金エンドポイント。OpenAI Chat / Responses、Anthropic Messages、DashScope ネイティブの音声と画像生成に対応しています。"
+				},
+				"ko": {
+					"name": "Alibaba Cloud Model Studio (미국)",
+					"description": "Alibaba Cloud Model Studio 미국(버지니아) 종량제 엔드포인트. OpenAI Chat / Responses, Anthropic Messages, DashScope 네이티브 음성과 이미지 생성을 제공합니다."
+				}
+			},
+			"links": {
+				"platform": "https://modelstudio.console.alibabacloud.com/"
+			}
+		}
+	},
+	{
+		"name": "Alibaba Cloud Bailian (Hong Kong)",
+		"vendor_key": "aliyun",
+		"icon_key": "bailian",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://cn-hongkong.dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+					"responses": "https://cn-hongkong.dashscope.aliyuncs.com/compatible-mode/v1/responses",
+					"embeddings": "https://cn-hongkong.dashscope.aliyuncs.com/compatible-mode/v1/embeddings"
+				}
+			},
+			"dashscope": {
+				"base": "https://cn-hongkong.dashscope.aliyuncs.com/api/v1"
+			},
+			"anthropic": {
+				"base": "https://cn-hongkong.dashscope.aliyuncs.com/apps/anthropic"
+			}
+		},
+		"description": "Hong Kong Model Studio pay-as-you-go on cn-hongkong.dashscope.aliyuncs.com: OpenAI chat, responses, and embeddings, Anthropic Messages, and DashScope base. Keys are region-scoped. No openai.base, so Images and Audio stay on dashscope. Do not mix with Singapore dashscope-intl.aliyuncs.com or China dashscope.aliyuncs.com.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "阿里云百炼（香港）",
+					"description": "阿里云百炼香港按量端点，提供 OpenAI Chat / Responses、Anthropic Messages，以及 DashScope 原生语音与生图。"
+				},
+				"en": {
+					"name": "Alibaba Cloud Model Studio (Hong Kong)",
+					"description": "Hong Kong pay-as-you-go endpoints for OpenAI Chat/Responses, Anthropic Messages, and native DashScope audio and image generation."
+				},
+				"ja": {
+					"name": "Alibaba Cloud Model Studio（香港）",
+					"description": "Alibaba Cloud Model Studio 香港の従量課金エンドポイント。OpenAI Chat / Responses、Anthropic Messages、DashScope ネイティブの音声と画像生成に対応しています。"
+				},
+				"ko": {
+					"name": "Alibaba Cloud Model Studio (홍콩)",
+					"description": "Alibaba Cloud Model Studio 홍콩 종량제 엔드포인트. OpenAI Chat / Responses, Anthropic Messages, DashScope 네이티브 음성과 이미지 생성을 제공합니다."
+				}
+			},
+			"links": {
+				"platform": "https://modelstudio.console.alibabacloud.com/"
+			}
+		}
+	},
+	{
 		"name": "Qwen AI Platform",
 		"vendor_key": "aliyun",
 		"icon_key": "qwen",
@@ -432,7 +638,7 @@
 				"base": "https://maas.qianwenaiapi.com/apps/anthropic"
 			}
 		},
-		"description": "Qwen AI Platform pay-as-you-go on maas.qianwenaiapi.com: OpenAI chat + responses, Anthropic base, and DashScope base (ASR/TTS/realtime/image/filetrans). Keys are sk- or sk-ws-. Do not mix with Token Plan sk-sp-* on token-plan.maas.qianwenaiapi.com or Bailian dashscope.aliyuncs.com. See platform.qianwenai.com.",
+		"description": "Qwen AI Platform pay-as-you-go on maas.qianwenaiapi.com: OpenAI chat + responses, Anthropic base, and DashScope base (ASR/TTS/realtime/image/filetrans). Keys are sk- or sk-ws-. Do not mix with Token Plan sk-sp-* on token-plan.maas.qianwenaiapi.com, QwenCloud *.maas.qwencloudapi.com, or Bailian dashscope.aliyuncs.com.",
 		"catalog": {
 			"i18n": {
 				"zh": {
@@ -503,6 +709,303 @@
 			},
 			"links": {
 				"platform": "https://platform.qianwenai.com/"
+			}
+		}
+	},
+	{
+		"name": "QwenCloud (Singapore)",
+		"vendor_key": "aliyun",
+		"icon_key": "qwen",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1/chat/completions",
+					"responses": "https://ap-southeast-1.maas.qwencloudapi.com/compatible-mode/v1/responses"
+				}
+			},
+			"dashscope": {
+				"base": "https://ap-southeast-1.maas.qwencloudapi.com/api/v1"
+			},
+			"anthropic": {
+				"base": "https://ap-southeast-1.maas.qwencloudapi.com/apps/anthropic"
+			}
+		},
+		"description": "QwenCloud pay-as-you-go in Singapore (ap-southeast-1.maas.qwencloudapi.com). OpenAI Chat and Responses under /compatible-mode/v1, Anthropic base /apps/anthropic, and DashScope HTTP base /api/v1; WebSocket and realtime are derived from that base. Keys and model lists are region-scoped. Deployment scope does not change the Base URL. The bare host maas.qwencloudapi.com is this same Singapore endpoint. Do not mix with Qwen AI Platform maas.qianwenaiapi.com or Bailian dashscope hosts.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "QwenCloud（新加坡）",
+					"description": "QwenCloud 新加坡按量端点，支持 OpenAI Chat / Responses、Anthropic，以及 DashScope。Key 按区域隔离。"
+				},
+				"en": {
+					"name": "QwenCloud (Singapore)",
+					"description": "Singapore pay-as-you-go endpoints for OpenAI Chat/Responses, Anthropic, and DashScope. Keys are region-scoped."
+				},
+				"ja": {
+					"name": "QwenCloud（シンガポール）",
+					"description": "QwenCloud シンガポールの従量課金エンドポイント。OpenAI Chat / Responses、Anthropic、DashScope に対応しています。キーはリージョンごとに分かれます。"
+				},
+				"ko": {
+					"name": "QwenCloud (싱가포르)",
+					"description": "QwenCloud 싱가포르 종량제 엔드포인트. OpenAI Chat / Responses, Anthropic, DashScope를 지원합니다. 키는 리전별로 나뉩니다."
+				}
+			},
+			"links": {
+				"platform": "https://docs.qwencloud.com/"
+			}
+		}
+	},
+	{
+		"name": "QwenCloud (Beijing)",
+		"vendor_key": "aliyun",
+		"icon_key": "qwen",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://cn-beijing.maas.qwencloudapi.com/compatible-mode/v1/chat/completions",
+					"responses": "https://cn-beijing.maas.qwencloudapi.com/compatible-mode/v1/responses"
+				}
+			},
+			"dashscope": {
+				"base": "https://cn-beijing.maas.qwencloudapi.com/api/v1"
+			},
+			"anthropic": {
+				"base": "https://cn-beijing.maas.qwencloudapi.com/apps/anthropic"
+			}
+		},
+		"description": "QwenCloud pay-as-you-go in Beijing (cn-beijing.maas.qwencloudapi.com). OpenAI Chat and Responses under /compatible-mode/v1, Anthropic base /apps/anthropic, and DashScope HTTP base /api/v1; WebSocket and realtime are derived from that base. Keys and model lists are region-scoped. Deployment scope does not change the Base URL. Do not mix with Qwen AI Platform maas.qianwenaiapi.com or Bailian dashscope hosts.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "QwenCloud（北京）",
+					"description": "QwenCloud 北京按量端点，支持 OpenAI Chat / Responses、Anthropic，以及 DashScope。Key 按区域隔离。"
+				},
+				"en": {
+					"name": "QwenCloud (Beijing)",
+					"description": "Beijing pay-as-you-go endpoints for OpenAI Chat/Responses, Anthropic, and DashScope. Keys are region-scoped."
+				},
+				"ja": {
+					"name": "QwenCloud（北京）",
+					"description": "QwenCloud 北京の従量課金エンドポイント。OpenAI Chat / Responses、Anthropic、DashScope に対応しています。キーはリージョンごとに分かれます。"
+				},
+				"ko": {
+					"name": "QwenCloud (베이징)",
+					"description": "QwenCloud 베이징 종량제 엔드포인트. OpenAI Chat / Responses, Anthropic, DashScope를 지원합니다. 키는 리전별로 나뉩니다."
+				}
+			},
+			"links": {
+				"platform": "https://docs.qwencloud.com/"
+			}
+		}
+	},
+	{
+		"name": "QwenCloud (Frankfurt)",
+		"vendor_key": "aliyun",
+		"icon_key": "qwen",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://eu-central-1.maas.qwencloudapi.com/compatible-mode/v1/chat/completions",
+					"responses": "https://eu-central-1.maas.qwencloudapi.com/compatible-mode/v1/responses"
+				}
+			},
+			"dashscope": {
+				"base": "https://eu-central-1.maas.qwencloudapi.com/api/v1"
+			},
+			"anthropic": {
+				"base": "https://eu-central-1.maas.qwencloudapi.com/apps/anthropic"
+			}
+		},
+		"description": "QwenCloud pay-as-you-go in Frankfurt (eu-central-1.maas.qwencloudapi.com). OpenAI Chat and Responses under /compatible-mode/v1, Anthropic base /apps/anthropic, and DashScope HTTP base /api/v1; WebSocket and realtime are derived from that base. Keys and model lists are region-scoped. Deployment scope does not change the Base URL. Do not mix with Qwen AI Platform maas.qianwenaiapi.com or Bailian dashscope hosts.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "QwenCloud（法兰克福）",
+					"description": "QwenCloud 法兰克福按量端点，支持 OpenAI Chat / Responses、Anthropic，以及 DashScope。Key 按区域隔离。"
+				},
+				"en": {
+					"name": "QwenCloud (Frankfurt)",
+					"description": "Frankfurt pay-as-you-go endpoints for OpenAI Chat/Responses, Anthropic, and DashScope. Keys are region-scoped."
+				},
+				"ja": {
+					"name": "QwenCloud（フランクフルト）",
+					"description": "QwenCloud フランクフルトの従量課金エンドポイント。OpenAI Chat / Responses、Anthropic、DashScope に対応しています。キーはリージョンごとに分かれます。"
+				},
+				"ko": {
+					"name": "QwenCloud (프랑크푸르트)",
+					"description": "QwenCloud 프랑크푸르트 종량제 엔드포인트. OpenAI Chat / Responses, Anthropic, DashScope를 지원합니다. 키는 리전별로 나뉩니다."
+				}
+			},
+			"links": {
+				"platform": "https://docs.qwencloud.com/"
+			}
+		}
+	},
+	{
+		"name": "QwenCloud (Hong Kong)",
+		"vendor_key": "aliyun",
+		"icon_key": "qwen",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://cn-hongkong.maas.qwencloudapi.com/compatible-mode/v1/chat/completions",
+					"responses": "https://cn-hongkong.maas.qwencloudapi.com/compatible-mode/v1/responses"
+				}
+			},
+			"dashscope": {
+				"base": "https://cn-hongkong.maas.qwencloudapi.com/api/v1"
+			},
+			"anthropic": {
+				"base": "https://cn-hongkong.maas.qwencloudapi.com/apps/anthropic"
+			}
+		},
+		"description": "QwenCloud pay-as-you-go in Hong Kong (cn-hongkong.maas.qwencloudapi.com). OpenAI Chat and Responses under /compatible-mode/v1, Anthropic base /apps/anthropic, and DashScope HTTP base /api/v1; WebSocket and realtime are derived from that base. Keys and model lists are region-scoped. Deployment scope does not change the Base URL. Do not mix with Qwen AI Platform maas.qianwenaiapi.com or Bailian dashscope hosts.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "QwenCloud（香港）",
+					"description": "QwenCloud 香港按量端点，支持 OpenAI Chat / Responses、Anthropic，以及 DashScope。Key 按区域隔离。"
+				},
+				"en": {
+					"name": "QwenCloud (Hong Kong)",
+					"description": "Hong Kong pay-as-you-go endpoints for OpenAI Chat/Responses, Anthropic, and DashScope. Keys are region-scoped."
+				},
+				"ja": {
+					"name": "QwenCloud（香港）",
+					"description": "QwenCloud 香港の従量課金エンドポイント。OpenAI Chat / Responses、Anthropic、DashScope に対応しています。キーはリージョンごとに分かれます。"
+				},
+				"ko": {
+					"name": "QwenCloud (홍콩)",
+					"description": "QwenCloud 홍콩 종량제 엔드포인트. OpenAI Chat / Responses, Anthropic, DashScope를 지원합니다. 키는 리전별로 나뉩니다."
+				}
+			},
+			"links": {
+				"platform": "https://docs.qwencloud.com/"
+			}
+		}
+	},
+	{
+		"name": "QwenCloud (Tokyo)",
+		"vendor_key": "aliyun",
+		"icon_key": "qwen",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://ap-northeast-1.maas.qwencloudapi.com/compatible-mode/v1/chat/completions",
+					"responses": "https://ap-northeast-1.maas.qwencloudapi.com/compatible-mode/v1/responses"
+				}
+			},
+			"dashscope": {
+				"base": "https://ap-northeast-1.maas.qwencloudapi.com/api/v1"
+			},
+			"anthropic": {
+				"base": "https://ap-northeast-1.maas.qwencloudapi.com/apps/anthropic"
+			}
+		},
+		"description": "QwenCloud pay-as-you-go in Tokyo (ap-northeast-1.maas.qwencloudapi.com). OpenAI Chat and Responses under /compatible-mode/v1, Anthropic base /apps/anthropic, and DashScope HTTP base /api/v1; WebSocket and realtime are derived from that base. Keys and model lists are region-scoped. Deployment scope does not change the Base URL. Do not mix with Qwen AI Platform maas.qianwenaiapi.com or Bailian dashscope hosts.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "QwenCloud（东京）",
+					"description": "QwenCloud 东京按量端点，支持 OpenAI Chat / Responses、Anthropic，以及 DashScope。Key 按区域隔离。"
+				},
+				"en": {
+					"name": "QwenCloud (Tokyo)",
+					"description": "Tokyo pay-as-you-go endpoints for OpenAI Chat/Responses, Anthropic, and DashScope. Keys are region-scoped."
+				},
+				"ja": {
+					"name": "QwenCloud（東京）",
+					"description": "QwenCloud 東京の従量課金エンドポイント。OpenAI Chat / Responses、Anthropic、DashScope に対応しています。キーはリージョンごとに分かれます。"
+				},
+				"ko": {
+					"name": "QwenCloud (도쿄)",
+					"description": "QwenCloud 도쿄 종량제 엔드포인트. OpenAI Chat / Responses, Anthropic, DashScope를 지원합니다. 키는 리전별로 나뉩니다."
+				}
+			},
+			"links": {
+				"platform": "https://docs.qwencloud.com/"
+			}
+		}
+	},
+	{
+		"name": "QwenCloud (Virginia)",
+		"vendor_key": "aliyun",
+		"icon_key": "qwen",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://us-east-1.maas.qwencloudapi.com/compatible-mode/v1/chat/completions",
+					"responses": "https://us-east-1.maas.qwencloudapi.com/compatible-mode/v1/responses"
+				}
+			},
+			"dashscope": {
+				"base": "https://us-east-1.maas.qwencloudapi.com/api/v1"
+			},
+			"anthropic": {
+				"base": "https://us-east-1.maas.qwencloudapi.com/apps/anthropic"
+			}
+		},
+		"description": "QwenCloud pay-as-you-go in Virginia (us-east-1.maas.qwencloudapi.com). OpenAI Chat and Responses under /compatible-mode/v1, Anthropic base /apps/anthropic, and DashScope HTTP base /api/v1; WebSocket and realtime are derived from that base. Keys and model lists are region-scoped. Deployment scope does not change the Base URL. Do not mix with Qwen AI Platform maas.qianwenaiapi.com or Bailian dashscope hosts.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "QwenCloud（弗吉尼亚）",
+					"description": "QwenCloud 弗吉尼亚按量端点，支持 OpenAI Chat / Responses、Anthropic，以及 DashScope。Key 按区域隔离。"
+				},
+				"en": {
+					"name": "QwenCloud (Virginia)",
+					"description": "Virginia pay-as-you-go endpoints for OpenAI Chat/Responses, Anthropic, and DashScope. Keys are region-scoped."
+				},
+				"ja": {
+					"name": "QwenCloud（バージニア）",
+					"description": "QwenCloud バージニアの従量課金エンドポイント。OpenAI Chat / Responses、Anthropic、DashScope に対応しています。キーはリージョンごとに分かれます。"
+				},
+				"ko": {
+					"name": "QwenCloud (버지니아)",
+					"description": "QwenCloud 버지니아 종량제 엔드포인트. OpenAI Chat / Responses, Anthropic, DashScope를 지원합니다. 키는 리전별로 나뉩니다."
+				}
+			},
+			"links": {
+				"platform": "https://docs.qwencloud.com/"
+			}
+		}
+	},
+	{
+		"name": "QwenCloud (Token Plan)",
+		"vendor_key": "aliyun",
+		"icon_key": "qwen",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://token-plan.maas.qwencloudapi.com/compatible-mode/v1/chat/completions"
+				}
+			},
+			"anthropic": {
+				"base": "https://token-plan.maas.qwencloudapi.com/apps/anthropic"
+			}
+		},
+		"description": "QwenCloud Token Plan is Singapore-only on token-plan.maas.qwencloudapi.com. The official table lists an OpenAI-compatible base and Anthropic; it does not name Responses, so this preset exposes Chat Completions only. Use the Token Plan key. Do not call a regional pay-as-you-go host with it.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "QwenCloud（Token Plan）",
+					"description": "QwenCloud Token Plan 仅新加坡可用，支持 OpenAI Chat 与 Anthropic Messages。使用套餐专用 Key。"
+				},
+				"en": {
+					"name": "QwenCloud (Token Plan)",
+					"description": "Singapore-only Token Plan endpoints for OpenAI Chat and Anthropic Messages. Uses a plan-specific key."
+				},
+				"ja": {
+					"name": "QwenCloud（Token Plan）",
+					"description": "QwenCloud Token Plan はシンガポールのみ。OpenAI Chat と Anthropic Messages に対応し、プラン専用キーを使います。"
+				},
+				"ko": {
+					"name": "QwenCloud (Token Plan)",
+					"description": "QwenCloud Token Plan은 싱가포르에서만 제공됩니다. OpenAI Chat과 Anthropic Messages를 지원하며 플랜 전용 키를 사용합니다."
+				}
+			},
+			"links": {
+				"platform": "https://docs.qwencloud.com/"
 			}
 		}
 	},
@@ -585,6 +1088,204 @@
 			},
 			"links": {
 				"platform": "https://console.cloud.tencent.com/tokenhub"
+			}
+		}
+	},
+	{
+		"name": "Tencent TokenHub (Singapore)",
+		"vendor_key": "tencent",
+		"icon_key": "hunyuan",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://tokenhub-intl.tencentmaas.com/v1/chat/completions",
+					"responses": "https://tokenhub-intl.tencentmaas.com/v1/responses",
+					"embeddings": "https://tokenhub-intl.tencentmaas.com/v1/embeddings"
+				}
+			},
+			"anthropic": {
+				"base": "https://tokenhub-intl.tencentmaas.com"
+			}
+		},
+		"description": "China-site TokenHub Singapore pay-as-you-go on tokenhub-intl.tencentmaas.com: OpenAI chat, responses, and embeddings, plus Anthropic Messages at /v1/messages. The docs do not list /plan on this host. Do not call Guangzhou tokenhub.tencentmaas.com, or the international-site hosts *.tencentcloudmaas.com, with this key. The .cn backup domain is not a separate preset.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "腾讯云 TokenHub（新加坡）",
+					"description": "腾讯云中国站 TokenHub 新加坡按量入口，支持 OpenAI Chat、Responses、Embeddings 与 Anthropic Messages。"
+				},
+				"en": {
+					"name": "Tencent Cloud TokenHub (Singapore)",
+					"description": "China-site Singapore pay-as-you-go endpoints for OpenAI Chat, Responses, Embeddings, and Anthropic Messages."
+				},
+				"ja": {
+					"name": "Tencent Cloud TokenHub（シンガポール）",
+					"description": "Tencent Cloud 中国サイト TokenHub のシンガポール従量課金エンドポイント。OpenAI Chat、Responses、Embeddings、Anthropic Messages に対応しています。"
+				},
+				"ko": {
+					"name": "Tencent Cloud TokenHub (싱가포르)",
+					"description": "Tencent Cloud 중국 사이트 TokenHub 싱가포르 종량제 엔드포인트. OpenAI Chat, Responses, Embeddings, Anthropic Messages를 지원합니다."
+				}
+			},
+			"links": {
+				"platform": "https://console.cloud.tencent.com/tokenhub"
+			}
+		}
+	},
+	{
+		"name": "Tencent TokenHub (International Singapore)",
+		"vendor_key": "tencent",
+		"icon_key": "hunyuan",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://tokenhub-intl.tencentcloudmaas.com/v1/chat/completions",
+					"responses": "https://tokenhub-intl.tencentcloudmaas.com/v1/responses",
+					"embeddings": "https://tokenhub-intl.tencentcloudmaas.com/v1/embeddings"
+				}
+			},
+			"anthropic": {
+				"base": "https://tokenhub-intl.tencentcloudmaas.com"
+			}
+		},
+		"description": "International-site TokenHub Singapore pay-as-you-go on tokenhub-intl.tencentcloudmaas.com. Same OpenAI and Anthropic paths as the China-site presets. This host family (*.tencentcloudmaas.com) is separate from China-site tokenhub.tencentmaas.com. Do not use a Token Plan key on these /v1 paths.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "腾讯云 TokenHub（国际站新加坡）",
+					"description": "腾讯云国际站 TokenHub 新加坡按量入口，支持 OpenAI Chat、Responses、Embeddings 与 Anthropic Messages。"
+				},
+				"en": {
+					"name": "Tencent Cloud TokenHub (International Singapore)",
+					"description": "International-site Singapore pay-as-you-go endpoints for OpenAI Chat, Responses, Embeddings, and Anthropic Messages."
+				},
+				"ja": {
+					"name": "Tencent Cloud TokenHub（国際・シンガポール）",
+					"description": "Tencent Cloud 国際サイト TokenHub のシンガポール従量課金エンドポイント。OpenAI Chat、Responses、Embeddings、Anthropic Messages に対応しています。"
+				},
+				"ko": {
+					"name": "Tencent Cloud TokenHub (국제 싱가포르)",
+					"description": "Tencent Cloud 국제 사이트 TokenHub 싱가포르 종량제 엔드포인트. OpenAI Chat, Responses, Embeddings, Anthropic Messages를 지원합니다."
+				}
+			},
+			"links": {
+				"platform": "https://www.tencentcloud.com/document/product/1300/78941"
+			}
+		}
+	},
+	{
+		"name": "Tencent TokenHub (International Guangzhou)",
+		"vendor_key": "tencent",
+		"icon_key": "hunyuan",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://tokenhub.tencentcloudmaas.com/v1/chat/completions",
+					"responses": "https://tokenhub.tencentcloudmaas.com/v1/responses",
+					"embeddings": "https://tokenhub.tencentcloudmaas.com/v1/embeddings"
+				}
+			},
+			"anthropic": {
+				"base": "https://tokenhub.tencentcloudmaas.com"
+			}
+		},
+		"description": "International-site TokenHub Guangzhou pay-as-you-go on tokenhub.tencentcloudmaas.com. Same OpenAI and Anthropic paths as the other international-site regions. Do not mix with the China-site Guangzhou host tokenhub.tencentmaas.com.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "腾讯云 TokenHub（国际站广州）",
+					"description": "腾讯云国际站 TokenHub 广州按量入口，支持 OpenAI Chat、Responses、Embeddings 与 Anthropic Messages。"
+				},
+				"en": {
+					"name": "Tencent Cloud TokenHub (International Guangzhou)",
+					"description": "International-site Guangzhou pay-as-you-go endpoints for OpenAI Chat, Responses, Embeddings, and Anthropic Messages."
+				},
+				"ja": {
+					"name": "Tencent Cloud TokenHub（国際・広州）",
+					"description": "Tencent Cloud 国際サイト TokenHub の広州従量課金エンドポイント。OpenAI Chat、Responses、Embeddings、Anthropic Messages に対応しています。"
+				},
+				"ko": {
+					"name": "Tencent Cloud TokenHub (국제 광저우)",
+					"description": "Tencent Cloud 국제 사이트 TokenHub 광저우 종량제 엔드포인트. OpenAI Chat, Responses, Embeddings, Anthropic Messages를 지원합니다."
+				}
+			},
+			"links": {
+				"platform": "https://www.tencentcloud.com/document/product/1300/78941"
+			}
+		}
+	},
+	{
+		"name": "Tencent TokenHub (Silicon Valley)",
+		"vendor_key": "tencent",
+		"icon_key": "hunyuan",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://tokenhub-us.tencentcloudmaas.com/v1/chat/completions",
+					"responses": "https://tokenhub-us.tencentcloudmaas.com/v1/responses",
+					"embeddings": "https://tokenhub-us.tencentcloudmaas.com/v1/embeddings"
+				}
+			},
+			"anthropic": {
+				"base": "https://tokenhub-us.tencentcloudmaas.com"
+			}
+		},
+		"description": "International-site TokenHub Silicon Valley pay-as-you-go on tokenhub-us.tencentcloudmaas.com. Same OpenAI and Anthropic paths as the other international-site regions. Keys do not cross regions or sites.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "腾讯云 TokenHub（硅谷）",
+					"description": "腾讯云国际站 TokenHub 硅谷按量入口，支持 OpenAI Chat、Responses、Embeddings 与 Anthropic Messages。"
+				},
+				"en": {
+					"name": "Tencent Cloud TokenHub (Silicon Valley)",
+					"description": "International-site Silicon Valley pay-as-you-go endpoints for OpenAI Chat, Responses, Embeddings, and Anthropic Messages."
+				},
+				"ja": {
+					"name": "Tencent Cloud TokenHub（シリコンバレー）",
+					"description": "Tencent Cloud 国際サイト TokenHub のシリコンバレー従量課金エンドポイント。OpenAI Chat、Responses、Embeddings、Anthropic Messages に対応しています。"
+				},
+				"ko": {
+					"name": "Tencent Cloud TokenHub (실리콘밸리)",
+					"description": "Tencent Cloud 국제 사이트 TokenHub 실리콘밸리 종량제 엔드포인트. OpenAI Chat, Responses, Embeddings, Anthropic Messages를 지원합니다."
+				}
+			},
+			"links": {
+				"platform": "https://www.tencentcloud.com/document/product/1300/78941"
+			}
+		}
+	},
+	{
+		"name": "Tencent TokenHub (Token Plan International)",
+		"vendor_key": "tencent",
+		"icon_key": "hunyuan",
+		"endpoints": {
+			"anthropic": {
+				"base": "https://tokenhub-intl.tencentcloudmaas.com/plan/anthropic"
+			}
+		},
+		"description": "International Token Plan Claude Code base, documented as https://tokenhub-intl.tencentcloudmaas.com/plan/anthropic. Current international docs do not list OpenAI /plan/v3, so this preset does not include it. Dedicated Token Plan key. Do not mix with pay-as-you-go /v1 on the same host.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "腾讯云 TokenHub（Token Plan 国际）",
+					"description": "腾讯云国际站 Token Plan 的 Anthropic 地址，供 Claude Code 等工具使用。当前文档未列出 OpenAI 路径。"
+				},
+				"en": {
+					"name": "Tencent Cloud TokenHub (Token Plan International)",
+					"description": "International Token Plan Anthropic base for tools such as Claude Code. OpenAI paths are not in the current docs."
+				},
+				"ja": {
+					"name": "Tencent Cloud TokenHub（Token Plan 国際）",
+					"description": "Tencent Cloud 国際サイト Token Plan の Anthropic アドレス。Claude Code などのツール向けです。現行ドキュメントに OpenAI のパスはありません。"
+				},
+				"ko": {
+					"name": "Tencent Cloud TokenHub (Token Plan 국제)",
+					"description": "Tencent Cloud 국제 사이트 Token Plan의 Anthropic 주소. Claude Code 같은 도구용입니다. 현재 문서에는 OpenAI 경로가 없습니다."
+				}
+			},
+			"links": {
+				"platform": "https://www.tencentcloud.com/document/product/1300/81037"
 			}
 		}
 	},
@@ -934,31 +1635,32 @@
 		"endpoints": {
 			"openai": {
 				"endpoints": {
-					"chat": "https://api.z.ai/api/coding/paas/v4/chat/completions"
+					"chat": "https://api.z.ai/api/coding/paas/v4/chat/completions",
+					"responses": "https://api.z.ai/api/v1/responses"
 				}
 			},
 			"anthropic": {
 				"base": "https://api.z.ai/api/anthropic"
 			}
 		},
-		"description": "GLM Coding Plan international chat endpoint (api.z.ai; LLM only); Anthropic base for tools such as Claude Code. Do not mix with the general /api/paas/v4 path or plan quota will not apply. See Z.AI developer docs.",
+		"description": "GLM Coding Plan on api.z.ai: OpenAI chat stays on /api/coding/paas/v4, Responses is https://api.z.ai/api/v1/responses, and Anthropic base is https://api.z.ai/api/anthropic. Do not mix with the general /api/paas/v4 path or plan quota will not apply.",
 		"catalog": {
 			"i18n": {
 				"zh": {
 					"name": "Z.AI GLM（Coding Plan）",
-					"description": "Z.AI 国际站 Coding Plan 专用对话端点。"
+					"description": "Z.AI 国际站 Coding Plan 端点。对话走专用地址，另支持 Responses 与 Anthropic Messages。"
 				},
 				"en": {
 					"name": "Z.AI GLM (Coding Plan)",
-					"description": "International Coding Plan endpoints for supported coding tools."
+					"description": "International Coding Plan endpoints for chat, Responses, and Anthropic Messages."
 				},
 				"ja": {
 					"name": "Z.AI GLM（Coding Plan）",
-					"description": "Z.AI 国際サイトの Coding Plan 専用対話エンドポイント。対応するコーディングツール向けです。"
+					"description": "Z.AI 国際サイトの Coding Plan エンドポイント。対話は専用アドレスで、Responses と Anthropic Messages にも対応しています。"
 				},
 				"ko": {
 					"name": "Z.AI GLM (Coding Plan)",
-					"description": "Z.AI 국제 사이트 Coding Plan 전용 대화 엔드포인트. 지원하는 코딩 도구용입니다."
+					"description": "Z.AI 국제 사이트 Coding Plan 엔드포인트. 대화는 전용 주소를 쓰고, Responses와 Anthropic Messages도 지원합니다."
 				}
 			},
 			"links": {
@@ -1047,37 +1749,117 @@
 		}
 	},
 	{
+		"name": "Moonshot AI (International)",
+		"vendor_key": "moonshot",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://api.moonshot.ai/v1/chat/completions",
+					"responses": "https://api.moonshot.ai/v1/responses"
+				}
+			},
+			"anthropic": {
+				"base": "https://api.moonshot.ai/anthropic"
+			}
+		},
+		"description": "International Kimi open platform on api.moonshot.ai: OpenAI chat and Responses under /v1, Anthropic Messages base https://api.moonshot.ai/anthropic. Do not mix with China api.moonshot.cn or Kimi Code keys on api.kimi.ai/coding.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "月之暗面 Moonshot（国际）",
+					"description": "月之暗面国际站按量端点，支持 OpenAI Chat / Responses 与 Anthropic Messages。"
+				},
+				"en": {
+					"name": "Moonshot AI (International)",
+					"description": "International pay-as-you-go endpoints for OpenAI Chat/Responses and Anthropic Messages."
+				},
+				"ja": {
+					"name": "Moonshot AI（国際）",
+					"description": "Moonshot AI 国際サイトの従量課金エンドポイント。OpenAI Chat / Responses と Anthropic Messages に対応しています。"
+				},
+				"ko": {
+					"name": "문샷 AI (국제)",
+					"description": "문샷 AI 국제 사이트 종량제 엔드포인트. OpenAI Chat / Responses와 Anthropic Messages를 지원합니다."
+				}
+			},
+			"links": {
+				"platform": "https://platform.kimi.ai/"
+			}
+		}
+	},
+	{
 		"name": "Kimi Code (Coding API)",
 		"vendor_key": "moonshot",
 		"icon_key": "kimi",
 		"endpoints": {
 			"openai": {
 				"endpoints": {
-					"chat": "https://api.kimi.com/coding/v1/chat/completions"
+					"chat": "https://api.kimi.com/coding/v1/chat/completions",
+					"responses": "https://api.kimi.com/coding/v1/responses"
 				}
 			},
 			"anthropic": {
 				"base": "https://api.kimi.com/coding"
 			}
 		},
-		"description": "Kimi Code / Coding Plan on api.kimi.com/coding: OpenAI chat and Anthropic Messages. Official coding docs do not list a Responses path. Do not mix with pay-as-you-go api.moonshot.cn keys.",
+		"description": "Kimi Code / Coding Plan on api.kimi.com/coding: OpenAI chat and Responses under /coding/v1, Anthropic Messages base https://api.kimi.com/coding. Do not mix with pay-as-you-go keys on api.moonshot.cn or api.moonshot.ai.",
 		"catalog": {
 			"i18n": {
 				"zh": {
 					"name": "Kimi Code（Coding API）",
-					"description": "Kimi Code 与 Coding Plan 专用端点，支持 OpenAI Chat 与 Anthropic Messages。"
+					"description": "Kimi Code 与 Coding Plan 中国站专用端点，支持 OpenAI Chat、Responses 与 Anthropic Messages。"
 				},
 				"en": {
 					"name": "Kimi Code (Coding API)",
-					"description": "Kimi Code endpoints for OpenAI Chat and Anthropic Messages."
+					"description": "China Kimi Code endpoints for OpenAI Chat, Responses, and Anthropic Messages."
 				},
 				"ja": {
 					"name": "Kimi Code（Coding API）",
-					"description": "Kimi Code と Coding Plan の専用エンドポイント。OpenAI Chat と Anthropic Messages に対応しています。"
+					"description": "Kimi Code と Coding Plan の中国サイト専用エンドポイント。OpenAI Chat、Responses、Anthropic Messages に対応しています。"
 				},
 				"ko": {
 					"name": "Kimi Code (Coding API)",
-					"description": "Kimi Code와 Coding Plan 전용 엔드포인트. OpenAI Chat과 Anthropic Messages를 지원합니다."
+					"description": "Kimi Code와 Coding Plan 중국 사이트 전용 엔드포인트. OpenAI Chat, Responses, Anthropic Messages를 지원합니다."
+				}
+			},
+			"links": {
+				"platform": "https://www.kimi.com/code"
+			}
+		}
+	},
+	{
+		"name": "Kimi Code (Coding API International)",
+		"vendor_key": "moonshot",
+		"icon_key": "kimi",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://api.kimi.ai/coding/v1/chat/completions",
+					"responses": "https://api.kimi.ai/coding/v1/responses"
+				}
+			},
+			"anthropic": {
+				"base": "https://api.kimi.ai/coding"
+			}
+		},
+		"description": "Overseas Kimi Code on api.kimi.ai/coding: OpenAI chat and Responses under /coding/v1, Anthropic Messages base https://api.kimi.ai/coding. Do not mix with the China coding host api.kimi.com or pay-as-you-go api.moonshot.ai.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "Kimi Code（Coding API 国际）",
+					"description": "Kimi Code 海外站专用端点，支持 OpenAI Chat、Responses 与 Anthropic Messages。"
+				},
+				"en": {
+					"name": "Kimi Code (Coding API International)",
+					"description": "Overseas Kimi Code endpoints for OpenAI Chat, Responses, and Anthropic Messages."
+				},
+				"ja": {
+					"name": "Kimi Code（Coding API 海外）",
+					"description": "Kimi Code 海外サイトの専用エンドポイント。OpenAI Chat、Responses、Anthropic Messages に対応しています。"
+				},
+				"ko": {
+					"name": "Kimi Code (Coding API 해외)",
+					"description": "Kimi Code 해외 사이트 전용 엔드포인트. OpenAI Chat, Responses, Anthropic Messages를 지원합니다."
 				}
 			},
 			"links": {
@@ -1466,27 +2248,31 @@
 		"endpoints": {
 			"openai": {
 				"endpoints": {
-					"chat": "https://api.groq.com/openai/v1/chat/completions"
+					"chat": "https://api.groq.com/openai/v1/chat/completions",
+					"responses": "https://api.groq.com/openai/v1/responses",
+					"audio.transcriptions": "https://api.groq.com/openai/v1/audio/transcriptions",
+					"audio.speech": "https://api.groq.com/openai/v1/audio/speech"
 				}
 			}
 		},
+		"description": "GroqCloud OpenAI-compatible endpoints: chat, Responses (documented as beta), audio transcriptions, and speech. Audio translations are not a gateway capability and are omitted. No openai.base, so images and embeddings are not implied.",
 		"catalog": {
 			"i18n": {
 				"zh": {
 					"name": "Groq（OpenAI 兼容）",
-					"description": "GroqCloud 的 OpenAI 兼容高速推理 API。"
+					"description": "GroqCloud 的 OpenAI 兼容端点，支持高速对话、Responses，以及语音转写与语音合成。"
 				},
 				"en": {
 					"name": "Groq (OpenAI Compatible)",
-					"description": "GroqCloud’s high-speed OpenAI-compatible inference API."
+					"description": "GroqCloud OpenAI-compatible endpoints for chat, Responses, audio transcription, and speech."
 				},
 				"ja": {
 					"name": "Groq（OpenAI 互換）",
-					"description": "GroqCloud の高速 OpenAI 互換推論 API。"
+					"description": "GroqCloud の OpenAI 互換エンドポイント。高速な対話、Responses、音声文字起こしと音声合成に対応しています。"
 				},
 				"ko": {
 					"name": "Groq (OpenAI 호환)",
-					"description": "GroqCloud의 고속 OpenAI 호환 추론 API."
+					"description": "GroqCloud의 OpenAI 호환 엔드포인트. 고속 대화, Responses, 음성 받아쓰기와 음성 합성을 지원합니다."
 				}
 			},
 			"links": {
@@ -1935,6 +2721,121 @@
 		}
 	},
 	{
+		"name": "StepFun (Step Plan)",
+		"vendor_key": "stepfun",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://api.stepfun.com/step_plan/v1/chat/completions"
+				}
+			},
+			"anthropic": {
+				"base": "https://api.stepfun.com/step_plan"
+			}
+		},
+		"description": "China Step Plan on api.stepfun.com/step_plan. OpenAI Chat is /step_plan/v1/chat/completions. Anthropic base is /step_plan; the SDK appends /v1/messages. Docs do not list Responses for Step Plan. Do not mix with pay-as-you-go https://api.stepfun.com.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "阶跃星辰 StepFun（Step Plan）",
+					"description": "阶跃星辰 Step Plan 专用端点，支持 OpenAI Chat 与 Anthropic Messages。"
+				},
+				"en": {
+					"name": "StepFun (Step Plan)",
+					"description": "China Step Plan endpoints for OpenAI Chat and Anthropic Messages."
+				},
+				"ja": {
+					"name": "StepFun（Step Plan）",
+					"description": "階躍星辰 Step Plan の専用エンドポイント。OpenAI Chat と Anthropic Messages に対応しています。"
+				},
+				"ko": {
+					"name": "스텝펀 (Step Plan)",
+					"description": "스텝펀 Step Plan 전용 엔드포인트. OpenAI Chat과 Anthropic Messages를 지원합니다."
+				}
+			},
+			"links": {
+				"platform": "https://platform.stepfun.com/"
+			}
+		}
+	},
+	{
+		"name": "StepFun (International)",
+		"vendor_key": "stepfun",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://api.stepfun.ai/v1/chat/completions",
+					"responses": "https://api.stepfun.ai/v1/responses"
+				}
+			},
+			"anthropic": {
+				"base": "https://api.stepfun.ai"
+			}
+		},
+		"description": "International StepFun pay-as-you-go. OpenAI Chat and Responses use the same /v1 layout as the China pay-as-you-go preset. Anthropic root https://api.stepfun.ai is the documented standard API and does not draw Step Plan quota. Do not mix with https://api.stepfun.ai/step_plan.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "阶跃星辰 StepFun（国际）",
+					"description": "阶跃星辰国际站按量端点，支持 OpenAI Chat / Responses 与 Anthropic Messages。"
+				},
+				"en": {
+					"name": "StepFun (International)",
+					"description": "International pay-as-you-go endpoints for OpenAI Chat/Responses and Anthropic Messages."
+				},
+				"ja": {
+					"name": "StepFun（国際）",
+					"description": "階躍星辰国際サイトの従量課金エンドポイント。OpenAI Chat / Responses と Anthropic Messages に対応しています。"
+				},
+				"ko": {
+					"name": "스텝펀 (국제)",
+					"description": "스텝펀 국제 사이트 종량제 엔드포인트. OpenAI Chat / Responses와 Anthropic Messages를 지원합니다."
+				}
+			},
+			"links": {
+				"platform": "https://platform.stepfun.ai/"
+			}
+		}
+	},
+	{
+		"name": "StepFun (Step Plan International)",
+		"vendor_key": "stepfun",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://api.stepfun.ai/step_plan/v1/chat/completions"
+				}
+			},
+			"anthropic": {
+				"base": "https://api.stepfun.ai/step_plan"
+			}
+		},
+		"description": "International Step Plan. OpenAI Chat is https://api.stepfun.ai/step_plan/v1/chat/completions. Anthropic base is https://api.stepfun.ai/step_plan; Claude Code appends /v1/messages. Docs do not list Responses. The root https://api.stepfun.ai is pay-as-you-go and does not use this quota.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "阶跃星辰 StepFun（Step Plan 国际）",
+					"description": "阶跃星辰国际站 Step Plan 专用端点，支持 OpenAI Chat 与 Anthropic Messages。"
+				},
+				"en": {
+					"name": "StepFun (Step Plan International)",
+					"description": "International Step Plan endpoints for OpenAI Chat and Anthropic Messages."
+				},
+				"ja": {
+					"name": "StepFun（Step Plan 国際）",
+					"description": "階躍星辰国際サイト Step Plan の専用エンドポイント。OpenAI Chat と Anthropic Messages に対応しています。"
+				},
+				"ko": {
+					"name": "스텝펀 (Step Plan 국제)",
+					"description": "스텝펀 국제 사이트 Step Plan 전용 엔드포인트. OpenAI Chat과 Anthropic Messages를 지원합니다."
+				}
+			},
+			"links": {
+				"platform": "https://platform.stepfun.ai/"
+			}
+		}
+	},
+	{
 		"name": "Baichuan AI",
 		"vendor_key": "baichuan",
 		"endpoints": {
@@ -2041,6 +2942,86 @@
 				"ko": {
 					"name": "샤오미 MiMo (Token Plan)",
 					"description": "샤오미 MiMo Token Plan 중국 리전 엔드포인트. OpenAI Chat / Responses와 Anthropic을 지원합니다."
+				}
+			},
+			"links": {
+				"platform": "https://platform.xiaomimimo.com/"
+			}
+		}
+	},
+	{
+		"name": "Xiaomi MiMo (Token Plan Singapore)",
+		"vendor_key": "xiaomi",
+		"icon_key": "xiaomimimo",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://token-plan-sgp.xiaomimimo.com/v1/chat/completions",
+					"responses": "https://token-plan-sgp.xiaomimimo.com/v1/responses"
+				}
+			},
+			"anthropic": {
+				"base": "https://token-plan-sgp.xiaomimimo.com/anthropic"
+			}
+		},
+		"description": "Xiaomi MiMo Token Plan Singapore cluster on token-plan-sgp.xiaomimimo.com. Official quick start lists OpenAI /v1 and Anthropic for this cluster; Responses uses the same /v1 path as the China Token Plan preset. Plan keys are tp- or ttp-. Do not mix with pay-as-you-go sk- keys on api.xiaomimimo.com.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "小米 MiMo（Token Plan 新加坡）",
+					"description": "小米 MiMo Token Plan 新加坡集群，支持 OpenAI Chat / Responses 与 Anthropic。Key 为 tp- 或 ttp-。"
+				},
+				"en": {
+					"name": "Xiaomi MiMo (Token Plan Singapore)",
+					"description": "Singapore Token Plan endpoints for OpenAI Chat/Responses and Anthropic."
+				},
+				"ja": {
+					"name": "シャオミ MiMo（Token Plan シンガポール）",
+					"description": "シャオミ MiMo Token Plan のシンガポールクラスタ。OpenAI Chat / Responses と Anthropic に対応しています。"
+				},
+				"ko": {
+					"name": "샤오미 MiMo (Token Plan 싱가포르)",
+					"description": "샤오미 MiMo Token Plan 싱가포르 클러스터. OpenAI Chat / Responses와 Anthropic을 지원합니다."
+				}
+			},
+			"links": {
+				"platform": "https://platform.xiaomimimo.com/"
+			}
+		}
+	},
+	{
+		"name": "Xiaomi MiMo (Token Plan Europe)",
+		"vendor_key": "xiaomi",
+		"icon_key": "xiaomimimo",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://token-plan-ams.xiaomimimo.com/v1/chat/completions",
+					"responses": "https://token-plan-ams.xiaomimimo.com/v1/responses"
+				}
+			},
+			"anthropic": {
+				"base": "https://token-plan-ams.xiaomimimo.com/anthropic"
+			}
+		},
+		"description": "Xiaomi MiMo Token Plan Europe cluster on token-plan-ams.xiaomimimo.com. Official quick start lists OpenAI /v1 and Anthropic for this cluster; Responses uses the same /v1 path as the China Token Plan preset. Plan keys are tp- or ttp-. Do not mix with pay-as-you-go sk- keys on api.xiaomimimo.com.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "小米 MiMo（Token Plan 阿姆斯特丹）",
+					"description": "小米 MiMo Token Plan 阿姆斯特丹集群，支持 OpenAI Chat / Responses 与 Anthropic。Key 为 tp- 或 ttp-。"
+				},
+				"en": {
+					"name": "Xiaomi MiMo (Token Plan Europe)",
+					"description": "Europe Token Plan endpoints for OpenAI Chat/Responses and Anthropic."
+				},
+				"ja": {
+					"name": "シャオミ MiMo（Token Plan アムステルダム）",
+					"description": "シャオミ MiMo Token Plan のアムステルダムクラスタ。OpenAI Chat / Responses と Anthropic に対応しています。"
+				},
+				"ko": {
+					"name": "샤오미 MiMo (Token Plan 암스테르담)",
+					"description": "샤오미 MiMo Token Plan 암스테르담 클러스터. OpenAI Chat / Responses와 Anthropic을 지원합니다."
 				}
 			},
 			"links": {
