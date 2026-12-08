@@ -396,15 +396,35 @@ html[data-theme='light'] .hero::before {
 	gap: 0.5rem;
 }
 
+.sidebar-content ul.top-level > li + li {
+	margin-top: 0.55rem;
+	padding-top: 0.55rem;
+	border-top: 1px solid var(--sl-color-hairline-light);
+}
+
+.sidebar-content ul ul {
+	border-inline-start-color: var(--sl-color-hairline-light);
+}
+
+.sidebar-content a {
+	padding-block: 0.32rem;
+	border-radius: 0.375rem;
+}
+
 .sidebar-content a[aria-current='page'] {
 	border-inline-start: 2px solid var(--of-accent);
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
 	background: linear-gradient(90deg, hsl(184 100% 55% / 0.16), transparent);
 	color: var(--of-text-primary);
 	box-shadow: inset 0 0 0 1px hsl(184 100% 55% / 0.05);
 }
 
 .sidebar-content summary {
+	padding-block: 0.3rem;
+	font-size: 0.8125rem;
 	font-weight: 700;
+	letter-spacing: 0.01em;
 	color: var(--of-text-primary);
 }
 
