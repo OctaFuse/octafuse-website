@@ -1,7 +1,7 @@
 {
   "source": "OctaFuse/octafuse-gateway",
-  "ref": "v2.21.0",
-  "commit": "284f608dc51bb663a67baf3c11f78ea41b537b6b",
+  "ref": "v2.22.0",
+  "commit": "e2387d1bcec085882c58fb1d325262446d68d9a4",
   "contract": "sync/contract.json",
   "targets": [
     "src/content/docs/zh/docs/github-reference.mdx",
@@ -32,6 +32,7 @@
     "docs/developers/reference/native-provider-coverage.md",
     "docs/developers/reference/model-kinds.md",
     "docs/developers/reference/user-audit-logs.md",
+    "docs/developers/architecture/admin-rbac-design.md",
     "docs/operators/deployment/README.md",
     "docs/operators/deployment/cloudflare.md",
     "docs/operators/deployment/docker.md",
@@ -51,6 +52,11 @@
     "docs/operators/migrations/0033-request-log-provider-index.md",
     "docs/operators/migrations/0034-sticky-binding-affinity-key.md",
     "docs/operators/migrations/0035-oauth-access-tokens.md",
+    "docs/operators/migrations/0036-oauth-authorization-server.md",
+    "docs/operators/migrations/0037-oauth-client-credentials.md",
+    "docs/operators/migrations/0038-provider-custom-params.md",
+    "docs/operators/migrations/0039-admin-rbac.md",
+    "docs/operators/migrations/0040-request-log-provider-kind.md",
     "docs/maintainers/release-versioning.md",
     "docs/CONVENTIONS.md",
     "examples/quick-curl.md"

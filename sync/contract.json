@@ -1,7 +1,7 @@
 {
 	"source": {
 		"repo": "OctaFuse/octafuse-gateway",
-		"defaultRef": "v2.21.0"
+		"defaultRef": "v2.22.0"
 	},
 	"pages": {
 		"zh": {
@@ -306,6 +306,17 @@
 						"zh": "周期与永久额度、加额流水与用户密钥事件。",
 						"en": "Budget and wallet changes, credit records and user/key events."
 					}
+				},
+				{
+					"path": "docs/developers/architecture/admin-rbac-design.md",
+					"label": {
+						"zh": "管理后台 RBAC 权限架构",
+						"en": "Admin RBAC architecture"
+					},
+					"description": {
+						"zh": "角色、管理账号、权限分级、独立明文权限与权限审计设计。",
+						"en": "Roles, admin accounts, permission tiers, independent secret-read permissions, and RBAC audit."
+					}
 				}
 			]
 		},
@@ -523,6 +534,61 @@
 					"description": {
 						"zh": "迁移要求、兼容边界与发布顺序。",
 						"en": "Migration requirements, compatibility and deployment order."
+					}
+				},
+				{
+					"path": "docs/operators/migrations/0036-oauth-authorization-server.md",
+					"label": {
+						"zh": "0036：OAuth 授权服务器",
+						"en": "0036: OAuth authorization server"
+					},
+					"description": {
+						"zh": "应用目录、动态注册、刷新令牌与迁移顺序。",
+						"en": "App catalog, dynamic registration, refresh tokens, and migration order."
+					}
+				},
+				{
+					"path": "docs/operators/migrations/0037-oauth-client-credentials.md",
+					"label": {
+						"zh": "0037：OAuth 机密客户端",
+						"en": "0037: OAuth client credentials"
+					},
+					"description": {
+						"zh": "机密客户端、手工客户端与 CIMD 迁移说明。",
+						"en": "Confidential clients, manual clients, and CIMD migration requirements."
+					}
+				},
+				{
+					"path": "docs/operators/migrations/0038-provider-custom-params.md",
+					"label": {
+						"zh": "0038：供应商默认请求参数",
+						"en": "0038: Provider custom params"
+					},
+					"description": {
+						"zh": "供应商按协议默认请求头/请求体列与发布顺序。",
+						"en": "Per-protocol provider default headers/body column and deployment order."
+					}
+				},
+				{
+					"path": "docs/operators/migrations/0039-admin-rbac.md",
+					"label": {
+						"zh": "0039：管理后台 RBAC 权限体系",
+						"en": "0039: Admin RBAC"
+					},
+					"description": {
+						"zh": "角色、管理账号、权限审计与集成密钥权限码迁移。",
+						"en": "Roles, admin accounts, RBAC audit, and integration key permission migration."
+					}
+				},
+				{
+					"path": "docs/operators/migrations/0040-request-log-provider-kind.md",
+					"label": {
+						"zh": "0040：请求日志供应商类型快照",
+						"en": "0040: Request-log provider kind"
+					},
+					"description": {
+						"zh": "api_key_request_logs.provider_kind 列与查询解耦。",
+						"en": "api_key_request_logs.provider_kind column and decoupled log/analytics queries."
 					}
 				}
 			]
