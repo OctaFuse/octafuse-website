@@ -69,7 +69,7 @@
 					"description": "Standard pay-as-you-go Ark endpoints for OpenAI Chat/Responses, Anthropic Messages, and Seedream image generation."
 				},
 				"ja": {
-					"name": "Volcengine Ark（火山方舟）",
+					"name": "Volcengine Ark",
 					"description": "Volcengine Ark の標準従量課金エンドポイント。OpenAI Chat / Responses、Anthropic Messages、Seedream の画像生成に対応しています。"
 				},
 				"ko": {
@@ -394,11 +394,11 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "阿里云百炼（国际站）",
+					"name": "阿里云百炼（国际）",
 					"description": "阿里云百炼国际站按量端点，提供 OpenAI Chat / Responses、Anthropic Messages，以及 DashScope 原生语音与生图。"
 				},
 				"en": {
-					"name": "Alibaba Cloud Model Studio (International)",
+					"name": "Alibaba Cloud Model Studio (Intl)",
 					"description": "International pay-as-you-go endpoints for OpenAI Chat/Responses, Anthropic Messages, and native DashScope audio and image generation."
 				},
 				"ja": {
@@ -433,11 +433,11 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "阿里云百炼（Coding Plan 国际站）",
+					"name": "阿里云百炼（Coding Plan 国际）",
 					"description": "阿里云百炼国际站 Coding Plan 专用端点，使用独立的套餐 Key 与额度。"
 				},
 				"en": {
-					"name": "Alibaba Cloud Model Studio (Coding Plan International)",
+					"name": "Alibaba Cloud Model Studio (Coding Plan Intl)",
 					"description": "International Coding Plan endpoints that use plan-specific keys and quota."
 				},
 				"ja": {
@@ -515,7 +515,7 @@
 					"description": "阿里云百炼国际站 Token Plan 新加坡端点，支持 OpenAI Chat 与 Anthropic Messages。使用套餐专用 Key。"
 				},
 				"en": {
-					"name": "Alibaba Cloud Model Studio (Token Plan International)",
+					"name": "Alibaba Cloud Model Studio (Token Plan Intl)",
 					"description": "Singapore Token Plan endpoints for OpenAI Chat and Anthropic Messages. Uses a plan-specific key."
 				},
 				"ja": {
@@ -1033,15 +1033,15 @@
 					"description": "腾讯云 TokenHub 广州按量入口，支持 OpenAI Chat、Responses、Embeddings 与 Anthropic Messages。不要和 Token Plan 的 sk-tp- Key 或 /plan 地址混用。"
 				},
 				"en": {
-					"name": "Tencent Cloud TokenHub",
+					"name": "Tencent TokenHub",
 					"description": "TokenHub Guangzhou pay-as-you-go endpoints for OpenAI Chat, Responses, Embeddings, and Anthropic Messages."
 				},
 				"ja": {
-					"name": "Tencent Cloud TokenHub",
+					"name": "Tencent TokenHub",
 					"description": "Tencent Cloud TokenHub の広州リージョン従量課金エンドポイント。OpenAI Chat、Responses、Embeddings、Anthropic Messages に対応しています。"
 				},
 				"ko": {
-					"name": "Tencent Cloud TokenHub",
+					"name": "Tencent TokenHub",
 					"description": "Tencent Cloud TokenHub 광저우 종량제 엔드포인트. OpenAI Chat, Responses, Embeddings, Anthropic Messages를 지원합니다."
 				}
 			},
@@ -1074,15 +1074,15 @@
 					"description": "腾讯云 TokenHub 个人版 Token Plan。通用套餐与 Hy 套餐共用 /plan 地址和一把 sk-tp- Key，支持 OpenAI Chat、Responses 与 Anthropic Messages。"
 				},
 				"en": {
-					"name": "Tencent Cloud TokenHub (Token Plan)",
+					"name": "Tencent TokenHub (Token Plan)",
 					"description": "TokenHub personal Token Plan. The general plan and Hy plan share the /plan endpoints and one sk-tp-* key."
 				},
 				"ja": {
-					"name": "Tencent Cloud TokenHub（Token Plan）",
+					"name": "Tencent TokenHub（Token Plan）",
 					"description": "Tencent Cloud TokenHub の個人版 Token Plan。一般プランと Hy プランは /plan のアドレスと一つの sk-tp- キーを共有し、OpenAI Chat、Responses、Anthropic Messages に対応しています。"
 				},
 				"ko": {
-					"name": "Tencent Cloud TokenHub (Token Plan)",
+					"name": "Tencent TokenHub (Token Plan)",
 					"description": "Tencent Cloud TokenHub 개인 Token Plan. 일반 플랜과 Hy 플랜이 /plan 주소와 sk-tp- 키 하나를 공유하며 OpenAI Chat, Responses, Anthropic Messages를 지원합니다."
 				}
 			},
@@ -1115,15 +1115,15 @@
 					"description": "腾讯云中国站 TokenHub 新加坡按量入口，支持 OpenAI Chat、Responses、Embeddings 与 Anthropic Messages。"
 				},
 				"en": {
-					"name": "Tencent Cloud TokenHub (Singapore)",
+					"name": "Tencent TokenHub (Singapore)",
 					"description": "China-site Singapore pay-as-you-go endpoints for OpenAI Chat, Responses, Embeddings, and Anthropic Messages."
 				},
 				"ja": {
-					"name": "Tencent Cloud TokenHub（シンガポール）",
+					"name": "Tencent TokenHub（シンガポール）",
 					"description": "Tencent Cloud 中国サイト TokenHub のシンガポール従量課金エンドポイント。OpenAI Chat、Responses、Embeddings、Anthropic Messages に対応しています。"
 				},
 				"ko": {
-					"name": "Tencent Cloud TokenHub (싱가포르)",
+					"name": "Tencent TokenHub (싱가포르)",
 					"description": "Tencent Cloud 중국 사이트 TokenHub 싱가포르 종량제 엔드포인트. OpenAI Chat, Responses, Embeddings, Anthropic Messages를 지원합니다."
 				}
 			},
@@ -1152,19 +1152,19 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "腾讯云 TokenHub（国际站新加坡）",
+					"name": "腾讯云 TokenHub（国际·新加坡）",
 					"description": "腾讯云国际站 TokenHub 新加坡按量入口，支持 OpenAI Chat、Responses、Embeddings 与 Anthropic Messages。"
 				},
 				"en": {
-					"name": "Tencent Cloud TokenHub (International Singapore)",
+					"name": "Tencent TokenHub (Intl · Singapore)",
 					"description": "International-site Singapore pay-as-you-go endpoints for OpenAI Chat, Responses, Embeddings, and Anthropic Messages."
 				},
 				"ja": {
-					"name": "Tencent Cloud TokenHub（国際・シンガポール）",
+					"name": "Tencent TokenHub（国際・シンガポール）",
 					"description": "Tencent Cloud 国際サイト TokenHub のシンガポール従量課金エンドポイント。OpenAI Chat、Responses、Embeddings、Anthropic Messages に対応しています。"
 				},
 				"ko": {
-					"name": "Tencent Cloud TokenHub (국제 싱가포르)",
+					"name": "Tencent TokenHub (국제 · 싱가포르)",
 					"description": "Tencent Cloud 국제 사이트 TokenHub 싱가포르 종량제 엔드포인트. OpenAI Chat, Responses, Embeddings, Anthropic Messages를 지원합니다."
 				}
 			},
@@ -1193,19 +1193,19 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "腾讯云 TokenHub（国际站广州）",
+					"name": "腾讯云 TokenHub（国际·广州）",
 					"description": "腾讯云国际站 TokenHub 广州按量入口，支持 OpenAI Chat、Responses、Embeddings 与 Anthropic Messages。"
 				},
 				"en": {
-					"name": "Tencent Cloud TokenHub (International Guangzhou)",
+					"name": "Tencent TokenHub (Intl · Guangzhou)",
 					"description": "International-site Guangzhou pay-as-you-go endpoints for OpenAI Chat, Responses, Embeddings, and Anthropic Messages."
 				},
 				"ja": {
-					"name": "Tencent Cloud TokenHub（国際・広州）",
+					"name": "Tencent TokenHub（国際・広州）",
 					"description": "Tencent Cloud 国際サイト TokenHub の広州従量課金エンドポイント。OpenAI Chat、Responses、Embeddings、Anthropic Messages に対応しています。"
 				},
 				"ko": {
-					"name": "Tencent Cloud TokenHub (국제 광저우)",
+					"name": "Tencent TokenHub (국제 · 광저우)",
 					"description": "Tencent Cloud 국제 사이트 TokenHub 광저우 종량제 엔드포인트. OpenAI Chat, Responses, Embeddings, Anthropic Messages를 지원합니다."
 				}
 			},
@@ -1238,15 +1238,15 @@
 					"description": "腾讯云国际站 TokenHub 硅谷按量入口，支持 OpenAI Chat、Responses、Embeddings 与 Anthropic Messages。"
 				},
 				"en": {
-					"name": "Tencent Cloud TokenHub (Silicon Valley)",
+					"name": "Tencent TokenHub (Silicon Valley)",
 					"description": "International-site Silicon Valley pay-as-you-go endpoints for OpenAI Chat, Responses, Embeddings, and Anthropic Messages."
 				},
 				"ja": {
-					"name": "Tencent Cloud TokenHub（シリコンバレー）",
+					"name": "Tencent TokenHub（シリコンバレー）",
 					"description": "Tencent Cloud 国際サイト TokenHub のシリコンバレー従量課金エンドポイント。OpenAI Chat、Responses、Embeddings、Anthropic Messages に対応しています。"
 				},
 				"ko": {
-					"name": "Tencent Cloud TokenHub (실리콘밸리)",
+					"name": "Tencent TokenHub (실리콘밸리)",
 					"description": "Tencent Cloud 국제 사이트 TokenHub 실리콘밸리 종량제 엔드포인트. OpenAI Chat, Responses, Embeddings, Anthropic Messages를 지원합니다."
 				}
 			},
@@ -1272,15 +1272,15 @@
 					"description": "腾讯云国际站 Token Plan 的 Anthropic 地址，供 Claude Code 等工具使用。当前文档未列出 OpenAI 路径。"
 				},
 				"en": {
-					"name": "Tencent Cloud TokenHub (Token Plan International)",
+					"name": "Tencent TokenHub (Token Plan Intl)",
 					"description": "International Token Plan Anthropic base for tools such as Claude Code. OpenAI paths are not in the current docs."
 				},
 				"ja": {
-					"name": "Tencent Cloud TokenHub（Token Plan 国際）",
+					"name": "Tencent TokenHub（Token Plan 国際）",
 					"description": "Tencent Cloud 国際サイト Token Plan の Anthropic アドレス。Claude Code などのツール向けです。現行ドキュメントに OpenAI のパスはありません。"
 				},
 				"ko": {
-					"name": "Tencent Cloud TokenHub (Token Plan 국제)",
+					"name": "Tencent TokenHub (Token Plan 국제)",
 					"description": "Tencent Cloud 국제 사이트 Token Plan의 Anthropic 주소. Claude Code 같은 도구용입니다. 현재 문서에는 OpenAI 경로가 없습니다."
 				}
 			},
@@ -1347,19 +1347,19 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "百度云模型服务（广州）",
+					"name": "百度云（广州）",
 					"description": "百度云模型服务 V2 广州端点。支持 OpenAI Chat / Responses 与 Anthropic Messages。请使用广州地域 Key，不要与千帆或海外三地混用。不含生图和音频。该地域的通义千问只有 Chat / Responses。"
 				},
 				"en": {
-					"name": "Baidu Cloud Model Service (Guangzhou)",
+					"name": "Baidu Cloud (Guangzhou)",
 					"description": "Guangzhou endpoint for OpenAI Chat/Responses and Anthropic Messages. Use a Guangzhou key, separate from Qianfan and the overseas regions. No image or audio. Qwen here is Chat and Responses only."
 				},
 				"ja": {
-					"name": "バイドゥクラウド モデルサービス（広州）",
+					"name": "Baidu Cloud（広州）",
 					"description": "バイドゥクラウド モデルサービス V2 の広州エンドポイント。OpenAI Chat / Responses と Anthropic Messages に対応しています。広州の API キーを使い、Qianfan や海外 3 リージョンと混在させないでください。画像と音声は含みません。このリージョンの Qwen は Chat / Responses のみです。"
 				},
 				"ko": {
-					"name": "바이두 클라우드 모델 서비스 (광저우)",
+					"name": "Baidu Cloud (광저우)",
 					"description": "바이두 클라우드 모델 서비스 V2 광저우 엔드포인트. OpenAI Chat / Responses와 Anthropic Messages를 지원합니다. 광저우 API 키를 사용하고 Qianfan 및 해외 3개 리전과 섞지 마세요. 이미지와 음성은 없습니다. 이 리전의 Qwen은 Chat / Responses만 제공합니다."
 				}
 			},
@@ -1394,19 +1394,19 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "百度云模型服务（新加坡）",
+					"name": "百度云（新加坡）",
 					"description": "百度云模型服务 V2 新加坡端点。支持 OpenAI Chat / Responses、图片生成与编辑、Anthropic Messages，以及 Bearer 鉴权的 Gemini 文本和生图。不含向量和音频。Key 按地域隔离。人民币账户在国内控制台切换到该地域创建，美元账户使用国际站。"
 				},
 				"en": {
-					"name": "Baidu Cloud Model Service (Singapore)",
+					"name": "Baidu Cloud (Singapore)",
 					"description": "Singapore endpoint for OpenAI Chat/Responses, image generation and edits, Anthropic Messages, and Bearer-authenticated Gemini text and image generation. No embeddings or audio. Keys are region-scoped."
 				},
 				"ja": {
-					"name": "バイドゥクラウド モデルサービス（シンガポール）",
+					"name": "Baidu Cloud（シンガポール）",
 					"description": "バイドゥクラウド モデルサービス V2 のシンガポールエンドポイント。OpenAI Chat / Responses、画像生成と編集、Anthropic Messages、Bearer 認証の Gemini テキストと画像生成に対応しています。埋め込みと音声は含みません。API キーはリージョンごとに分かれます。"
 				},
 				"ko": {
-					"name": "바이두 클라우드 모델 서비스 (싱가포르)",
+					"name": "Baidu Cloud (싱가포르)",
 					"description": "바이두 클라우드 모델 서비스 V2 싱가포르 엔드포인트. OpenAI Chat / Responses, 이미지 생성과 편집, Anthropic Messages, Bearer 인증 Gemini 텍스트와 이미지 생성을 지원합니다. 임베딩과 음성은 없습니다. API 키는 리전별로 구분됩니다."
 				}
 			},
@@ -1441,19 +1441,19 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "百度云模型服务（加利福尼亚）",
+					"name": "百度云（加州）",
 					"description": "百度云模型服务 V2 加利福尼亚端点，对话和生图路径与新加坡相同。支持 OpenAI Chat / Responses、图片生成与编辑、Anthropic Messages，以及 Bearer 鉴权的 Gemini。不含向量和音频。不要复用新加坡或法兰克福的 Key。"
 				},
 				"en": {
-					"name": "Baidu Cloud Model Service (California)",
+					"name": "Baidu Cloud (California)",
 					"description": "California endpoint with the same chat and image paths as Singapore. No embeddings or audio. Do not reuse a Singapore or Frankfurt key."
 				},
 				"ja": {
-					"name": "バイドゥクラウド モデルサービス（カリフォルニア）",
+					"name": "Baidu Cloud（カリフォルニア）",
 					"description": "バイドゥクラウド モデルサービス V2 のカリフォルニアエンドポイント。対話と画像のパスはシンガポールと同じです。埋め込みと音声は含みません。シンガポールやフランクフルトの API キーは再利用できません。"
 				},
 				"ko": {
-					"name": "바이두 클라우드 모델 서비스 (캘리포니아)",
+					"name": "Baidu Cloud (캘리포니아)",
 					"description": "바이두 클라우드 모델 서비스 V2 캘리포니아 엔드포인트. 대화와 이미지 경로는 싱가포르와 같습니다. 임베딩과 음성은 없습니다. 싱가포르나 프랑크푸르트 API 키를 재사용할 수 없습니다."
 				}
 			},
@@ -1488,19 +1488,19 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "百度云模型服务（法兰克福）",
+					"name": "百度云（法兰克福）",
 					"description": "百度云模型服务 V2 法兰克福端点，对话和生图路径与新加坡相同。支持 OpenAI Chat / Responses、图片生成与编辑、Anthropic Messages，以及 Bearer 鉴权的 Gemini。不含向量和音频。不要复用新加坡或加利福尼亚的 Key。"
 				},
 				"en": {
-					"name": "Baidu Cloud Model Service (Frankfurt)",
+					"name": "Baidu Cloud (Frankfurt)",
 					"description": "Frankfurt endpoint with the same chat and image paths as Singapore. No embeddings or audio. Do not reuse a Singapore or California key."
 				},
 				"ja": {
-					"name": "バイドゥクラウド モデルサービス（フランクフルト）",
+					"name": "Baidu Cloud（フランクフルト）",
 					"description": "バイドゥクラウド モデルサービス V2 のフランクフルトエンドポイント。対話と画像のパスはシンガポールと同じです。埋め込みと音声は含みません。シンガポールやカリフォルニアの API キーは再利用できません。"
 				},
 				"ko": {
-					"name": "바이두 클라우드 모델 서비스 (프랑크푸르트)",
+					"name": "Baidu Cloud (프랑크푸르트)",
 					"description": "바이두 클라우드 모델 서비스 V2 프랑크푸르트 엔드포인트. 대화와 이미지 경로는 싱가포르와 같습니다. 임베딩과 음성은 없습니다. 싱가포르나 캘리포니아 API 키를 재사용할 수 없습니다."
 				}
 			},
@@ -1607,11 +1607,11 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "Z.AI GLM（国际站）",
+					"name": "Z.AI GLM（国际）",
 					"description": "Z.AI 国际站标准 API，支持对话与 GLM 图片生成。"
 				},
 				"en": {
-					"name": "Z.AI GLM (International)",
+					"name": "Z.AI GLM (Intl)",
 					"description": "International standard API for chat and GLM image generation."
 				},
 				"ja": {
@@ -1726,7 +1726,7 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "月之暗面 Moonshot",
+					"name": "月之暗面",
 					"description": "月之暗面中国区按量端点，支持 OpenAI Chat / Responses 与 Anthropic Messages。"
 				},
 				"en": {
@@ -1738,7 +1738,7 @@
 					"description": "Moonshot AI の中国リージョン従量課金エンドポイント。OpenAI Chat / Responses と Anthropic Messages に対応しています。"
 				},
 				"ko": {
-					"name": "문샷 AI (Moonshot AI)",
+					"name": "Moonshot AI",
 					"description": "문샷 AI(Moonshot AI) 중국 리전 종량제 엔드포인트. OpenAI Chat / Responses와 Anthropic Messages를 지원합니다."
 				}
 			},
@@ -1766,11 +1766,11 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "月之暗面 Moonshot（国际）",
+					"name": "月之暗面（国际）",
 					"description": "月之暗面国际站按量端点，支持 OpenAI Chat / Responses 与 Anthropic Messages。"
 				},
 				"en": {
-					"name": "Moonshot AI (International)",
+					"name": "Moonshot AI (Intl)",
 					"description": "International pay-as-you-go endpoints for OpenAI Chat/Responses and Anthropic Messages."
 				},
 				"ja": {
@@ -1778,7 +1778,7 @@
 					"description": "Moonshot AI 国際サイトの従量課金エンドポイント。OpenAI Chat / Responses と Anthropic Messages に対応しています。"
 				},
 				"ko": {
-					"name": "문샷 AI (국제)",
+					"name": "Moonshot AI (국제)",
 					"description": "문샷 AI 국제 사이트 종량제 엔드포인트. OpenAI Chat / Responses와 Anthropic Messages를 지원합니다."
 				}
 			},
@@ -1806,19 +1806,19 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "Kimi Code（Coding API）",
+					"name": "Kimi Code",
 					"description": "Kimi Code 与 Coding Plan 中国站专用端点，支持 OpenAI Chat、Responses 与 Anthropic Messages。"
 				},
 				"en": {
-					"name": "Kimi Code (Coding API)",
+					"name": "Kimi Code",
 					"description": "China Kimi Code endpoints for OpenAI Chat, Responses, and Anthropic Messages."
 				},
 				"ja": {
-					"name": "Kimi Code（Coding API）",
+					"name": "Kimi Code",
 					"description": "Kimi Code と Coding Plan の中国サイト専用エンドポイント。OpenAI Chat、Responses、Anthropic Messages に対応しています。"
 				},
 				"ko": {
-					"name": "Kimi Code (Coding API)",
+					"name": "Kimi Code",
 					"description": "Kimi Code와 Coding Plan 중국 사이트 전용 엔드포인트. OpenAI Chat, Responses, Anthropic Messages를 지원합니다."
 				}
 			},
@@ -1846,19 +1846,19 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "Kimi Code（Coding API 国际）",
+					"name": "Kimi Code（国际）",
 					"description": "Kimi Code 海外站专用端点，支持 OpenAI Chat、Responses 与 Anthropic Messages。"
 				},
 				"en": {
-					"name": "Kimi Code (Coding API International)",
+					"name": "Kimi Code (Intl)",
 					"description": "Overseas Kimi Code endpoints for OpenAI Chat, Responses, and Anthropic Messages."
 				},
 				"ja": {
-					"name": "Kimi Code（Coding API 海外）",
+					"name": "Kimi Code（国際）",
 					"description": "Kimi Code 海外サイトの専用エンドポイント。OpenAI Chat、Responses、Anthropic Messages に対応しています。"
 				},
 				"ko": {
-					"name": "Kimi Code (Coding API 해외)",
+					"name": "Kimi Code (국제)",
 					"description": "Kimi Code 해외 사이트 전용 엔드포인트. OpenAI Chat, Responses, Anthropic Messages를 지원합니다."
 				}
 			},
@@ -1930,11 +1930,11 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "MiniMax（国际站）",
+					"name": "MiniMax（国际）",
 					"description": "MiniMax 国际站端点，支持 OpenAI Chat / Responses、Anthropic Messages，以及原生文件转写、同步语音合成与生图。"
 				},
 				"en": {
-					"name": "MiniMax (International)",
+					"name": "MiniMax (Intl)",
 					"description": "International MiniMax endpoints for OpenAI Chat/Responses, Anthropic Messages, and native file transcription, speech synthesis, and image generation."
 				},
 				"ja": {
@@ -2070,19 +2070,19 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "Meta Model API",
+					"name": "Meta",
 					"description": "Meta 官方 Model API（Muse Spark），支持 OpenAI Chat / Responses 与 Anthropic Messages。"
 				},
 				"en": {
-					"name": "Meta Model API",
+					"name": "Meta",
 					"description": "Meta’s official Model API for Muse Spark, with OpenAI Chat/Responses and Anthropic Messages."
 				},
 				"ja": {
-					"name": "Meta Model API",
+					"name": "Meta",
 					"description": "Meta 公式 Model API（Muse Spark）。OpenAI Chat / Responses と Anthropic Messages に対応しています。"
 				},
 				"ko": {
-					"name": "Meta Model API",
+					"name": "Meta",
 					"description": "Meta 공식 Model API(Muse Spark). OpenAI Chat / Responses와 Anthropic Messages를 지원합니다."
 				}
 			},
@@ -2110,19 +2110,19 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "Google Gemini（Generative Language API）",
+					"name": "Google Gemini",
 					"description": "Gemini Developer API，支持原生 Gemini 与 OpenAI 兼容协议。"
 				},
 				"en": {
-					"name": "Google Gemini (Generative Language API)",
+					"name": "Google Gemini",
 					"description": "Gemini Developer API with native Gemini and OpenAI-compatible access."
 				},
 				"ja": {
-					"name": "Google Gemini（Generative Language API）",
+					"name": "Google Gemini",
 					"description": "Gemini Developer API。ネイティブ Gemini と OpenAI 互換プロトコルに対応しています。"
 				},
 				"ko": {
-					"name": "Google Gemini (Generative Language API)",
+					"name": "Google Gemini",
 					"description": "Gemini Developer API. 네이티브 Gemini와 OpenAI 호환 프로토콜을 지원합니다."
 				}
 			},
@@ -2145,19 +2145,19 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "Google Vertex AI（Express Mode · API Key）",
+					"name": "Google Vertex AI（Express）",
 					"description": "Vertex AI Express 模式的原生 Gemini 端点，使用 API Key 鉴权。"
 				},
 				"en": {
-					"name": "Google Vertex AI (Express Mode · API Key)",
+					"name": "Google Vertex AI (Express)",
 					"description": "Native Gemini endpoint for Vertex AI Express mode with API key authentication."
 				},
 				"ja": {
-					"name": "Google Vertex AI（Express Mode · API Key）",
+					"name": "Google Vertex AI（Express）",
 					"description": "Vertex AI Express モードのネイティブ Gemini エンドポイント。API キーで認証します。"
 				},
 				"ko": {
-					"name": "Google Vertex AI (Express Mode · API Key)",
+					"name": "Google Vertex AI (Express)",
 					"description": "Vertex AI Express 모드의 네이티브 Gemini 엔드포인트. API 키로 인증합니다."
 				}
 			},
@@ -2259,19 +2259,19 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "Groq（OpenAI 兼容）",
+					"name": "Groq",
 					"description": "GroqCloud 的 OpenAI 兼容端点，支持高速对话、Responses，以及语音转写与语音合成。"
 				},
 				"en": {
-					"name": "Groq (OpenAI Compatible)",
+					"name": "Groq",
 					"description": "GroqCloud OpenAI-compatible endpoints for chat, Responses, audio transcription, and speech."
 				},
 				"ja": {
-					"name": "Groq（OpenAI 互換）",
+					"name": "Groq",
 					"description": "GroqCloud の OpenAI 互換エンドポイント。高速な対話、Responses、音声文字起こしと音声合成に対応しています。"
 				},
 				"ko": {
-					"name": "Groq (OpenAI 호환)",
+					"name": "Groq",
 					"description": "GroqCloud의 OpenAI 호환 엔드포인트. 고속 대화, Responses, 음성 받아쓰기와 음성 합성을 지원합니다."
 				}
 			},
@@ -2373,19 +2373,19 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "xAI（Grok）",
+					"name": "xAI",
 					"description": "xAI 官方 OpenAI 兼容 API，支持 Grok 对话、Responses 与图片生成。"
 				},
 				"en": {
-					"name": "xAI (Grok)",
+					"name": "xAI",
 					"description": "xAI’s OpenAI-compatible API for Grok chat, Responses, and image generation."
 				},
 				"ja": {
-					"name": "xAI（Grok）",
+					"name": "xAI",
 					"description": "xAI 公式の OpenAI 互換 API。Grok の対話、Responses、画像生成に対応しています。"
 				},
 				"ko": {
-					"name": "xAI (Grok)",
+					"name": "xAI",
 					"description": "xAI 공식 OpenAI 호환 API. Grok 대화, Responses, 이미지 생성을 지원합니다."
 				}
 			},
@@ -2591,19 +2591,19 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "Cohere（OpenAI 兼容）",
+					"name": "Cohere",
 					"description": "Cohere Compatibility API，可沿用 OpenAI SDK 接入。"
 				},
 				"en": {
-					"name": "Cohere (OpenAI Compatibility)",
+					"name": "Cohere",
 					"description": "Cohere’s Compatibility API for integrations using the OpenAI SDK."
 				},
 				"ja": {
-					"name": "Cohere（OpenAI 互換）",
+					"name": "Cohere",
 					"description": "Cohere Compatibility API。OpenAI SDK のまま接続できます。"
 				},
 				"ko": {
-					"name": "Cohere (OpenAI 호환)",
+					"name": "Cohere",
 					"description": "Cohere Compatibility API. OpenAI SDK로 그대로 연결할 수 있습니다."
 				}
 			},
@@ -2627,19 +2627,19 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "NVIDIA NIM（integrate.api）",
+					"name": "NVIDIA NIM",
 					"description": "NVIDIA Build 提供的 NIM OpenAI 兼容推理入口。"
 				},
 				"en": {
-					"name": "NVIDIA NIM (integrate.api)",
+					"name": "NVIDIA NIM",
 					"description": "NVIDIA Build’s OpenAI-compatible NIM inference endpoint."
 				},
 				"ja": {
-					"name": "NVIDIA NIM（integrate.api）",
+					"name": "NVIDIA NIM",
 					"description": "NVIDIA Build が提供する NIM の OpenAI 互換推論エンドポイント。"
 				},
 				"ko": {
-					"name": "NVIDIA NIM (integrate.api)",
+					"name": "NVIDIA NIM",
 					"description": "NVIDIA Build가 제공하는 NIM OpenAI 호환 추론 엔드포인트."
 				}
 			},
@@ -2699,7 +2699,7 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "阶跃星辰 StepFun",
+					"name": "阶跃星辰",
 					"description": "阶跃星辰按量端点，支持 OpenAI Chat / Responses 与 Anthropic Messages。"
 				},
 				"en": {
@@ -2707,11 +2707,11 @@
 					"description": "StepFun pay-as-you-go endpoints for OpenAI Chat/Responses and Anthropic Messages."
 				},
 				"ja": {
-					"name": "StepFun（階躍星辰）",
+					"name": "StepFun",
 					"description": "階躍星辰の従量課金エンドポイント。OpenAI Chat / Responses と Anthropic Messages に対応しています。"
 				},
 				"ko": {
-					"name": "스텝펀 (StepFun)",
+					"name": "StepFun",
 					"description": "스텝펀(StepFun) 종량제 엔드포인트. OpenAI Chat / Responses와 Anthropic Messages를 지원합니다."
 				}
 			},
@@ -2737,7 +2737,7 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "阶跃星辰 StepFun（Step Plan）",
+					"name": "阶跃星辰（Step Plan）",
 					"description": "阶跃星辰 Step Plan 专用端点，支持 OpenAI Chat 与 Anthropic Messages。"
 				},
 				"en": {
@@ -2749,7 +2749,7 @@
 					"description": "階躍星辰 Step Plan の専用エンドポイント。OpenAI Chat と Anthropic Messages に対応しています。"
 				},
 				"ko": {
-					"name": "스텝펀 (Step Plan)",
+					"name": "StepFun (Step Plan)",
 					"description": "스텝펀 Step Plan 전용 엔드포인트. OpenAI Chat과 Anthropic Messages를 지원합니다."
 				}
 			},
@@ -2776,11 +2776,11 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "阶跃星辰 StepFun（国际）",
+					"name": "阶跃星辰（国际）",
 					"description": "阶跃星辰国际站按量端点，支持 OpenAI Chat / Responses 与 Anthropic Messages。"
 				},
 				"en": {
-					"name": "StepFun (International)",
+					"name": "StepFun (Intl)",
 					"description": "International pay-as-you-go endpoints for OpenAI Chat/Responses and Anthropic Messages."
 				},
 				"ja": {
@@ -2788,7 +2788,7 @@
 					"description": "階躍星辰国際サイトの従量課金エンドポイント。OpenAI Chat / Responses と Anthropic Messages に対応しています。"
 				},
 				"ko": {
-					"name": "스텝펀 (국제)",
+					"name": "StepFun (국제)",
 					"description": "스텝펀 국제 사이트 종량제 엔드포인트. OpenAI Chat / Responses와 Anthropic Messages를 지원합니다."
 				}
 			},
@@ -2814,11 +2814,11 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "阶跃星辰 StepFun（Step Plan 国际）",
+					"name": "阶跃星辰（Step Plan 国际）",
 					"description": "阶跃星辰国际站 Step Plan 专用端点，支持 OpenAI Chat 与 Anthropic Messages。"
 				},
 				"en": {
-					"name": "StepFun (Step Plan International)",
+					"name": "StepFun (Step Plan Intl)",
 					"description": "International Step Plan endpoints for OpenAI Chat and Anthropic Messages."
 				},
 				"ja": {
@@ -2826,7 +2826,7 @@
 					"description": "階躍星辰国際サイト Step Plan の専用エンドポイント。OpenAI Chat と Anthropic Messages に対応しています。"
 				},
 				"ko": {
-					"name": "스텝펀 (Step Plan 국제)",
+					"name": "StepFun (Step Plan 국제)",
 					"description": "스텝펀 국제 사이트 Step Plan 전용 엔드포인트. OpenAI Chat과 Anthropic Messages를 지원합니다."
 				}
 			},
@@ -3008,7 +3008,7 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "小米 MiMo（Token Plan 阿姆斯特丹）",
+					"name": "小米 MiMo（Token Plan 欧洲）",
 					"description": "小米 MiMo Token Plan 阿姆斯特丹集群，支持 OpenAI Chat / Responses 与 Anthropic。Key 为 tp- 或 ttp-。"
 				},
 				"en": {
@@ -3016,11 +3016,11 @@
 					"description": "Europe Token Plan endpoints for OpenAI Chat/Responses and Anthropic."
 				},
 				"ja": {
-					"name": "シャオミ MiMo（Token Plan アムステルダム）",
+					"name": "シャオミ MiMo（Token Plan 欧州）",
 					"description": "シャオミ MiMo Token Plan のアムステルダムクラスタ。OpenAI Chat / Responses と Anthropic に対応しています。"
 				},
 				"ko": {
-					"name": "샤오미 MiMo (Token Plan 암스테르담)",
+					"name": "샤오미 MiMo (Token Plan 유럽)",
 					"description": "샤오미 MiMo Token Plan 암스테르담 클러스터. OpenAI Chat / Responses와 Anthropic을 지원합니다."
 				}
 			},
@@ -3303,19 +3303,19 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "Hugging Face Inference Providers",
+					"name": "Hugging Face",
 					"description": "Hugging Face 推理路由的 OpenAI 兼容对话 API，可按模型指定上游供应商。"
 				},
 				"en": {
-					"name": "Hugging Face Inference Providers",
+					"name": "Hugging Face",
 					"description": "Hugging Face’s OpenAI-compatible chat router across many inference providers."
 				},
 				"ja": {
-					"name": "Hugging Face Inference Providers",
+					"name": "Hugging Face",
 					"description": "Hugging Face 推論ルーターの OpenAI 互換チャット API。モデルごとに上流プロバイダーを指定できます。"
 				},
 				"ko": {
-					"name": "Hugging Face Inference Providers",
+					"name": "Hugging Face",
 					"description": "Hugging Face 추론 라우터의 OpenAI 호환 대화 API. 모델마다 업스트림 공급자를 지정할 수 있습니다."
 				}
 			},
@@ -3425,7 +3425,7 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "超算互联网 SCNet",
+					"name": "超算互联网",
 					"description": "国家超算互联网模型 API，支持 OpenAI 与 Anthropic 兼容协议。"
 				},
 				"en": {
@@ -3480,7 +3480,7 @@
 					"description": "SiliconFlow の中国サイト。OpenAI 互換 API と Anthropic Messages に対応しています。"
 				},
 				"ko": {
-					"name": "SiliconFlow (실리콘플로우)",
+					"name": "SiliconFlow",
 					"description": "SiliconFlow(실리콘플로우) 중국 사이트. OpenAI 호환 API와 Anthropic Messages를 지원합니다."
 				}
 			},
@@ -3509,11 +3509,11 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "硅基流动（国际站）",
+					"name": "硅基流动（国际）",
 					"description": "硅基流动国际站的 OpenAI 兼容 API。"
 				},
 				"en": {
-					"name": "SiliconFlow (International)",
+					"name": "SiliconFlow (Intl)",
 					"description": "SiliconFlow’s international Model Cloud OpenAI-compatible API."
 				},
 				"ja": {
@@ -3546,19 +3546,19 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "Ollama（本地）",
+					"name": "Ollama",
 					"description": "本地 Ollama 默认 OpenAI 兼容端点；无需平台 API Key。"
 				},
 				"en": {
-					"name": "Ollama (Local)",
+					"name": "Ollama",
 					"description": "Default local Ollama OpenAI-compatible endpoint; no platform API key is required."
 				},
 				"ja": {
-					"name": "Ollama（ローカル）",
+					"name": "Ollama",
 					"description": "ローカル Ollama の既定 OpenAI 互換エンドポイント。プラットフォーム API キーは不要です。"
 				},
 				"ko": {
-					"name": "Ollama (로컬)",
+					"name": "Ollama",
 					"description": "로컬 Ollama 기본 OpenAI 호환 엔드포인트. 플랫폼 API 키는 필요 없습니다."
 				}
 			},
@@ -3593,11 +3593,11 @@
 					"description": "Kingsoft StarFlow in China, with OpenAI Chat, Responses, and Anthropic Messages."
 				},
 				"ja": {
-					"name": "Kingsoft Cloud StarFlow",
+					"name": "Kingsoft StarFlow",
 					"description": "Kingsoft Cloud StarFlow の中国版。OpenAI Chat、Responses、Anthropic Messages に対応しています。国際版 global-kspmas.ksyun.com のキーと混在させないでください。"
 				},
 				"ko": {
-					"name": "킹소프트클라우드 StarFlow",
+					"name": "Kingsoft StarFlow",
 					"description": "킹소프트클라우드 StarFlow 중국판. OpenAI Chat, Responses, Anthropic Messages를 지원합니다. 국제판 global-kspmas.ksyun.com 키와 섞어 쓰지 마세요."
 				}
 			},
@@ -3625,19 +3625,19 @@
 		"catalog": {
 			"i18n": {
 				"zh": {
-					"name": "金山云星流（国际版）",
+					"name": "金山云星流（国际）",
 					"description": "金山云星流国际版，接入 https://global-kspmas.ksyun.com/v1，支持 OpenAI Chat、Responses 与 Anthropic Messages。不要和国内版 kspmas.ksyun.com 的密钥混用。"
 				},
 				"en": {
-					"name": "Kingsoft StarFlow (International)",
+					"name": "Kingsoft StarFlow (Intl)",
 					"description": "Kingsoft StarFlow international endpoint at global-kspmas.ksyun.com, with OpenAI Chat, Responses, and Anthropic Messages."
 				},
 				"ja": {
-					"name": "Kingsoft Cloud StarFlow（国際版）",
+					"name": "Kingsoft StarFlow（国際）",
 					"description": "Kingsoft Cloud StarFlow の国際版。https://global-kspmas.ksyun.com/v1 に接続し、OpenAI Chat、Responses、Anthropic Messages に対応しています。中国版 kspmas.ksyun.com のキーと混在させないでください。"
 				},
 				"ko": {
-					"name": "킹소프트클라우드 StarFlow (국제판)",
+					"name": "Kingsoft StarFlow (국제)",
 					"description": "킹소프트클라우드 StarFlow 국제판. https://global-kspmas.ksyun.com/v1에 연결하며 OpenAI Chat, Responses, Anthropic Messages를 지원합니다. 중국판 kspmas.ksyun.com 키와 섞어 쓰지 마세요."
 				}
 			},
