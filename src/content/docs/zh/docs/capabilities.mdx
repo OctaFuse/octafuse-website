@@ -1,39 +1,38 @@
 ---
 title: "支持能力与边界"
-description: "按正式版 2.22.0 查看协议、多模态、MCP 与运行边界，区分客户端入口、上游协议和静态预设。"
+description: "按 OctaFuse Gateway v2.22.0 实际代码核对多协议接入、多模态、Agent 工具、MCP OAuth 与 RBAC 能力边界。"
 gatewayRef: v2.22.0
 ---
 
-本指南以 **Gateway v2.22.0** 为基线。目录中的模型是配置起点；真正可调用的能力取决于模型、供应商端点、适配器和已启用的请求入口。
+本页对照 **OctaFuse Gateway v2.22.0** 的真实代码实现，明确支持接入的协议、跨协议适配范围以及需要提前知晓的使用边界。
 
-## 可以接入什么
+## 能力总览
 
-| 能力 | 客户端入口 | 配置与边界 |
-|---|---|---|
-| 对话与推理 | OpenAI Chat / Responses、Anthropic Messages、Gemini 内容生成 | 同一模型可以配置多个协议入口；对话不提供任意跨协议转换 |
-| 图片生成与编辑 | OpenAI Images，或已支持的厂商原生入口 | 生成与编辑分别配置；不是每个生图适配器都支持 multipart 编辑 |
-| 语音识别与合成 | OpenAI Audio，以及已支持的 DashScope、MiniMax、ElevenLabs 入口 | 同步、异步与 WebSocket 支持范围不同，按模型和适配器选择 |
-| 向量 | OpenAI Embeddings、Gemini embedContent / batchEmbedContents | 只按上游报告的输入 Token 计费 |
-| REST 工具 | `/v1/tools/*` | 网页搜索、抓取、深度搜索及 AI 率检测；需要配置对应引擎 |
-| MCP 服务 | `/mcp`、`/mcp/服务标识` | 聚合已审核的远程 Streamable HTTP 服务；支持用户密钥及可选 OAuth（内置或外部授权服务器） |
+| 能力领域 | 客户端入口 / 协议 | 上游支持与跨协议适配 | 详细指南 |
+|---|---|---|---|
+| **对话与推理（LLM）** | OpenAI `/v1/chat/completions`、`/v1/responses`；Anthropic `/v1/messages`；Gemini `:generateContent` / `:streamGenerateContent` | 同一网关模型可绑定多个入口；对话接口不提供任意协议自动互转，需按路由选对应适配器 | [路由](/zh/docs/guides/routing/) |
+| **图片生成与编辑** | OpenAI `/v1/images/generations`、`/v1/images/edits`；百炼 / 火山方舟 / MiniMax / Gemini 原生入口 | 支持通过 OpenAI Images 入口跨协议路由至百炼千问/万相、Seedream、MiniMax 或 Gemini 图像模型 | [图片](/zh/docs/guides/images/) |
+| **语音识别与合成** | OpenAI `/v1/audio/transcriptions`、`/v1/audio/speech`；DashScope / MiniMax / ElevenLabs 原生及实时 WebSocket 入口 | 同步与实时能力按所选适配器和入口区分；不支持把任意厂商实时协议转为 OpenAI Realtime | [语音](/zh/docs/guides/audio/) |
+| **向量 Embeddings** | OpenAI `/v1/embeddings`；Gemini `:embedContent` / `:batchEmbedContents` | 按上游返回的输入 Token 数量计费；默认不出现在 `GET /v1/models`，需传 `?kind=embedding` | [向量](/zh/docs/guides/embeddings/) |
+| **REST 智能体工具** | `POST /v1/tools/web-search`、`web-fetch`、`web-deep-search`、`ai-detection` | 集成博查、Tavily、阿里云 CleverSee、腾讯云 WSA / TMS、Firecrawl、Jina、DeepSeek 等引擎 | [REST 服务](/zh/docs/guides/tools/) |
+| **MCP 聚合与 OAuth 2.0** | `/mcp`（聚合入口）、`/mcp/{slug}`（单服务入口） | 聚合远程 Streamable HTTP MCP 服务并逐项审核工具；支持用户密钥及内置/外部 OAuth 2.0 | [MCP](/zh/docs/guides/mcp/) · [OAuth](/zh/docs/guides/oauth/) |
+| **多租户计费与 RBAC** | Proxy 鉴权 + Admin UI / `/api/admin/*` | 外部系统-用户-密钥三层治理，三账本与峰谷计价；RBAC 多角色、四项独立明文权限与权限审计 | [计费](/zh/docs/guides/billing/) · [RBAC](/zh/docs/guides/rbac/) |
 
-## 入口、上游与模型预设
+## 入口、路由与模型预设的边界
 
-**客户端入口**决定应用发送的协议；**上游目标**决定实际供应商和上游模型；**适配器**只在已实现的协议组合之间转换。例如，客户端使用 OpenAI Images，实际可以由 DashScope、MiniMax、Seedream 或 Gemini 图像适配器处理。
+- **官网预设 ≠ 立即可用**：从官网目录导入供应商或模型仅写入配置记录，**不会自动填入上游密钥，也不会自动生成路由**。必须至少绑定一条启用中的路由并填好供应商密钥，代理调用才会成功。
+- **视频输入 ≠ 视频生成**：部分多模态模型目录中带有视频输入（`video`）标签，仅代表对话模型可理解视频输入，**不代表网关支持文生视频或视频编辑入口**。
+- **独立目录与汇率换算**：Admin 从官网读取目录时，支持按 `system_config.USD_TO_CNY_RATE`（默认 `7`）自动换算缺失的 USD / CNY 刊例价；已导入的模型与已有路由价格不会被官网同步强行覆盖。
 
-导入模型不会自动创建路由，导入供应商不会自动填入真实凭证。模型输入模态包含视频，表示相关模型可理解视频输入，不能据此推断网关支持视频生成或视频编辑。
+## 使用前需确认的限制
 
-## 使用前确认的限制
+1. **MCP 仅支持远程 Streamable HTTP**：网关不托管本地 `stdio` 子进程，也不自动把内置 `/v1/tools/*` REST 工具包装成 MCP 工具。
+2. **实时音频依赖长连接链路**：DashScope 与 ElevenLabs 实时语音识别/合成走 WebSocket（HTTP Upgrade），经过 Nginx / CDN 时须放行 `Upgrade` 与 `Connection` 请求头。
+3. **测试工具的适用范围**：管理后台「调试台」直连上游（`v2.22.0` 起已放行停用中供应商用于连通性验证），**不经过鉴权、故障转移和用户扣费**；要完整验证整条链路，请使用「模拟器」或真实客户端密钥调用 Proxy。
+4. **RBAC 与集成密钥边界**：`/api/admin/rbac/*` 与 `/api/admin/integration-keys/*` 仅允许控制台超管或具备权限的管理账号通过浏览器会话操作，**不允许通过集成密钥调用**；环境变量配置的 `ADMIN_USERNAME` 仍是唯一超级管理员。
 
-- 视频生成与编辑、任意协议之间的自动转换，不属于本版通用能力。
-- 实时音频按厂商原生协议接入，不提供通用的 OpenAI Realtime 转换。
-- MCP 上游使用远程 Streamable HTTP；不托管本地 stdio 进程，不自动把内置 REST 工具转换成 MCP。
-- MCP OAuth 可使用 Gateway 内置授权服务器（支持公开、机密、手工与 CIMD 客户端），也可对接外部授权服务器；业务系统负责登录与同意页，用户账号需对应到网关用户。
-- 管理后台调试台直连上游；完整的鉴权、故障转移和扣费需通过模拟器或真实客户端验证。
-- 管理后台支持基于角色与账号的权限控制（RBAC）：内置拥有全部后台权限的 `administrator` 角色，支持按侧栏模块分配只读/读写权限、独立控制各模块敏感凭据明文查看（`*.secrets.read`）以及查询权限审计记录；环境账号仍为唯一超级管理员。
+底层支持矩阵见 [厂商能力覆盖](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/reference/native-provider-coverage.md) 与 [适配器与驱动](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/architecture/adapters-and-drivers.md)。
 
-详细支持矩阵见 [厂商能力覆盖](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/reference/native-provider-coverage.md)，适配器组合见 [适配器与驱动](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/architecture/adapters-and-drivers.md)。
+## 下一步
 
-## 选择下一步
-
-[完成第一次调用](/zh/docs/quick-start/) · [图片](/zh/docs/guides/images/) · [音频](/zh/docs/guides/audio/) · [向量](/zh/docs/guides/embeddings/) · [MCP](/zh/docs/guides/mcp/)
+[快速开始](/zh/docs/quick-start/) · [部署方案选择](/zh/docs/deploy/overview/) · [接入 SDK 与客户端](/zh/docs/guides/clients/)

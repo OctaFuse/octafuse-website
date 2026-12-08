@@ -1,36 +1,34 @@
 ---
-title: "Documentation"
-description: "Start with a successful call, then configure models, multimodal APIs, MCP, billing and operations."
+title: "Documentation Overview"
+description: "Deploy, configure, and operate OctaFuse Gateway v2.22.0 across four sections: Quick Start, Production Deployment, Feature Guides, and Appendix."
 gatewayRef: v2.22.0
 ---
 
-Choose the task you want to complete. These guides target **Gateway v2.22.0**. Canonical APIs, migrations and architecture live in the [GitHub technical reference](/en/docs/github-reference/).
+These docs match **OctaFuse Gateway v2.22.0** and are organized into four sections: **Quick Start**, **Production Deployment**, **Feature Guides**, and **Appendix**. For raw internal schemas, API specs, and migration files, see [GitHub Technical Reference](/en/docs/github-reference/).
 
-## Choose your path
+## Navigate by Stage
 
-| Goal | Start here |
-|---|---|
-| Make a model call | [Quick start](/en/docs/quick-start/) → [Connect clients](/en/docs/guides/clients/) |
-| Use images, audio or embeddings | [Capabilities](/en/docs/capabilities/) → the relevant multimodal guide |
-| Give an Agent tools | [REST services](/en/docs/guides/tools/) or [MCP servers](/en/docs/guides/mcp/); see [OAuth](/en/docs/guides/oauth/) for sign-in |
-| Manage a team or customer account | [Users](/en/docs/guides/users/) → [Quotas and billing](/en/docs/guides/billing/) → [Keys and rate limits](/en/docs/guides/api-keys/) |
-| Integrate a product | [System integration](/en/docs/guides/integration/) with a named server-side integration key |
-| Deploy, upgrade or investigate | [Deployment options](/en/docs/deploy/overview/) → [Upgrades](/en/docs/deploy/upgrades/) → [Request flows](/en/docs/guides/request-logs/) |
+| Section | What It Helps You Do | Key Pages |
+|---|---|---|
+| **1. Quick Start** | Run your first call locally, connect SDKs/IDEs, and check supported protocols & limits | [Quick start](/en/docs/quick-start/) · [Connect SDKs & clients](/en/docs/guides/clients/) · [Capabilities & limits](/en/docs/capabilities/) |
+| **2. Production Deployment** | Choose Docker or Cloudflare, configure TLS/reverse proxies, upgrade, and run maintenance windows | [Choose deployment](/en/docs/deploy/overview/) · [Docker deployment](/en/docs/deploy/docker/) · [Cloudflare deployment](/en/docs/deploy/cloudflare/) · [Upgrades & migrations](/en/docs/deploy/upgrades/) |
+| **3. Feature Guides** | Onboard providers/models, configure routing & three-ledger billing, enable MCP OAuth, delegate RBAC roles, and debug logs | [Routing & failover](/en/docs/guides/routing/) · [Quotas, pricing & discounts](/en/docs/guides/billing/) · [MCP & OAuth](/en/docs/guides/mcp/) · [Roles & RBAC](/en/docs/guides/rbac/) · [Request flows & logs](/en/docs/guides/request-logs/) |
+| **4. Appendix** | Look up common troubleshooting issues & env vars, browse provider/model catalogs, or open repo references | [FAQ & environment variables](/en/docs/faq/) · [Provider catalog](/en/catalog/providers/) · [Model catalog](/en/catalog/models/) · [GitHub technical reference](/en/docs/github-reference/) |
 
-## The shortest configuration path
+## Shortest Setup Path
 
-**Provider → model → route → user and key → real request**.
+You do not need to configure every feature up front. Follow these five steps to complete your first end-to-end call:
 
-Use Playground to verify the upstream, then Simulator to check authentication, routing, charging and logs together. Images, audio, embeddings and tools are optional additions to a text-only setup.
+**Import a Provider → Import a Model → Add a Route (test in Playground) → Create a User & API Key → Send your first request**
 
-![Request flow with routing, upstream attempts, response and accounting](/screenshots/v2-18-0-request-detail-failover.png)
+![Model routes grouped by request surface, route group, strategy, and scheduled multipliers](/screenshots/v2-21-0-route-list.webp)
 
-Investigate failures or delays using the [request flow and timeline](/en/docs/guides/request-logs/), then use [usage and reliability](/en/docs/guides/analytics/) to decide whether routing changes are needed.
+After go-live, inspect [Request flows & logs](/en/docs/guides/request-logs/) to trace upstream attempts and charges, then tune weights or circuit breakers in [Usage & reliability analytics](/en/docs/guides/analytics/).
 
-## Three different catalogs
+## Three Different Catalogs
 
-- Gateway Admin uses the website catalog API by default to import and sync [providers](/en/catalog/providers/) and [models](/en/catalog/models/).
-- Your gateway's public `GET /catalog/models` discovers capabilities with active routes.
-- Your gateway's authenticated `GET /v1/models` is for clients, supports type filters and uses a user key.
+- **Official preset catalog**: Admin fetches [Provider catalog](/en/catalog/providers/) and [Model catalog](/en/catalog/models/) from `https://octafuse.dev` for one-click import and field-by-field sync (with automatic exchange-rate conversion).
+- **Gateway public catalog `GET /catalog/models`**: Unauthenticated endpoint listing models with active routes and public group discounts on your instance, intended for storefront portals.
+- **Client model list `GET /v1/models`**: Authenticated with a user key; returns models visible to that user with user-level discounts (`kind=llm|image|asr|tts|embedding|audio|all`).
 
-Read [Updates](/en/updates/) for release history and these guides for current tasks.
+See [Updates](/en/updates/) for release notes across versions.

@@ -1,37 +1,136 @@
 ---
-title: "接入客户端"
-description: "为 SDK、IDE 和命令行工具配置网关地址、用户密钥、模型 ID 与对应协议。"
+title: "接入 SDK 与客户端"
+description: "直接复制 OpenAI / Anthropic / Gemini SDK、curl、Cursor 与 Claude Code 的配置示例，快速接入 OctaFuse Proxy。"
 gatewayRef: v2.22.0
 ---
 
-开始前，先完成[第一次调用](/zh/docs/quick-start/)。客户端使用的是**用户 API 密钥**，不是供应商凭证，也不是管理 API 的集成密钥。
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-## 按客户端协议配置
+客户端连接的是 **Proxy 地址**与**用户 API 密钥（`sk-...`）**，而不是供应商原始密钥，也不是 Admin 集成密钥。下文示例以本地默认地址 `http://localhost:8787` 为例；线上部署后请替换为你的 Proxy 域名。
 
-| 客户端 | 地址或入口 | 需要准备 |
+## 按协议选择入口地址
+
+| 客户端 / 协议类型 | 请求地址或 Base URL | 认证方式与前置要求 |
 |---|---|---|
-| OpenAI 兼容 SDK、IDE、CLI | Base URL：`http://localhost:8787/v1` | 用户密钥、网关模型 ID、已启用的 Chat 或 Responses 请求入口 |
-| Anthropic 兼容客户端 | 请求地址：`http://localhost:8787/v1/messages` | 对应的 Messages 请求入口；SDK 的 base URL 按其拼接规则配置 |
-| Gemini 原生客户端 | `http://localhost:8787/v1beta/models/模型ID:generateContent` | Gemini 请求入口及其原生请求体 |
-| MCP 客户端 | `http://localhost:8787/mcp` 或 `/mcp/服务标识` | 已启用的 MCP 服务，用户密钥或 [OAuth 授权](/zh/docs/guides/oauth/) |
+| OpenAI 兼容 SDK / IDE / CLI | `http://localhost:8787/v1` | `Authorization: Bearer sk-...`；模型须配置 `openai.chat` 或 `openai.responses` 入口 |
+| Anthropic Messages / Claude Code | `http://localhost:8787`（SDK 自动拼 `/v1/messages`） | `x-api-key` 或 `Authorization: Bearer`；模型须配置 `anthropic.messages` 入口 |
+| Google Gemini 原生客户端 | `http://localhost:8787/v1beta/models/{model}:generateContent` | 查询参数 `key`、`x-goog-api-key` 或 `Bearer`；须配置 `gemini.generate` 入口 |
+| MCP 客户端（Cursor / Claude Code / VS Code） | `http://localhost:8787/mcp` 或 `/mcp/{slug}` | `Bearer sk-...` 或 [MCP OAuth 授权](/zh/docs/guides/oauth/) |
 
-上表地址均为本地示例；部署后换成自己的代理服务域名。不同客户端可能自动拼接 `/v1`，保存前检查最终请求路径，避免重复前缀。
+> [!TIP]
+> 不同 SDK 对是否自动追加 `/v1` 行为不一致（例如 Anthropic SDK 默认请求 `{BASE_URL}/v1/messages`）。保存前请检查最终路径，避免出现 `/v1/v1/...` 重复前缀。
 
-## 选择模型与路由组
+## 常见 SDK 与 CLI 配置模板
 
-客户端填写模型页中的网关模型 ID，实际供应商模型名由路由映射。需要指定分组时使用 `模型ID:路由组`，例如 `your-model:free`。可使用的协议取决于该分组已启用的请求入口。
+<Tabs>
+<TabItem label="OpenAI SDK (Python / Node)">
 
-`GET /v1/models` 使用用户密钥，默认只列 LLM。图片、识别、合成、向量分别使用 `kind=image`、`kind=asr`、`kind=tts`、`kind=embedding`；`kind=all` 查看全部类型。`kind=audio` 兼容返回 ASR 和 TTS。
+**Python（`openai`）：**
 
-## Responses 最小验证
+```python
+from openai import OpenAI
 
-```bash
-curl -sS http://localhost:8787/v1/responses \
-  -H 'Authorization: Bearer sk-your-api-key' \
-  -H 'Content-Type: application/json' \
-  -d '{"model":"your-route-model","input":"Hello"}'
+client = OpenAI(
+    base_url="http://localhost:8787/v1",
+    api_key="sk-your-api-key",
+)
+
+resp = client.chat.completions.create(
+    model="your-route-model",
+    messages=[{"role": "user", "content": "Hello OctaFuse"}],
+)
+print(resp.choices[0].message.content)
 ```
 
-模型可在 Chat 中调用，不代表它已经配置 Responses、Messages 或 Gemini 入口。遇到协议或模型找不到时，先到[路由](/zh/docs/guides/routing/)核对入口，再到[请求日志](/zh/docs/guides/request-logs/)查看处理结果。
+**Node.js / TypeScript（`openai`）：**
 
-SDK 字段与更多样例见 [客户端接入参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/users/connect-clients.md)。
+```ts
+import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "http://localhost:8787/v1",
+  apiKey: "sk-your-api-key",
+});
+
+const resp = await client.responses.create({
+  model: "your-route-model",
+  input: "Hello OctaFuse",
+});
+console.log(resp.output_text);
+```
+
+</TabItem>
+<TabItem label="Anthropic / Claude Code">
+
+**Claude Code 环境变量（无需修改项目代码）：**
+
+```bash
+export ANTHROPIC_BASE_URL="http://localhost:8787"
+export ANTHROPIC_AUTH_TOKEN="sk-your-api-key"
+claude
+```
+
+**`curl` 直接调用 Messages：**
+
+```bash
+curl -sS http://localhost:8787/v1/messages \
+  -H 'x-api-key: sk-your-api-key' \
+  -H 'anthropic-version: 2023-06-01' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "your-route-model",
+    "max_tokens": 256,
+    "messages": [{"role": "user", "content": "Hello OctaFuse"}]
+  }'
+```
+
+</TabItem>
+<TabItem label="Gemini 原生">
+
+```bash
+# 非流式 generateContent
+curl -sS "http://localhost:8787/v1beta/models/your-route-model:generateContent?key=sk-your-api-key" \
+  -H 'Content-Type: application/json' \
+  -d '{"contents":[{"parts":[{"text":"Hello OctaFuse"}]}]}'
+
+# 流式 SSE 调用
+curl -sS -N "http://localhost:8787/v1beta/models/your-route-model:streamGenerateContent?alt=sse&key=sk-your-api-key" \
+  -H 'Content-Type: application/json' \
+  -d '{"contents":[{"parts":[{"text":"Hello OctaFuse"}]}]}'
+```
+
+</TabItem>
+<TabItem label="Cursor / Claude Code MCP">
+
+在 Cursor `mcp.json` 中使用静态用户密钥接入聚合 MCP 入口：
+
+```json
+{
+  "mcpServers": {
+    "octafuse": {
+      "url": "http://localhost:8787/mcp",
+      "headers": {
+        "Authorization": "Bearer sk-your-api-key"
+      }
+    }
+  }
+}
+```
+
+- 仅接入单个服务时，将 URL 改为 `http://localhost:8787/mcp/{slug}`。
+- 如希望由最终用户通过浏览器登录授权（无需提前分发 `sk-` 密钥），请在管理后台开启 [内置或外部 OAuth 2.0 授权](/zh/docs/guides/oauth/)，管理后台提供 Cursor、Claude Code、VS Code、Gemini CLI 与 Codex 的一键配置预设。
+
+</TabItem>
+</Tabs>
+
+## 指定模型、路由组与查询可用列表
+
+- **指定路由组**：在 `model` 字段中传入 `模型ID:路由组`（例如 `your-model:free`），即可将请求发往指定路由组；省略后缀时默认进入 `default` 路由组。
+- **按类型发现模型（用户密钥，`GET /v1/models`）**：默认仅返回 LLM 模型，支持 `?kind=image`、`?kind=asr`、`?kind=tts`、`?kind=audio`（同时返回 ASR 与 TTS）、`?kind=embedding` 与 `?kind=all`（该接口不计入用户 RPM 限流）。
+- **门户公开目录（无需密钥，`GET /catalog/models`）**：返回当前实例已启用路由的模型列表、平台公共折扣与分时窗口，适合前端门户展示；展示用户个性化倍率请由服务端调用[管理 API](/zh/docs/guides/integration/)。
+- **查询当前密钥余额（`GET /v1/me`）**：返回周期额度（`budget_max` / `budget_spent`）、永久余额（`wallet_balance`）及总可用余量（`total_remaining`）。
+
+> [!NOTE]
+> 模型能在 `/v1/chat/completions` 调用，不代表它自动支持 `/v1/responses`、`/v1/messages` 或 Gemini 入口；遇到协议报错或 `404` 时，先在[路由配置](/zh/docs/guides/routing/)核对该模型是否已配置对应请求入口，再到[请求日志](/zh/docs/guides/request-logs/)排查上游细节。
+
+完整客户端请求字段与多模态示例见 [GitHub connect-clients.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/users/connect-clients.md)。

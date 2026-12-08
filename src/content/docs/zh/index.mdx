@@ -1,51 +1,106 @@
 ---
 title: OctaFuse
-description: "统一接入对话、图片、语音、向量与 MCP，集中管理多供应商路由、用户额度、计费和请求追踪。支持 Docker 与 Cloudflare，自托管开源 AI 网关。"
+description: "面向 Agent 与多模态资源的自托管开源 AI 网关：统一接入对话、图片、语音、向量与 MCP 服务，内置路由、三账本计费、RBAC 权限与日志分析。支持 Docker 与 Cloudflare。"
 template: splash
 sidebar:
   hidden: true
 hero:
   title: '<span class="of-hero-heading"><img src="/logo.svg" class="of-hero-logo" width="104" height="104" alt="" /><span class="of-hero-heading-text"><span class="of-hero-kicker">AI Gateway & Control Plane</span><span class="of-hero-title">OctaFuse</span></span></span>'
-  tagline: 统一 AI 能力，掌控每一次调用。
+  tagline: 用一个统一入口整合多厂商模型、Agent 工具与 MCP 服务，内置精细路由、三账本计费、日志分析与系统集成。
   image:
-    html: '<div class="of-gateway-console" aria-label="OctaFuse AI 能力网关架构"><div class="of-console-top"><span></span><strong>capability.route</strong><code>live</code></div><div class="of-console-grid"><div class="of-console-lane of-console-capabilities" aria-label="上游能力"><p class="of-console-label">Upstream capabilities</p><div class="of-console-node"><i>LLM</i><span><strong>推理模型</strong><small>chat · code · reasoning</small></span></div><div class="of-console-node"><i>IMG</i><span><strong>图像模型</strong><small>generate · edit · vision</small></span></div><div class="of-console-node"><i>AUD</i><span><strong>音频模型</strong><small>ASR · TTS · realtime</small></span></div><div class="of-console-node"><i>VEC</i><span><strong>向量模型</strong><small>embed · retrieve · RAG</small></span></div><div class="of-console-node"><i>EXT</i><span><strong>外部能力</strong><small>REST · MCP · tools</small></span></div></div><div class="of-console-core"><span>OctaFuse</span><strong>Capability Gateway</strong><div class="of-console-core-tags"><small>route</small><small>keys</small><small>budget</small><small>failover</small><small>billing</small><small>audit</small></div></div><div class="of-console-lane of-console-interfaces" aria-label="统一访问面"><p class="of-console-label">Unified access</p><div class="of-console-node"><i>TXT</i><span><strong>LLM APIs</strong><small>Chat · Responses · Messages</small></span></div><div class="of-console-node"><i>IMG</i><span><strong>Images API</strong><small>generations · edits</small></span></div><div class="of-console-node"><i>AUD</i><span><strong>Audio API</strong><small>ASR · TTS · realtime</small></span></div><div class="of-console-node"><i>TOOL</i><span><strong>Tools API</strong><small>REST tools · MCP</small></span></div><div class="of-console-node"><i>ADM</i><span><strong>Admin API</strong><small>用户 · Key · 预算 · 日志</small></span></div></div></div><div class="of-console-metrics"><span><strong>5</strong> 能力类型</span><span><strong>N+</strong> 上游服务</span><span><strong>1</strong> 统一网关</span><span><strong>5</strong> 访问面</span></div></div>'
+    html: '<div class="of-gateway-console" aria-label="OctaFuse AI 能力网关架构"><div class="of-console-top"><span></span><strong>capability.route</strong><code>v2.22.0</code></div><div class="of-console-grid"><div class="of-console-lane of-console-capabilities" aria-label="上游能力"><p class="of-console-label">Upstream capabilities</p><div class="of-console-node"><i>LLM</i><span><strong>推理模型</strong><small>chat · code · reasoning</small></span></div><div class="of-console-node"><i>IMG</i><span><strong>图像模型</strong><small>generate · edit · vision</small></span></div><div class="of-console-node"><i>AUD</i><span><strong>音频模型</strong><small>ASR · TTS · realtime</small></span></div><div class="of-console-node"><i>VEC</i><span><strong>向量模型</strong><small>embed · retrieve · RAG</small></span></div><div class="of-console-node"><i>EXT</i><span><strong>外部能力</strong><small>REST · MCP · OAuth</small></span></div></div><div class="of-console-core"><span>OctaFuse</span><strong>Capability Gateway</strong><div class="of-console-core-tags"><small>route</small><small>keys</small><small>budget</small><small>failover</small><small>billing</small><small>rbac</small></div></div><div class="of-console-lane of-console-interfaces" aria-label="统一访问面"><p class="of-console-label">Unified access</p><div class="of-console-node"><i>TXT</i><span><strong>LLM APIs</strong><small>Chat · Responses · Messages</small></span></div><div class="of-console-node"><i>IMG</i><span><strong>Images API</strong><small>generations · edits</small></span></div><div class="of-console-node"><i>AUD</i><span><strong>Audio API</strong><small>ASR · TTS · realtime</small></span></div><div class="of-console-node"><i>TOOL</i><span><strong>Tools API</strong><small>REST tools · MCP</small></span></div><div class="of-console-node"><i>ADM</i><span><strong>Admin API</strong><small>用户 · Key · 预算 · 审计</small></span></div></div></div><div class="of-console-metrics"><span><strong>93+</strong> 供应商预设</span><span><strong>208+</strong> 模型目录</span><span><strong>1</strong> 统一网关</span><span><strong>5</strong> 能力类型</span></div></div>'
   actions:
-    - text: 快速开始
+    - text: 快速上手
       link: /zh/docs/quick-start/
       icon: rocket
       variant: primary
+    - text: 生产部署
+      link: /zh/docs/deploy/overview/
+      icon: laptop
+      variant: secondary
     - text: 阅读文档
       link: /zh/docs/
       icon: open-book
-      variant: secondary
+      variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 
-**把多家 AI 服务接进一个可控入口。** OctaFuse 统一管理模型和工具的接入、路由、用户额度与调用记录。应用使用网关地址和用户密钥；供应商、备用路由、价格和访问控制在管理后台维护。
+**把分散的模型、工具与用量收进一个可控入口。** OctaFuse 将多厂商推理能力、Agent 工具与 MCP 服务收敛到统一 Base URL；应用只需持有网关密钥，供应商凭据、故障转移、三账本计费、RBAC 权限与请求追踪全部在控制面集中维护。
 
 ## 你可以用它做什么
 
 <CardGrid>
-  <Card title="统一模型与工具入口" icon="puzzle">对话、Responses、图片、语音和向量按对应协议接入。REST 工具与远程 MCP 服务集中管理，按需为 MCP 客户端启用 OAuth 授权。</Card>
-  <Card title="让调用持续可用" icon="random">按优先级、权重和四种路由策略分配请求。供应商粘性保持成功上游的连续性，故障转移和熔断处理不可用目标。</Card>
-  <Card title="给每个用户清楚的额度" icon="padlock">周期额度与永久额度分开管理，支持用户与密钥限流、按模型和路由组设置折扣。供应成本、目录标准价和用户收费分别记录。</Card>
-  <Card title="看懂每次请求" icon="magnifier">从请求入站到路由、上游尝试、响应和记账，沿流程与时间线排查故障；结合用量、成本、缓存和可靠性分析调整配置。</Card>
-  <Card title="把新服务接进现有应用" icon="laptop">通过模型 ID、协议入口和显式适配器管理上游差异。静态预设便于导入，模型与供应商可逐项比较官方目录更新。</Card>
-  <Card title="运行在自己的环境" icon="rocket">使用 Docker + Postgres / MySQL，或 Cloudflare Workers + D1。通过管理 API 对接自己的业务门户，自动开通用户、发放密钥与加额。</Card>
+  <Card title="多协议模型与目录同步" icon="puzzle">统一接入 Chat、Responses、Messages、Gemini、图像、语音/实时音频与 Embeddings，支持跨协议适配。从官网目录同步 93+ 供应商与 208+ 模型，支持汇率自动换算与自定义供应商几何图标。</Card>
+  <Card title="Agent 工具与 MCP OAuth" icon="external">通过 `/v1/tools/*` 提供搜索、抓取与深度搜索，通过 `/mcp` 聚合远程 Streamable HTTP MCP 并逐项审核工具；内置 OAuth 2.0 授权服务器，一键生成 Claude Code / Cursor / VS Code / Codex 配置。</Card>
+  <Card title="精细路由与高可用" icon="random">按请求入口配置独立路由池与四种分发策略（含 Prompt Cache 亲和 `hash_affinity`），支持多层主备、故障转移、熔断与供应商/路由级默认请求参数。</Card>
+  <Card title="三账本与多租户计费" icon="padlock">外部系统 → 用户 → API Key 三层隔离，周期订阅额度与永久钱包余额并行。每次调用独立核算目录价、采购成本与用户扣费，支持工作日/周末峰谷倍率、用户折扣与限流。</Card>
+  <Card title="日志分析与调试排查" icon="magnifier">跨表解耦的高效请求日志还原入站、路由、上游尝试与记账时间线；4 个分析页与仪表盘均支持自动刷新，调试台与模拟器直连验证停用或启用中的上游路由。</Card>
+  <Card title="RBAC 权限与双栈部署" icon="rocket">支持多角色子管理员、四项独立敏感明文权限与权限审计。可在 Docker + Postgres / MySQL 自托管，或部署到 Cloudflare Workers + D1，并通过 Admin API 无缝集成业务门户。</Card>
 </CardGrid>
 
-## 选择适合你的使用方式
+## 管理后台一览
 
-- **个人开发与工具链**：集中配置 IDE、CLI 和脚本使用的模型与工具，准备备用上游。
-- **团队与 AI 应用**：给成员、项目或客户独立凭证，按额度、限流与日志管理调用。
-- **Agent 与工具平台**：接入 REST 引擎和远程 MCP，审核工具目录并管理调用价格。
-- **业务门户与 API 服务**：通过管理接口开通用户、分发额度、设置折扣并查询用量。
+<Tabs>
+<TabItem label="路由拓扑">
 
-## 从第一次成功调用开始
+![按请求入口、路由组、策略与分时倍率展示的多协议模型路由](/screenshots/v2-21-0-route-list.webp)
 
-[快速开始](/zh/docs/quick-start/) → [接入客户端](/zh/docs/guides/clients/) → [查看请求流程](/zh/docs/guides/request-logs/)。
+</TabItem>
+<TabItem label="实时仪表盘">
 
-[支持能力与边界](/zh/docs/capabilities/)说明每种入口的适用范围；[部署选择](/zh/docs/deploy/overview/)帮助确定数据与运行环境。
+![实时仪表盘：展示请求量、成功率、首响延迟分位、成本效率与缓存命中率](/screenshots/v2-20-0-dashboard.webp)
 
-[供应商目录](/zh/catalog/providers/) · [模型目录](/zh/catalog/models/) · [文档](/zh/docs/) · [版本动态](/zh/updates/) · [GitHub](https://github.com/OctaFuse/octafuse-gateway)
+</TabItem>
+<TabItem label="MCP 与 OAuth 2.0">
+
+![MCP 服务与客户端接入：内置 OAuth 2.0 授权服务器、客户端预设与用户授权明细](/screenshots/v2-20-0-mcp-oauth-modes.webp)
+
+</TabItem>
+<TabItem label="三账本用量分析">
+
+![模型用量分析：按模型与路由组统计请求量、缓存命中率以及目录价/用户价/成本价三账本](/screenshots/v2-13-0-model-usage.webp)
+
+</TabItem>
+</Tabs>
+
+## 5 分钟本地跑起来
+
+<Tabs>
+<TabItem label="Docker Compose（推荐自托管）">
+
+```bash
+git clone --branch v2.22.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+cd octafuse-gateway
+docker compose -f docker/compose/quickstart.yml up --build
+```
+
+启动后代理服务监听 `http://localhost:8787`，管理后台位于 `http://localhost:8789`（本地示例账号 `admin` / `changeme`）。详见 [Docker 自托管部署](/zh/docs/deploy/docker/)。
+
+</TabItem>
+<TabItem label="Cloudflare Workers + D1">
+
+```bash
+git clone --branch v2.22.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+cd octafuse-gateway
+npm ci
+npx wrangler login
+npm run bootstrap:cloudflare
+```
+
+引导脚本会自动创建或复用 D1 数据库、执行迁移并部署 Proxy 与 Admin 两个 Worker。完整本地开发与生产自动部署见 [Cloudflare 部署](/zh/docs/deploy/cloudflare/)。
+
+</TabItem>
+</Tabs>
+
+## 适合谁使用
+
+- **个人开发者 / 超级个体（OPC）**：把官方 API、Coding / Token Plan 与自建模型统一收进一个入口，配置主备路由与预算提醒。
+- **Agent 与 AI 应用开发者**：在同一个端点里向应用、IDE 或 CLI 同时交付多模态模型、搜索/抓取 REST 工具和 OAuth 保护的 MCP 工具。
+- **企业团队与 API 运营方**：按团队或客户划分独立密钥与配额，用三账本核算毛利、用 RBAC 分权协作，并通过 [Admin API](/zh/docs/guides/integration/) 对接既有系统。
+
+## 下一步
+
+[快速上手](/zh/docs/quick-start/) → [生产部署](/zh/docs/deploy/overview/) → [接入 SDK 与客户端](/zh/docs/guides/clients/) → [常见问题](/zh/docs/faq/)
+
+[供应商目录](/zh/catalog/providers/) · [模型目录](/zh/catalog/models/) · [文档概览](/zh/docs/) · [版本动态](/zh/updates/) · [GitHub](https://github.com/OctaFuse/octafuse-gateway)

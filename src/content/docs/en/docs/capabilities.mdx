@@ -1,39 +1,38 @@
 ---
-title: "Capabilities and limits"
-description: "Supported protocols, multimodal APIs and MCP in Gateway 2.22.0, with explicit configuration and runtime boundaries."
+title: "Capabilities & Limits"
+description: "Verified Gateway v2.22.0 capability matrix covering protocols, multimodal APIs, REST tools, MCP OAuth, RBAC, and operational boundaries."
 gatewayRef: v2.22.0
 ---
 
-These guides describe **Gateway v2.22.0**. A catalog preset is a starting point. Actual availability depends on the model, provider endpoints, adapter and active request surface.
+This page summarizes what **OctaFuse Gateway v2.22.0** implements in code today, along with explicit architectural boundaries.
 
-## Supported capabilities
+## Capability Matrix
 
-| Capability | Client interface | Configuration and limits |
-|---|---|---|
-| Chat and reasoning | OpenAI Chat / Responses, Anthropic Messages, Gemini content generation | Configure each protocol surface; arbitrary cross-protocol chat conversion is not provided |
-| Image generation and editing | OpenAI Images or supported provider-native interfaces | Generation and editing are separate; not every image adapter supports multipart edits |
-| Speech recognition and synthesis | OpenAI Audio and supported DashScope, MiniMax and ElevenLabs interfaces | Synchronous, asynchronous and WebSocket support depends on the adapter and model |
-| Embeddings | OpenAI Embeddings, Gemini embedContent / batchEmbedContents | Billed on input tokens reported by the upstream |
-| REST tools | `/v1/tools/*` | Search, fetch, deep search and AI detection require a configured engine |
-| MCP servers | `/mcp`, `/mcp/server-slug` | Aggregate reviewed remote Streamable HTTP servers; user keys and optional OAuth (built-in or external authorization server) |
+| Area | Client Surfaces / Protocols | Upstream & Adapter Notes | Guide |
+|---|---|---|---|
+| **Chat & Reasoning (LLM)** | OpenAI `/v1/chat/completions`, `/v1/responses`; Anthropic `/v1/messages`; Gemini `:generateContent` / `:streamGenerateContent` | One gateway model can bind multiple surfaces; chat does not perform arbitrary cross-protocol conversion | [Routing](/en/docs/guides/routing/) |
+| **Images** | OpenAI `/v1/images/generations`, `/v1/images/edits`; native DashScope, Volcengine Ark, MiniMax, Gemini | OpenAI Images can route across protocols to Qwen/Wan Image, Seedream, MiniMax, or Gemini image adapters | [Images](/en/docs/guides/images/) |
+| **Speech & Realtime Audio** | OpenAI `/v1/audio/transcriptions`, `/v1/audio/speech`; native DashScope, MiniMax, ElevenLabs & realtime WebSockets | Sync, async, and WebSocket coverage depends on adapter; no generic OpenAI Realtime wrapper | [Audio](/en/docs/guides/audio/) |
+| **Embeddings** | OpenAI `/v1/embeddings`; Gemini `:embedContent` / `:batchEmbedContents` | Billed strictly on upstream-reported input tokens; requires `?kind=embedding` in `GET /v1/models` | [Embeddings](/en/docs/guides/embeddings/) |
+| **REST Agent Tools** | `POST /v1/tools/web-search`, `web-fetch`, `web-deep-search`, `ai-detection` | Supports Bocha, Tavily, Alibaba CleverSee, Tencent WSA/TMS, Firecrawl, Jina, and DeepSeek Search/Fetch | [REST Services](/en/docs/guides/tools/) |
+| **MCP & OAuth 2.0** | `/mcp` (aggregated), `/mcp/{slug}` (single server) | Aggregates remote Streamable HTTP MCP servers with tool review; User Keys or built-in/external OAuth 2.0 | [MCP](/en/docs/guides/mcp/) · [OAuth](/en/docs/guides/oauth/) |
+| **Billing & RBAC** | Proxy auth + Admin UI / `/api/admin/*` | External System → User → Key isolation, three ledgers & schedules; RBAC roles, 4 independent secret permissions & audit | [Billing](/en/docs/guides/billing/) · [RBAC](/en/docs/guides/rbac/) |
 
-## Client interfaces, upstreams and presets
+## Catalog Presets vs. Live Routes
 
-A **request surface** determines the client protocol. An **upstream target** selects the provider and upstream model. An **adapter** converts only supported combinations. For example, an OpenAI Images request can use a DashScope, MiniMax, Seedream or Gemini image adapter.
+- **Catalog import ≠ ready route**: Importing a provider or model from `octafuse.dev` creates only metadata. You must enter an upstream credential and bind at least one active route before clients can call the model.
+- **Video input ≠ video generation**: A `video` input modality tag in the catalog indicates video-understanding chat models; video generation and editing are not supported.
+- **Exchange-rate sync**: Admin can auto-fill missing USD/CNY catalog prices via `system_config.USD_TO_CNY_RATE` (default `7`) without overwriting existing local models or route overrides.
 
-Importing a model does not create a route. Importing a provider does not supply credentials. A model that accepts video input may understand video; that does not imply support for video generation or editing.
+## Key Limits to Know Up Front
 
-## Check these boundaries
+1. **Remote Streamable HTTP MCP only**: Gateway does not spawn local `stdio` MCP processes or auto-wrap `/v1/tools/*` REST tools into MCP endpoints.
+2. **WebSocket forwarding for realtime audio**: DashScope and ElevenLabs realtime audio use WebSocket upgrades (`Upgrade` / `Connection` headers must pass through reverse proxies).
+3. **Playground vs. Simulator**: Playground talks directly to upstream (and from `v2.22.0` also lets you test disabled providers), bypassing auth, failover, and billing. Use [Simulator](/en/docs/features/simulator/) or a real key to test full gateway behavior.
+4. **RBAC & Integration Key separation**: `/api/admin/rbac/*` and `/api/admin/integration-keys/*` are browser-session only and cannot be called with Integration Keys; the environment console account (`ADMIN_USERNAME`) remains the sole Super Admin.
 
-- Video generation and editing, and arbitrary protocol conversion, are outside the general capabilities of this release.
-- Realtime audio uses supported provider-native protocols, without a universal OpenAI Realtime conversion.
-- MCP upstreams use remote Streamable HTTP. The gateway does not host local stdio processes or automatically expose built-in REST tools as MCP.
-- MCP OAuth can use the Gateway's built-in authorization server (public, confidential, manual and CIMD clients) or an external one; your business system provides the sign-in and consent page, and accounts must map to gateway users.
-- Playground probes an upstream directly. Use Simulator or a real client to verify authentication, failover and charging.
-- Admin supports role- and account-based access control (RBAC) with a built-in `administrator` role, module-aligned read/write permissions, independent per-module plaintext secret permissions (`*.secrets.read`), and RBAC audit logs, while the environment console account remains the sole super administrator.
+Low-level matrices: [Native provider coverage](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/reference/native-provider-coverage.md) · [Adapters and drivers](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/architecture/adapters-and-drivers.md).
 
-See the [provider coverage matrix](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/reference/native-provider-coverage.md) and [adapter reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/architecture/adapters-and-drivers.md).
+## Next Steps
 
-## Next
-
-[First successful call](/en/docs/quick-start/) · [Images](/en/docs/guides/images/) · [Audio](/en/docs/guides/audio/) · [Embeddings](/en/docs/guides/embeddings/) · [MCP](/en/docs/guides/mcp/)
+[Quick Start](/en/docs/quick-start/) · [Choose a Deployment](/en/docs/deploy/overview/) · [Connect SDKs & Clients](/en/docs/guides/clients/)

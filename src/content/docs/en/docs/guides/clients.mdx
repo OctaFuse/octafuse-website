@@ -1,37 +1,136 @@
 ---
-title: "Connect clients"
-description: "Configure an SDK, IDE or CLI with the Proxy URL, user key, gateway model ID and matching protocol."
+title: "Connect SDKs & Clients"
+description: "Copy-paste setup snippets for OpenAI / Anthropic / Gemini SDKs, curl, Cursor, and Claude Code against OctaFuse Proxy."
 gatewayRef: v2.22.0
 ---
 
-Complete a [first request](/en/docs/quick-start/) before configuring other clients. Use a **user API key**, separate from provider credentials and Admin integration keys.
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-## Choose the client protocol
+Applications connect to the **Proxy Base URL** using a **User API Key (`sk-...`)**—not an upstream vendor key or an Admin integration key. Examples below use `http://localhost:8787`; replace it with your production Proxy domain when deployed.
 
-| Client | Address or interface | Requirements |
+## Choose Your Entry Point
+
+| Client / Protocol | Base URL or Endpoint | Auth & Prerequisites |
 |---|---|---|
-| OpenAI-compatible SDK, IDE or CLI | Base URL: `http://localhost:8787/v1` | User key, gateway model ID and an active Chat or Responses surface |
-| Anthropic-compatible client | Request URL: `http://localhost:8787/v1/messages` | A Messages surface; configure the SDK base according to its URL joining rules |
-| Native Gemini client | `http://localhost:8787/v1beta/models/model-id:generateContent` | A Gemini surface and native request body |
-| MCP client | `http://localhost:8787/mcp` or `/mcp/server-slug` | An enabled MCP server and a user key or [OAuth](/en/docs/guides/oauth/) |
+| OpenAI-compatible SDK / IDE / CLI | `http://localhost:8787/v1` | `Authorization: Bearer sk-...`; requires `openai.chat` or `openai.responses` route surface |
+| Anthropic Messages / Claude Code | `http://localhost:8787` (SDK appends `/v1/messages`) | `x-api-key` or `Authorization: Bearer`; requires `anthropic.messages` route surface |
+| Google Gemini native client | `http://localhost:8787/v1beta/models/{model}:generateContent` | Query `?key=`, `x-goog-api-key`, or `Bearer`; requires `gemini.generate` route surface |
+| MCP clients (Cursor / Claude Code / VS Code) | `http://localhost:8787/mcp` or `/mcp/{slug}` | `Bearer sk-...` or [MCP OAuth 2.0](/en/docs/guides/oauth/) |
 
-Replace local addresses with your deployed Proxy URL. Some clients append `/v1` themselves; inspect the final path to avoid repeating it.
+> [!TIP]
+> SDKs differ on whether they append `/v1` automatically (for instance, Anthropic SDKs append `/v1/messages` to the base URL). Double-check the resolved request path to avoid `/v1/v1/...`.
 
-## Models and route groups
+## SDK & CLI Snippets
 
-Clients use the gateway's model ID. The route maps it to the upstream model name. Specify a group as `model-id:route-group`, for example `your-model:free`. Available protocols depend on the group's active surfaces.
+<Tabs>
+<TabItem label="OpenAI SDK (Python / Node)">
 
-Authenticated `GET /v1/models` returns LLMs by default. Use `kind=image`, `kind=asr`, `kind=tts` or `kind=embedding` for other types; `kind=all` includes all types. The compatible `kind=audio` filter includes ASR and TTS.
+**Python (`openai`):**
 
-## Test Responses
+```python
+from openai import OpenAI
 
-```bash
-curl -sS http://localhost:8787/v1/responses \
-  -H 'Authorization: Bearer sk-your-api-key' \
-  -H 'Content-Type: application/json' \
-  -d '{"model":"your-route-model","input":"Hello"}'
+client = OpenAI(
+    base_url="http://localhost:8787/v1",
+    api_key="sk-your-api-key",
+)
+
+resp = client.chat.completions.create(
+    model="your-route-model",
+    messages=[{"role": "user", "content": "Hello OctaFuse"}],
+)
+print(resp.choices[0].message.content)
 ```
 
-A working Chat route does not automatically provide Responses, Messages or Gemini. Check the [request surfaces](/en/docs/guides/routing/), then inspect [request logs](/en/docs/guides/request-logs/).
+**Node.js / TypeScript (`openai`):**
 
-See [client examples](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/users/connect-clients.md) for additional requests and fields.
+```ts
+import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "http://localhost:8787/v1",
+  apiKey: "sk-your-api-key",
+});
+
+const resp = await client.responses.create({
+  model: "your-route-model",
+  input: "Hello OctaFuse",
+});
+console.log(resp.output_text);
+```
+
+</TabItem>
+<TabItem label="Anthropic / Claude Code">
+
+**Claude Code environment variables:**
+
+```bash
+export ANTHROPIC_BASE_URL="http://localhost:8787"
+export ANTHROPIC_AUTH_TOKEN="sk-your-api-key"
+claude
+```
+
+**Direct `curl` call:**
+
+```bash
+curl -sS http://localhost:8787/v1/messages \
+  -H 'x-api-key: sk-your-api-key' \
+  -H 'anthropic-version: 2023-06-01' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "your-route-model",
+    "max_tokens": 256,
+    "messages": [{"role": "user", "content": "Hello OctaFuse"}]
+  }'
+```
+
+</TabItem>
+<TabItem label="Gemini Native">
+
+```bash
+# Non-streaming generateContent
+curl -sS "http://localhost:8787/v1beta/models/your-route-model:generateContent?key=sk-your-api-key" \
+  -H 'Content-Type: application/json' \
+  -d '{"contents":[{"parts":[{"text":"Hello OctaFuse"}]}]}'
+
+# Streaming SSE
+curl -sS -N "http://localhost:8787/v1beta/models/your-route-model:streamGenerateContent?alt=sse&key=sk-your-api-key" \
+  -H 'Content-Type: application/json' \
+  -d '{"contents":[{"parts":[{"text":"Hello OctaFuse"}]}]}'
+```
+
+</TabItem>
+<TabItem label="Cursor / Claude Code MCP">
+
+Static User Key configuration in Cursor `mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "octafuse": {
+      "url": "http://localhost:8787/mcp",
+      "headers": {
+        "Authorization": "Bearer sk-your-api-key"
+      }
+    }
+  }
+}
+```
+
+- To scope to one server only, change the URL to `http://localhost:8787/mcp/{slug}`.
+- For browser sign-in without distributing raw API keys, enable [built-in or external OAuth 2.0](/en/docs/guides/oauth/)—Admin ships copy-ready presets for Cursor, Claude Code, VS Code, Gemini CLI, and Codex.
+
+</TabItem>
+</Tabs>
+
+## Route Groups, Model Discovery & Balance Check
+
+- **Target a route group**: Pass `model-id:route-group` (e.g., `your-model:free`) in `model`; omitting the suffix defaults to `default`.
+- **Client model list (`GET /v1/models`)**: Uses a user API key and defaults to LLM models. Filter with `?kind=image`, `?kind=asr`, `?kind=tts`, `?kind=audio` (both ASR and TTS), `?kind=embedding`, or `?kind=all` (exempt from user RPM limits).
+- **Public gateway catalog (`GET /catalog/models`)**: Unauthenticated endpoint returning models with active routes, public group discounts, and scheduled pricing windows for portals. Use [Admin APIs](/en/docs/guides/integration/) for per-user discount overlays.
+- **Check key balance (`GET /v1/me`)**: Returns periodic budget (`budget_max` / `budget_spent`), permanent wallet (`wallet_balance`), and `total_remaining`.
+
+> [!NOTE]
+> Having a working `/v1/chat/completions` route does not automatically enable `/v1/responses`, `/v1/messages`, or Gemini endpoints. If a request returns `404`, check the route's enabled surfaces in [Routing & Failover](/en/docs/guides/routing/) and inspect [Request Logs](/en/docs/guides/request-logs/).
+
+See [GitHub connect-clients.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/users/connect-clients.md) for full request schemas across multimodal endpoints.

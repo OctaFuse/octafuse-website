@@ -1,0 +1,66 @@
+---
+title: "FAQ & Environment Variables"
+description: "Troubleshooting answers for reverse proxies, login lockouts, offline catalogs, /v1 prefixes, local vs remote D1, and RBAC migration."
+gatewayRef: v2.22.0
+---
+
+## Deployment & Reverse Proxies
+
+### 1. My network blocks `octafuse.dev`—why do Provider/Model import modals fail?
+
+Admin fetches presets from `CATALOG_BASE_URL=https://octafuse.dev` by default (cached in memory for `CATALOG_TTL_MS`, 5 min default). Host an HTTPS mirror serving these three endpoints and point `CATALOG_BASE_URL` on `gateway-admin` to it:
+
+- `/api/catalog/providers`
+- `/api/catalog/models`
+- `/api/catalog/models-by-vendor/{vendor}`
+
+### 2. Why do I get `429` on Admin login or get bounced back to login over HTTP/HTTPS?
+
+- **HTTP `429`**: Admin enforces an in-process login lockout (5 failed attempts within 30 minutes trigger a 30-minute cooldown per Admin instance). Wait out the cooldown or restart the Admin container.
+- **Session cookie dropped**: Ensure your reverse proxy forwards `X-Forwarded-Proto $scheme`, and only set `ADMIN_COOKIE_SECURE=1` when serving Admin over HTTPS (setting it on plain `http://localhost` makes browsers drop the cookie).
+
+### 3. Why does MCP OAuth dynamic client registration or discovery fail behind a reverse proxy?
+
+Check two items:
+1. Your proxy must route `/.well-known/oauth-authorization-server*` and `/oauth/*` to **Proxy** (`:8787`), not Admin.
+2. Check Proxy logs for `registration rejected`: the client's redirect URI is missing from the app's allowed callback rules—see [MCP OAuth Authorization](/en/docs/guides/oauth/).
+
+### 4. Realtime audio WebSockets (DashScope / ElevenLabs) fail to connect?
+
+Ensure Nginx/CDN passes `proxy_http_version 1.1`, `Upgrade $http_upgrade`, and `Connection "upgrade"` to Proxy.
+
+### 5. Analytics timestamps or day windows look shifted by several hours?
+
+Keep Postgres/MySQL running in **UTC** (`?options=-c%20timezone%3DUTC` on Postgres; `time_zone = '+00:00'` on MySQL), and configure your display business timezone in **Admin → System Config**.
+
+---
+
+## Models, Routing & Clients
+
+### 6. I imported a model from the catalog—why do requests return `404` or `/catalog/models` stay empty?
+
+Importing a provider or model does **not** create routes automatically. Verify that:
+1. The provider has a valid API key and is enabled;
+2. At least one **active route** binds that model and provider;
+3. The client hits a matching enabled Request Surface (e.g., `/v1/chat/completions` vs `/v1/responses`) and route group (`default` when omitted).
+
+### 7. Request logs or errors show `/v1/v1/chat/completions`?
+
+OpenAI SDKs expect Base URLs **with `/v1`** (`https://gateway.example.com/v1`), whereas Anthropic SDKs append `/v1/messages` themselves (`https://gateway.example.com`). Match your client against [Connect SDKs & Clients](/en/docs/guides/clients/).
+
+### 8. After a remote Cloudflare deploy, local `dev:proxy` / `dev:admin` looks empty?
+
+Remote deploys write the remote `D1_DATABASE_ID` into generated `wrangler.jsonc` files. Before resuming local dev, regenerate local configs in a clean shell:
+
+```bash
+npm run gen:wrangler
+npm run db:migrate
+```
+
+---
+
+## Upgrades & Permissions
+
+### 9. After upgrading to `v2.22.0`, why does an existing Integration Key get `403` on Playground or RBAC endpoints?
+
+Migration `0039` rewrites legacy `oauth.*`, `maintenance.*`, and `analytics.read` scopes, while `playground.execute` is retired without auto-upgrading to write access—grant `routes.write` under **System → Integration Keys** if needed. Note that `/api/admin/rbac/*` and `/api/admin/integration-keys/*` always require a browser Admin session and never accept Integration Keys.

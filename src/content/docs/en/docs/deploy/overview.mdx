@@ -1,25 +1,32 @@
 ---
-title: "Choose a deployment"
-description: "Choose Docker or Cloudflare by runtime, database placement and operational requirements."
+title: "Choose a Deployment"
+description: "Compare Docker + Postgres / MySQL against Cloudflare Workers + D1 and review production readiness prerequisites."
 gatewayRef: v2.22.0
 ---
 
-Proxy and Admin share one data plane. Choose the runtime and database first, then use deployment instructions matching the same release.
+OctaFuse runs as two cooperating services—**Proxy** (inference & tool endpoints) and **Admin** (console UI & `/api/admin/*`)—backed by one shared database. Pick the runtime stack that fits your infrastructure:
 
-| Option | Database | Suitable needs | Guide |
-|---|---|---|---|
-| Self-hosted Docker / Node | Postgres or MySQL | Existing container platforms, private networks and explicit backup/data placement | [Docker](/en/docs/deploy/docker/) |
-| Cloudflare Workers | D1 | Edge execution with platform resource and plan constraints | [Cloudflare](/en/docs/deploy/cloudflare/) |
+## Docker vs. Cloudflare Workers
 
-Both options run models, REST tools and supported MCP capabilities. Verify upstream reachability, regional availability and WebSocket paths in the actual environment.
+| Dimension | Docker + Postgres / MySQL | Cloudflare Workers + D1 |
+|---|---|---|
+| **Best for** | Private networks, VPS/VMs, Compose/K8s, Zeabur | Zero-ops edge hosting, serverless budgets, Workers Free start |
+| **Database** | Postgres 16+ or MySQL 8.4+ (full control & backups) | Cloudflare D1 (managed SQLite with platform limits) |
+| **Artifacts** | Prebuilt GHCR images (`proxy` / `admin` / `migrate`:`v2.22.0`) | Two Workers deployed via `bootstrap:cloudflare` or Git Builds |
+| **Streaming & WebSockets** | Native Node sockets and WebSockets with tunable timeouts | Subject to Cloudflare upstream idle limits (~100s) |
+| **Schema migrations** | One-shot `--profile migrate` job or `AUTO_MIGRATE=1` | Manual `npm run db:migrate:remote` (Git builds skip migrations) |
+| **Air-gapped catalog** | Set `CATALOG_BASE_URL` on Admin to a self-hosted catalog mirror | Outbound HTTPS access to `https://octafuse.dev` |
 
-## Local evaluation and production
+Next steps: [Docker Deployment](/en/docs/deploy/docker/) · [Cloudflare Deployment](/en/docs/deploy/cloudflare/)
 
-Use [Quick start](/en/docs/quick-start/) for a local evaluation. For production prepare:
+## Production Readiness Checklist
 
-1. Matching Proxy, Admin and migration versions connected to the same database.
-2. A strong Admin password and secure handling of provider credentials and named integration keys.
-3. HTTPS, backups, health checks and real tests for the client protocols in use.
-4. An [upgrade](/en/docs/deploy/upgrades/) and [maintenance](/en/docs/deploy/maintenance/) procedure.
+Before opening traffic to users:
 
-See the [deployment reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/deployment/README.md) for supported combinations. This site summarizes choices; database commands and platform settings live in the release-specific repository docs.
+1. **Match versions everywhere**: Proxy, Admin, and migration tooling must match the same release tag (`v2.22.0`) and point to the same database.
+2. **Replace default secrets**: Change quickstart passwords; issue least-privilege **Integration Keys** for backend services instead of sharing console passwords.
+3. **TLS & reverse proxy routing**: Serve Admin and Proxy behind HTTPS; if using realtime audio or MCP OAuth 2.0, forward WebSocket `Upgrade`, `/oauth/*`, and `/.well-known/oauth-authorization-server*`.
+4. **UTC database timezone & backups**: Keep Postgres/MySQL in UTC and take a snapshot before every schema migration.
+5. **Upgrade & maintenance runbook**: Review [Upgrades & Migrations](/en/docs/deploy/upgrades/) and [Maintenance Mode](/en/docs/deploy/maintenance/).
+
+Full topology reference: [runtime-data.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/architecture/runtime-data.md).

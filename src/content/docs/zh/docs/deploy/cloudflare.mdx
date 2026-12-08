@@ -1,39 +1,106 @@
 ---
 title: "Cloudflare 部署"
-description: "用 Workers Free 和 D1 部署网关，登录管理后台并检查代理服务。"
+description: "通过 CLI 引导脚本或 Workers Builds（Connect to Git）将 Proxy、Admin 与 D1 部署到 Cloudflare。"
 gatewayRef: v2.22.0
 ---
 
-准备一个 Cloudflare 账号和一台装有 Git、Node.js 22、npm 的电脑。首次部署可以使用 Workers Free 套餐和免费的 `workers.dev` 地址。
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-## 下载网关并登录 Cloudflare
+Cloudflare 部署由 **Proxy Worker**、**Admin Worker**（OpenNext Cloudflare）与一个共享 **D1 数据库**构成，可在 Workers Free 套餐和免费 `workers.dev` 域名下直接运行。
+
+## 前置准备
+
+在本机准备 Git、Node.js 22 与 npm，并登录 Cloudflare：
 
 ```bash
 git clone --branch v2.22.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 npm ci
 npx wrangler login
+npx wrangler whoami
 ```
 
-在浏览器中授权，然后回到终端，运行 `npx wrangler whoami` 核对部署账号。
+## 两种部署方式
 
-## 部署网关
+<Tabs>
+<TabItem label="方式 A：CLI 一键引导部署（首次最推荐）">
 
-在仓库根目录运行引导脚本：
+在仓库根目录执行引导脚本：
 
 ```bash
 npm run bootstrap:cloudflare
 ```
 
-1. 输入实例名，例如 `production`。脚本会把本地配置保存到 `cloudflare-worker/production.env`。
-2. 为新部署选择一个尚未使用的资源前缀，例如 `my-gateway`。脚本会用它命名共享的 D1 数据库、代理服务 `my-gateway-proxy` 和管理后台 `my-gateway-admin`。
-3. 询问是否绑定自定义域名时，按回车使用 `workers.dev`。核对数据库名称，确认执行迁移。
-4. 按提示设置管理后台密码，保存 Wrangler 输出的两个 Worker 地址。
+按交互提示依次输入：
+
+1. **Instance name**：本地配置名（例如 `production`，保存在已 gitignore 的 `cloudflare-worker/production.env`）。
+2. **Prefix**：Cloudflare 资源前缀（例如 `my-gateway`），脚本会创建或复用 D1 数据库 `my-gateway`，以及两个 Worker：`my-gateway-proxy` 与 `my-gateway-admin`。
+3. **Custom domains**：首次测试可先选 `N` 使用 `workers.dev`。
+4. **D1 迁移确认**：输入 `y` 执行建表迁移。
+5. **ADMIN_PASSWORD**：设置管理后台密码（自动写入 Admin Worker Secret，不写入 `.env`）。
+
+也支持无交互参数自动化运行（临时通过环境变量传入密码后立即 `unset`）：
+
+```bash
+export BOOTSTRAP_ADMIN_PASSWORD='replace-with-a-long-random-password'
+npm run bootstrap:cloudflare -- \
+  --instance production \
+  --prefix my-gateway-prod \
+  --admin-password-env BOOTSTRAP_ADMIN_PASSWORD \
+  --yes
+unset BOOTSTRAP_ADMIN_PASSWORD
+```
+
+</TabItem>
+<TabItem label="方式 B：Workers Builds（Connect to Git 自动部署）">
+
+适合将自己 fork 后的仓库接入 Cloudflare Git 自动构建。**Proxy** 与 **Admin** 需在 Cloudflare Dashboard 各自绑定为一个 Worker，且 **Root directory 均留空**（从 monorepo 根运行）：
+
+| Worker | Build command | Deploy command |
+|---|---|---|
+| **Proxy** | `npm ci && npm run gen:wrangler` | `npm run deploy -w @octafuse/proxy` |
+| **Admin** | `npm ci && npm run gen:wrangler && npm run build:cf -w @octafuse/admin` | `cd packages/admin && npx opennextjs-cloudflare deploy` |
+
+> [!IMPORTANT]
+> Deploy command 不要填 `npm run deploy:proxy` / `npm run deploy:admin`，否则会重复生成配置文件。D1 迁移不会随 Git push 自动运行，版本含新 SQL 时须在本地先跑 `npm run deploy:cloudflare -- <instance> --migrate` 或 `npm run db:migrate:remote`。
+
+**Build variables（两个 Worker 各自填写，生产 UUID 只放 Dashboard，勿提交 Git）**：
+
+| 变量 | 说明 |
+|---|---|
+| `PROXY_WORKER_NAME` / `ADMIN_WORKER_NAME` | 须与 Cloudflare Dashboard 中对应的 Worker 名完全一致 |
+| `D1_DATABASE_NAME` / `D1_DATABASE_ID` | 共享 D1 数据库名称与 UUID（`npx wrangler d1 list` 查看） |
+| `PROXY_CUSTOM_DOMAIN` / `ADMIN_CUSTOM_DOMAIN` | 可选；自定义域名（多个用逗号分隔，所有域名须位于同一 Cloudflare 账号） |
+| `STREAM_*_TIMEOUT_MS` | 可选（仅 Proxy）；覆盖默认流式超时毫秒数 |
+
+此外需在 Admin Worker 通过 CLI 写入 Secret：`npx wrangler secret put ADMIN_PASSWORD --name <ADMIN_WORKER_NAME>`，并建议在 Admin 的 **Runtime Variables** 配置 `GATEWAY_PROXY_URL`（Proxy 公开域名）。
+
+为避免改文档也触发构建，可在 **Build watch paths (Include)** 分别填入：
+
+- Proxy：`packages/proxy/*, packages/core/*, scripts/deploy/*, package.json, package-lock.json`
+- Admin：`packages/admin/*, packages/core/*, scripts/deploy/*, package.json, package-lock.json`
+
+</TabItem>
+</Tabs>
 
 ## 登录并验证
 
-打开 **Admin** 地址，用用户名 `admin` 和刚设置的密码登录。再将 **Proxy** 地址末尾加上 `/health`，在浏览器中打开。代理服务就绪时会返回 HTTP 200，响应中包含 `"status":"ok"`。
+1. 打开 **Proxy** 地址的 `/health`，确认返回 HTTP 200 且包含 `"status":"ok"`。
+2. 打开 **Admin** 地址，使用 `admin` 和刚设置的密码登录，按[配置一个模型](/zh/docs/quick-start/#2-配置一个模型)接入第一个供应商并完成真实调用测试。
 
-接下来按[配置一个模型](/zh/docs/quick-start/#2-配置一个模型)添加供应商、模型和路由，创建用户密钥。发送示例请求时，将示例中的本地地址换成你的 Proxy 地址。
+## 日常更新与切换回本地开发
 
-更新已有实例时，先备份 D1，再按[升级与迁移](/zh/docs/deploy/upgrades/)更新两个 Worker。要通过 Git 自动部署或绑定自定义域名，请参阅 [Cloudflare 运维指南](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/deployment/cloudflare.md)。
+- **后续 CLI 更新实例**：当版本不含新迁移时执行 `npm run deploy:cloudflare -- <instance>`；含新 D1 迁移时加 `--migrate`：
+
+```bash
+npm run deploy:cloudflare -- production --migrate
+```
+
+- **远程部署后继续本地开发**：远程部署会把生成的 `wrangler.jsonc` 指向远程 D1 ID。回到本地调试前，在不带远程变量的终端里重新生成本地配置：
+
+```bash
+npm run gen:wrangler
+npm run db:migrate
+```
+
+完整单步说明与排障细节见 [cloudflare.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/deployment/cloudflare.md) 与 [cloudflare-quickstart.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/deployment/cloudflare-quickstart.md)。

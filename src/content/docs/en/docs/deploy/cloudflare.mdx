@@ -1,39 +1,106 @@
 ---
-title: "Cloudflare deployment"
-description: "Deploy the gateway on Workers Free with D1, sign in to Admin, and check the Proxy endpoint."
+title: "Cloudflare Deployment"
+description: "Deploy Proxy Worker, Admin Worker, and shared D1 via the CLI bootstrap script or Cloudflare Workers Builds (Connect to Git)."
 gatewayRef: v2.22.0
 ---
 
-Start with a Cloudflare account and a computer with Git, Node.js 22, and npm installed. You can use Workers Free and the included `workers.dev` addresses for your first deployment.
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-## Download the gateway and sign in to Cloudflare
+Cloudflare hosting deploys a **Proxy Worker** and an **Admin Worker** (OpenNext Cloudflare) sharing one **D1 database**. You can start on the Workers Free plan with `workers.dev` URLs.
+
+## Prerequisites
+
+Install Git, Node.js 22, and npm locally, then authenticate Wrangler:
 
 ```bash
 git clone --branch v2.22.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 npm ci
 npx wrangler login
+npx wrangler whoami
 ```
 
-Authorize Wrangler in your browser. Back in the terminal, run `npx wrangler whoami` to check which Cloudflare account will own the deployment.
+## Choose a Deployment Path
 
-## Deploy the gateway
+<Tabs>
+<TabItem label="Option A: CLI Bootstrap (Recommended First-Time)">
 
-Run the bootstrap script from the repository root:
+Run the interactive bootstrap script from the repository root:
 
 ```bash
 npm run bootstrap:cloudflare
 ```
 
-1. Enter an instance name, such as `production`. The script saves your local configuration in `cloudflare-worker/production.env`.
-2. Choose an unused resource prefix for the new deployment. For example, `my-gateway` names the shared D1 database and gives the Workers the names `my-gateway-proxy` and `my-gateway-admin`.
-3. At the custom domain prompt, press Enter to use `workers.dev`. Check the database name and confirm the migrations.
-4. Set your Admin password when prompted. Save the two Worker URLs Wrangler prints during deployment.
+When prompted:
 
-## Sign in and verify
+1. **Instance name**: Local config filename (e.g., `production`, saved to gitignored `cloudflare-worker/production.env`).
+2. **Prefix**: Shared Cloudflare resource prefix (e.g., `my-gateway`), creating or reusing D1 `my-gateway`, `my-gateway-proxy`, and `my-gateway-admin`.
+3. **Custom domains**: Answer `N` initially to start on `workers.dev`.
+4. **D1 migrations**: Confirm `y` to apply initial schema migrations.
+5. **ADMIN_PASSWORD**: Set a strong password (stored via Wrangler Worker Secret, not in `.env`).
 
-Open the **Admin** URL and sign in with the username `admin` and the password you just set. Then open the **Proxy** URL with `/health` appended. A healthy Proxy returns HTTP 200 with `"status":"ok"` in the response.
+Non-interactive automation mode:
 
-Continue with [Configure one model](/en/docs/quick-start/#2-configure-one-model) to add a provider, model, and route, then create a user API key. When you send the example request, replace the localhost URL with your Proxy URL.
+```bash
+export BOOTSTRAP_ADMIN_PASSWORD='replace-with-a-long-random-password'
+npm run bootstrap:cloudflare -- \
+  --instance production \
+  --prefix my-gateway-prod \
+  --admin-password-env BOOTSTRAP_ADMIN_PASSWORD \
+  --yes
+unset BOOTSTRAP_ADMIN_PASSWORD
+```
 
-To update an existing instance, back up D1 and follow the [upgrade guide](/en/docs/deploy/upgrades/) for both Workers. For Git deployments and custom domains, see the [Cloudflare operations guide](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/deployment/cloudflare.md).
+</TabItem>
+<TabItem label="Option B: Workers Builds (Connect to Git)">
+
+Bind **Proxy** and **Admin** separately in Cloudflare Dashboard → **Settings → Builds**, leaving **Root directory blank** for both:
+
+| Worker | Build command | Deploy command |
+|---|---|---|
+| **Proxy** | `npm ci && npm run gen:wrangler` | `npm run deploy -w @octafuse/proxy` |
+| **Admin** | `npm ci && npm run gen:wrangler && npm run build:cf -w @octafuse/admin` | `cd packages/admin && npx opennextjs-cloudflare deploy` |
+
+> [!IMPORTANT]
+> Do not put `npm run deploy:proxy` or `npm run deploy:admin` in Deploy command—`gen:wrangler` already runs in Build. Git builds do not apply D1 SQL migrations automatically; run `npm run db:migrate:remote` (or `deploy:cloudflare -- <instance> --migrate`) before pushing new schema changes.
+
+**Build variables (configure per Worker; never commit production `D1_DATABASE_ID`)**:
+
+| Variable | Notes |
+|---|---|
+| `PROXY_WORKER_NAME` / `ADMIN_WORKER_NAME` | Must match the Cloudflare Worker names exactly |
+| `D1_DATABASE_NAME` / `D1_DATABASE_ID` | Shared D1 name and UUID (`npx wrangler d1 list`) |
+| `PROXY_CUSTOM_DOMAIN` / `ADMIN_CUSTOM_DOMAIN` | Optional comma-separated custom hostnames (all zones must be in the same Cloudflare account) |
+| `STREAM_*_TIMEOUT_MS` | Optional (Proxy only) stream timeout overrides in ms |
+
+Also store Admin's login secret via CLI (`npx wrangler secret put ADMIN_PASSWORD --name <ADMIN_WORKER_NAME>`) and set `GATEWAY_PROXY_URL` to your Proxy URL in Admin's runtime variables.
+
+Suggested **Build watch paths (Include)** to avoid unnecessary rebuilds:
+
+- Proxy: `packages/proxy/*, packages/core/*, scripts/deploy/*, package.json, package-lock.json`
+- Admin: `packages/admin/*, packages/core/*, scripts/deploy/*, package.json, package-lock.json`
+
+</TabItem>
+</Tabs>
+
+## Verify
+
+1. Open `<proxy-url>/health` and confirm HTTP 200 with `"status":"ok"`.
+2. Open `<admin-url>`, sign in as `admin` with your password, and follow [Configure one model](/en/docs/quick-start/#2-configure-one-model) to verify an end-to-end call.
+
+## Updating & Returning to Local Dev
+
+- **Update an existing instance via CLI**: Run `npm run deploy:cloudflare -- <instance>` (add `--migrate` when the target release includes new D1 SQL migrations):
+
+```bash
+npm run deploy:cloudflare -- production --migrate
+```
+
+- **Switch back to local D1 after a remote deploy**: Remote deploys update generated `wrangler.jsonc` files with the remote `database_id`. Regenerate local config in a clean shell before running `dev:proxy` / `dev:admin`:
+
+```bash
+npm run gen:wrangler
+npm run db:migrate
+```
+
+Full step-by-step details: [cloudflare.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/deployment/cloudflare.md) · [cloudflare-quickstart.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/deployment/cloudflare-quickstart.md).

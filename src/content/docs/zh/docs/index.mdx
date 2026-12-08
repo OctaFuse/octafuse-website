@@ -1,36 +1,34 @@
 ---
-title: "文档"
-description: "从第一次调用开始，按模型、多模态、MCP、用户计费和运维任务使用 OctaFuse。"
+title: "文档概览"
+description: "按快速上手、生产部署、功能配置与附录四个板块，快速完成 OctaFuse Gateway v2.22.0 的部署、接入与运维。"
 gatewayRef: v2.22.0
 ---
 
-先选择要完成的任务。本版指南以 **Gateway v2.22.0** 为基线。API、迁移和架构细节以 [GitHub 技术参考](/zh/docs/github-reference/) 为准。
+本版文档以 **OctaFuse Gateway v2.22.0** 实际实现为基线，按使用阶段分为 **快速上手、生产部署、功能配置、附录** 四个板块。底层接口字段与迁移脚本索引见 [GitHub 技术参考](/zh/docs/github-reference/)。
 
-## 从哪里开始
+## 按阶段查找文档
 
-| 你的目标 | 推荐路径 |
-|---|---|
-| 先跑通一次模型调用 | [快速开始](/zh/docs/quick-start/) → [接入客户端](/zh/docs/guides/clients/) |
-| 接入图片、音频或向量 | [支持能力](/zh/docs/capabilities/) → 对应的多模态指南 |
-| 给 Agent 提供工具 | [REST 服务](/zh/docs/guides/tools/)或[MCP 服务](/zh/docs/guides/mcp/)，需要登录授权时阅读 [OAuth](/zh/docs/guides/oauth/) |
-| 为团队或客户管理用量 | [用户](/zh/docs/guides/users/) → [额度与计费](/zh/docs/guides/billing/) → [密钥与限流](/zh/docs/guides/api-keys/) |
-| 将网关接进业务平台 | [系统集成](/zh/docs/guides/integration/)，从服务端使用具名集成密钥 |
-| 上线、升级或处理故障 | [部署选择](/zh/docs/deploy/overview/) → [升级与迁移](/zh/docs/deploy/upgrades/) → [请求流程](/zh/docs/guides/request-logs/) |
+| 板块 | 你能解决的问题 | 核心入口 |
+|---|---|---|
+| **1. 快速上手** | 本地跑通第一条模型调用、配置常用 SDK / IDE，并确认支持的能力范围 | [快速开始](/zh/docs/quick-start/) · [接入 SDK 与客户端](/zh/docs/guides/clients/) · [支持能力与边界](/zh/docs/capabilities/) |
+| **2. 生产部署** | 选择 Docker 或 Cloudflare 方案，完成上线、HTTPS 反代、版本升级与维护窗口 | [部署方案选择](/zh/docs/deploy/overview/) · [Docker 自托管部署](/zh/docs/deploy/docker/) · [Cloudflare 部署](/zh/docs/deploy/cloudflare/) · [升级与数据库迁移](/zh/docs/deploy/upgrades/) |
+| **3. 功能配置** | 接入供应商与模型、配置路由与计费、开通 MCP OAuth、分配 RBAC 角色及排查请求 | [路由与故障转移](/zh/docs/guides/routing/) · [额度、价格与折扣](/zh/docs/guides/billing/) · [MCP 与 OAuth](/zh/docs/guides/mcp/) · [角色与 RBAC](/zh/docs/guides/rbac/) · [请求流程与日志](/zh/docs/guides/request-logs/) |
+| **4. 附录** | 查高频问题与环境变量、浏览预置供应商/模型目录或对照仓库技术参考 | [常见问题与环境变量](/zh/docs/faq/) · [供应商目录](/zh/catalog/providers/) · [模型目录](/zh/catalog/models/) · [GitHub 技术参考](/zh/docs/github-reference/) |
 
 ## 最短配置路径
 
-**供应商 → 模型 → 路由 → 用户与密钥 → 一次真实调用**。
+初次使用无需一次性配齐所有模块，按以下 5 步即可跑通完整闭环：
 
-先用调试台确认上游连通，再用模拟器核对完整的鉴权、选路、扣费和日志。图片、音频、向量和工具按业务需要配置，不是文本调用的前置步骤。
+**导入供应商 → 导入模型 → 添加路由（调试台验证）→ 创建用户与 API 密钥 → 发起第一次真实调用**
 
-![请求流程从入站、路由、上游尝试到响应和记账](/screenshots/v2-18-0-request-detail-failover.png)
+![按请求入口、路由组、策略与分时倍率展示的多协议模型路由](/screenshots/v2-21-0-route-list.webp)
 
-请求失败或变慢时，沿着[请求日志中的流程与时间线](/zh/docs/guides/request-logs/)定位，再结合[用量与可靠性分析](/zh/docs/guides/analytics/)判断是否需要调整路由。
+上线后如需排查异常或核对扣费，先打开[请求流程与日志](/zh/docs/guides/request-logs/)沿时间线定位具体上游尝试，再结合[用量与可靠性分析](/zh/docs/guides/analytics/)调整路由权重或熔断配置。
 
-## 三种目录不要混用
+## 三种目录的区别
 
-- 管理后台默认从官网目录 API 导入和同步[供应商](/zh/catalog/providers/)与[模型](/zh/catalog/models/)。
-- 你的网关 `GET /catalog/models`：按已启用路由发现对外能力，无需用户密钥。
-- 你的网关 `GET /v1/models`：使用用户密钥，面向客户端发现模型；可按类型筛选。
+- **官网预设目录**：管理后台默认从 `https://octafuse.dev` 读取[供应商目录](/zh/catalog/providers/)与[模型目录](/zh/catalog/models/)，用于一键导入与字段级对比同步（支持汇率自动换算）。
+- **网关公开目录 `GET /catalog/models`**：无需用户密钥，返回你当前实例已启用路由的模型与公共折扣信息，适合门户展示。
+- **客户端模型列表 `GET /v1/models`**：使用用户密钥调用，按该用户可见的模型与计费折扣返回列表（支持 `kind=llm|image|asr|tts|embedding|audio|all` 筛选）。
 
-版本变化阅读[动态](/zh/updates/)；日常操作优先使用本指南。
+版本变更请查看[版本动态](/zh/updates/)。

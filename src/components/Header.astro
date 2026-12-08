@@ -34,12 +34,6 @@ const isUpdatesPage = Astro.url.pathname.startsWith(`${localePrefix}/updates`);
 		</div>
 		<nav class="primary-nav print:hidden" aria-label={isEnglish ? 'Primary navigation' : '主要导航'}>
 			<a
-				href={`${localePrefix}/updates/`}
-				aria-current={isUpdatesPage ? 'page' : undefined}
-			>
-				{isEnglish ? 'Updates' : '动态'}
-			</a>
-			<a
 				href={`${localePrefix}/docs/`}
 				aria-current={Astro.url.pathname.startsWith(`${localePrefix}/docs`) ? 'page' : undefined}
 			>
@@ -72,6 +66,12 @@ const isUpdatesPage = Astro.url.pathname.startsWith(`${localePrefix}/updates`);
 					}
 				</div>
 			</details>
+			<a
+				href={`${localePrefix}/updates/`}
+				aria-current={isUpdatesPage ? 'page' : undefined}
+			>
+				{isEnglish ? 'Updates' : '动态'}
+			</a>
 		</nav>
 	</div>
 	<div class="search-wrapper sl-flex print:hidden">

@@ -1,0 +1,49 @@
+---
+title: "Roles, Accounts & RBAC"
+description: "Create custom Admin roles under subset constraints, assign staff accounts, manage independent secret-read permissions, and inspect Permission Audit."
+gatewayRef: v2.22.0
+---
+
+Starting in **v2.22.0**, Admin includes built-in role-based access control (RBAC) so teams can issue individual staff logins with least-privilege scopes instead of sharing the environment Super Admin password.
+
+## 1. Three Admin Identity Tiers
+
+| Identity | Scope & Authority | Notes |
+|---|---|---|
+| **Super Admin (env account)** | Full access to every Admin surface and API | Defined by `ADMIN_USERNAME` / `ADMIN_PASSWORD`; remains the single console root account |
+| **Built-in `administrator` role** | Dynamically resolves to full Admin permissions and can manage all roles & staff accounts | Seeded skeleton role; **cannot be edited or deleted**. Staff accounts using it retain individual audit attribution |
+| **Custom role accounts** | Access restricted to granted modules; with `rbac.read` / `rbac.write`, enforced by **permission-subset constraints** | May manage only custom roles whose permissions are a subset of their own; cannot modify/assign `administrator` or reassign their own role |
+
+> [!NOTE]
+> `/api/admin/rbac/*` and `/api/admin/integration-keys/*` are browser-session only and reject Integration Keys (`api_key`).
+
+## 2. Permission Matrix & Four Independent Secret Permissions
+
+Permissions match Admin sidebar modules in two tiers: **Read (`*.read`)** and **Write (`*.write`, which implies `*.read`)**.
+
+![Role creation modal showing sidebar-grouped permission toggles, Only Granted filter, and independent secret-read switches](/screenshots/v2-22-0-rbac-role-permissions.webp)
+
+Four modules handling sensitive credentials define **independent secret-read permissions** orthogonal to `*.write` (having write access does not imply plaintext viewing; each requires only its module's `*.read`):
+
+| Secret Permission | Required Module Permission | Protected Fields |
+|---|---|---|
+| `providers.secrets.read` | `providers.read` | Upstream provider API keys |
+| `rest.secrets.read` | `rest.read` | REST tool engine credential fields |
+| `mcp.secrets.read` | `mcp.read` | MCP upstream URLs and auth headers |
+| `config.secrets.read` | `config.read` | Sensitive system configs such as alert webhooks |
+
+User API Keys and Integration Keys return plaintext under `user_keys.read` and `admin_keys.read` respectively. Playground & Simulator require `routes.write`; Maintenance Mode uses `config.read` / `config.write`.
+
+## 3. Managing Roles & Staff Accounts
+
+1. Sign in as Super Admin or an account with `rbac.write`, then open **System → Roles & Accounts**.
+2. Click **Create Role**, use group shortcuts (**Read all / Write all / Clear**), toggle any needed secret-read permissions, and save.
+3. Select a role and add staff accounts under the **Accounts** tab (username, display name, initial password, and role binding commit atomically).
+4. Deactivating an account or resetting its password immediately revokes all active sessions for that staff account.
+5. Roles still bound to any staff account (including inactive ones) cannot be deleted (`409 ADMIN_RBAC_ROLE_IN_USE`) until those accounts are reassigned.
+
+## 4. Permission Audit
+
+Admins with `rbac.audit.read` can open **Permission Audit** to filter role/account changes by business-timezone window, action, outcome, actor, or target ID. Expand any entry to inspect before/after diffs, and copy `actor_id` or `target_id` directly into filters.
+
+Architecture details: [admin-rbac-design.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/architecture/admin-rbac-design.md) · [admin-rbac-implementation.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/reference/admin-rbac-implementation.md).

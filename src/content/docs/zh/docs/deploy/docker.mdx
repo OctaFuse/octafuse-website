@@ -1,44 +1,178 @@
 ---
-title: "Docker 部署"
-description: "使用 Docker 与 Postgres 或 MySQL 自托管，按同版本镜像和迁移顺序完成部署与升级。"
+title: "Docker 自托管部署"
+description: "使用 GHCR 预构建镜像或 Compose 模板完成 Docker + Postgres / MySQL 部署、环境变量配置、HTTPS 反代与上线验收。"
 gatewayRef: v2.22.0
 ---
 
-Docker 适合自有主机、私有网络或容器平台，数据库可选 Postgres 或 MySQL。第一次本地启动见[快速开始](/zh/docs/quick-start/)；与另一种运行环境比较见[部署选择](/zh/docs/deploy/overview/)。
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-## 选择运行模板
+Docker 方案由三个匹配版本的容器组成，**代理（Proxy）与管理后台（Admin）必须连接同一个数据库**。代理端口默认 `8787`，管理后台端口默认 `8789`。
 
-| 需求 | 仓库内模板 |
-|---|---|
-| 本地完整体验 | `docker/compose/quickstart.yml` |
-| 自托管 Postgres | `docker/compose/node-pg.yml` |
-| 自托管 MySQL | `docker/compose/node-mysql.yml` |
-| 外置数据库与预构建镜像 | `docker/examples/` |
+## 1. 官方容器镜像（v2.22.0）
 
-选择同版本的 Proxy、Admin 和 migrate 镜像；生产环境固定版本标签或摘要。数据库连接串由环境或 secret 提供，三类进程必须指向同一目标数据库。MySQL 还需明确选择对应数据库驱动。
+仓库在 GitHub Container Registry 发布 `linux/amd64` 与 `linux/arm64` 双架构镜像：
 
-## 首次部署顺序
+- `ghcr.io/octafuse/octafuse-gateway-proxy:v2.22.0`
+- `ghcr.io/octafuse/octafuse-gateway-admin:v2.22.0`
+- `ghcr.io/octafuse/octafuse-gateway-migrate:v2.22.0`
 
-1. 准备数据库、持久化与备份，并填写模板要求的环境变量。
-2. 先运行一次性迁移任务，确认成功。
-3. 启动 Proxy 和 Admin，再配置供应商、模型与路由。
-4. 设置生产管理密码和具名集成密钥，使用 HTTPS 对外服务。
+> [!TIP]
+> 生产环境建议固定具体版本标签（如 `:v2.22.0`）或镜像 Digest，不要混跑不同版本的 Proxy、Admin 与 migrate。
 
-本地 quickstart 的 `admin / changeme` 只用于示例。不要将数据库凭证、管理密码或上游 Key 写入版本控制。
+## 2. 按场景选择 Compose 启动方式
 
-## 管理后台的目录与登录设置
+<Tabs>
+<TabItem label="外置 Postgres + 预构建镜像（推荐生产）">
 
-- **导入目录**：管理后台默认从 `https://octafuse.dev` 读取供应商和模型目录，所在网络需要能出站访问 HTTPS。内网或离线部署把 Admin 进程的 `CATALOG_BASE_URL` 设为你自建的 HTTPS 目录镜像，镜像需提供 `/api/catalog/providers`、`/api/catalog/models` 和 `/api/catalog/models-by-vendor/{vendor}`；`CATALOG_TIMEOUT_MS`（默认 3000）和 `CATALOG_TTL_MS`（默认 300000）可调超时与缓存时长。仓库内置的 Compose 模板没有透传这些变量，需要时在 `gateway-admin` 的 `environment` 中自行添加。
-- **登录失败锁定**：管理后台同一来源或全局累计 5 次登录失败后，新登录请求冷却 30 分钟并返回 429。计数保存在进程内，重启后清空；多实例部署时每个实例单独计数。已登录会话、管理 API Key 和代理服务不受影响。自动化脚本用错误密码重试会触发锁定。
+使用官方 `docker/examples/` 下的预构建模板与外置 Postgres：
 
-## 验收
+```bash
+git clone --branch v2.22.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+cd octafuse-gateway/docker/examples
+cp env.compose.external.example .env.gateway
+# 编辑 .env.gateway：设置 IMAGE tag=v2.22.0、DATABASE_URL、ADMIN_USERNAME、ADMIN_PASSWORD
 
-检查 Proxy 的 `/health`，登录管理后台，再以专用测试用户发送一条真实调用。确认请求日志、用量与额度变化；使用实时音频时另测对应的 WebSocket 链路。
+# 1. 先执行一次性数据库迁移
+docker compose --env-file .env.gateway -f gateway.compose.yml --profile migrate run --rm migrate
 
-单独启动容器或健康检查成功，不表示模型和工具已经配置完成。
+# 2. 启动 Proxy 与 Admin
+docker compose --env-file .env.gateway -f gateway.compose.yml up -d
+```
 
-## 升级
+如需单独拆分部署，同目录也提供 `gateway.proxy.yml`（+ `env.proxy.example`）和 `gateway.admin.yml`（+ `env.admin.example`）。
 
-先读目标版本的[升级说明](/zh/docs/deploy/upgrades/)，备份并规划维护窗口，执行待应用迁移后，再更新相同版本的服务。自动迁移只在明确选定的一侧启用，避免多个进程同时承担迁移职责。
+</TabItem>
+<TabItem label="自带 Postgres（源码构建）">
 
-实际 Compose 命令、镜像地址、环境变量和平台差异见 [Docker 部署参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/deployment/docker.md)。
+```bash
+docker compose -f docker/compose/node-pg.yml up -d postgres
+docker compose -f docker/compose/node-pg.yml --profile migrate run --rm migrate
+docker compose -f docker/compose/node-pg.yml up -d gateway-proxy gateway-admin
+```
+
+</TabItem>
+<TabItem label="自带 MySQL 8.4（源码构建）">
+
+```bash
+docker compose -f docker/compose/node-mysql.yml up -d mysql
+docker compose -f docker/compose/node-mysql.yml --profile migrate run --rm migrate
+docker compose -f docker/compose/node-mysql.yml up -d gateway-proxy gateway-admin
+```
+
+连接 MySQL 必须在 `Proxy`、`Admin` 与 `migrate` 三处均设置 `DATABASE_DRIVER=mysql` 与 `DATABASE_URL=mysql://...`。
+
+</TabItem>
+</Tabs>
+
+- **Zeabur 等仅支持常驻 Service 的平台**：`migrate` 镜像跑完会正常退出，作为常驻 Service 会被判定重启失败；此时推荐只在 Proxy 或 Admin **其中一侧**设置 `AUTO_MIGRATE=1` 启动前自动迁移，不要两侧同时常驻运行 `migrate`。
+
+## 3. 核心环境变量参考
+
+### `gateway-proxy` 容器
+
+| 变量 | 必填 | 默认值 / 说明 |
+|---|---|---|
+| `DATABASE_URL` | 是 | Postgres 连接串或 `mysql://` 连接串 |
+| `DATABASE_DRIVER` | 否 | 省略默认 `postgres`；使用 MySQL 时**必须**填 `mysql` |
+| `PORT` | 否 | 默认 `8787` |
+| `AUTO_MIGRATE` | 否 | 默认关闭；设 `1` / `true` 可在启动前执行幂等迁移 |
+| `STREAM_FIRST_CHUNK_TIMEOUT_MS` | 否 | 文本流式首包上限（毫秒），默认 `120000`（2 分钟） |
+| `STREAM_IDLE_TIMEOUT_MS` | 否 | 已出内容后的流式空闲上限（毫秒），默认 `90000`（90 秒） |
+| `STREAM_HEADERS_TIMEOUT_MS` | 否 | 等待上游响应头上限（毫秒），默认 `60000`（60 秒） |
+| `USAGE_SAFETY_TIMEOUT_MS` | 否 | 流式记账兜底上限（毫秒），默认 `600000`（10 分钟） |
+
+### `gateway-admin` 容器
+
+| 变量 | 必填 | 默认值 / 说明 |
+|---|---|---|
+| `DATABASE_URL` | 是 | 须与 `gateway-proxy` 指向**同一数据库** |
+| `DATABASE_DRIVER` | 否 | 省略默认 `postgres`；使用 MySQL 时**必须**填 `mysql` |
+| `ADMIN_USERNAME` | 是 | 环境变量超级管理员用户名 |
+| `ADMIN_PASSWORD` | 是 | 环境变量超级管理员密码（生产请设强密码） |
+| `PORT` | 否 | 默认 `8789` |
+| `ADMIN_COOKIE_SECURE` | 否 | **生产 HTTPS 建议开启**：设为 `1` 为登录会话 Cookie 添加 `Secure` 标记（HTTP 本地验证保持不设） |
+| `GATEWAY_PROXY_URL` | 否 | 浏览器可访问的 Proxy 根地址（如 `https://gateway.example.com`，勿带 `/v1` 或 `/mcp`），用于 REST 文档、模拟器与 MCP 接入展示 |
+| `AUTO_MIGRATE` | 否 | 同 Proxy，建议只在一侧开启或改用独立 `migrate` 任务 |
+| `CATALOG_BASE_URL` | 否 | 官网导入目录源地址，默认 `https://octafuse.dev` |
+| `CATALOG_TIMEOUT_MS` / `CATALOG_TTL_MS` | 否 | 目录拉取超时（默认 `3000` ms）与内存缓存时长（默认 `300000` ms） |
+
+## 4. 数据库时区要求（重要）
+
+时间存储与报表查询默认按 **UTC** 对齐：
+
+- **Postgres**：建议在 `DATABASE_URL` 尾部附带 `?options=-c%20timezone%3DUTC`。
+- **MySQL 8.4**：确保实例/会话时区为 `+00:00`（UTC），部署后可用 `SELECT @@global.time_zone, @@session.time_zone;` 复核。
+
+## 5. 导入目录与内网部署
+
+管理后台默认出站从 `https://octafuse.dev` 加载供应商和模型导入目录（`CATALOG_BASE_URL`），并在内存中按 `CATALOG_TTL_MS` 缓存。如果 Admin 所在环境**无法访问公网**，请搭建内部 HTTPS 目录镜像并配置 `CATALOG_BASE_URL`，镜像需提供三个接口：
+
+- `/api/catalog/providers`
+- `/api/catalog/models`
+- `/api/catalog/models-by-vendor/{vendor}`
+
+## 6. HTTPS 反向代理与安全加固
+
+管理后台默认开启进程内**登录失败锁定**：同一来源或账号连续失败 5 次后，新登录请求进入 30 分钟冷却并返回 `429`（多副本场景各自独立计数）。
+
+生产环境请使用 Nginx、Caddy 或 Traefik 配置 TLS 反向代理，并同时覆盖 **实时音频 WebSocket** 与 **MCP OAuth 2.0 发现路径**：
+
+```nginx
+# Proxy（示例域名 gateway.example.com -> 127.0.0.1:8787）
+server {
+  listen 443 ssl;
+  server_name gateway.example.com;
+
+  location / {
+    proxy_pass http://127.0.0.1:8787;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
+
+# Admin（示例域名 gateway-admin.example.com -> 127.0.0.1:8789）
+server {
+  listen 443 ssl;
+  server_name gateway-admin.example.com;
+
+  location / {
+    proxy_pass http://127.0.0.1:8789;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
+```
+
+若使用 Caddy，仅需两段 `reverse_proxy`（Caddy 默认转发 WebSocket 与标准头部）：
+
+```text
+gateway.example.com {
+  reverse_proxy 127.0.0.1:8787
+}
+gateway-admin.example.com {
+  reverse_proxy 127.0.0.1:8789
+}
+```
+
+## 7. 上线后验收
+
+```bash
+# 1. Proxy 就绪检查
+curl -fsS https://gateway.example.com/health
+
+# 2. 用在后台「系统 → 集成密钥」创建的具名 Admin API Key 验证管理接口
+curl -fsS https://gateway-admin.example.com/api/admin/config \
+  -H 'Authorization: Bearer <ADMIN_API_KEY>'
+```
+
+随后登录 Admin 浏览器控制台，使用测试用户密钥发起一条真实调用，确认请求日志、额度扣减及（如有）WebSocket 实时音频、MCP OAuth 授权均正常。
+
+完整构建细节、Zeabur 部署及排障说明见 [GitHub docker.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/deployment/docker.md)。

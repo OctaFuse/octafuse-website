@@ -1,29 +1,30 @@
 ---
-title: "Maintenance mode"
-description: "Reject new inference work during a maintenance window, keep health checks and optionally freeze Admin writes."
+title: "Maintenance Mode"
+description: "Pause new inference and tool traffic with 503 maintenance responses while keeping /health checks alive and optionally freezing Admin writes."
 gatewayRef: v2.22.0
 ---
 
-Use the **Maintenance mode** section of **System → Config** to set a window and message for a migration or cutover; the old Maintenance address redirects there. Enabling maintenance does not run database migrations for you.
+Maintenance Mode lives under **System Config → Maintenance Mode** (governed by `config.read` / `config.write`). It protects consistency during database migrations or cutovers, though **it does not execute migrations for you**.
 
-## Behavior
+## Behavior While Enabled
 
-| Target | Behavior |
+| Traffic / Action | Behavior During Maintenance |
 |---|---|
-| New model, tool, MCP and realtime requests | 503 with maintenance and retry headers; rejected before authentication, without request logs, charges or RPM consumption |
-| Health and read-only model, quota and catalog interfaces | Remain available; `/health` returns 200 with maintenance state |
-| Existing streams | Continue and settle normally |
-| Admin writes | Optional freeze, enabled by default, with necessary exceptions such as maintenance controls |
+| New LLM, image, audio, REST tool, MCP & realtime requests | Rejected with `503` and maintenance notice before auth; **does not write logs, deduct quotas, or count against RPM** |
+| Health & read-only endpoints | `/health` stays `200` (with maintenance status); `GET /v1/models`, `GET /v1/me`, and `GET /catalog/models` remain readable |
+| In-flight streaming calls | Allowed to finish and billed normally |
+| Admin writes | Optionally frozen (on by default); turning maintenance off and allowlisted emergency endpoints remain open |
 
-![Maintenance configuration](/screenshots/v2-17-0-maintenance.webp)
+![Maintenance mode settings and banner preview](/screenshots/v2-17-0-maintenance.webp)
 
-## Run a window
+## Maintenance Window Procedure
 
-1. Set the expected duration (a positive whole number of minutes) and localized messages, preview what clients will see, and decide whether to freeze Admin writes. The duration is only a hint; maintenance never ends automatically.
-2. Enable and verify the banner and new-request response. Per-process caches introduce a short propagation delay. While maintenance is active, the same section shows the expected recovery time and lets you extend or end it.
-3. Wait for in-flight work before applying the migration or cutover instructions.
-4. Disable maintenance on the environment actually receiving traffic, then make a real test call.
+1. Enter an estimated duration in positive minutes (advisory only—maintenance does not auto-expire) plus bilingual messages, and preview the notice.
+2. Enable maintenance and confirm the banner appears in Admin; allow in-flight requests to drain across instances (short config-cache delay applies).
+3. Run your database backup, SQL migrations, and service rollout.
+4. Disable Maintenance Mode on the live environment and send one real verification call.
 
-Configuration read failures allow traffic. Maintenance mode does not replace enforced database or network isolation. Database cutovers may copy maintenance state, so check it explicitly after switching.
+> [!NOTE]
+> Proxy fails open if maintenance config cannot be read. Always inspect maintenance state after cloning or restoring a database snapshot.
 
-See the [maintenance reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/maintenance-mode.md) for exceptions, permissions and runtime details.
+Allowlist details: [maintenance-mode.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/maintenance-mode.md).

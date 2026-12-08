@@ -1,78 +1,100 @@
 ---
-title: "Upgrades and migrations"
-description: "Plan backups, maintenance, pending database migrations and matching service rollouts, then verify real requests."
+title: "Upgrades & Migrations"
+description: "Copy-paste upgrade commands for Docker GHCR, Compose, and Cloudflare Workers plus migration checklists through Gateway v2.22.0."
 gatewayRef: v2.22.0
 ---
 
-Record the current and target versions and review compatibility changes. When skipping releases, apply every pending migration, not just the final release's new SQL.
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-## General order
+Record your current and target versions before upgrading. When spanning multiple minor releases, review every intermediate version's notes before running schema migrations.
 
-1. Back up the database and confirm a recovery path.
-2. Plan [maintenance mode](/en/docs/deploy/maintenance/) according to migration requirements and wait for in-flight work.
-3. Apply pending migrations for the selected database in numeric order.
-4. Roll matching Proxy, Admin and migration-tool versions.
-5. Verify health, sign-in, real calls, logs and quota changes before ending maintenance.
+## 1. Standard Upgrade Commands
 
-A particular release may require a stricter cutover. This summary is not a substitute for its production migration instructions.
+Standard sequence: **Back up database → (optional) enable [Maintenance Mode](/en/docs/deploy/maintenance/) → apply migrations → roll matching Proxy & Admin → verify and end maintenance**.
 
-## Upgrade to 2.22.0
+<Tabs>
+<TabItem label="Docker GHCR Prebuilt Images">
 
-From 2.21.0 apply **0039** and **0040** in order first. Migration **0039** adds Admin roles, admin accounts, and RBAC audit tables, adds a nullable `admin_user_id` column on `admin_sessions`, and rewrites legacy permission codes in existing integration keys. Migration **0040** adds a nullable `provider_kind` column on `api_key_request_logs` (with a normalized-UTC expression index on D1) to record provider-type snapshots and decouple cross-table SQL `JOIN`s in log and analytics queries. Migrate before updating the Proxy, Admin and migrate images to the same version.
+Update `GATEWAY_PROXY_IMAGE`, `GATEWAY_ADMIN_IMAGE`, and `GATEWAY_MIGRATE_IMAGE` tags in your `.env` file (e.g., `:v2.22.0`), then run:
 
-- [0039: Admin RBAC roles, accounts, and audit](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0039-admin-rbac.md)
-- [0040: Request-log provider_kind snapshot and query decoupling](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0040-request-log-provider-kind.md)
-- **Console sessions and permission migration**: Existing console sessions (`admin_user_id IS NULL`) remain valid after upgrading. Legacy integration key permissions (`oauth.consent`, `oauth.write`, `oauth.read`, `maintenance.read`, `maintenance.write`, `analytics.read`) are rewritten automatically by `0039`; `playground.execute` is no longer effective—grant `routes.write` if needed.
-- **Independent secret-read permissions and maintenance consolidation**: Sensitive plaintext access for Providers (`providers.secrets.read`), REST services (`rest.secrets.read`), MCP servers (`mcp.secrets.read`), and System config (`config.secrets.read`) is controlled independently and requires the matching module read permission. Maintenance controls move into System Config under `config.read` / `config.write`.
-- **Catalog currency conversion and testing**: Model import preview, import, and sync automatically convert missing USD or CNY list prices using `system_config.USD_TO_CNY_RATE` (default `7`). Route Quick Test and Playground can probe disabled Providers directly while live Proxy traffic continues to isolate them.
-- After upgrading, spot-check super-admin sign-in, role permissions, Request Logs / Analytics filtering and auto-refresh, and catalog imports. See the [v2.22.0 release notes](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.22.0) for the full list.
+```bash
+# 1. Pull target images
+docker compose --env-file docker/deploy/.env.gateway -f docker/examples/gateway.compose.yml pull
 
-## Upgrade to 2.21.0
+# 2. Apply schema migrations first
+docker compose --env-file docker/deploy/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate run --rm migrate
 
-From 2.20.0 apply **0037** and **0038** first. The former adds credential fields to OAuth clients (used by confidential and manual clients and CIMD); the latter adds a nullable `custom_params` column to providers. Both only add columns and leave existing data unchanged. Migrate before updating the Proxy, Admin and migrate images to the same version; the new services read the new columns and fail if they are missing, while older services keep working against a migrated database.
+# 3. Roll Proxy and Admin
+docker compose --env-file docker/deploy/.env.gateway -f docker/examples/gateway.compose.yml up -d
+```
 
-- [0037: OAuth confidential and manual clients](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0037-oauth-client-credentials.md)
-- [0038: provider default request parameters](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0038-provider-custom-params.md)
-- **Admin now imports providers and models from the official catalog by default.** Admin must be able to reach `https://octafuse.dev` over outbound HTTPS. For internal or offline deployments, point Admin's `CATALOG_BASE_URL` at a reachable HTTPS catalog mirror before upgrading; otherwise import and sync preview cannot load the catalog. Provider import requests that carry an old array index return 409; reload the catalog and select again.
-- Admin adds sign-in lockout: 5 failures trigger a 30-minute cooldown, counted in process memory.
-- New optional `MCP_OAUTH_CIMD_ENABLED` (off by default). The OpenCode import template addresses changed; update existing providers manually if you want to switch.
-- New catalog entries (such as `gemini-4-neon`, `gpt-6.2-astra`, `gpt-6.2-sol`, `hy4-flash` and `qwen4-max`) must be imported and routed manually; already imported models are not overwritten.
-- After upgrading, spot-check MCP client authorization, provider custom parameters, route-editor model candidates and the import dialog. See the [v2.21.0 release notes](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.21.0) for the full list.
+</TabItem>
+<TabItem label="Docker Compose Local Build">
 
-## Upgrade to 2.20.0
+```bash
+git fetch --tags
+git checkout v2.22.0
 
-From 2.19.0 apply **0036** first. It adds the application directory, client registration and authorization request tables for the built-in OAuth authorization server, plus nullable columns on OAuth access tokens. Migrate before updating the Proxy, Admin and migrate images to the same version; older Proxy and Admin versions keep working against the migrated database. Apply the schema change even if you will not enable the built-in server yet.
+# Postgres:
+docker compose -f docker/compose/node-pg.yml --profile migrate run --rm migrate
+docker compose -f docker/compose/node-pg.yml up -d --build gateway-proxy gateway-admin
 
-- [0036: built-in OAuth authorization server](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0036-oauth-authorization-server.md)
-- New `MCP_OAUTH_ISSUER` and optional `MCP_OAUTH_CONSENT_URL`; with `MCP_OAUTH_ISSUER` empty, behavior is unchanged. Admin adds an optional runtime variable `GATEWAY_PROXY_URL` for the default Proxy address used by REST docs, Simulator and MCP connection guides.
-- Integration keys that call `/api/admin/oauth/*` need `oauth.read`, `oauth.write` or `oauth.consent`.
-- Invocations are now part of Request logs; the old `/gateway/tools/invocations` address redirects there with its filters.
-- New catalog entries (such as `gemini-4-hydrogen`, `gemini-4-carbon`, `qwen4-max-preview` and `minimax-h3-image`) must be imported and routed manually.
-- Switching to the built-in authorization server is done per deployment region; see [MCP OAuth authorization](/en/docs/guides/oauth/). See the [v2.20.0 release notes](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.20.0) for the full list.
+# Replace node-pg.yml with node-mysql.yml for MySQL 8.4
+```
 
-## Upgrade to 2.19.0
+</TabItem>
+<TabItem label="Cloudflare Workers + D1">
 
-Upgrading from 2.18.0 to 2.19.0 **adds no database migration** and no new or renamed environment variables or `system_config` keys. Update the Proxy, Admin and migrate images to the same version and perform a rolling restart. When upgrading from an earlier release, still apply every migration that has not yet run.
+```bash
+git fetch --tags
+git checkout v2.22.0
+npm ci
 
-- Maintenance mode now lives in the Maintenance mode section of System → Config, and the old address redirects. Integration Keys moved into the System group.
-- New catalog entries (such as `claude-fable-5-2`, `glm-5v-turbo`, `hy4` and `gpt-image-2.6-flare`) must be imported and routed manually; already imported models are not overwritten.
-- From 2026-12-01 Google automatically reroutes `gemini-2.5-pro` and `gemini-2.5-flash`. Review related routes beforehand.
-- After upgrading, spot-check routes, request logs, Playground and Simulator to confirm filters and navigation behave as expected in the new UI. See the [v2.19.0 release notes](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.19.0) for the full list.
+# Run remote D1 migrations, then deploy Proxy & Admin Workers
+npm run deploy:cloudflare -- production --migrate
+```
 
-## Upgrade to 2.18.0
+For Workers Builds (Connect to Git), apply remote D1 migrations manually before pushing schema changes:
 
-From 2.17.0 apply **0034** and **0035** first. They support sticky binding user details and separate OAuth access tokens with request-log attribution. Apply schema changes even when OAuth will not yet be enabled.
+```bash
+npx dotenv -e ./cloudflare-worker/production.env -- npm run db:migrate:remote
+```
 
-- [0034: sticky bindings](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0034-sticky-binding-affinity-key.md)
-- [0035: OAuth access tokens](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0035-oauth-access-tokens.md)
+</TabItem>
+</Tabs>
 
-Earlier upgrades also involve dual quota pools, model configuration and MCP. See the [migration index](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/README.md) for all transitions.
+## 2. Recent Release Migration Notes
 
-## After deployment
+### 2.22.0 (Migrations 0039 and 0040 required first)
 
-- Verify existing protocols, model IDs, route groups and user keys.
-- Configure new features deliberately; catalog updates should not overwrite deployed prices or provider credentials.
-- Check accounting, quotas, failover and tool calls.
-- Review maintenance status after a database cutover, which may also copy the maintenance setting.
+- **Migrations**: [`0039` Admin RBAC roles, accounts & audit](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0039-admin-rbac.md) and [`0040` Request log `provider_kind` snapshot & join decoupling](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0040-request-log-provider-kind.md).
+- **Sessions & legacy key codes**: Existing console sessions (`admin_user_id IS NULL`) stay valid. Legacy integration key scopes (`oauth.*`, `maintenance.*`, `analytics.read`) are rewritten in `0039`; `playground.execute` is retired in favor of `routes.write`.
+- **Independent secret permissions**: `providers.secrets.read`, `rest.secrets.read`, `mcp.secrets.read`, and `config.secrets.read` operate independently per module (requiring that module's `*.read`). System Maintenance lives under System Config (`config.read` / `config.write`).
+- **Verify after upgrade**: Test Super Admin login, [RBAC role matrix](/en/docs/guides/rbac/), decoupled Request Logs & auto-refreshing analytics, and catalog import/sync currency conversion (`USD_TO_CNY_RATE`). See [v2.22.0 release notes](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.22.0).
 
-Historical notes keep their original version semantics. Use [Updates](/en/updates/) for release changes and this guide to organize the upgrade.
+### 2.21.0 (Migrations 0037 and 0038)
+
+- [`0037` OAuth client credentials](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0037-oauth-client-credentials.md) and [`0038` Provider custom params](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0038-provider-custom-params.md) (must run before new Proxy / Admin).
+- Admin reads import catalogs from `https://octafuse.dev` by default (`CATALOG_BASE_URL` for offline networks) and enforces a 5-failure / 30-min login lockout. See [v2.21.0 release notes](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.21.0).
+
+### 2.20.0 (Migration 0036)
+
+- [`0036` Built-in OAuth authorization server](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0036-oauth-authorization-server.md) (required even if built-in OAuth remains off).
+- Adds optional `MCP_OAUTH_ISSUER`, `MCP_OAUTH_CONSENT_URL`, and `GATEWAY_PROXY_URL`. See [v2.20.0 release notes](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.20.0).
+
+### 2.19.0 (No SQL migrations)
+
+- Roll matching Proxy and Admin images/Workers directly; Maintenance Mode moves under System Config. See [v2.19.0 release notes](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.19.0).
+
+### 2.18.0 (Migrations 0034 and 0035)
+
+- [`0034` Sticky bindings](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0034-sticky-binding-affinity-key.md) and [`0035` OAuth access tokens](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0035-oauth-access-tokens.md). Full SQL index: [Migration index](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/README.md).
+
+## 3. Post-Upgrade Checklist
+
+- `GET /health` returns 200; existing client protocols, model IDs, route groups, and user keys work.
+- Existing credentials and custom route overrides remain intact.
+- Three-ledger billing, failover, MCP/tool calls, and analytics refresh work as expected.
+- Ensure Maintenance Mode is off after database restores or failovers.
+
+See [Updates](/en/updates/) for feature-level release notes.

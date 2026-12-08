@@ -1,0 +1,66 @@
+---
+title: "常见问题与环境变量"
+description: "汇总 OctaFuse Gateway 部署、反向代理、登录锁定、目录同步、客户端路径与 RBAC 迁移的高频排障解答。"
+gatewayRef: v2.22.0
+---
+
+## 部署与反向代理
+
+### 1. 内网无法访问 `octafuse.dev`，供应商和模型导入弹窗报错怎么办？
+
+管理后台默认通过 `CATALOG_BASE_URL=https://octafuse.dev` 读取官方目录（内存缓存由 `CATALOG_TTL_MS` 控制，默认 5 分钟）。内网环境请架设内部 HTTPS 目录镜像，暴露以下 3 个 JSON 端点后配置到 `gateway-admin` 环境变量：
+
+- `/api/catalog/providers`
+- `/api/catalog/models`
+- `/api/catalog/models-by-vendor/{vendor}`
+
+### 2. 登录管理后台提示 `429` 或 HTTPS 下登录后跳转回登录页？
+
+- **返回 429**：触发了管理后台进程内登录失败锁定（同一来源或账号 30 分钟内连续失败 5 次进入 30 分钟冷却）。等待冷却结束，或重启 Admin 进程清零内存计数。
+- **HTTPS 登录后又跳回登录页 / Cookie 未保存**：确认反代传递了 `X-Forwarded-Proto $scheme`；若使用 HTTP 本地测试却误配了 `ADMIN_COOKIE_SECURE=1`，浏览器会拒收会话 Cookie——仅在全站 HTTPS 时开启 `ADMIN_COOKIE_SECURE=1`。
+
+### 3. 开启 MCP OAuth 后客户端动态注册或授权发现失败？
+
+检查两处配置：
+1. 反向代理必须放行 `/.well-known/oauth-authorization-server*` 与 `/oauth/*` 到 **Proxy** 服务（不是 Admin）。
+2. 检查服务端日志是否出现 `registration rejected`：通常是客户端的回调地址（Redirect URI）未加入应用的允许列表，详见 [MCP OAuth 授权](/zh/docs/guides/oauth/)。
+
+### 4. 实时语音 WebSocket（DashScope / ElevenLabs）连不上？
+
+确认反向代理（Nginx / CDN）已透传 `proxy_http_version 1.1`、`Upgrade $http_upgrade` 与 `Connection "upgrade"`；Cloudflare 环境还要确认路由的 WebSocket 支持未关闭。
+
+### 5. 报表与请求日志的时间窗口和本地时间对不上？
+
+Postgres 与 MySQL 实例建议统一保持 **UTC**（Postgres 连接串加 `?options=-c%20timezone%3DUTC`，MySQL 设 `time_zone = '+00:00'`），然后在管理后台「系统配置」设置你的**业务展示时区**（如 `Asia/Shanghai`）。
+
+---
+
+## 模型、路由与客户端调用
+
+### 6. 模型明明从目录导入了，为什么客户端调用返回 `404` 或 `/catalog/models` 为空？
+
+导入模型与导入供应商**不会自动创建路由**。请依次检查：
+1. 供应商已填写有效 API Key 且状态为启用；
+2. 模型已创建并至少关联了一条**启用中**的路由；
+3. 客户端请求的入口协议（如 `/v1/responses` vs `/v1/chat/completions`）与路由中勾选的请求入口（Request Surface）一致，且路由组匹配（未传 `:group` 时默认走 `default`）。
+
+### 7. 调用报错路径 `404` 且日志里看到 `/v1/v1/chat/completions`？
+
+部分 SDK（如 OpenAI Python/Node SDK）要求 Base URL **带 `/v1`**（`https://gateway.example.com/v1`），而 Anthropic SDK 等则要求**不带 `/v1`**（`https://gateway.example.com`，由 SDK 自动拼接 `/v1/messages`）。按 [接入 SDK 与客户端](/zh/docs/guides/clients/) 对照修改即可。
+
+### 8. Cloudflare 远程部署后，回到本地跑 `dev:proxy` / `dev:admin` 数据空了？
+
+因为远程 deploy 期间生成的 `wrangler.jsonc` 写入了远程 `D1_DATABASE_ID`。回到本地开发前，在没有导出远程变量的终端里重新运行一次：
+
+```bash
+npm run gen:wrangler
+npm run db:migrate
+```
+
+---
+
+## 升级与权限
+
+### 9. 升级到 `v2.22.0` 后，为什么旧集成密钥原本能调调试台或维护接口现在报错 `403`？
+
+迁移 `0039` 会自动将存量集成密钥的 `oauth.*`、`maintenance.*`、`analytics.read` 改写为对应新权限码，但原 `playground.execute` 已退役且不会自动升级为写权限——需要通过集成密钥调用调试台或模拟器时，请由超级管理员在「系统 → 集成密钥」为其授予 `routes.write`（如需操作目录与维护，注意 `/api/admin/rbac/*` 与 `/api/admin/integration-keys/*` 仅限浏览器会话操作）。

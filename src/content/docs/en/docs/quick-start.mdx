@@ -1,16 +1,19 @@
 ---
-title: "Quick start"
-description: "Start the gateway, connect one provider and complete a real model call with a user key."
+title: "Quick Start"
+description: "Boot OctaFuse Gateway locally in 5 minutes, configure one upstream model, and complete your first authenticated request."
 gatewayRef: v2.22.0
 ---
 
-The goal is a complete **client → gateway → upstream → logs and charging** request. Pick a runtime, then follow the same configuration steps.
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-## 1. Start the gateway
+This guide walks you through one complete **Client → Gateway Proxy → Upstream Model → Request Logs & Billing** loop locally.
 
-### Local Docker setup
+## 1. Start the Gateway
 
-Install Docker and Compose, then clone the released version:
+<Tabs>
+<TabItem label="Docker Compose (with Postgres)">
+
+Requires Docker and Docker Compose (v2.20+):
 
 ```bash
 git clone --branch v2.22.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
@@ -18,51 +21,82 @@ cd octafuse-gateway
 docker compose -f docker/compose/quickstart.yml up --build
 ```
 
-This example starts Postgres, a migration job, Proxy and Admin. Proxy listens on `http://localhost:8787`, Admin on `http://localhost:8789`; local example credentials are `admin / changeme`.
+Once running:
 
-### Cloudflare local setup and deployment
+- **Proxy**: `http://localhost:8787` (`GET /health`)
+- **Admin Console**: `http://localhost:8789` (local credentials: `admin` / `changeme`)
 
-Install Node.js and npm. In the same repository run:
+</TabItem>
+<TabItem label="Cloudflare Local Dev (Node.js 20+ & local D1)">
+
+Requires Node.js 20+ and npm. Initialize the repository, then start Proxy and Admin in two terminals:
 
 ```bash
-npm install
+git clone --branch v2.22.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+cd octafuse-gateway
+npm ci
 npm run db:migrate
+```
+
+Terminal 1 — Proxy (`:8787`):
+
+```bash
 npm run dev:proxy
 ```
 
-Run `npm run dev:admin` in another terminal. Proxy and Admin use `127.0.0.1:8787` and `127.0.0.1:8789`; local credentials are `admin / admin`. See [Cloudflare deployment](/en/docs/deploy/cloudflare/) to deploy to your account.
+Terminal 2 — Admin (`:8789`; creates `packages/admin/.dev.vars` on first run, default login `admin` / `admin`):
 
-These credentials are for local examples. See [deployment options](/en/docs/deploy/overview/) for production passwords and data placement.
+```bash
+npm run dev:admin
+```
+
+</TabItem>
+</Tabs>
+
+> [!CAUTION]
+> Default passwords above are for local testing only. Set a strong admin password and HTTPS before exposing your deployment; see [Docker deployment](/en/docs/deploy/docker/) or [Cloudflare deployment](/en/docs/deploy/cloudflare/).
 
 ## 2. Configure one model
 
-1. Import a Provider you use, supply its upstream credential and check its protocol endpoints. The import list loads the official catalog by default, so the machine running Admin must reach `https://octafuse.dev`; see [Docker deployment](/en/docs/deploy/docker/) for internal networks.
-2. Import a model the account can call. This creates a model record, not a route.
-3. Add an upstream target under Routes, choose a compatible adapter and enter the upstream model name. Keep route group `default` initially.
-4. Test that target in Playground to verify credentials, endpoint and model access.
-5. Create a user with a [periodic budget or wallet credit](/en/docs/guides/billing/), then create a user API key.
+Sign in to Admin and complete these five steps:
 
-## 3. Send a real request
+1. **Import a Provider**: Go to **Providers → Import**, pick a preset you have credentials for (or create a custom provider), paste your upstream API key, and save.
+   - Admin loads presets from `https://octafuse.dev` by default; for air-gapped networks see [Docker catalog mirror settings](/en/docs/deploy/docker/#5-catalog-mirror-and-offline-networks).
+2. **Import a Model**: Go to **Models → Import** and add a model supported by that provider. Importing a model creates only the model record—**it does not create routes automatically**.
+3. **Add a Route**: Go to **Routes → Add route**, bind the model to the provider, verify the enabled request surface (e.g., `/v1/chat/completions`), protocol adapter, and upstream model ID. Leave the route group as `default` for your first test.
+4. **Verify in Playground**: Open **Playground**, pick the route you just added, and send a direct upstream test prompt to confirm reachability and credentials.
+5. **Create a User & API Key**: Open **Users**, create a user with a [periodic budget or permanent wallet balance](/en/docs/guides/billing/), and generate an `sk-...` user API key.
+
+## 3. Send your first real request
+
+Replace the API key and model ID with your own values:
 
 ```bash
 curl -sS http://localhost:8787/v1/chat/completions \
   -H 'Authorization: Bearer sk-your-api-key' \
   -H 'Content-Type: application/json' \
-  -d '{"model":"your-route-model","messages":[{"role":"user","content":"Hello"}]}'
+  -d '{
+    "model": "your-route-model",
+    "messages": [{"role": "user", "content": "Hello OctaFuse"}]
+  }'
 ```
 
-Replace the model and key. Use your Proxy address after deployment. Chat requires an active Chat surface; Responses and other protocols need their own surfaces and request formats.
+## 4. Verify the full pipeline
 
-## 4. Verify the full path
+1. **Response received**: Confirm you get a valid model response rather than `401` (invalid key) or `404` (missing route/surface).
+2. **Inspect Request Logs**: Open [Request Logs](/en/docs/guides/request-logs/) in Admin to verify the matched upstream provider, `provider_kind` snapshot, latency breakdown, and three-ledger charges (direct Playground tests do not write user request logs).
+3. **Check remaining balance**: Call `/v1/me` with the same user key:
 
-- Check the returned model content.
-- Open [request logs](/en/docs/guides/request-logs/) to inspect the selected provider, attempts, usage and accounting.
-- Call authenticated `GET /v1/me` to check the periodic budget, wallet balance and total remaining quota.
+```bash
+curl -sS http://localhost:8787/v1/me \
+  -H 'Authorization: Bearer sk-your-api-key'
+```
 
-Playground's direct probes do not create these user request records. [Simulator](/en/docs/features/simulator/) can perform the same full-path checks.
+You can also use the [Simulator](/en/docs/features/simulator/) inside Admin to inspect authentication, routing decisions, failover, and billing in the browser.
 
-## Next
+## Next steps
 
-[Connect an SDK or IDE](/en/docs/guides/clients/) · [Routing and failover](/en/docs/guides/routing/) · [MCP](/en/docs/guides/mcp/) · [Production deployment](/en/docs/deploy/overview/)
-
-See the [canonical quickstart](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/users/quickstart.md) for environment requirements.
+- [Connect SDKs & Clients](/en/docs/guides/clients/): OpenAI / Anthropic SDK, Cursor, and Claude Code examples
+- [Choose a Deployment](/en/docs/deploy/overview/): Move to production Docker (Postgres / MySQL) or Cloudflare Workers + D1
+- [Capabilities & Limits](/en/docs/capabilities/): Review multimodal, REST tools, MCP, and RBAC boundaries
+- Low-level reference: [GitHub quickstart.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/users/quickstart.md)

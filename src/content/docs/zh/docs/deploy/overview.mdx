@@ -1,25 +1,32 @@
 ---
-title: "选择部署方式"
-description: "按数据落点、运行环境和运维方式选择 Docker 或 Cloudflare，并规划第一次调用与后续升级。"
+title: "部署方案选择"
+description: "对比 Docker + Postgres / MySQL 与 Cloudflare Workers + D1 两种部署形态，明确数据库、网络与运维准备。"
 gatewayRef: v2.22.0
 ---
 
-OctaFuse 的代理服务和管理后台共用一套数据。先选择运行环境与数据库，再按照同版本的部署参考执行。
+OctaFuse 由 **Proxy（推理与工具代理）** 和 **Admin（管理控制台与 `/api/admin/*`）** 两个协同服务组成，两者必须连接同一个数据库。根据你的基础设施选定一种部署形态：
 
-| 方案 | 数据库 | 适合的需求 | 入口 |
-|---|---|---|---|
-| Docker / Node 自托管 | Postgres 或 MySQL | 现有容器平台、私有网络、明确的数据落点与备份流程 | [Docker](/zh/docs/deploy/docker/) |
-| Cloudflare Workers | D1 | 希望使用边缘运行环境，接受平台资源与套餐约束 | [Cloudflare](/zh/docs/deploy/cloudflare/) |
+## 两种运行栈对比
 
-两种方案都可运行模型、REST 工具和已支持的 MCP 能力。外部上游的连通性、地区可用性和 WebSocket 路径仍需按实际环境验证。
+| 对比维度 | Docker + Postgres / MySQL | Cloudflare Workers + D1 |
+|---|---|---|
+| **适用场景** | 自有服务器、私有内网、K8s / Compose、Zeabur | 个人与轻量化上线、零服务器运维、Workers Free 起步 |
+| **数据库** | Postgres 16+ 或 MySQL 8.4+（自主备份、高连接上限） | Cloudflare D1（托管 SQLite，受平台配额与连接约束） |
+| **镜像 / 运行时** | GHCR 预构建三镜像（`proxy` / `admin` / `migrate`:`v2.22.0`） | 两个独立 Worker（`npm run bootstrap:cloudflare` 或 Git Builds） |
+| **实时长连接与超时** | 原生 Node 长连接与 WebSocket，流式超时可按需调宽 | 受 Workers 平台约束（上游约 100s 无响应可能被平台掐断） |
+| **数据库迁移方式** | 独立 `--profile migrate` 一次性任务，或设 `AUTO_MIGRATE=1` | 手动执行 `npm run db:migrate:remote`（Git 构建不自动跑迁移） |
+| **内网导入目录** | 内网无法出站时设 `CATALOG_BASE_URL` 指向自建镜像 | 默认可出站访问 `https://octafuse.dev` |
 
-## 第一次体验与生产部署
+详细指南：[Docker 自托管部署](/zh/docs/deploy/docker/) · [Cloudflare Workers 部署](/zh/docs/deploy/cloudflare/)
 
-本地最快验证可从[快速开始](/zh/docs/quick-start/)选择一条路径。生产环境还需准备：
+## 生产上线前检查清单
 
-1. 同版本的 Proxy、Admin 与迁移工具，使用相同目标数据库。
-2. 管理后台强密码、上游凭证与具名集成密钥的保管方式。
-3. HTTPS、备份、健康检查，以及能覆盖实际客户端协议的验收请求。
-4. 后续[升级与迁移](/zh/docs/deploy/upgrades/)和[维护窗口](/zh/docs/deploy/maintenance/)流程。
+无论采用哪一种方案，对外开放流量前请逐项确认：
 
-完整支持矩阵与部署模式见 [部署参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/deployment/README.md)。官网提供路径选择与摘要，数据库命令和平台配置以对应版本的仓库文档为准。
+1. **版本严格对齐**：Proxy、Admin 与迁移工具必须保持同一发行版本（`v2.22.0`），并共享同一个目标数据库。
+2. **强凭据与最小权限**：修改本地默认 `ADMIN_PASSWORD`；业务服务端调用管理接口统一使用**具名集成密钥（Integration Keys）**，不要将控制台账号密码交给业务系统。
+3. **HTTPS 与反向代理转发**：生产环境必须通过 HTTPS 访问 Admin 与 Proxy；若启用实时音频或 MCP OAuth 2.0，确认反代正确转发 WebSocket `Upgrade`、`/oauth/*` 与 `/.well-known/oauth-authorization-server*`。
+4. **数据库时区与备份**：Docker + Postgres / MySQL 建议统一为 UTC；每次执行跨版本 SQL 迁移前先做数据库快照备份。
+5. **变更与升级流程**：提前确认[升级与数据库迁移](/zh/docs/deploy/upgrades/)步骤与[维护模式](/zh/docs/deploy/maintenance/)操作路径。
+
+底层拓扑架构详见 [runtime-data.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/architecture/runtime-data.md)。

@@ -1,0 +1,49 @@
+---
+title: "角色、账号与 RBAC 权限"
+description: "在管理后台创建子管理员角色、分配员工账号、管理四项独立敏感明文权限并追溯权限审计记录。"
+gatewayRef: v2.22.0
+---
+
+从 **v2.22.0** 起，管理后台支持完整的基于角色的访问控制（RBAC），可按成员职责创建子管理员或只读账号，不再需要多人共用环境超级管理员账号。
+
+## 1. 三类管理身份
+
+| 身份类型 | 权限与管理范围 | 说明 |
+|---|---|---|
+| **超级管理员（环境账号）** | 拥有全部后台权限，无管理范围限制 | 来自环境变量 `ADMIN_USERNAME` / `ADMIN_PASSWORD`，是唯一环境控制台账号 |
+| **系统内置 `administrator` 角色** | 动态拥有全部后台权限，可管理全部角色与员工账号（含分配 `administrator`） | 预置骨架角色，**不可编辑或删除**；每个管理者拥有独立账号，操作都会记录到审计 |
+| **自定义角色账号** | 按所授模块权限访问对应页面；若授予 `rbac.read` / `rbac.write`，受**权限子集约束** | 只能查看或管理权限完全被自己覆盖的自定义角色，不可修改/分配 `administrator`，也不能给自己改派角色 |
+
+> [!NOTE]
+> `/api/admin/rbac/*` 与 `/api/admin/integration-keys/*` 仅允许浏览器登录会话访问，**不允许使用集成密钥（`api_key`）调用**。
+
+## 2. 权限体系与四项独立明文权限
+
+权限按照管理后台侧栏模块分组，每个模块提供两档：**只读（`*.read`）**与**读写（`*.write`，自动隐含同模块 `*.read`）**。
+
+![管理后台「创建角色」弹窗中的权限矩阵：按侧栏分组排列，已开启「仅看已授权」，并在供应商与系统配置下方展开独立明文开关](/screenshots/v2-22-0-rbac-role-permissions.webp)
+
+四项包含敏感凭据的模块拥有**独立的明文查看权限**，与同模块的 `*.write` 相互正交（即授予读写也不自动拥有明文查看权），开启前仅需先勾选对应模块的只读权限：
+
+| 独立明文权限 | 依赖的模块权限 | 受保护的敏感内容 |
+|---|---|---|
+| `providers.secrets.read` | `providers.read` | 供应商上游 API Key |
+| `rest.secrets.read` | `rest.read` | REST 服务工具引擎凭据字段 |
+| `mcp.secrets.read` | `mcp.read` | MCP 服务上游地址与鉴权请求头 |
+| `config.secrets.read` | `config.read` | 告警 Webhook 等敏感系统配置 |
+
+此外，业务用户 Key 与集成密钥分别随 `user_keys.read`、`admin_keys.read` 返回明文；调试台与模拟器使用 `routes.write`；系统维护模式并入系统配置，使用 `config.read` / `config.write`。
+
+## 3. 创建角色与管理员工账号
+
+1. 使用超级管理员或具备 `rbac.write` 权限的账号登录后台，进入 **系统 → 角色与账号（Roles & Accounts）**。
+2. 点击 **创建角色**，可按模块整组点击「全部只读 / 全部读写 / 清空」，按需开启独立明文开关并保存。
+3. 选中目标角色，在右侧 **账号** 页签新增员工（用户名、显示名称、初始密码与绑定角色在同一事务中写入）。
+4. 员工离职、停用或被重置密码时，系统会在事务内立即撤销该员工所有活跃登录会话。
+5. 仍在绑定任何员工账号（含停用员工）的角色不允许删除，请先为关联员工更换角色。
+
+## 4. 权限审计
+
+拥有 `rbac.audit.read` 权限的管理员可在 **权限审计（Permission Audit）** 页面按时间范围（按业务时区）、操作类型、结果、操作者与目标 ID 检索历史变更；展开条目可查看字段前后值与权限增减明细，并支持一键复制 `actor_id` 与 `target_id` 到筛选栏继续追踪。
+
+底层实现与权限清单见 [admin-rbac-design.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/architecture/admin-rbac-design.md) 与 [admin-rbac-implementation.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/reference/admin-rbac-implementation.md)。

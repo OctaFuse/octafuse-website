@@ -1,44 +1,171 @@
 ---
-title: "Docker deployment"
-description: "Self-host with Postgres or MySQL, using matching images and an explicit migration order."
+title: "Docker Deployment"
+description: "Self-host OctaFuse Gateway with prebuilt GHCR images or Compose templates, full env var reference, UTC timezone setup, and HTTPS reverse proxy configs."
 gatewayRef: v2.22.0
 ---
 
-Docker suits your own hosts, private networks and container platforms, with Postgres or MySQL. Start locally using [Quick start](/en/docs/quick-start/) or compare [deployment options](/en/docs/deploy/overview/).
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-## Choose a template
+Docker self-hosting runs matching versions of **Proxy** (`:8787`) and **Admin** (`:8789`) against a **shared Postgres or MySQL database**.
 
-| Need | Repository template |
-|---|---|
-| Complete local evaluation | `docker/compose/quickstart.yml` |
-| Self-hosted Postgres | `docker/compose/node-pg.yml` |
-| Self-hosted MySQL | `docker/compose/node-mysql.yml` |
-| External database with prebuilt images | `docker/examples/` |
+## 1. Official Container Images (`v2.22.0`)
 
-Use matching Proxy, Admin and migrate image versions. Pin production tags or digests. Supply database credentials through environment or secret configuration and point all three processes at the same database. MySQL needs its explicit driver selection.
+Multi-arch images (`linux/amd64` and `linux/arm64`) are published to GHCR:
 
-## First deployment
+- `ghcr.io/octafuse/octafuse-gateway-proxy:v2.22.0`
+- `ghcr.io/octafuse/octafuse-gateway-admin:v2.22.0`
+- `ghcr.io/octafuse/octafuse-gateway-migrate:v2.22.0`
 
-1. Prepare the database, persistence, backups and template environment values.
-2. Run the one-shot migration job and confirm success.
-3. Start Proxy and Admin, then configure providers, models and routes.
-4. Set production Admin credentials and named integration keys, and serve through HTTPS.
+> [!TIP]
+> Pin matching release tags (e.g., `:v2.22.0`) or digests in production; never mix versions across Proxy, Admin, and migrate.
 
-The local `admin / changeme` account is an example only. Keep database credentials, Admin passwords and upstream keys out of version control.
+## 2. Deployment Templates
 
-## Catalog and sign-in settings in Admin
+<Tabs>
+<TabItem label="External Postgres + Prebuilt Images (Recommended)">
 
-- **Import catalog**: Admin reads the provider and model catalogs from `https://octafuse.dev` by default, so its network must allow outbound HTTPS. For internal or offline deployments, set the Admin process's `CATALOG_BASE_URL` to your own HTTPS catalog mirror. The mirror must serve `/api/catalog/providers`, `/api/catalog/models` and `/api/catalog/models-by-vendor/{vendor}`; `CATALOG_TIMEOUT_MS` (default 3000) and `CATALOG_TTL_MS` (default 300000) tune the timeout and cache lifetime. The bundled Compose templates do not pass these variables through; add them to the `environment` of `gateway-admin` when needed.
-- **Sign-in lockout**: after 5 failed Admin sign-ins from the same source, or 5 globally, new sign-in requests are cooled down for 30 minutes and return 429. The counters live in process memory and reset on restart; with several instances each one counts separately. Existing sessions, Admin API keys and the Proxy are unaffected. Automation that retries with a wrong password will trigger the lockout.
+```bash
+git clone --branch v2.22.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+cd octafuse-gateway/docker/examples
+cp env.compose.external.example .env.gateway
+# Edit .env.gateway: set v2.22.0 image tags, DATABASE_URL, ADMIN_USERNAME, ADMIN_PASSWORD
 
-## Verify
+# 1. Run one-shot schema migration first
+docker compose --env-file .env.gateway -f gateway.compose.yml --profile migrate run --rm migrate
 
-Check Proxy `/health`, sign in to Admin and send a real request with a dedicated test user. Verify logs, usage and quota changes. Test WebSocket operations separately when using realtime audio.
+# 2. Start Proxy and Admin
+docker compose --env-file .env.gateway -f gateway.compose.yml up -d
+```
 
-A running container and passing health check do not mean a model or tool is configured.
+Split templates (`gateway.proxy.yml` + `env.proxy.example`, `gateway.admin.yml` + `env.admin.example`) live in the same folder.
 
-## Upgrade
+</TabItem>
+<TabItem label="Bundled Postgres (Local Build)">
 
-Read [upgrade notes](/en/docs/deploy/upgrades/), back up and plan a maintenance window. Apply pending migrations, then roll the same service version. Enable automatic migration on one deliberately chosen side rather than making several processes responsible for it.
+```bash
+docker compose -f docker/compose/node-pg.yml up -d postgres
+docker compose -f docker/compose/node-pg.yml --profile migrate run --rm migrate
+docker compose -f docker/compose/node-pg.yml up -d gateway-proxy gateway-admin
+```
 
-See the [Docker reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/deployment/docker.md) for Compose commands, image names, environment variables and hosting differences.
+</TabItem>
+<TabItem label="Bundled MySQL 8.4 (Local Build)">
+
+```bash
+docker compose -f docker/compose/node-mysql.yml up -d mysql
+docker compose -f docker/compose/node-mysql.yml --profile migrate run --rm migrate
+docker compose -f docker/compose/node-mysql.yml up -d gateway-proxy gateway-admin
+```
+
+MySQL requires `DATABASE_DRIVER=mysql` and `DATABASE_URL=mysql://...` on Proxy, Admin, and migrate.
+
+</TabItem>
+</Tabs>
+
+- **PaaS / Zeabur note**: `migrate` exits on completion, which always-on PaaS services flag as a restart loop. On those platforms, set `AUTO_MIGRATE=1` on **one** service (Proxy or Admin) instead of running `migrate` as a persistent service.
+
+## 3. Environment Variables
+
+### `gateway-proxy` Container
+
+| Variable | Required | Default / Notes |
+|---|---|---|
+| `DATABASE_URL` | Yes | Postgres DSN or `mysql://` DSN |
+| `DATABASE_DRIVER` | No | Defaults to `postgres`; **must** be `mysql` for MySQL |
+| `PORT` | No | `8787` |
+| `AUTO_MIGRATE` | No | Off by default; set `1` / `true` to run idempotent migrations before boot |
+| `STREAM_FIRST_CHUNK_TIMEOUT_MS` | No | Max wait before first content SSE chunk (`120000` ms / 2 min) |
+| `STREAM_IDLE_TIMEOUT_MS` | No | Idle gap between SSE chunks (`90000` ms / 90 s) |
+| `STREAM_HEADERS_TIMEOUT_MS` | No | Max wait for upstream response headers (`60000` ms / 60 s) |
+| `USAGE_SAFETY_TIMEOUT_MS` | No | Safety cap for stream usage accounting (`600000` ms / 10 min) |
+
+### `gateway-admin` Container
+
+| Variable | Required | Default / Notes |
+|---|---|---|
+| `DATABASE_URL` | Yes | Must point to the **same database** as `gateway-proxy` |
+| `DATABASE_DRIVER` | No | Defaults to `postgres`; **must** be `mysql` for MySQL |
+| `ADMIN_USERNAME` | Yes | Environment Super Admin login username |
+| `ADMIN_PASSWORD` | Yes | Environment Super Admin login password |
+| `PORT` | No | `8789` |
+| `ADMIN_COOKIE_SECURE` | No | **Recommended for HTTPS**: set to `1` to add the `Secure` attribute on `admin_session` cookies |
+| `GATEWAY_PROXY_URL` | No | Browser-reachable Proxy root URL (e.g., `https://gateway.example.com`, no `/v1` or `/mcp`) shown in REST docs, Simulator, and MCP setup |
+| `AUTO_MIGRATE` | No | Same as Proxy; enable on at most one service if not using `migrate` |
+| `CATALOG_BASE_URL` | No | Official catalog origin; defaults to `https://octafuse.dev` |
+| `CATALOG_TIMEOUT_MS` / `CATALOG_TTL_MS` | No | Fetch timeout (`3000` ms) and in-memory TTL (`300000` ms) |
+
+## 4. Database Timezone (UTC)
+
+Keep database sessions and timestamps aligned on **UTC**:
+
+- **Postgres**: Append `?options=-c%20timezone%3DUTC` to `DATABASE_URL`.
+- **MySQL 8.4**: Set instance/session timezone to `+00:00` and verify with `SELECT @@global.time_zone, @@session.time_zone;`.
+
+## 5. Catalog Mirror and Offline Networks
+
+Admin pulls provider and model import presets from `https://octafuse.dev` by default. In air-gapped or restricted networks, host an HTTPS catalog mirror and set `CATALOG_BASE_URL` on Admin to serve:
+
+- `/api/catalog/providers`
+- `/api/catalog/models`
+- `/api/catalog/models-by-vendor/{vendor}`
+
+## 6. HTTPS Reverse Proxy & Login Lockout
+
+Admin enforces an in-process **login failure lockout**: 5 failed logins from an origin or account trigger a 30-minute `429` cooldown (per Admin instance).
+
+Terminate TLS with Nginx or Caddy, preserving WebSocket `Upgrade` headers for realtime audio and forwarding MCP OAuth paths (`/.well-known/oauth-authorization-server*`, `/oauth/*`):
+
+```nginx
+server {
+  listen 443 ssl;
+  server_name gateway.example.com;
+
+  location / {
+    proxy_pass http://127.0.0.1:8787;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
+
+server {
+  listen 443 ssl;
+  server_name gateway-admin.example.com;
+
+  location / {
+    proxy_pass http://127.0.0.1:8789;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+}
+```
+
+Caddy equivalent:
+
+```text
+gateway.example.com {
+  reverse_proxy 127.0.0.1:8787
+}
+gateway-admin.example.com {
+  reverse_proxy 127.0.0.1:8789
+}
+```
+
+## 7. Post-Deployment Verification
+
+```bash
+curl -fsS https://gateway.example.com/health
+curl -fsS https://gateway-admin.example.com/api/admin/config \
+  -H 'Authorization: Bearer <ADMIN_API_KEY>'
+```
+
+Then sign in to Admin, send a real request with a test user key, and confirm Request Logs, quota deductions, and any WebSocket audio or MCP OAuth flows.
+
+Full build internals and PaaS notes: [GitHub docker.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/deployment/docker.md).
