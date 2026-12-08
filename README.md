@@ -90,8 +90,10 @@ Gateway 管理后台通过目录 API 读取「导入」和「同步」使用的�
 
 | 修改内容 | 编辑位置 |
 | --- | --- |
-| 供应商名称、协议端点、多语言介绍和链接 | [catalog/providers.json](catalog/providers.json) |
+| 供应商稳定键（`name`）、多语言展示名（`catalog.i18n.*.name`）、协议端点、介绍与链接 | [catalog/providers.json](catalog/providers.json) |
 | 模型 ID、上下文、输入输出模态和价格 | [catalog/models/](catalog/models/) 下对应厂商和模型类型的 JSON 文件，例如 [DeepSeek 模型](catalog/models/deepseek.json) |
+
+`catalog/providers.json` 中每条记录的顶层 `name` 是写入 Gateway 数据库 `providers.kind` 的稳定主键（含额度适配器与模型发现索引，没有迁移前不可改名）；`catalog.i18n.{zh,en,ja,ko}.name` 定义界面各语言展示名，四种语言均必填且在同一语言内不可重名。展示名在导入目录、筛选器、请求日志与分析页中共用，需简短易读（不在名称中重复中英文或塞入技术/协议括号，国际后缀中文统一为「国际」、英文统一为 `Intl`），协议兼容性与域名说明写在 `description` 中。
 
 **检查。** 目录没有生成步骤：构建时由 [src/lib/catalog.ts](src/lib/catalog.ts) 直接读取模板，补上 `vendor_label`、`kind`、`source_path` 和 `count`。厂商显示名在 [catalog/vendors.json](catalog/vendors.json)，新增厂商时一并补充。修改后在官网仓库根目录执行：
 
