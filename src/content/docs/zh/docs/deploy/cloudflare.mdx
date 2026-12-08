@@ -1,7 +1,7 @@
 ---
 title: "Cloudflare 部署"
 description: "用 Workers Free 和 D1 部署网关，登录管理后台并检查代理服务。"
-gatewayRef: v2.21.0
+gatewayRef: v2.22.0
 ---
 
 准备一个 Cloudflare 账号和一台装有 Git、Node.js 22、npm 的电脑。首次部署可以使用 Workers Free 套餐和免费的 `workers.dev` 地址。
@@ -9,7 +9,7 @@ gatewayRef: v2.21.0
 ## 下载网关并登录 Cloudflare
 
 ```bash
-git clone --branch v2.21.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.22.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 npm ci
 npx wrangler login
@@ -36,4 +36,4 @@ npm run bootstrap:cloudflare
 
 接下来按[配置一个模型](/zh/docs/quick-start/#2-配置一个模型)添加供应商、模型和路由，创建用户密钥。发送示例请求时，将示例中的本地地址换成你的 Proxy 地址。
 
-更新已有实例时，先备份 D1，再按[升级与迁移](/zh/docs/deploy/upgrades/)更新两个 Worker。要通过 Git 自动部署或绑定自定义域名，请参阅 [Cloudflare 运维指南](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/operators/deployment/cloudflare.md)。
+更新已有实例时，先备份 D1，再按[升级与迁移](/zh/docs/deploy/upgrades/)更新两个 Worker。要通过 Git 自动部署或绑定自定义域名，请参阅 [Cloudflare 运维指南](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/deployment/cloudflare.md)。

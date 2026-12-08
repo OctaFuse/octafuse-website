@@ -1,7 +1,7 @@
 ---
 title: "Cloudflare deployment"
 description: "Deploy the gateway on Workers Free with D1, sign in to Admin, and check the Proxy endpoint."
-gatewayRef: v2.21.0
+gatewayRef: v2.22.0
 ---
 
 Start with a Cloudflare account and a computer with Git, Node.js 22, and npm installed. You can use Workers Free and the included `workers.dev` addresses for your first deployment.
@@ -9,7 +9,7 @@ Start with a Cloudflare account and a computer with Git, Node.js 22, and npm ins
 ## Download the gateway and sign in to Cloudflare
 
 ```bash
-git clone --branch v2.21.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.22.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 npm ci
 npx wrangler login
@@ -36,4 +36,4 @@ Open the **Admin** URL and sign in with the username `admin` and the password yo
 
 Continue with [Configure one model](/en/docs/quick-start/#2-configure-one-model) to add a provider, model, and route, then create a user API key. When you send the example request, replace the localhost URL with your Proxy URL.
 
-To update an existing instance, back up D1 and follow the [upgrade guide](/en/docs/deploy/upgrades/) for both Workers. For Git deployments and custom domains, see the [Cloudflare operations guide](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/operators/deployment/cloudflare.md).
+To update an existing instance, back up D1 and follow the [upgrade guide](/en/docs/deploy/upgrades/) for both Workers. For Git deployments and custom domains, see the [Cloudflare operations guide](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/deployment/cloudflare.md).

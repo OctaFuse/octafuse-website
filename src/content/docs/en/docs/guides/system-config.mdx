@@ -1,7 +1,7 @@
 ---
 title: "System configuration"
 description: "Set currency, business timezone, global routing and discount composition, with separate maintenance and integration controls."
-gatewayRef: v2.21.0
+gatewayRef: v2.22.0
 ---
 
 Use **System → Config** to maintain global defaults. The page is split into General, Routing & billing, Notifications and Maintenance mode sections. Model and route rules may override specific settings according to their precedence.
@@ -10,6 +10,7 @@ Use **System → Config** to maintain global defaults. The page is split into Ge
 |---|---|
 | Business timezone (General) | Price windows, business-day usage, resets and Admin time display |
 | Billing currency (General) | Interpretation of model/tool prices, charges and statistics |
+| USD to CNY rate (`USD_TO_CNY_RATE`, General) | Default `7`; converts missing USD or CNY list prices during model import and official sync |
 | Global routing strategy (Routing & billing) | Default candidate selection when no more specific rule applies |
 | User factor composition (Routing & billing) | `multiply` combines factors; `min` chooses the smaller route/user factor |
 | Alert webhooks (Notifications) | Notifications for supported events |
@@ -22,6 +23,6 @@ Use **System → Config** to maintain global defaults. The page is split into Ge
 
 ![Independent configuration card saving](/screenshots/v2-14-0-config-unsaved.webp)
 
-Maintenance windows are controlled in this page's Maintenance mode section (see [Maintenance](/en/docs/deploy/maintenance/)). Admin credentials live under System → Integration Keys ([Integration Keys](/en/docs/guides/integration/)). The MCP authorization server is configured on the MCP Servers page ([MCP OAuth](/en/docs/guides/oauth/)).
+Maintenance windows are controlled in this page's Maintenance mode section (using `config.read` / `config.write`; see [Maintenance](/en/docs/deploy/maintenance/)). Admin credentials live under System → Integration Keys ([Integration Keys](/en/docs/guides/integration/)). The MCP authorization server is configured on the MCP Servers page ([MCP OAuth](/en/docs/guides/oauth/)).
 
 [Pricing](/en/docs/guides/billing/) · [Routing](/en/docs/guides/routing/) · [Technical reference](/en/docs/github-reference/)

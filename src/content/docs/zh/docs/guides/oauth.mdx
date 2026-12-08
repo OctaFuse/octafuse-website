@@ -1,7 +1,7 @@
 ---
 title: "MCP OAuth 授权"
 description: "让 MCP 客户端用业务系统账号登录授权，无需填写 API Key；可用内置授权服务器，也可对接外部授权服务器。"
-gatewayRef: v2.21.0
+gatewayRef: v2.22.0
 ---
 
 OAuth 适用于把 Gateway 的 MCP 服务提供给外部用户、又不希望他们手动粘贴 API Key 的场景。用户在 ChatGPT、Claude、Codex 等客户端里点击连接，跳到你的业务系统登录并同意，客户端就拿到一个只能访问 MCP 的令牌。现有 API Key 接入不受影响。
@@ -26,7 +26,7 @@ OAuth 只用于 MCP 入口，不是模型接口的通用登录方式，也不会
 4. **保存设置**：选择「内置授权服务器」，填写「本 Gateway 的公开地址（issuer）」和「登录与同意页（可选）」，保存。
 5. **用真实客户端验收**：逐个完成授权、工具调用、刷新和撤销，确认请求日志中显示的应用名与所属用户正确。
 
-从外部授权服务器切换过来时，已有授权会在访问令牌过期后失效，用户需要重新授权。完整步骤见 [0036 迁移说明](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/operators/migrations/0036-oauth-authorization-server.md)。机密客户端、手工客户端和 CIMD 需要的表结构由 [0037 迁移说明](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/operators/migrations/0037-oauth-client-credentials.md) 说明，升级时必须先执行。
+从外部授权服务器切换过来时，已有授权会在访问令牌过期后失效，用户需要重新授权。完整步骤见 [0036 迁移说明](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0036-oauth-authorization-server.md)。机密客户端、手工客户端和 CIMD 需要的表结构由 [0037 迁移说明](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0037-oauth-client-credentials.md) 说明，升级时必须先执行。
 
 ## 回调规则与应用归属
 
@@ -75,4 +75,4 @@ secret 只保存哈希，丢失后只能重置。手工客户端适合接入要�
 - 跳转后停在同意页：确认同意页能读取 `request_id`，集成密钥具有 `oauth.consent` 权限；授权请求 10 分钟内有效，过期后需要从客户端重新发起。
 - 401 表示需要重新取得或刷新令牌；用 MCP 令牌调用聊天等其他接口会因作用域不匹配被拒绝（403）。
 
-端点、对象模型和同意页接口见 [OAuth 技术参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/developers/architecture/mcp-gateway.md#oauth-授权)。
+端点、对象模型和同意页接口见 [OAuth 技术参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/architecture/mcp-gateway.md#oauth-授权)。

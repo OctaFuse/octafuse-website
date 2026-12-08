@@ -1,7 +1,7 @@
 ---
 title: "System integration"
 description: "Provision users, keys and wallet credit through server-side Admin APIs while clients call Proxy."
-gatewayRef: v2.21.0
+gatewayRef: v2.22.0
 ---
 
 Separate two paths: applications call **Proxy** with user credentials; a trusted business backend calls **Admin APIs** with named integration keys to maintain users, keys, quotas and configuration.
@@ -14,7 +14,9 @@ Separate two paths: applications call **Proxy** with user credentials; a trusted
 | `GATEWAY_MASTER_URL` | Admin root URL, with management calls under `/api/admin/*` |
 | `GATEWAY_MASTER_KEY` | A named Admin integration key; the historical variable name does not require the old shared Master Key |
 
-Create least-privilege keys under **System → Integration Keys** for each business system. Keep them on trusted servers, not in browser apps or ordinary inference SDK credentials.
+Have the environment super administrator create least-privilege keys under **System → Integration Keys** for each business system. Keep them on trusted servers, not in browser apps or ordinary inference SDK credentials.
+
+Permissions follow sidebar modules in read (`*.read`) and write (`*.write`) tiers, with independent module secret-read permissions (`providers.secrets.read`, `rest.secrets.read`, `mcp.secrets.read`, `config.secrets.read`). User API keys return plaintext under `user_keys.read`, while Playground and Simulator use `routes.write`. Migration `0039` automatically upgrades legacy `oauth.*`, `maintenance.*`, and `analytics.read` key scopes to the current permission codes.
 
 ## Typical provisioning flow
 
@@ -30,4 +32,4 @@ See [Models](/en/docs/guides/models/) for the distinction between public discove
 
 After confirming named integration keys have replaced `legacy-master`, rotate or revoke the legacy key under your migration plan. Use wallet credit for purchases rather than incrementing a periodic budget cap.
 
-See the [integration reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/developers/integration.md) and [Admin API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/developers/api/admin.md) for fields and idempotency.
+See the [integration reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/integration.md) and [Admin API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/api/admin.md) for fields and idempotency.

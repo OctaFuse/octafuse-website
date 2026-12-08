@@ -1,7 +1,7 @@
 ---
 title: "MCP servers"
 description: "Connect remote MCP servers, review catalogs, price tool calls and expose a single server or aggregate interface."
-gatewayRef: v2.21.0
+gatewayRef: v2.22.0
 ---
 
 Use **MCP Servers** to connect remote Streamable HTTP services. Clients use `/mcp` for all enabled servers, or `/mcp/server-slug` for one server.
@@ -37,4 +37,4 @@ Request logs identify MCP calls and OAuth applications. Missing valid tool resul
 - The public interface is stateless Streamable HTTP. Upstream-initiated sampling, elicitation and roots are unsupported.
 - JSON-RPC batch arrays are rejected; send individual requests.
 
-See the [MCP architecture reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/developers/architecture/mcp-gateway.md) for lifecycle, naming and accounting.
+See the [MCP architecture reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/architecture/mcp-gateway.md) for lifecycle, naming and accounting.

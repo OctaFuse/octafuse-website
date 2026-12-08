@@ -1,7 +1,7 @@
 ---
 title: "Playground"
 description: "Probe one upstream route or tool engine to validate credentials, protocol, request parameters and response."
-gatewayRef: v2.21.0
+gatewayRef: v2.22.0
 ---
 
 **Playground** checks whether one upstream works. It does not use the user charging path, consume user quota, write user request logs or exercise full routing and failover. The upstream itself may still charge for probes.
@@ -16,7 +16,7 @@ gatewayRef: v2.21.0
 
 ![Embedding probe example](/screenshots/v2-15-0-embedding-playground.webp)
 
-The route editor can also probe unsaved target configuration; testing does not save it. Tools mode calls configured REST engines directly. Follow the [MCP guide](/en/docs/guides/mcp/) for MCP catalog and real tool-call checks.
+The route editor can also probe unsaved target configuration; testing does not save it. Both Quick Test and Playground can directly probe disabled Providers (live Proxy traffic still excludes disabled Providers). Tools mode calls configured REST engines directly. Follow the [MCP guide](/en/docs/guides/mcp/) for MCP catalog and real tool-call checks.
 
 ## Realtime audio
 

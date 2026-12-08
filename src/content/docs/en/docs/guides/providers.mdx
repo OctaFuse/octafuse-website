@@ -1,7 +1,7 @@
 ---
 title: "Providers"
 description: "Configure upstream accounts and endpoints, import templates and selectively apply official updates."
-gatewayRef: v2.21.0
+gatewayRef: v2.22.0
 ---
 
 One **Provider** record represents one upstream account: protocol endpoints, one credential and activation state. Use separate records for multiple accounts on the same platform, then place them in route pools.
@@ -12,7 +12,8 @@ One **Provider** record represents one upstream account: protocol endpoints, one
 2. Supply credentials and replace project, region or resource placeholders. API keys and Vertex AI service-account JSON are different credential types.
 3. Configure the OpenAI, Anthropic, Gemini, DashScope, MiniMax, Volcengine or ElevenLabs endpoints needed by the workload.
 4. Use a Base URL only when the upstream implements the relevant capabilities. Use individual endpoints for partial support.
-5. Configure [models and routes](/en/docs/guides/routing/), test the target in Playground, then verify a real Proxy call.
+5. When creating or duplicating a Custom Provider, Admin generates a distinct deterministic geometric icon from its ID (with live preview and a randomize button); once saved, the same icon appears consistently across provider cards, route topology, and sticky-session labels.
+6. Configure [models and routes](/en/docs/guides/routing/), test the target in Playground, then verify a real Proxy call.
 
 ## Custom request parameters
 
@@ -34,7 +35,7 @@ Review model changes separately under [Models](/en/docs/guides/models/). See [pr
 
 Gemini supports query-key and Bearer authentication. Project-scoped Vertex AI exchanges service-account credentials for an access token. Replace project and region placeholders and provide the complete service-account JSON required by that template.
 
-Native Gemini content generation uses a unified `models.generate` template; the runtime chooses streaming or non-streaming actions. See the [configuration reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/users/configuration.md) for exact authentication and URL rules.
+Native Gemini content generation uses a unified `models.generate` template; the runtime chooses streaming or non-streaming actions. See the [configuration reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/users/configuration.md) for exact authentication and URL rules.
 
 ## Private networks and offline
 

@@ -1,7 +1,7 @@
 ---
 title: "MCP OAuth authorization"
 description: "Let MCP clients sign in with your own accounts instead of an API key, using the built-in authorization server or an external one."
-gatewayRef: v2.21.0
+gatewayRef: v2.22.0
 ---
 
 OAuth fits when you offer the Gateway's MCP services to outside users and do not want them to paste an API key. A user clicks connect in ChatGPT, Claude, Codex or another client, signs in to your business system and approves, and the client receives a token that can only access MCP. Existing API-key access keeps working.
@@ -26,7 +26,7 @@ OAuth applies only to the MCP entry points. It does not authorize general model 
 4. **Save**: select Built-in authorization server, fill in Public URL of this Gateway (issuer) and, optionally, Sign-in and consent page, then save.
 5. **Verify with real clients**: complete authorization, a tool call, refresh and revocation for each client, and check that request logs show the right application and user.
 
-When switching from an external server, existing grants stop working once their access tokens expire, and users must authorize again. See the [0036 migration notes](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/operators/migrations/0036-oauth-authorization-server.md) for the full steps. The tables that confidential, manual and CIMD clients need are covered by the [0037 migration notes](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/operators/migrations/0037-oauth-client-credentials.md); apply it before upgrading.
+When switching from an external server, existing grants stop working once their access tokens expire, and users must authorize again. See the [0036 migration notes](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0036-oauth-authorization-server.md) for the full steps. The tables that confidential, manual and CIMD clients need are covered by the [0037 migration notes](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0037-oauth-client-credentials.md); apply it before upgrading.
 
 ## Redirect rules and application matching
 
@@ -75,4 +75,4 @@ Secrets are stored only as hashes, so a lost secret can only be reset. For a pla
 - The flow stops at the consent page: confirm the page reads `request_id` and the integration key has `oauth.consent`. Authorization requests last 10 minutes; start again from the client after they expire.
 - A 401 means the client needs a new or refreshed token. An MCP token is rejected (403) on chat and other endpoints because its scope is limited.
 
-See the [OAuth technical reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/developers/architecture/mcp-gateway.md#oauth-授权) for endpoints, the object model and the consent API.
+See the [OAuth technical reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/architecture/mcp-gateway.md#oauth-授权) for endpoints, the object model and the consent API.

@@ -1,7 +1,7 @@
 ---
 title: "模型与官方目录"
 description: "导入模型、维护能力与目录价，比较官方变更，并区分静态目录与部署中的可调用模型。"
-gatewayRef: v2.21.0
+gatewayRef: v2.22.0
 ---
 
 模型（Models）维护客户端可识别的模型 ID、厂商、输入输出模态与目录价。供应商实际模型名在路由中映射，客户端不必跟着上游名称变化。
@@ -16,6 +16,8 @@ gatewayRef: v2.21.0
 ## 与官方目录同步
 
 管理员手动点击「同步」，先比对再确认应用，逐项比较模型名称、模态、规格、介绍与价格。可对单模型或批量选择采用官方值或保留当前值；**价格默认保留，应用前核对受影响的路由**。官方未提供的字段不会据此清空本地值。
+
+导入预览、导入和模型同步支持按 `system_config.USD_TO_CNY_RATE`（默认值 `7`）自动换算目录中缺失的 USD 或 CNY 刊例价，并校验非法价格。当前尚无本地价格的模型，也可以在目录同步中预览并采用「新增价格」。
 
 ![模型官方目录逐项对比与同步](/screenshots/v2-15-0-model-official-sync.webp)
 
@@ -36,4 +38,4 @@ gatewayRef: v2.21.0
 - 你的网关 `GET /catalog/models`：公开发现有活跃路由的能力。
 - 用户 `GET /v1/models`：客户端模型列表；默认 LLM，其他类型使用 `kind=image/asr/tts/embedding` 等筛选。
 
-协议、模态和类型判定见 [模型类型参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/developers/reference/model-kinds.md)；[接入客户端](/zh/docs/guides/clients/)说明模型 ID 和路由组的写法。
+协议、模态和类型判定见 [模型类型参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/reference/model-kinds.md)；[接入客户端](/zh/docs/guides/clients/)说明模型 ID 和路由组的写法。

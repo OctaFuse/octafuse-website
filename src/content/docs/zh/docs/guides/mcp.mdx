@@ -1,7 +1,7 @@
 ---
 title: "MCP 服务"
 description: "接入远程 MCP、同步审核目录、配置工具收费，并让客户端通过单服务或聚合入口调用。"
-gatewayRef: v2.21.0
+gatewayRef: v2.22.0
 ---
 
 在 MCP 服务（MCP Servers）中，把远程 Streamable HTTP 服务接入网关。客户端可以通过 `/mcp` 使用全部已启用服务，或通过 `/mcp/服务标识` 只访问一个服务。
@@ -37,4 +37,4 @@ gatewayRef: v2.21.0
 - 对外为无会话的 Streamable HTTP；不支持上游反向发起的 sampling、elicitation、roots。
 - 不接受 JSON-RPC 批量数组，应逐条发送请求。
 
-完整生命周期、命名空间与计费语义见 [MCP 架构参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.21.0/docs/developers/architecture/mcp-gateway.md)。
+完整生命周期、命名空间与计费语义见 [MCP 架构参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/architecture/mcp-gateway.md)。
