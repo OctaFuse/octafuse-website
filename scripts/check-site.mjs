@@ -70,13 +70,22 @@ const modelTemplateIds = readdirSync(modelTemplateDir)
   .sort()
   .flatMap((file) => JSON.parse(read(join(modelTemplateDir, file))).map((row) => row.id));
 const providerTemplates = JSON.parse(read(join(root, 'catalog/providers.json')));
+const providerTemplateDir = join(root, 'catalog/provider-models');
+const providerModelRows = readdirSync(providerTemplateDir)
+  .filter((file) => file.endsWith('.json'))
+  .sort()
+  .flatMap((file) => JSON.parse(read(join(providerTemplateDir, file))));
+const providerModelIds = providerModelRows.map((row) => row.provider.trim());
+const modelTemplateIdSet = new Set(modelTemplateIds);
+const providerNames = new Set(providerTemplates.map((row) => row.name.trim()));
 const vendorKeys = new Set(JSON.parse(read(join(root, 'catalog/vendors.json'))).map((row) => row.key));
 const modelKinds = new Set(['llm', 'image', 'asr', 'tts', 'embedding']);
 const expected = {
   models: { count: modelTemplateIds.length, ids: modelTemplateIds, key: (item) => item.id },
   providers: { count: providerTemplates.length, ids: providerTemplates.map((row) => row.name.trim()), key: (item) => item.name },
+  'provider-models': { count: providerModelIds.length, ids: providerModelIds, key: (item) => item.provider },
 };
-for (const name of ['models', 'providers']) {
+for (const name of ['models', 'providers', 'provider-models']) {
   const aliases = {};
   for (const alias of [`api/catalog/${name}`, `catalog/${name}.json`]) {
     if (!existsSync(join(dist, alias))) { errors.push(`Missing public JSON alias: ${alias}`); continue; }
@@ -96,9 +105,15 @@ for (const name of ['models', 'providers']) {
   if (name === 'providers') for (const item of first.items) {
     if (Object.keys(item.endpoints).some((protocol) => !item.protocols.includes(protocol))) errors.push(`Omitted provider protocol: ${item.name}`);
   }
+  if (name === 'provider-models') for (const item of first.items) {
+    if (!providerNames.has(item.provider)) errors.push(`Unknown provider in provider-models: ${item.provider}`);
+    for (const entry of item.models) {
+      if (entry.model_id && !modelTemplateIdSet.has(entry.model_id)) errors.push(`Unknown model_id in provider-models (${item.provider}): ${entry.model_id}`);
+    }
+  }
 }
 const report = { pages: reviewed.length, languagePairs: pairs.length, errors, reviewed };
 const output = process.argv.indexOf('--report');
 if (output >= 0) writeFileSync(resolve(process.argv[output + 1]), JSON.stringify(report, null, 2) + '\n');
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log(`Verified ${reviewed.length} HTML pages, ${pairs.length} language pairs, internal links/fragments/assets and 4 catalog JSON aliases.`);
+console.log(`Verified ${reviewed.length} HTML pages, ${pairs.length} language pairs, internal links/fragments/assets and 6 catalog JSON aliases.`);

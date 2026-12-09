@@ -4,6 +4,7 @@
  * 数据只在仓库根目录的 `catalog/` 维护：
  * - `catalog/providers.json`：供应商导入模板
  * - `catalog/models/*.json`：模型模板，按厂商和模型类型拆分
+ * - `catalog/provider-models/*.json`：各供应商支持的上游模型与标准模型映射
  * - `catalog/vendors.json`：厂商 key 与显示名
  *
  * 这里在构建时读取并补齐派生字段（`vendor_label`、`kind`、`source_path`、`count`），
@@ -46,9 +47,23 @@ export interface CatalogProviderItem {
 	source_path: string;
 }
 
+export interface CatalogProviderModelEntry {
+	id: string;
+	label?: string;
+	model_id?: string;
+	operations?: string[];
+}
+
+export interface CatalogProviderModelsItem {
+	provider: string;
+	vendor_key: string;
+	models: CatalogProviderModelEntry[];
+	source_path: string;
+}
+
 export interface CatalogEnvelope<T> {
 	schema_version: number;
-	catalog: 'models' | 'providers';
+	catalog: 'models' | 'providers' | 'provider-models';
 	source_path: string;
 	count: number;
 	items: T[];
@@ -70,6 +85,7 @@ interface ProviderTemplateRow {
 const SCHEMA_VERSION = 2;
 export const MODEL_SOURCE_DIR = 'catalog/models';
 export const PROVIDER_SOURCE_PATH = 'catalog/providers.json';
+export const PROVIDER_MODELS_SOURCE_DIR = 'catalog/provider-models';
 
 const vendorLabels = new Map((vendorRows as Array<{ key: string; label: string }>).map((row) => [row.key, row.label]));
 
@@ -168,5 +184,73 @@ export function resolveModelKind(row: Pick<ModelTemplateRow, 'modalities' | 'pri
 	return 'llm';
 }
 
+interface ProviderModelsTemplateRow {
+	provider?: string;
+	models?: Array<{
+		id?: string;
+		label?: string;
+		model_id?: string;
+		operations?: string[];
+	}>;
+}
+
+function loadProviderModels(
+	providers: CatalogEnvelope<CatalogProviderItem>,
+	models: CatalogEnvelope<CatalogModelItem>,
+): CatalogEnvelope<CatalogProviderModelsItem> {
+	const files = import.meta.glob<ProviderModelsTemplateRow[]>('../../catalog/provider-models/*.json', { eager: true, import: 'default' });
+	const paths = Object.keys(files).sort();
+	if (paths.length === 0) throw new Error(`No provider-models JSON found in ${PROVIDER_MODELS_SOURCE_DIR}`);
+
+	const providerMap = new Map(providers.items.map((item) => [item.name, item]));
+	const modelIds = new Set(models.items.map((item) => item.id));
+	const seenProviders = new Set<string>();
+
+	const items = paths.flatMap((path) => {
+		const rows = files[path];
+		const file = path.slice(path.lastIndexOf('/') + 1);
+		if (!Array.isArray(rows)) throw new Error(`${PROVIDER_MODELS_SOURCE_DIR}/${file} must be a JSON array`);
+		return rows.map((row): CatalogProviderModelsItem => {
+			const provider = trimmed(row.provider);
+			const matchedProvider = providerMap.get(provider);
+			if (!provider || !matchedProvider) {
+				throw new Error(`Unknown provider "${provider}" in ${PROVIDER_MODELS_SOURCE_DIR}/${file}`);
+			}
+			if (seenProviders.has(provider)) {
+				throw new Error(`Duplicate provider "${provider}" in ${PROVIDER_MODELS_SOURCE_DIR}/${file}`);
+			}
+			seenProviders.add(provider);
+			if (!Array.isArray(row.models)) {
+				throw new Error(`models must be an array for "${provider}" in ${PROVIDER_MODELS_SOURCE_DIR}/${file}`);
+			}
+			const seenIds = new Set<string>();
+			const entries = row.models.map((entry): CatalogProviderModelEntry => {
+				const id = trimmed(entry?.id);
+				if (!id) throw new Error(`Missing model id for "${provider}" in ${PROVIDER_MODELS_SOURCE_DIR}/${file}`);
+				if (seenIds.has(id)) throw new Error(`Duplicate model id "${id}" for "${provider}" in ${PROVIDER_MODELS_SOURCE_DIR}/${file}`);
+				seenIds.add(id);
+				const label = entry.label != null && trimmed(entry.label) ? trimmed(entry.label) : undefined;
+				const model_id = entry.model_id != null && trimmed(entry.model_id) ? trimmed(entry.model_id) : undefined;
+				if (model_id && !modelIds.has(model_id)) {
+					throw new Error(`Unknown model_id "${model_id}" for "${provider}" in ${PROVIDER_MODELS_SOURCE_DIR}/${file}`);
+				}
+				const operations = Array.isArray(entry.operations) && entry.operations.length > 0
+					? entry.operations.map((op) => trimmed(op)).filter(Boolean)
+					: undefined;
+				return { id, ...(label ? { label } : {}), ...(model_id ? { model_id } : {}), ...(operations ? { operations } : {}) };
+			});
+			return {
+				provider,
+				vendor_key: matchedProvider.vendor_key,
+				models: entries,
+				source_path: `${PROVIDER_MODELS_SOURCE_DIR}/${file}`,
+			};
+		});
+	});
+
+	return { schema_version: SCHEMA_VERSION, catalog: 'provider-models', source_path: PROVIDER_MODELS_SOURCE_DIR, count: items.length, items };
+}
+
 export const providerCatalog = loadProviders();
 export const modelCatalog = loadModels();
+export const providerModelsCatalog = loadProviderModels(providerCatalog, modelCatalog);

@@ -1,0 +1,57 @@
+[
+	{
+		"provider": "Tencent Hunyuan",
+		"models": [
+			{
+				"id": "hy4-flash",
+				"label": "Hy4 flash",
+				"model_id": "hy4-flash",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "hy4",
+				"label": "Hy4",
+				"model_id": "hy4",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "hy4-preview",
+				"label": "Hy4 preview",
+				"model_id": "hy4-preview",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "hy3",
+				"label": "Hy3",
+				"model_id": "hy3",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "hy3-preview",
+				"label": "Hy3 preview",
+				"model_id": "hy3-preview",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			}
+		]
+	}
+]

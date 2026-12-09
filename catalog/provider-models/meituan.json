@@ -1,0 +1,17 @@
+[
+	{
+		"provider": "Meituan LongCat",
+		"models": [
+			{
+				"id": "longcat-2.0",
+				"label": "LongCat 2.0",
+				"model_id": "longcat-2.0",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			}
+		]
+	}
+]

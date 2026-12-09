@@ -1,0 +1,302 @@
+[
+	{
+		"provider": "Xiaomi MiMo",
+		"models": [
+			{
+				"id": "mimo-v2-omni",
+				"label": "MiMo V2 Omni",
+				"model_id": "mimo-v2-omni",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2-pro",
+				"label": "MiMo V2 Pro",
+				"model_id": "mimo-v2-pro",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.5-pro",
+				"label": "Mimo V2.5 Pro",
+				"model_id": "mimo-v2.5-pro",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.5",
+				"label": "MiMo V2.5",
+				"model_id": "mimo-v2.5",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.6-pro",
+				"label": "MiMo V2.6 Pro",
+				"model_id": "mimo-v2.6-pro",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.6-flash",
+				"label": "MiMo V2.6 Flash",
+				"model_id": "mimo-v2.6-flash",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.6-pro-ultraspeed",
+				"label": "MiMo V2.6 Pro UltraSpeed",
+				"model_id": "mimo-v2.6-pro-ultraspeed",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			}
+		]
+	},
+	{
+		"provider": "Xiaomi MiMo (Token Plan)",
+		"models": [
+			{
+				"id": "mimo-v2-omni",
+				"label": "MiMo V2 Omni",
+				"model_id": "mimo-v2-omni",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2-pro",
+				"label": "MiMo V2 Pro",
+				"model_id": "mimo-v2-pro",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.5-pro",
+				"label": "Mimo V2.5 Pro",
+				"model_id": "mimo-v2.5-pro",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.5",
+				"label": "MiMo V2.5",
+				"model_id": "mimo-v2.5",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.6-pro",
+				"label": "MiMo V2.6 Pro",
+				"model_id": "mimo-v2.6-pro",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.6-flash",
+				"label": "MiMo V2.6 Flash",
+				"model_id": "mimo-v2.6-flash",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.6-pro-ultraspeed",
+				"label": "MiMo V2.6 Pro UltraSpeed",
+				"model_id": "mimo-v2.6-pro-ultraspeed",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			}
+		]
+	},
+	{
+		"provider": "Xiaomi MiMo (Token Plan Singapore)",
+		"models": [
+			{
+				"id": "mimo-v2-omni",
+				"label": "MiMo V2 Omni",
+				"model_id": "mimo-v2-omni",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2-pro",
+				"label": "MiMo V2 Pro",
+				"model_id": "mimo-v2-pro",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.5-pro",
+				"label": "Mimo V2.5 Pro",
+				"model_id": "mimo-v2.5-pro",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.5",
+				"label": "MiMo V2.5",
+				"model_id": "mimo-v2.5",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.6-pro",
+				"label": "MiMo V2.6 Pro",
+				"model_id": "mimo-v2.6-pro",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.6-flash",
+				"label": "MiMo V2.6 Flash",
+				"model_id": "mimo-v2.6-flash",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.6-pro-ultraspeed",
+				"label": "MiMo V2.6 Pro UltraSpeed",
+				"model_id": "mimo-v2.6-pro-ultraspeed",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			}
+		]
+	},
+	{
+		"provider": "Xiaomi MiMo (Token Plan Europe)",
+		"models": [
+			{
+				"id": "mimo-v2-omni",
+				"label": "MiMo V2 Omni",
+				"model_id": "mimo-v2-omni",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2-pro",
+				"label": "MiMo V2 Pro",
+				"model_id": "mimo-v2-pro",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.5-pro",
+				"label": "Mimo V2.5 Pro",
+				"model_id": "mimo-v2.5-pro",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.5",
+				"label": "MiMo V2.5",
+				"model_id": "mimo-v2.5",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.6-pro",
+				"label": "MiMo V2.6 Pro",
+				"model_id": "mimo-v2.6-pro",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.6-flash",
+				"label": "MiMo V2.6 Flash",
+				"model_id": "mimo-v2.6-flash",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.6-pro-ultraspeed",
+				"label": "MiMo V2.6 Pro UltraSpeed",
+				"model_id": "mimo-v2.6-pro-ultraspeed",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			}
+		]
+	}
+]
