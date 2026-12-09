@@ -8,11 +8,12 @@ gatewayRef: v2.22.0
 
 ### 1. My network blocks `octafuse.dev`—why do Provider/Model import modals fail?
 
-Admin fetches presets from `CATALOG_BASE_URL=https://octafuse.dev` by default (cached in memory for `CATALOG_TTL_MS`, 5 min default). Host an HTTPS mirror serving these three endpoints and point `CATALOG_BASE_URL` on `gateway-admin` to it:
+Admin fetches presets from `CATALOG_BASE_URL=https://octafuse.dev` by default (cached in memory for `CATALOG_TTL_MS`, 5 min default). Host an HTTPS mirror serving these endpoints and point `CATALOG_BASE_URL` on `gateway-admin` to it:
 
 - `/api/catalog/providers`
 - `/api/catalog/models`
 - `/api/catalog/models-by-vendor/{vendor}`
+- `/api/catalog/provider-models` (optional; supplies Route Editor provider model candidates and falls back to manual input if omitted)
 
 ### 2. Why do I get `429` on Admin login or get bounced back to login over HTTP/HTTPS?
 
