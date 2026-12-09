@@ -113,13 +113,6 @@
 		},
 		"vendor": "aliyun",
 		"pricing": {
-			"usd": {
-				"audio_billing_mode": "per_character",
-				"audio": {
-					"price_per_character": 0.0000285714286,
-					"minimum_characters": 0
-				}
-			},
 			"cny": {
 				"audio_billing_mode": "per_character",
 				"audio": {
@@ -145,13 +138,6 @@
 		},
 		"vendor": "aliyun",
 		"pricing": {
-			"usd": {
-				"audio_billing_mode": "per_character",
-				"audio": {
-					"price_per_character": 0.0000285714286,
-					"minimum_characters": 0
-				}
-			},
 			"cny": {
 				"audio_billing_mode": "per_character",
 				"audio": {
@@ -241,13 +227,6 @@
 		},
 		"vendor": "aliyun",
 		"pricing": {
-			"usd": {
-				"audio_billing_mode": "per_character",
-				"audio": {
-					"price_per_character": 0.0000114285714,
-					"minimum_characters": 0
-				}
-			},
 			"cny": {
 				"audio_billing_mode": "per_character",
 				"audio": {
@@ -274,13 +253,6 @@
 		},
 		"vendor": "aliyun",
 		"pricing": {
-			"usd": {
-				"audio_billing_mode": "per_character",
-				"audio": {
-					"price_per_character": 0.0000214285714,
-					"minimum_characters": 0
-				}
-			},
 			"cny": {
 				"audio_billing_mode": "per_character",
 				"audio": {
@@ -312,7 +284,7 @@
 				"tiers": [
 					{
 						"upto": null,
-						"input_price": 0.92,
+						"input_price": 0.93,
 						"output_price": 1.87
 					}
 				]
@@ -349,7 +321,7 @@
 			"usd": {
 				"audio_billing_mode": "per_character",
 				"audio": {
-					"price_per_character": 0.00002,
+					"price_per_character": 0.00003,
 					"minimum_characters": 0
 				}
 			},

@@ -23,17 +23,6 @@
 						"cache_write_price": null
 					}
 				]
-			},
-			"cny": {
-				"tiers": [
-					{
-						"upto": null,
-						"input_price": 0.14,
-						"output_price": 0,
-						"cache_read_price": null,
-						"cache_write_price": null
-					}
-				]
 			}
 		},
 		"modalities": {
@@ -69,17 +58,6 @@
 						"cache_write_price": null
 					}
 				]
-			},
-			"cny": {
-				"tiers": [
-					{
-						"upto": null,
-						"input_price": 0.91,
-						"output_price": 0,
-						"cache_read_price": null,
-						"cache_write_price": null
-					}
-				]
 			}
 		},
 		"modalities": {
@@ -110,17 +88,6 @@
 					{
 						"upto": null,
 						"input_price": 0.1,
-						"output_price": 0,
-						"cache_read_price": null,
-						"cache_write_price": null
-					}
-				]
-			},
-			"cny": {
-				"tiers": [
-					{
-						"upto": null,
-						"input_price": 0.7,
 						"output_price": 0,
 						"cache_read_price": null,
 						"cache_write_price": null
