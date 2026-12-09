@@ -73,15 +73,6 @@
 					"images.generations",
 					"images.edits"
 				]
-			},
-			{
-				"id": "grok-imagine-image-quality",
-				"label": "Grok Imagine Image Quality",
-				"model_id": "grok-imagine-image-quality",
-				"operations": [
-					"images.generations",
-					"images.edits"
-				]
 			}
 		]
 	}

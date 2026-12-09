@@ -23,29 +23,9 @@
 				]
 			},
 			{
-				"id": "hy4-preview",
-				"label": "Hy4 preview",
-				"model_id": "hy4-preview",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
 				"id": "hy3",
 				"label": "Hy3",
 				"model_id": "hy3",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
-				"id": "hy3-preview",
-				"label": "Hy3 preview",
-				"model_id": "hy3-preview",
 				"operations": [
 					"chat",
 					"responses",

@@ -219,24 +219,6 @@
 				]
 			},
 			{
-				"id": "gpt-image-1.5",
-				"label": "GPT Image 1.5",
-				"model_id": "gpt-image-1.5",
-				"operations": [
-					"images.generations",
-					"images.edits"
-				]
-			},
-			{
-				"id": "gpt-image-1-mini",
-				"label": "GPT Image 1 Mini",
-				"model_id": "gpt-image-1-mini",
-				"operations": [
-					"images.generations",
-					"images.edits"
-				]
-			},
-			{
 				"id": "whisper-1",
 				"label": "Whisper",
 				"model_id": "whisper-1",

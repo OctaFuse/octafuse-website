@@ -233,5 +233,75 @@
 				]
 			}
 		]
+	},
+	{
+		"provider": "Zhipu GLM (Coding Plan)",
+		"models": [
+			{
+				"id": "glm-5.4",
+				"label": "GLM-5.4",
+				"model_id": "glm-5.4",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "glm-5.3",
+				"label": "GLM-5.3",
+				"model_id": "glm-5.3",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "glm-5.3-flash",
+				"label": "GLM-5.3-Flash",
+				"model_id": "glm-5.3-flash",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			}
+		]
+	},
+	{
+		"provider": "Z.AI GLM (Coding Plan)",
+		"models": [
+			{
+				"id": "glm-5.4",
+				"label": "GLM-5.4",
+				"model_id": "glm-5.4",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "glm-5.3",
+				"label": "GLM-5.3",
+				"model_id": "glm-5.3",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "glm-5.3-flash",
+				"label": "GLM-5.3-Flash",
+				"model_id": "glm-5.3-flash",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			}
+		]
 	}
 ]

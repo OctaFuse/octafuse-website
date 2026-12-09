@@ -49,6 +49,54 @@
 		"released": "2026-11-16"
 	},
 	{
+		"id": "qwen4-35b-a3b",
+		"display_name": "Qwen4 35B A3B",
+		"description": "Sparse MoE Qwen model (35B total parameters, about 3B active) for text, image, and video understanding. Context window 1M. Non-thinking max output is 128K; thinking mode allows up to 256K for the chain and the answer together. Supports function calling, structured output, and thinking. The prices here are the Beijing list price (CNY ¥0.4 / ¥2.4 per 1M input/output tokens, USD $0.057 / $0.339). Singapore is $0.06 / $0.36. Explicit cache does not use the standard ratio; those unit prices are on the Bailian console.",
+		"i18n": {
+			"en": "Sparse MoE Qwen model (35B total parameters, about 3B active) for text, image, and video understanding. Context window 1M. Non-thinking max output is 128K; thinking mode allows up to 256K for the chain and the answer together. Supports function calling, structured output, and thinking. The prices here are the Beijing list price (CNY ¥0.4 / ¥2.4 per 1M input/output tokens, USD $0.057 / $0.339). Singapore is $0.06 / $0.36. Explicit cache does not use the standard ratio; those unit prices are on the Bailian console.",
+			"zh": "千问稀疏专家模型（总参数 350 亿，激活约 30 亿），支持文本、图片和视频理解。上下文 1M。非思考模式最大输出 128K，思考模式的思维链与回答合计最长 256K。支持 Function Calling、结构化输出和深度思考。此处价格为华北 2（北京）刊例价（输入/输出每百万 token ¥0.4 / ¥2.4，美元 $0.057 / $0.339）。新加坡为 $0.06 / $0.36。显式缓存不按通用比例计价，单价以百炼控制台为准。",
+			"ja": "スパース MoE の Qwen モデル（総パラメータ 350億、有効パラメータ約 30億）で、テキスト・画像・動画を理解します。コンテキストは 1M。非思考の最大出力は 128K、思考モードでは思考と回答の合計が最長 256K です。Function Calling、構造化出力、思考に対応します。この価格は北京（華北2）の定価です（入力/出力は 100万トークンあたり ¥0.4 / ¥2.4、米ドル $0.057 / $0.339）。シンガポールは $0.06 / $0.36 です。明示的キャッシュは共通の割合ではなく、単価は Bailian コンソールを見てください。",
+			"ko": "희소 MoE Qwen 모델(총 파라미터 350억, 활성 약 30억)로 텍스트·이미지·동영상을 이해합니다. 컨텍스트는 1M입니다. 비사고 모드의 최대 출력은 128K이고, 사고 모드에서는 사고와 답변의 합계가 최대 256K입니다. Function Calling, 구조화 출력, 사고를 지원합니다. 여기 가격은 베이징(화북2) 정가입니다(입력/출력 100만 토큰당 ¥0.4 / ¥2.4, 미국 달러 $0.057 / $0.339). 싱가포르는 $0.06 / $0.36입니다. 명시적 캐시는 일반 비율이 아니며, 단가는 Bailian 콘솔을 확인하세요."
+		},
+		"vendor": "aliyun",
+		"context_window": 1000000,
+		"max_tokens": 128000,
+		"pricing": {
+			"usd": {
+				"tiers": [
+					{
+						"upto": null,
+						"input_price": 0.057,
+						"output_price": 0.339,
+						"cache_read_price": null,
+						"cache_write_price": null
+					}
+				]
+			},
+			"cny": {
+				"tiers": [
+					{
+						"upto": null,
+						"input_price": 0.4,
+						"output_price": 2.4,
+						"cache_read_price": null,
+						"cache_write_price": null
+					}
+				]
+			}
+		},
+		"modalities": {
+			"input": [
+				"text",
+				"image",
+				"video"
+			],
+			"output": [
+				"text"
+			]
+		}
+	},
+	{
 		"id": "qwen4-max-preview",
 		"display_name": "Qwen4 Max Preview",
 		"description": "Next-generation flagship multimodal Qwen preview for coding, office productivity, frontend design, and complex agentic tasks. Accepts text, image, and video input, with a 1M context window and about 384K max output shared by thinking and the answer. Thinking is on by default and adjustable with reasoning_effort (low / medium / xhigh, default xhigh); reasoning_effort and thinking_budget cannot be set together. Available only through Token Plan, not pay-as-you-go; the preview runs until 2026-11-25 24:00 (UTC+8) and the model is retired afterwards. Prices follow the list prices of the general-availability qwen4-max (the preview itself is not billed per token).",

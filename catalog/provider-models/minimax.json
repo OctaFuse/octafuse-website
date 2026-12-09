@@ -3,36 +3,6 @@
 		"provider": "MiniMax",
 		"models": [
 			{
-				"id": "MiniMax-M2.5",
-				"label": "MiniMax M2.5",
-				"model_id": "minimax-m2.5",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
-				"id": "MiniMax-M2.7",
-				"label": "MiniMax M2.7",
-				"model_id": "minimax-m2.7",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
-				"id": "MiniMax-M2.7-highspeed",
-				"label": "MiniMax M2.7 Highspeed",
-				"model_id": "minimax-m2.7-highspeed",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
 				"id": "MiniMax-M3",
 				"label": "MiniMax M3",
 				"model_id": "minimax-m3",
@@ -125,36 +95,6 @@
 	{
 		"provider": "MiniMax (International)",
 		"models": [
-			{
-				"id": "MiniMax-M2.5",
-				"label": "MiniMax M2.5",
-				"model_id": "minimax-m2.5",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
-				"id": "MiniMax-M2.7",
-				"label": "MiniMax M2.7",
-				"model_id": "minimax-m2.7",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
-				"id": "MiniMax-M2.7-highspeed",
-				"label": "MiniMax M2.7 Highspeed",
-				"model_id": "minimax-m2.7-highspeed",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
 			{
 				"id": "MiniMax-M3",
 				"label": "MiniMax M3",

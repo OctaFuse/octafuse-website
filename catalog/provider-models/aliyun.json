@@ -13,9 +13,9 @@
 				]
 			},
 			{
-				"id": "qwen4-max-preview",
-				"label": "Qwen4 Max Preview",
-				"model_id": "qwen4-max-preview",
+				"id": "qwen4-35b-a3b",
+				"label": "Qwen4 35B A3B",
+				"model_id": "qwen4-35b-a3b",
 				"operations": [
 					"chat",
 					"responses",
@@ -506,6 +506,86 @@
 					"audio.transcriptions.multimodal",
 					"audio.transcriptions.tasks"
 				]
+			},
+			{
+				"id": "deepseek-v4.1-flash-1017",
+				"label": "DeepSeek V4.1 Flash",
+				"model_id": "deepseek-v4.1-flash",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "glm-5.3",
+				"label": "GLM-5.3",
+				"model_id": "glm-5.3",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "kimi-k3.1-pro",
+				"label": "Kimi K3.1 Pro",
+				"model_id": "kimi-k3.1-pro",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "kimi-k3",
+				"label": "Kimi K3",
+				"model_id": "kimi-k3",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "MiniMax/MiniMax-M4",
+				"label": "MiniMax M4",
+				"model_id": "minimax-m4",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "MiniMax-M3.1-Flash",
+				"label": "MiniMax M3.1 Flash",
+				"model_id": "minimax-m3.1-flash",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "mimo-v2.6-pro-ultraspeed",
+				"label": "MiMo V2.6 Pro UltraSpeed",
+				"model_id": "mimo-v2.6-pro-ultraspeed",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "step-5-preview",
+				"label": "Step 5 Preview",
+				"model_id": "step-5-preview",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
 			}
 		]
 	},
@@ -523,9 +603,9 @@
 				]
 			},
 			{
-				"id": "qwen4-max-preview",
-				"label": "Qwen4 Max Preview",
-				"model_id": "qwen4-max-preview",
+				"id": "qwen4-35b-a3b",
+				"label": "Qwen4 35B A3B",
+				"model_id": "qwen4-35b-a3b",
 				"operations": [
 					"chat",
 					"responses",
@@ -1033,9 +1113,9 @@
 				]
 			},
 			{
-				"id": "qwen4-max-preview",
-				"label": "Qwen4 Max Preview",
-				"model_id": "qwen4-max-preview",
+				"id": "qwen4-35b-a3b",
+				"label": "Qwen4 35B A3B",
+				"model_id": "qwen4-35b-a3b",
 				"operations": [
 					"chat",
 					"responses",
@@ -1543,9 +1623,9 @@
 				]
 			},
 			{
-				"id": "qwen4-max-preview",
-				"label": "Qwen4 Max Preview",
-				"model_id": "qwen4-max-preview",
+				"id": "qwen4-35b-a3b",
+				"label": "Qwen4 35B A3B",
+				"model_id": "qwen4-35b-a3b",
 				"operations": [
 					"chat",
 					"responses",

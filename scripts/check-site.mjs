@@ -65,10 +65,17 @@ for (const path of pairs) {
 }
 for (const path of en) errors.push(`Missing Chinese page: ${path}`);
 const modelTemplateDir = join(root, 'catalog/models');
-const modelTemplateIds = readdirSync(modelTemplateDir)
+const modelTemplateRows = readdirSync(modelTemplateDir)
   .filter((file) => file.endsWith('.json'))
   .sort()
-  .flatMap((file) => JSON.parse(read(join(modelTemplateDir, file))).map((row) => row.id));
+  .flatMap((file) => JSON.parse(read(join(modelTemplateDir, file))));
+const modelTemplateIds = modelTemplateRows.map((row) => row.id);
+const modelRetiredById = new Map(
+  modelTemplateRows
+    .filter((row) => typeof row.retired === 'string' && row.retired.trim())
+    .map((row) => [row.id, row.retired.trim()]),
+);
+const today = new Date().toISOString().slice(0, 10);
 const providerTemplates = JSON.parse(read(join(root, 'catalog/providers.json')));
 const providerTemplateDir = join(root, 'catalog/provider-models');
 const providerModelRows = readdirSync(providerTemplateDir)
@@ -109,6 +116,8 @@ for (const name of ['models', 'providers', 'provider-models']) {
     if (!providerNames.has(item.provider)) errors.push(`Unknown provider in provider-models: ${item.provider}`);
     for (const entry of item.models) {
       if (entry.model_id && !modelTemplateIdSet.has(entry.model_id)) errors.push(`Unknown model_id in provider-models (${item.provider}): ${entry.model_id}`);
+      const retired = entry.model_id ? modelRetiredById.get(entry.model_id) : undefined;
+      if (retired && retired <= today) errors.push(`Retired model_id in provider-models (${item.provider}): ${entry.model_id} (retired ${retired})`);
     }
   }
 }

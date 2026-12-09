@@ -25,8 +25,7 @@
 				"label": "ElevenLabs Eleven v3",
 				"model_id": "elevenlabs-v3",
 				"operations": [
-					"audio.speech",
-					"audio.speech.realtime"
+					"audio.speech"
 				]
 			},
 			{
@@ -75,6 +74,14 @@
 				]
 			},
 			{
+				"id": "scribe_v3",
+				"label": "ElevenLabs Scribe v3",
+				"model_id": "elevenlabs-scribe-v3",
+				"operations": [
+					"audio.transcriptions"
+				]
+			},
+			{
 				"id": "scribe_v2",
 				"label": "ElevenLabs Scribe v2",
 				"model_id": "elevenlabs-scribe-v2",
@@ -88,6 +95,14 @@
 				"model_id": "elevenlabs-scribe-v2-medical",
 				"operations": [
 					"audio.transcriptions"
+				]
+			},
+			{
+				"id": "scribe_v3_live",
+				"label": "ElevenLabs Scribe v3 Live",
+				"model_id": "elevenlabs-scribe-v3-live",
+				"operations": [
+					"audio.transcriptions.realtime"
 				]
 			},
 			{

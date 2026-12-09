@@ -13,6 +13,16 @@
 				]
 			},
 			{
+				"id": "step-5",
+				"label": "Step 5",
+				"model_id": "step-5",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
 				"id": "step-5-preview",
 				"label": "Step 5 Preview",
 				"model_id": "step-5-preview",
@@ -26,6 +36,16 @@
 				"id": "step-3.5-flash",
 				"label": "Step 3.5 Flash",
 				"model_id": "step-3.5-flash",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "step-3.5-flash-2603",
+				"label": "Step 3.5 Flash 2603",
+				"model_id": "step-3.5-flash-2603",
 				"operations": [
 					"chat",
 					"responses",
@@ -58,6 +78,16 @@
 				]
 			},
 			{
+				"id": "step-5",
+				"label": "Step 5",
+				"model_id": "step-5",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
 				"id": "step-5-preview",
 				"label": "Step 5 Preview",
 				"model_id": "step-5-preview",
@@ -71,6 +101,16 @@
 				"id": "step-3.5-flash",
 				"label": "Step 3.5 Flash",
 				"model_id": "step-3.5-flash",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "step-3.5-flash-2603",
+				"label": "Step 3.5 Flash 2603",
+				"model_id": "step-3.5-flash-2603",
 				"operations": [
 					"chat",
 					"responses",
