@@ -2102,7 +2102,6 @@
 			"openai": {
 				"endpoints": {
 					"chat": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-					"images.generations": "https://generativelanguage.googleapis.com/v1beta/openai/images/generations",
 					"embeddings": "https://generativelanguage.googleapis.com/v1beta/openai/embeddings"
 				}
 			},
@@ -2110,7 +2109,7 @@
 				"base": "https://generativelanguage.googleapis.com/v1beta/models"
 			}
 		},
-		"description": "Developer API: native Gemini base includes `/v1beta/models` (`key=`). OpenAI compatibility is explicit chat + images/generations under `/v1beta/openai` (Bearer; prefer response_format=b64_json). No openai.base, so responses, edits, and audio are not implied. See ai.google.dev/gemini-api/docs/openai.",
+		"description": "Developer API: native Gemini base includes `/v1beta/models` (`key=`). OpenAI compatibility is explicit chat + embeddings under `/v1beta/openai` (Bearer). Image generation routes through native `gemini.base` (via Gemini passthrough or the `gemini-image` OpenAI conversion adapter) to preserve full features. No openai.base, so responses, edits, and audio are not implied. See ai.google.dev/gemini-api/docs/openai.",
 		"catalog": {
 			"i18n": {
 				"zh": {
@@ -2369,28 +2368,29 @@
 				"endpoints": {
 					"chat": "https://api.x.ai/v1/chat/completions",
 					"responses": "https://api.x.ai/v1/responses",
-					"images.generations": "https://api.x.ai/v1/images/generations"
+					"images.generations": "https://api.x.ai/v1/images/generations",
+					"images.edits": "https://api.x.ai/v1/images/edits"
 				}
 			}
 		},
-		"description": "xAI explicit endpoints: chat, responses, and images/generations (Grok Imagine). No openai.base. Upstream /images/edits expects JSON and is not listed; the gateway edits entry sends multipart. No audio. See docs.x.ai.",
+		"description": "xAI explicit endpoints: chat, responses, images/generations, and JSON images/edits (Grok Imagine). No openai.base and no audio. See docs.x.ai.",
 		"catalog": {
 			"i18n": {
 				"zh": {
 					"name": "xAI",
-					"description": "xAI 官方 OpenAI 兼容 API，支持 Grok 对话、Responses 与图片生成。"
+					"description": "xAI 官方 OpenAI 兼容 API，支持 Grok 对话、Responses、图片生成与图片编辑。"
 				},
 				"en": {
 					"name": "xAI",
-					"description": "xAI’s OpenAI-compatible API for Grok chat, Responses, and image generation."
+					"description": "xAI’s OpenAI-compatible API for Grok chat, Responses, image generation, and image editing."
 				},
 				"ja": {
 					"name": "xAI",
-					"description": "xAI 公式の OpenAI 互換 API。Grok の対話、Responses、画像生成に対応しています。"
+					"description": "xAI 公式の OpenAI 互換 API。Grok の対話、Responses、画像生成・画像編集に対応しています。"
 				},
 				"ko": {
 					"name": "xAI",
-					"description": "xAI 공식 OpenAI 호환 API. Grok 대화, Responses, 이미지 생성을 지원합니다."
+					"description": "xAI 공식 OpenAI 호환 API. Grok 대화, Responses, 이미지 생성 및 편집을 지원합니다."
 				}
 			},
 			"links": {
