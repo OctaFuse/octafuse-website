@@ -1,5 +1,61 @@
 [
 	{
+		"id": "gemini-nano-banana-3",
+		"display_name": "Gemini Nano Banana 3",
+		"description": "Google's next-generation image generation and precision editing model, supporting 1K/2K/4K/8K output, native RGBA transparency, layer decomposition, and search-grounded generation.",
+		"i18n": {
+			"en": "Google's next-generation image generation and precision editing model, supporting 1K/2K/4K/8K output, native RGBA transparency, layer decomposition, and search-grounded generation.",
+			"zh": "Google 新一代图片生成与精细编辑模型，支持 1K/2K/4K/8K 输出、原生 RGBA 透明通道、图层拆分及搜索增强生成。",
+			"ja": "Google の次世代画像生成・精密編集モデルです。1K/2K/4K/8K 出力、ネイティブ RGBA 透過、レイヤー分解、検索に基づく生成に対応します。",
+			"ko": "Google의 차세대 이미지 생성·정밀 편집 모델로, 1K/2K/4K/8K 출력, 네이티브 RGBA 투명 배경, 레이어 분리 및 검색 기반 생성을 지원합니다."
+		},
+		"vendor": "google",
+		"context_window": null,
+		"max_tokens": null,
+		"pricing": {
+			"usd": {
+				"image_billing_mode": "token",
+				"tiers": [
+					{
+						"upto": null,
+						"input_price": 1.5,
+						"output_price": 7.5,
+						"cache_read_price": null,
+						"cache_write_price": null,
+						"image_input_price": 1.5,
+						"image_input_cache_price": null,
+						"image_output_price": 30
+					}
+				]
+			},
+			"cny": {
+				"image_billing_mode": "token",
+				"tiers": [
+					{
+						"upto": null,
+						"input_price": 10.5,
+						"output_price": 52.5,
+						"cache_read_price": null,
+						"cache_write_price": null,
+						"image_input_price": 10.5,
+						"image_input_cache_price": null,
+						"image_output_price": 210
+					}
+				]
+			}
+		},
+		"modalities": {
+			"input": [
+				"text",
+				"image"
+			],
+			"output": [
+				"image"
+			]
+		},
+		"released": "2026-12-08"
+	},
+	{
 		"id": "gemini-nano-banana-2.1",
 		"display_name": "Gemini Nano Banana 2.1",
 		"description": "An update to Nano Banana 2, built for high-efficiency image generation and conversational editing with improved visual quality, multi-turn character consistency, accurate text rendering, and search-grounded generation across 1K, 2K, and 4K resolutions.",
