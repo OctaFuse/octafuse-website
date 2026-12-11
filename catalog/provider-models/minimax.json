@@ -55,7 +55,7 @@
 				"label": "MiniMax Image 01",
 				"model_id": "minimax-image-01",
 				"operations": [
-					"images.generations"
+					"images.generations.legacy"
 				]
 			},
 			{
@@ -63,7 +63,7 @@
 				"label": "MiniMax Image 01 Live",
 				"model_id": "minimax-image-01-live",
 				"operations": [
-					"images.generations"
+					"images.generations.legacy"
 				]
 			},
 			{
@@ -148,7 +148,7 @@
 				"label": "MiniMax Image 01",
 				"model_id": "minimax-image-01",
 				"operations": [
-					"images.generations"
+					"images.generations.legacy"
 				]
 			},
 			{
@@ -156,7 +156,7 @@
 				"label": "MiniMax Image 01 Live",
 				"model_id": "minimax-image-01-live",
 				"operations": [
-					"images.generations"
+					"images.generations.legacy"
 				]
 			},
 			{
