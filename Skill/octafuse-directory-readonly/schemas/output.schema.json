@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:octafuse:directory-readonly:output:1",
+  "title": "OctaFuse Directory Readonly Output v1",
+  "type": "object",
+  "required": [
+    "output_schema_version",
+    "request_id",
+    "status",
+    "operation",
+    "served_at",
+    "source",
+    "coverage",
+    "cache",
+    "requests",
+    "filter",
+    "total_hits",
+    "observed_hits",
+    "returned_count",
+    "display_truncated",
+    "items",
+    "missing_fields",
+    "warnings",
+    "errors"
+  ],
+  "properties": {
+    "output_schema_version": {
+      "const": 1
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "status": {
+      "enum": [
+        "ok",
+        "not_found",
+        "partial",
+        "error"
+      ]
+    },
+    "operation": {
+      "type": "string"
+    },
+    "served_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "object"
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "scope",
+        "complete",
+        "reason",
+        "expected_count",
+        "fetched_count",
+        "consistency"
+      ],
+      "properties": {
+        "scope": {
+          "type": "string"
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expected_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "fetched_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "consistency": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "cache": {
+      "type": "object",
+      "required": [
+        "hit",
+        "stale",
+        "age_seconds"
+      ],
+      "properties": {
+        "hit": {
+          "type": "boolean"
+        },
+        "stale": {
+          "type": "boolean"
+        },
+        "age_seconds": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "requests": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "method",
+          "started_at",
+          "finished_at",
+          "status",
+          "content_type",
+          "received_bytes",
+          "attempt"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 4096
+          },
+          "method": {
+            "const": "GET"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "finished_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "content_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "received_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "attempt": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "dispatched": {
+            "type": "boolean",
+            "description": "HTTP call entered, not proof that the remote peer received bytes."
+          },
+          "content_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "filter": {
+      "type": "object"
+    },
+    "total_hits": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "observed_hits": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "returned_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "display_truncated": {
+      "type": "boolean"
+    },
+    "items": {
+      "type": "array"
+    },
+    "missing_fields": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code"
+        ]
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "partial",
+              "error"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "coverage": {
+            "properties": {
+              "complete": {
+                "const": false
+              }
+            }
+          },
+          "total_hits": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "not_found"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "total_hits": {
+            "const": 0
+          },
+          "items": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}
