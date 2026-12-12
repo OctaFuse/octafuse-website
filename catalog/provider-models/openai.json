@@ -3,6 +3,15 @@
 		"provider": "OpenAI",
 		"models": [
 			{
+				"id": "gpt-6.3-astra",
+				"label": "GPT-6.3 Astra",
+				"model_id": "gpt-6.3-astra",
+				"operations": [
+					"chat",
+					"responses"
+				]
+			},
+			{
 				"id": "gpt-6-astra",
 				"label": "GPT-6 Astra",
 				"model_id": "gpt-6-astra",

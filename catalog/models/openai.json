@@ -1,5 +1,50 @@
 [
 	{
+		"id": "gpt-6.3-astra",
+		"display_name": "GPT-6.3 Astra",
+		"description": "OpenAI's flagship model for coding, visual design, and professional work. Context is 1.05M and max output is 128K. reasoning.effort is low, medium, high, xhigh, or max; the API requires at least low, so none is not accepted. Tool calling requires the Responses API. Pro mode and Ultrafast mode are not supported, and temperature, top_p, and logprobs must not be sent. Native inputs are text, image, and audio. Video understanding uses the Responses video_read tool. Standard prices match GPT-6.2 Astra. CNY prices are a placeholder converted from the USD list price at ×7, not an official CNY list price.",
+		"i18n": {
+			"en": "OpenAI's flagship model for coding, visual design, and professional work. Context is 1.05M and max output is 128K. reasoning.effort is low, medium, high, xhigh, or max; the API requires at least low, so none is not accepted. Tool calling requires the Responses API. Pro mode and Ultrafast mode are not supported, and temperature, top_p, and logprobs must not be sent. Native inputs are text, image, and audio. Video understanding uses the Responses video_read tool. Standard prices match GPT-6.2 Astra. CNY prices are a placeholder converted from the USD list price at ×7, not an official CNY list price.",
+			"zh": "面向编程、视觉设计与专业工作的旗舰模型。上下文 1.05M，最大输出 128K。reasoning.effort 为 low、medium、high、xhigh 或 max，至少为 low，不接受 none。带工具调用必须走 Responses API。不支持 Pro 模式和 Ultrafast 模式，且不能发送 temperature、top_p 和 logprobs。原生输入为文本、图片和音频。视频理解走 Responses 的 video_read 工具。标准刊例与 GPT-6.2 Astra 相同。",
+			"ja": "コーディング、ビジュアルデザイン、専門的な仕事向けのフラッグシップです。コンテキストは 1.05M、最大出力は 128K です。reasoning.effort は low、medium、high、xhigh、max で、少なくとも low が必要です。none は受け付けません。ツール呼び出しは Responses API が必須です。Pro モードと Ultrafast モードは非対応で、temperature、top_p、logprobs は送れません。ネイティブ入力はテキスト、画像、音声です。動画理解は Responses の video_read ツールを使います。標準価格は GPT-6.2 Astra と同じです。人民元価格はドル建ての定価を ×7 した仮の価格で、公式の人民元定価ではありません。",
+			"ko": "코딩, 시각 디자인, 전문 작업용 플래그십입니다. 컨텍스트는 1.05M, 최대 출력은 128K입니다. reasoning.effort는 low, medium, high, xhigh, max이고 최소 low가 필요해서 none은 받지 않습니다. 도구 호출은 Responses API가 필수입니다. Pro 모드와 Ultrafast 모드는 지원하지 않으며 temperature, top_p, logprobs는 보낼 수 없습니다. 네이티브 입력은 텍스트, 이미지, 오디오입니다. 영상 이해는 Responses의 video_read 도구를 사용합니다. 표준 정가는 GPT-6.2 Astra와 같습니다. 위안화 가격은 달러 정가에 ×7을 한 임시 가격이며, 공식 위안화 정가가 아닙니다."
+		},
+		"vendor": "openai",
+		"context_window": 1050000,
+		"max_tokens": 128000,
+		"pricing": {
+			"usd": {
+				"tiers": [
+					{
+						"upto": 272000,
+						"input_price": 8,
+						"output_price": 40,
+						"cache_read_price": 0.4,
+						"cache_write_price": 10
+					},
+					{
+						"upto": null,
+						"input_price": 16,
+						"output_price": 60,
+						"cache_read_price": 0.8,
+						"cache_write_price": 20
+					}
+				]
+			}
+		},
+		"modalities": {
+			"input": [
+				"text",
+				"image",
+				"audio"
+			],
+			"output": [
+				"text"
+			]
+		},
+		"released": "2026-12-11"
+	},
+	{
 		"id": "gpt-6-astra",
 		"display_name": "GPT-6 Astra",
 		"description": "OpenAI's most capable model for demanding end-to-end work: reasoning, coding, computer use, research, and document creation. reasoning.effort supports low, medium, high, xhigh, and max (none is not supported). Tool calling should use the Responses API; Chat Completions remains available for text-only requests.",
