@@ -185,6 +185,14 @@
 					"models.embed",
 					"embeddings"
 				]
+			},
+			{
+				"id": "gemini-transcribe-1",
+				"label": "Gemini Transcribe 1",
+				"model_id": "gemini-transcribe-1",
+				"operations": [
+					"models.generate"
+				]
 			}
 		]
 	},

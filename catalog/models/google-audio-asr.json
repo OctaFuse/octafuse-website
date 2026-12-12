@@ -1,0 +1,39 @@
+[
+	{
+		"id": "gemini-transcribe-1",
+		"display_name": "Gemini Transcribe 1",
+		"description": "Google's speech-to-text model for pre-recorded audio on the Gemini Developer API, via generateContent and the Interactions API. The input limit is 1,048,576 tokens and the max output is 262,144. One request can cover up to 8 hours of audio; speaker diarization (up to 8 speakers) is limited to 15 minutes. Standard paid rates are $1.25 per 1M audio input tokens and $7.50 per 1M text output tokens. Context caching, Batch, and the Live API are not supported. gemini-transcribe-live-1 is a separate Live API model and is not this entry.",
+		"i18n": {
+			"en": "Google's speech-to-text model for pre-recorded audio on the Gemini Developer API, via generateContent and the Interactions API. The input limit is 1,048,576 tokens and the max output is 262,144. One request can cover up to 8 hours of audio; speaker diarization (up to 8 speakers) is limited to 15 minutes. Standard paid rates are $1.25 per 1M audio input tokens and $7.50 per 1M text output tokens. Context caching, Batch, and the Live API are not supported. gemini-transcribe-live-1 is a separate Live API model and is not this entry.",
+			"zh": "Gemini Developer API 上的预录语音转写模型，通过 generateContent 与 Interactions API 调用。输入上限 1,048,576 tokens，最大输出 262,144。单次请求最长约 8 小时；说话人分离最多 8 人，且仅支持 15 分钟以内的录音。Standard 付费价为每百万音频输入 token $1.25、每百万文本输出 token $7.50。不支持上下文缓存、Batch 和 Live API。gemini-transcribe-live-1 是另一条 Live API 模型，不属于本条目。",
+			"ja": "Gemini Developer API の録音済み音声向け文字起こしです。generateContent と Interactions API から呼び出します。入力上限は 1,048,576 トークン、最大出力は 262,144 です。1 リクエストは最長約 8 時間まで。話者分離は最大 8 人で、15 分以内の録音に限られます。Standard の有料料金は、音声入力 100 万トークンあたり $1.25、テキスト出力 100 万トークンあたり $7.50 です。コンテキストキャッシュ、Batch、Live API には対応しません。gemini-transcribe-live-1 は別の Live API モデルで、この項目には含みません。",
+			"ko": "Gemini Developer API의 사전 녹음 음성 받아쓰기 모델입니다. generateContent와 Interactions API로 호출합니다. 입력 한도는 1,048,576 토큰, 최대 출력은 262,144입니다. 요청 한 건은 최대 약 8시간입니다. 화자 분리는 최대 8명이며 15분 이내 녹음만 지원합니다. Standard 유료 요금은 오디오 입력 100만 토큰당 $1.25, 텍스트 출력 100만 토큰당 $7.50입니다. 컨텍스트 캐시, Batch, Live API는 지원하지 않습니다. gemini-transcribe-live-1은 별도 Live API 모델이며 이 항목이 아닙니다."
+		},
+		"vendor": "google",
+		"context_window": 1048576,
+		"max_tokens": 262144,
+		"pricing": {
+			"usd": {
+				"audio_billing_mode": "token",
+				"tiers": [
+					{
+						"upto": null,
+						"input_price": 1.25,
+						"output_price": 7.5,
+						"cache_read_price": null,
+						"cache_write_price": null
+					}
+				]
+			}
+		},
+		"modalities": {
+			"input": [
+				"audio"
+			],
+			"output": [
+				"text"
+			]
+		},
+		"released": "2026-12-10"
+	}
+]
