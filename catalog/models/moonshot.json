@@ -341,5 +341,30 @@
 			]
 		},
 		"released": "2026-10-23"
+	},
+	{
+		"id": "kimi-for-coding",
+		"display_name": "Kimi for Coding",
+		"description": "Kimi Code's K2.8 Preview model for code completion and routine development. Context is up to 1,048,576 tokens on higher-tier plans. reasoning_effort is low, high, or max, and max is the default. Thinking-disabled requests are served by this model without thinking. Kimi Code bills it against plan quota; the model page does not publish a per-token list price.",
+		"i18n": {
+			"en": "Kimi Code's K2.8 Preview model for code completion and routine development. Context is up to 1,048,576 tokens on higher-tier plans. reasoning_effort is low, high, or max, and max is the default. Thinking-disabled requests are served by this model without thinking. Kimi Code bills it against plan quota; the model page does not publish a per-token list price.",
+			"zh": "Kimi Code 的 K2.8 Preview，适合代码补全和日常开发。更高档套餐上下文最高 1,048,576。reasoning_effort 为 low、high 或 max，默认 max。关闭思考的请求会由该模型以非思考模式承接。Kimi Code 按套餐额度计费，模型页未公布按 token 刊例。",
+			"ja": "Kimi Code の K2.8 Preview です。コード補完と日常的な開発向けで、上位プランのコンテキストは最大 1,048,576 です。reasoning_effort は low、high、max で、既定は max です。思考を切ったリクエストは、思考なしのこのモデルで処理されます。Kimi Code はプラン枠で課金し、モデルページにトークン単価はありません。",
+			"ko": "Kimi Code의 K2.8 Preview입니다. 코드 완성과 일상 개발용이며, 상위 플랜의 컨텍스트는 최대 1,048,576입니다. reasoning_effort는 low, high, max이고 기본값은 max입니다. 사고를 끈 요청은 사고 없는 이 모델이 처리합니다. Kimi Code는 플랜 한도로 과금하며, 모델 페이지에 토큰 정가는 없습니다."
+		},
+		"vendor": "moonshot",
+		"context_window": 1048576,
+		"max_tokens": null,
+		"pricing": {},
+		"modalities": {
+			"input": [
+				"text",
+				"image",
+				"video"
+			],
+			"output": [
+				"text"
+			]
+		}
 	}
 ]

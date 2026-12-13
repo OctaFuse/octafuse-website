@@ -310,7 +310,7 @@
 		"released": "2026-07-24"
 	},
 	{
-		"id": "claude-opus-4.8",
+		"id": "claude-opus-4-8",
 		"display_name": "Claude Opus 4.8",
 		"description": "A high-capability Opus model for long-context reasoning, coding, and multimodal analysis. It combines multimodal input, reasoning support, and a long context window for demanding general-purpose workflows.",
 		"i18n": {
@@ -348,7 +348,7 @@
 		"released": "2026-05-28"
 	},
 	{
-		"id": "claude-opus-4.7",
+		"id": "claude-opus-4-7",
 		"display_name": "Claude Opus 4.7",
 		"description": "An Opus model designed for long-running asynchronous agents and complex software workflows. The model is designed for asynchronous agents that sustain coding and professional work over extended runs.",
 		"i18n": {
@@ -386,7 +386,7 @@
 		"released": "2026-04-16"
 	},
 	{
-		"id": "claude-opus-4.6",
+		"id": "claude-opus-4-6",
 		"display_name": "Claude Opus 4.6",
 		"description": "A powerful Claude model for end-to-end coding and long-running professional workflows. It is optimized for agents that operate across complete software and professional workflows instead of isolated prompts.",
 		"i18n": {
@@ -424,7 +424,7 @@
 		"released": "2026-02-05"
 	},
 	{
-		"id": "claude-sonnet-4.6",
+		"id": "claude-sonnet-4-6",
 		"display_name": "Claude Sonnet 4.6",
 		"description": "A balanced frontier model for iterative development, agents, and professional knowledge work. Strengths include iterative development, complex codebase navigation, and end-to-end project execution with tools.",
 		"i18n": {
@@ -462,14 +462,14 @@
 		"released": "2026-02-17"
 	},
 	{
-		"id": "claude-haiku-4.5",
+		"id": "claude-haiku-4-5",
 		"display_name": "Claude Haiku 4.5",
-		"description": "A fast, efficient Claude model for latency-sensitive chat, coding, and agent tasks. It targets near-frontier intelligence at substantially lower latency and cost for high-volume interactive workloads.",
+		"description": "A fast, efficient Claude model for latency-sensitive chat, coding, and agent tasks. It targets near-frontier intelligence at substantially lower latency and cost for high-volume interactive workloads. The dateless API alias is claude-haiku-4-5; it resolves to the pinned snapshot claude-haiku-4-5-20251001.",
 		"i18n": {
-			"en": "A fast, efficient Claude model for latency-sensitive chat, coding, and agent tasks. It targets near-frontier intelligence at substantially lower latency and cost for high-volume interactive workloads.",
-			"zh": "适合低延迟对话、编程和 Agent 任务的高速高效 Claude 模型。以显著更低的延迟和成本提供接近前沿水平的能力，适合高并发交互式任务。",
-			"ja": "低レイテンシの対話、コーディング、エージェント向けの、速くて効率のよい Claude です。遅延とコストをかなり抑えつつ、上位に近い能力を、量の多い対話型の処理に出します。",
-			"ko": "저지연 대화, 코딩, 에이전트용으로 빠르고 효율적인 Claude입니다. 지연과 비용을 크게 낮추면서 상위에 가까운 능력을, 양이 많은 대화형 작업에 냅니다."
+			"en": "A fast, efficient Claude model for latency-sensitive chat, coding, and agent tasks. It targets near-frontier intelligence at substantially lower latency and cost for high-volume interactive workloads. The dateless API alias is claude-haiku-4-5; it resolves to the pinned snapshot claude-haiku-4-5-20251001.",
+			"zh": "适合低延迟对话、编程和 Agent 任务的高速高效 Claude 模型。以显著更低的延迟和成本提供接近前沿水平的能力，适合高并发交互式任务。不带日期的 API 别名是 claude-haiku-4-5，会解析到快照 claude-haiku-4-5-20251001。",
+			"ja": "低レイテンシの対話、コーディング、エージェント向けの、速くて効率のよい Claude です。遅延とコストをかなり抑えつつ、上位に近い能力を、量の多い対話型の処理に出します。日付なしの API 別名は claude-haiku-4-5 で、スナップショット claude-haiku-4-5-20251001 に解決されます。",
+			"ko": "저지연 대화, 코딩, 에이전트용으로 빠르고 효율적인 Claude입니다. 지연과 비용을 크게 낮추면서 상위에 가까운 능력을, 양이 많은 대화형 작업에 냅니다. 날짜 없는 API 별칭은 claude-haiku-4-5이고, 스냅샷 claude-haiku-4-5-20251001로 해석됩니다."
 		},
 		"vendor": "anthropic",
 		"context_window": 200000,

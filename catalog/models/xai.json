@@ -2,12 +2,12 @@
 	{
 		"id": "grok-build-0.1",
 		"display_name": "Grok Build 0.1",
-		"description": "An xAI coding-specialty model for agentic software development. Supports reasoning at configurable effort levels. Optimized for sustained coding trajectories and tool-driven workflows.",
+		"description": "An xAI coding-specialty model for agentic software development. Reached end of life on 2026-11-19 and is no longer served. grok-build-latest now aliases grok-4.5.",
 		"i18n": {
-			"en": "An xAI coding-specialty model for agentic software development. Supports reasoning at configurable effort levels. Optimized for sustained coding trajectories and tool-driven workflows.",
-			"zh": "面向 Agent 软件开发的 xAI 编程专用模型。支持可配置推理强度。针对持续编程轨迹与工具驱动工作流优化。",
-			"ja": "エージェントによるソフト開発向けの、xAI のコーディング専用モデルです。推論の強さを設定できます。長く続くコーディングの軌跡と、ツールで進める流れに合わせています。",
-			"ko": "에이전트 소프트웨어 개발용 xAI 코딩 전용 모델입니다. 추론 강도를 설정할 수 있습니다. 오래 이어지는 코딩 궤적과 도구로 진행하는 흐름에 맞춰져 있습니다."
+			"en": "An xAI coding-specialty model for agentic software development. Reached end of life on 2026-11-19 and is no longer served. grok-build-latest now aliases grok-4.5.",
+			"zh": "面向 Agent 软件开发的 xAI 编程专用模型。已于 2026-11-19 停止服务。grok-build-latest 现在指向 grok-4.5。",
+			"ja": "エージェントによるソフト開発向けの、xAI のコーディング専用モデルです。2026-11-19 に提供を終了し、API では使えません。grok-build-latest は grok-4.5 の別名です。",
+			"ko": "에이전트 소프트웨어 개발용 xAI 코딩 전용 모델입니다. 2026-11-19에 제공이 끝났고 API에서 더 이상 서빙되지 않습니다. grok-build-latest는 이제 grok-4.5의 별칭입니다."
 		},
 		"vendor": "xai",
 		"context_window": 256000,
@@ -40,7 +40,8 @@
 			"output": [
 				"text"
 			]
-		}
+		},
+		"retired": "2026-11-19"
 	},
 	{
 		"id": "grok-4.20-0309-reasoning",
@@ -85,6 +86,50 @@
 			]
 		},
 		"released": "2026-03-09"
+	},
+	{
+		"id": "grok-4.20-multi-agent-0309",
+		"display_name": "Grok 4.20 Multi-Agent",
+		"description": "The multi-agent variant of Grok 4.20 for coding, agents, and knowledge work. Same 1M context and token prices as Grok 4.20 Reasoning. Aliases include grok-4.20-multi-agent.",
+		"i18n": {
+			"en": "The multi-agent variant of Grok 4.20 for coding, agents, and knowledge work. Same 1M context and token prices as Grok 4.20 Reasoning. Aliases include grok-4.20-multi-agent.",
+			"zh": "Grok 4.20 的多 Agent 变体，面向编程、Agent 与知识工作。上下文 1M，刊例与 Grok 4.20 Reasoning 相同。别名包括 grok-4.20-multi-agent。",
+			"ja": "Grok 4.20 のマルチエージェント版です。コーディング、エージェント、知識作業向けで、コンテキストは 1M、トークン価格は Grok 4.20 Reasoning と同じです。別名に grok-4.20-multi-agent があります。",
+			"ko": "Grok 4.20의 멀티 에이전트 버전입니다. 코딩, 에이전트, 지식 작업용이며 컨텍스트는 1M, 토큰 가격은 Grok 4.20 Reasoning과 같습니다. 별칭에 grok-4.20-multi-agent가 있습니다."
+		},
+		"vendor": "xai",
+		"context_window": 1000000,
+		"max_tokens": 128000,
+		"pricing": {
+			"usd": {
+				"tiers": [
+					{
+						"upto": 200000,
+						"input_price": 1.25,
+						"output_price": 2.5,
+						"cache_read_price": 0.2,
+						"cache_write_price": null
+					},
+					{
+						"upto": null,
+						"input_price": 2.5,
+						"output_price": 5,
+						"cache_read_price": 0.4,
+						"cache_write_price": null
+					}
+				]
+			}
+		},
+		"modalities": {
+			"input": [
+				"text",
+				"image"
+			],
+			"output": [
+				"text"
+			]
+		},
+		"released": "2026-03-10"
 	},
 	{
 		"id": "grok-4.20-0309-non-reasoning",

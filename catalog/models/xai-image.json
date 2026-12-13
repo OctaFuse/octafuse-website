@@ -1,5 +1,45 @@
 [
 	{
+		"id": "grok-imagine-image",
+		"display_name": "Grok Imagine Image",
+		"description": "xAI Imagine image model for generation and editing. 1K and 2K output are the same per-image price. The dated alias is grok-imagine-image-2026-03-02.",
+		"i18n": {
+			"en": "xAI Imagine image model for generation and editing. 1K and 2K output are the same per-image price. The dated alias is grok-imagine-image-2026-03-02.",
+			"zh": "xAI Imagine 图片模型，用于生成与编辑。1K 与 2K 输出单价相同。带日期的别名是 grok-imagine-image-2026-03-02。",
+			"ja": "生成と編集向けの xAI Imagine 画像モデルです。1K と 2K の出力は画像あたり同じ価格です。日付付きの別名は grok-imagine-image-2026-03-02 です。",
+			"ko": "생성과 편집용 xAI Imagine 이미지 모델입니다. 1K와 2K 출력은 이미지당 가격이 같습니다. 날짜가 붙은 별칭은 grok-imagine-image-2026-03-02입니다."
+		},
+		"vendor": "xai",
+		"context_window": null,
+		"max_tokens": null,
+		"pricing": {
+			"usd": {
+				"image_billing_mode": "per_image",
+				"image": {
+					"default": 0.02,
+					"by_size": {
+						"1k": 0.02,
+						"2k": 0.02
+					},
+					"input": {
+						"default": 0.002
+					},
+					"uncertain_result_policy": "requested"
+				}
+			}
+		},
+		"modalities": {
+			"input": [
+				"text",
+				"image"
+			],
+			"output": [
+				"image"
+			]
+		},
+		"released": "2026-03-02"
+	},
+	{
 		"id": "grok-imagine-image-2.0",
 		"display_name": "Grok Imagine Image 2.0",
 		"description": "xAI's Imagine Image 2.0 model for precise generation, editing, and multi-reference creative work. It follows detailed instructions, preserves identity across edits, and supports 1K/2K output.",

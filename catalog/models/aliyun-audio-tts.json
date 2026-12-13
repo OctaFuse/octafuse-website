@@ -104,12 +104,12 @@
 	{
 		"id": "cosyvoice-v1",
 		"display_name": "CosyVoice V1",
-		"description": "DashScope text-to-speech model with streaming synthesis support.",
+		"description": "DashScope text-to-speech model with streaming synthesis support. Taken offline on 2026-10-10.",
 		"i18n": {
-			"en": "DashScope text-to-speech model with streaming synthesis support.",
-			"zh": "DashScope CosyVoice V1 语音合成模型，支持流式合成。",
-			"ja": "DashScope CosyVoice V1 の音声合成です。ストリーミング合成に対応しています。",
-			"ko": "DashScope CosyVoice V1 음성 합성입니다. 스트리밍 합성을 지원합니다."
+			"en": "DashScope text-to-speech model with streaming synthesis support. Taken offline on 2026-10-10.",
+			"zh": "DashScope CosyVoice V1 语音合成模型，支持流式合成。已于 2026-10-10 下线。",
+			"ja": "DashScope CosyVoice V1 の音声合成です。ストリーミング合成に対応していました。2026-10-10 に提供を終了しました。",
+			"ko": "DashScope CosyVoice V1 음성 합성입니다. 스트리밍 합성을 지원했습니다. 2026-10-10에 제공이 끝났습니다."
 		},
 		"vendor": "aliyun",
 		"pricing": {
@@ -124,7 +124,8 @@
 		"modalities": {
 			"input": ["text"],
 			"output": ["audio"]
-		}
+		},
+		"retired": "2026-10-10"
 	},
 	{
 		"id": "cosyvoice-v2",

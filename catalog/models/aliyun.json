@@ -390,12 +390,12 @@
 	{
 		"id": "qwen3.8-max-preview",
 		"display_name": "Qwen3.8 Max Preview",
-		"description": "A flagship Qwen preview for complex reasoning, coding, vision, and long-horizon agentic workloads. Preview channel for early access; production traffic should prefer qwen3.8-max.",
+		"description": "A flagship Qwen preview for complex reasoning, coding, vision, and long-horizon agentic workloads. Taken offline on 2026-08-05. Requests that still send this model id are routed to qwen3.8-max.",
 		"i18n": {
-			"en": "A flagship Qwen preview for complex reasoning, coding, vision, and long-horizon agentic workloads. Preview channel for early access; production traffic should prefer qwen3.8-max.",
-			"zh": "面向复杂推理、编程、视觉理解与长程 Agent 任务的 Qwen 旗舰预览模型。适合抢先体验；生产调用建议优先使用 qwen3.8-max。",
-			"ja": "難しい推論、コーディング、視覚理解、長いエージェント作業向けの Qwen フラッグシップ・プレビューです。先に試す用途に向いており、本番トラフィックは qwen3.8-max を優先してください。",
-			"ko": "복잡한 추론, 코딩, 시각 이해, 긴 에이전트 작업용 Qwen 플래그십 프리뷰입니다. 먼저 써 보는 용도에 맞고, 프로덕션 트래픽은 qwen3.8-max를 우선하는 편이 좋습니다."
+			"en": "A flagship Qwen preview for complex reasoning, coding, vision, and long-horizon agentic workloads. Taken offline on 2026-08-05. Requests that still send this model id are routed to qwen3.8-max.",
+			"zh": "面向复杂推理、编程、视觉理解与长程 Agent 任务的 Qwen 旗舰预览模型。已于 2026-08-05 下线，继续使用该模型 ID 的请求会自动转到 qwen3.8-max。",
+			"ja": "難しい推論、コーディング、視覚理解、長いエージェント作業向けの Qwen フラッグシップ・プレビューです。2026-08-05 に提供を終了し、このモデル ID へのリクエストは qwen3.8-max へ自動で振り向けられます。",
+			"ko": "복잡한 추론, 코딩, 시각 이해, 긴 에이전트 작업용 Qwen 플래그십 프리뷰입니다. 2026-08-05에 제공이 끝났고, 이 모델 ID로 보낸 요청은 qwen3.8-max로 자동 라우팅됩니다."
 		},
 		"vendor": "aliyun",
 		"context_window": 1000000,
@@ -434,7 +434,8 @@
 				"text"
 			]
 		},
-		"released": "2026-07-19"
+		"released": "2026-07-19",
+		"retired": "2026-08-05"
 	},
 	{
 		"id": "qwen3.8-flash",
