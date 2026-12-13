@@ -9,7 +9,7 @@
 		"url": "https://github.com/OctaFuse/octafuse-website.git"
 	},
 	"engines": {
-		"node": ">=22"
+		"node": "24.x"
 	},
 	"scripts": {
 		"dev": "astro dev",

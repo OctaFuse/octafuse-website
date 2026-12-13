@@ -37,7 +37,7 @@ npm run preview
 | Framework preset | Astro |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
-| Node.js version | `22`（或读取 `.nvmrc`） |
+| Node.js version | `24`（或读取 `.nvmrc`） |
 
 预览与生产构建仅在本仓库提交时触发，**不会**联动 `octafuse-gateway` 的 Worker / 镜像发布。
 
