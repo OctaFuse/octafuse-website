@@ -302,5 +302,54 @@
 				"text"
 			]
 		}
+	},
+	{
+		"id": "minimax-m4-highspeed",
+		"display_name": "MiniMax M4 Highspeed",
+		"description": "High-speed variant of MiniMax M4 with the same capability, 1M context, and 256K max output. Output is about 2-3 times faster and is billed only as pay-as-you-go, at twice the M4 list price. Thinking stays on, and effort tunes its depth.",
+		"i18n": {
+			"en": "High-speed variant of MiniMax M4 with the same capability, 1M context, and 256K max output. Output is about 2-3 times faster and is billed only as pay-as-you-go, at twice the M4 list price. Thinking stays on, and effort tunes its depth.",
+			"zh": "MiniMax M4 高速版，能力与 M4 相同，上下文 1M，最大输出 256K。输出速度约为 M4 的 2 到 3 倍，仅按量计费，刊例为 M4 的两倍。思考保持开启，深度由 effort 调节。",
+			"ja": "MiniMax M4 の高速版です。能力は M4 と同じで、コンテキストは 1M、最大出力は 256K です。出力速度は約 2～3 倍で、従量課金のみ、定価は M4 の 2 倍です。思考は常時有効で、深さは effort で調節します。",
+			"ko": "MiniMax M4 고속 버전입니다. 능력은 M4와 같고, 컨텍스트는 1M, 최대 출력은 256K입니다. 출력 속도는 약 2-3배이며, 종량제만 가능하고 정가는 M4의 두 배입니다. 사고는 항상 켜져 있으며, 깊이는 effort로 조절합니다."
+		},
+		"vendor": "minimax",
+		"context_window": 1000000,
+		"max_tokens": 256000,
+		"pricing": {
+			"usd": {
+				"tiers": [
+					{
+						"upto": null,
+						"input_price": 1.6,
+						"output_price": 6.2,
+						"cache_read_price": 0.1,
+						"cache_write_price": null
+					}
+				]
+			},
+			"cny": {
+				"tiers": [
+					{
+						"upto": null,
+						"input_price": 10,
+						"output_price": 40,
+						"cache_read_price": 0.6,
+						"cache_write_price": null
+					}
+				]
+			}
+		},
+		"released": "2026-12-03",
+		"modalities": {
+			"input": [
+				"text",
+				"image",
+				"video"
+			],
+			"output": [
+				"text"
+			]
+		}
 	}
 ]

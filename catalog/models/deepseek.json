@@ -2,12 +2,12 @@
 	{
 		"id": "deepseek-v4.1-flash",
 		"display_name": "DeepSeek V4.1 Flash",
-		"description": "The official DeepSeek V4.1 Flash model for fast long-context reasoning, coding, and agents. In internal and external evaluations, it comprehensively surpasses V4 Pro in performance, cost, speed, and total time.",
+		"description": "The official DeepSeek V4.1 Flash model for fast long-context reasoning, coding, and agents. The current checkpoint is DeepSeek-V4.1-Flash-1214, still called as deepseek-flash at the same list price. Compared with the 1017 checkpoint, it uses parallel tool calls and is stronger at computer use.",
 		"i18n": {
-			"en": "The official DeepSeek V4.1 Flash model for fast long-context reasoning, coding, and agents. In internal and external evaluations, it comprehensively surpasses V4 Pro in performance, cost, speed, and total time.",
-			"zh": "DeepSeek V4.1 Flash 正式版，面向高速长上下文推理、编程与 Agent。经内部、外部多方测试，在性能、费用、速度、总用时等各项指标上已全面超越 V4 Pro。",
-			"ja": "DeepSeek V4.1 Flash の正式版です。速い長コンテキストの推論、コーディング、エージェント向けです。社内外の評価では、性能、費用、速度、総所要時間のどれも V4 Pro を上回っています。",
-			"ko": "DeepSeek V4.1 Flash 정식 버전입니다. 빠른 긴 컨텍스트 추론, 코딩, 에이전트용입니다. 사내외 평가에서 성능, 비용, 속도, 총 소요 시간 모두 V4 Pro를 앞섭니다."
+			"en": "The official DeepSeek V4.1 Flash model for fast long-context reasoning, coding, and agents. The current checkpoint is DeepSeek-V4.1-Flash-1214, still called as deepseek-flash at the same list price. Compared with the 1017 checkpoint, it uses parallel tool calls and is stronger at computer use.",
+			"zh": "DeepSeek V4.1 Flash 正式版，面向高速长上下文推理、编程与 Agent。当前检查点为 DeepSeek-V4.1-Flash-1214，仍通过 deepseek-flash 调用，刊例不变。相对 1017 检查点，它使用并行工具调用，电脑操作能力也更强。",
+			"ja": "DeepSeek V4.1 Flash の正式版です。速い長コンテキストの推論、コーディング、エージェント向けです。現在のチェックポイントは DeepSeek-V4.1-Flash-1214 で、呼び出し名は deepseek-flash のまま、定価も変わりません。1017 と比べ、並列ツール呼び出しを使い、コンピュータ操作が強くなっています。",
+			"ko": "DeepSeek V4.1 Flash 정식 버전입니다. 빠른 긴 컨텍스트 추론, 코딩, 에이전트용입니다. 현재 체크포인트는 DeepSeek-V4.1-Flash-1214이며, 호출 이름은 deepseek-flash, 정가도 그대로입니다. 1017보다 병렬 도구 호출을 쓰고, 컴퓨터 조작이 더 강합니다."
 		},
 		"vendor": "deepseek",
 		"context_window": 1000000,
