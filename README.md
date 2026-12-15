@@ -86,7 +86,7 @@ Gateway 管理后台通过目录 API 读取「导入」和「同步」使用的�
 | 修改内容 | 编辑位置 |
 | --- | --- |
 | 供应商稳定键（`name`）、多语言展示名（`catalog.i18n.*.name`）、协议端点、介绍与链接 | [catalog/providers.json](catalog/providers.json) |
-| 模型 ID、上下文、输入输出模态和价格 | [catalog/models/](catalog/models/) 下对应厂商和模型类型的 JSON 文件，例如 [DeepSeek 模型](catalog/models/deepseek.json) |
+| 模型 ID、上下文、输入输出模态和价格 | [catalog/models/](catalog/models/) 下对应厂商和模型类型的 JSON 文件，例如 [DeepSeek 模型](catalog/models/deepseek.json)。字段结构见 [catalog/examples/](catalog/examples/README.md) |
 | 各供应商当前仍支持的上游模型名称、操作与标准模型 ID 映射（不保留已下线模型） | [catalog/provider-models/](catalog/provider-models/) 下对应厂商的 JSON 文件，例如 [MiniMax 映射](catalog/provider-models/minimax.json) |
 
 `catalog/providers.json` 中每条记录的顶层 `name` 是写入 Gateway 数据库 `providers.kind` 的稳定主键（含额度适配器与供应商模型清单索引，没有迁移前不可改名）；`catalog.i18n.{zh,en,ja,ko}.name` 定义界面各语言展示名，四种语言均必填且在同一语言内不可重名。展示名在导入目录、筛选器、请求日志与分析页中共用，需简短易读（不在名称中重复中英文或塞入技术/协议括号，国际后缀中文统一为「国际」、英文统一为 `Intl`），协议兼容性与域名说明写在 `description` 中。
