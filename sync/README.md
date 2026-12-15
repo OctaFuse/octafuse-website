@@ -22,10 +22,6 @@ npm run sync:gateway -- --gateway-dir ../octafuse-gateway
 npm run sync:gateway:check -- --gateway-dir ../octafuse-gateway
 ```
 
-## GitHub 同步
-
-`.github/workflows/sync-from-gateway.yml` 可手动触发，生成技术参考页。传入的 Gateway ref 只用于技术参考页，供应商和模型目录不经过这个脚本。工作流同时更新 `sync/manifest.json`，有差异时可创建 PR。
-
 ## 维护规则
 
 - 新增技术文档：先写入 `octafuse-gateway/docs`。

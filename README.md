@@ -53,14 +53,9 @@ npm run preview
 
 | Workflow | 触发 | 作用 |
 | --- | --- | --- |
-| [`.github/workflows/site-ci.yml`](.github/workflows/site-ci.yml) | `pull_request`、推送到 `main` | `npm ci` + `npm run build`，校验静态站 |
-| [`.github/workflows/pages-deploy.yml`](.github/workflows/pages-deploy.yml) | 仅 `workflow_dispatch` | 可选：用 Wrangler 将 `dist/` 推到 Pages（需仓库 Secrets，见下） |
-| [`.github/workflows/sync-from-gateway.yml`](.github/workflows/sync-from-gateway.yml) | 手动 | 按指定 Gateway 版本刷新技术参考页（不涉及供应商和模型目录） |
+| [`.github/workflows/site-ci.yml`](.github/workflows/site-ci.yml) | `pull_request`、推送到 `main` | `npm ci`、`npm run build` 与 `npm run check:site`，校验静态站 |
 
-在 GitHub 本仓库 **Settings → Secrets and variables → Actions** 中按需配置（仅在使用 Wrangler 手动部署时需要）：
-
-- `CLOUDFLARE_API_TOKEN`：含 **Cloudflare Pages — Edit** 权限的 API Token  
-- `CLOUDFLARE_ACCOUNT_ID`：账户 ID（与 `wrangler whoami` / Dashboard 右侧栏一致）
+生产发布由 Cloudflare Pages 的 Git 集成完成：合并到配置的生产分支后自动构建。技术参考页在本机用 `npm run sync:gateway` 生成。
 
 ## 内容结构
 
@@ -104,7 +99,7 @@ npm run build && npm run check:site
 
 `check:site` 会核对接口条数和条目与 `catalog/` 一致、模型类型有效、厂商都在 `catalog/vendors.json` 中，并校验 `provider-models` 引用的供应商有效且仅映射未退役的 `model_id`。
 
-**发布。** 把 `catalog/` 下改动的源文件提交到官网 PR。使用 Cloudflare Pages Git 集成时，合并到配置的生产分支后会自动构建发布。采用手动部署时，在 GitHub Actions 选择 [Pages deploy (Wrangler)](.github/workflows/pages-deploy.yml)，从生产分支运行并指定对应的 Pages 项目。
+**发布。** 把 `catalog/` 下改动的源文件提交到官网 PR。合并到配置的生产分支后，Cloudflare Pages Git 集成自动构建发布。
 
 部署成功后，在对应 API 的 `items` 中按供应商 `name` 或模型 `id` 找到条目，核对本次改动。[供应商目录 API](https://octafuse.dev/api/catalog/providers) · [模型目录 API](https://octafuse.dev/api/catalog/models) · [供应商模型映射 API](https://octafuse.dev/api/catalog/provider-models)
 
