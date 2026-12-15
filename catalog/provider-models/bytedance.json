@@ -63,6 +63,26 @@
 				]
 			},
 			{
+				"id": "doubao-seed-2-2-turbo-261215",
+				"label": "Doubao Seed 2.2 Turbo",
+				"model_id": "doubao-seed-2-2-turbo-261215",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "coze-2-2-turbo-261215",
+				"label": "Coze 2.2 Turbo",
+				"model_id": "coze-2-2-turbo-261215",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
 				"id": "doubao-seed-evolving",
 				"label": "Doubao Seed Evolving",
 				"model_id": "doubao-seed-evolving",
@@ -133,6 +153,16 @@
 				"id": "kimi-k3-1-pro-261024",
 				"label": "Kimi K3.1 Pro",
 				"model_id": "kimi-k3.1-pro",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "deepseek-v4-1-flash-1214-261214",
+				"label": "DeepSeek V4.1 Flash (1214)",
+				"model_id": "deepseek-v4.1-flash",
 				"operations": [
 					"chat",
 					"responses",
