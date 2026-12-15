@@ -10,8 +10,6 @@
 			"ko": "Google의 차세대 이미지 생성·정밀 편집 모델로, 1K/2K/4K/8K 출력, 네이티브 RGBA 투명 배경, 레이어 분리 및 검색 기반 생성을 지원합니다."
 		},
 		"vendor": "google",
-		"context_window": null,
-		"max_tokens": null,
 		"pricing": {
 			"usd": {
 				"image_billing_mode": "token",
@@ -51,8 +49,6 @@
 			"ko": "Nano Banana 2의 업데이트로, 효율적인 이미지 생성과 대화형 편집용입니다. 화질, 여러 턴에 걸친 캐릭터 일관성, 글자 정확도가 올라갔고, 1K·2K·4K에서 검색에 기반한 생성도 됩니다."
 		},
 		"vendor": "google",
-		"context_window": null,
-		"max_tokens": null,
 		"pricing": {
 			"usd": {
 				"image_billing_mode": "token",
@@ -92,8 +88,6 @@
 			"ko": "멀티모달 추론을 갖춘 빠른 Google 이미지 생성·편집 모델입니다. Nano Banana 2로도 불리며, 빠른 생성에 고급 편집과 시각 추론을 묶었습니다."
 		},
 		"vendor": "google",
-		"context_window": null,
-		"max_tokens": null,
 		"pricing": {
 			"usd": {
 				"image_billing_mode": "token",
@@ -133,8 +127,6 @@
 			"ko": "근거 있는 제작과 세밀한 시각 편집에 강한 Google 상위 이미지 생성 프리뷰입니다. Gemini 3 Pro를 바탕으로, 근거 있는 제작, 더 강한 멀티모달 추론, 세밀한 이미지 편집을 중시합니다."
 		},
 		"vendor": "google",
-		"context_window": null,
-		"max_tokens": null,
 		"pricing": {
 			"usd": {
 				"image_billing_mode": "token",
@@ -175,8 +167,6 @@
 			"ko": "Google의 경량 이미지 생성·편집 모델로, Nano Banana 2 Lite로도 불립니다. 텍스트·이미지 입력은 토큰 100만 개당 0.25달러, 이미지 출력은 30달러입니다. 위안화 가격은 공식 위안화 게재가가 아닌, 달러 게재가 ×7 환산의 임시 가격입니다."
 		},
 		"vendor": "google",
-		"context_window": null,
-		"max_tokens": null,
 		"pricing": {
 			"usd": {
 				"image_billing_mode": "token",
@@ -216,8 +206,6 @@
 			"ko": "Google의 상위 이미지 생성 모델로, 근거 있는 제작과 세밀한 시각 편집에 강하며 Nano Banana Pro로도 불립니다. 텍스트·이미지 입력은 토큰 100만 개당 2달러, 이미지 출력은 120달러입니다. 위안화 가격은 공식 위안화 게재가가 아닌, 달러 게재가 ×7 환산의 임시 가격입니다."
 		},
 		"vendor": "google",
-		"context_window": null,
-		"max_tokens": null,
 		"pricing": {
 			"usd": {
 				"image_billing_mode": "token",

@@ -10,8 +10,6 @@
 			"ko": "Google의 멀티모달 임베딩으로, 텍스트, 이미지, 영상, 오디오, PDF를 같은 임베딩 공간에 놓습니다. 카탈로그 가격은 Standard 텍스트 입력 요금입니다. 이미지, 오디오, 영상 입력은 정가가 따로 있고, 여기에는 나누지 않았습니다. :embedContent 또는 :batchEmbedContents로 호출합니다."
 		},
 		"vendor": "google",
-		"context_window": null,
-		"max_tokens": null,
 		"pricing": {
 			"usd": {
 				"tiers": [

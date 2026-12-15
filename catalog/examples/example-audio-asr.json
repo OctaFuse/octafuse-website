@@ -10,8 +10,6 @@
 			"ko": "길이 과금 음성 인식의 구조 예시입니다. price_per_second는 초당 통화 금액입니다. tiers는 넣지 않습니다. retired는 YYYY-MM-DD이며, 제공 중단일이 공표된 경우에만 적습니다."
 		},
 		"vendor": "example",
-		"context_window": null,
-		"max_tokens": null,
 		"pricing": {
 			"usd": {
 				"audio_billing_mode": "per_second",

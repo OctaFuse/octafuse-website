@@ -10,8 +10,6 @@
 			"ko": "이미지 토큰으로 과금하는 이미지 생성의 구조 예시입니다. image_output_price는 이미지 출력 100만 토큰당 단가입니다. 가격은 자리표시 값입니다."
 		},
 		"vendor": "example",
-		"context_window": null,
-		"max_tokens": null,
 		"pricing": {
 			"usd": {
 				"image_billing_mode": "token",
@@ -21,7 +19,6 @@
 						"input_price": 5,
 						"output_price": 0,
 						"cache_read_price": 1.25,
-						"cache_write_price": null,
 						"image_input_price": 8,
 						"image_input_cache_price": 2,
 						"image_output_price": 30
@@ -46,8 +43,6 @@
 			"ko": "장당 과금 이미지 생성의 구조 예시입니다. tiers는 넣지 않습니다. by_size, input, uncertain_result_policy는 선택입니다. suggested_provider_model_name은 공급자 name을 업스트림 모델 ID에 대응시킵니다."
 		},
 		"vendor": "example",
-		"context_window": null,
-		"max_tokens": null,
 		"suggested_provider_model_name": {
 			"example-provider": "upstream-image-model-id"
 		},

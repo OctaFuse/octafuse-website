@@ -10,8 +10,6 @@
 			"ko": "Alibaba Cloud Model Studio의 텍스트 임베딩 모델입니다. 입력 토큰만 과금되며, OpenAI 호환 POST /v1/embeddings로 호출합니다."
 		},
 		"vendor": "aliyun",
-		"context_window": null,
-		"max_tokens": null,
 		"pricing": {
 			"usd": {
 				"tiers": [
@@ -57,7 +55,6 @@
 		},
 		"vendor": "aliyun",
 		"context_window": 8192,
-		"max_tokens": null,
 		"pricing": {
 			"usd": {
 				"tiers": [
@@ -102,8 +99,6 @@
 			"ko": "Alibaba Cloud Model Studio의 경량형 Qwen3.7 텍스트 임베딩 모델입니다. 비용·처리량 민감 시나리오에 적합하며 입력 토큰만 과금됩니다. OpenAI 호환 POST /v1/embeddings로 호출합니다."
 		},
 		"vendor": "aliyun",
-		"context_window": null,
-		"max_tokens": null,
 		"pricing": {
 			"usd": {
 				"tiers": [

@@ -10,8 +10,6 @@
 			"ko": "ByteDance의 이미지 생성 및 고일관성 다회차 편집 모델로, 네이티브 RGBA 투명 배경, 레이어 분리, 최대 10장의 참조 이미지 및 1K–4K 해상도 단계를 지원합니다."
 		},
 		"vendor": "bytedance",
-		"context_window": null,
-		"max_tokens": null,
 		"suggested_provider_model_name": {
 			"volcengine-ark": "doubao-seedream-5-5-261028",
 			"byteplus": "dola-seedream-5-5-261028"
@@ -74,8 +72,6 @@
 			"ko": "생성량이 많은 이미지용 Seedream 고속 모델입니다. 텍스트 투 이미지, 이미지 투 이미지, 투명 배경 편집, 레이어 분리를 지원합니다."
 		},
 		"vendor": "bytedance",
-		"context_window": null,
-		"max_tokens": null,
 		"suggested_provider_model_name": {
 			"volcengine-ark": "doubao-seedream-5-0-flash-260915",
 			"byteplus": "dola-seedream-5-0-flash-260915"
@@ -118,8 +114,6 @@
 			"ko": "충실도 높은 이미지 생성과 전문 비주얼 제작용 Seedream입니다."
 		},
 		"vendor": "bytedance",
-		"context_window": null,
-		"max_tokens": null,
 		"pricing": {
 			"usd": {
 				"image_billing_mode": "per_image",
@@ -174,8 +168,6 @@
 			"ko": "일반적인 이미지 생성, 편집, 비주얼 디자인 흐름용 Seedream입니다."
 		},
 		"vendor": "bytedance",
-		"context_window": null,
-		"max_tokens": null,
 		"pricing": {
 			"usd": {
 				"image_billing_mode": "per_image",

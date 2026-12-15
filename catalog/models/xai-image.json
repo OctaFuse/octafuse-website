@@ -10,8 +10,6 @@
 			"ko": "xAI Imagine Image 2.0입니다. 정밀한 생성, 편집, 여러 참조 이미지를 쓰는 제작용입니다. 지시를 더 세밀하게 따르고, 편집해도 피사체가 잘 유지되며, 1K / 2K 출력을 지원합니다."
 		},
 		"vendor": "xai",
-		"context_window": null,
-		"max_tokens": null,
 		"pricing": {
 			"usd": {
 				"image_billing_mode": "per_image",
@@ -63,8 +61,6 @@
 			"ko": "빠른 이미지 생성, 편집, 참조 이미지를 쓰는 제작용 xAI 고충실도 모델입니다. 2026-11-02에 제공이 끝나고, 이후에는 Grok Imagine Image 2.0이 low 품질로 생성합니다."
 		},
 		"vendor": "xai",
-		"context_window": null,
-		"max_tokens": null,
 		"pricing": {
 			"usd": {
 				"image_billing_mode": "per_image",

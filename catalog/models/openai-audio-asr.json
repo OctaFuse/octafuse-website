@@ -10,8 +10,6 @@
 			"ko": "OpenAI Whisper(whisper-1) 음성 받아쓰기로, /v1/audio/transcriptions에 씁니다. 공식 가격은 분당 $0.006입니다. 게이트웨이는 초로 계량합니다."
 		},
 		"vendor": "openai",
-		"context_window": null,
-		"max_tokens": null,
 		"pricing": {
 			"usd": {
 				"audio_billing_mode": "per_second",
