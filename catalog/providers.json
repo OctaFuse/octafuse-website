@@ -2066,28 +2066,28 @@
 				"base": "https://api.meta.ai"
 			}
 		},
-		"description": "Meta Model API (Muse Spark): OpenAI chat/completions + responses, and Anthropic Messages (root appends /v1/messages). Auth is Bearer MODEL_API_KEY. See llama.developer.meta.com / dev.meta.ai docs.",
+		"description": "Meta Model API for Muse Wonder, Muse Spark, and Muse Ember: OpenAI chat/completions + responses, and Anthropic Messages (root appends /v1/messages). Auth is Bearer MODEL_API_KEY. See dev.meta.ai docs.",
 		"catalog": {
 			"i18n": {
 				"zh": {
 					"name": "Meta",
-					"description": "Meta 官方 Model API（Muse Spark），支持 OpenAI Chat / Responses 与 Anthropic Messages。"
+					"description": "Meta 官方 Model API，覆盖 Muse Wonder、Muse Spark 与 Muse Ember，支持 OpenAI Chat / Responses 与 Anthropic Messages。"
 				},
 				"en": {
 					"name": "Meta",
-					"description": "Meta’s official Model API for Muse Spark, with OpenAI Chat/Responses and Anthropic Messages."
+					"description": "Meta’s official Model API for Muse Wonder, Muse Spark, and Muse Ember, with OpenAI Chat/Responses and Anthropic Messages."
 				},
 				"ja": {
 					"name": "Meta",
-					"description": "Meta 公式 Model API（Muse Spark）。OpenAI Chat / Responses と Anthropic Messages に対応しています。"
+					"description": "Meta 公式 Model API。Muse Wonder、Muse Spark、Muse Ember に対応し、OpenAI Chat / Responses と Anthropic Messages を使えます。"
 				},
 				"ko": {
 					"name": "Meta",
-					"description": "Meta 공식 Model API(Muse Spark). OpenAI Chat / Responses와 Anthropic Messages를 지원합니다."
+					"description": "Meta 공식 Model API. Muse Wonder, Muse Spark, Muse Ember를 다루며 OpenAI Chat / Responses와 Anthropic Messages를 지원합니다."
 				}
 			},
 			"links": {
-				"platform": "https://llama.developer.meta.com/docs"
+				"platform": "https://dev.meta.ai/docs"
 			}
 		}
 	},
