@@ -530,37 +530,26 @@
 		"released": "2026-06-23"
 	},
 	{
-		"id": "doubao-seed-evolving",
-		"display_name": "Doubao Seed Evolving",
-		"description": "An evolving Doubao model intended for adaptive reasoning and agentic experimentation.",
+		"id": "doubao-seed-2-2-turbo-261215",
+		"display_name": "Doubao Seed 2.2 Turbo",
+		"description": "Doubao Seed 2.2 Turbo for general agents, office and knowledge work, and multimodal understanding of text, images, video, and audio. Context window is 1M and maximum answer is 256K. Standard online list price is CNY 3 per million non-audio input tokens, CNY 15 per million output tokens, and CNY 0.15 per million cached non-audio input tokens. Official audio-input list price is not stored in this preset: CNY 45 per million tokens (cache hit 2.25). BytePlus ModelArk does not list this model, so there is no USD price.",
 		"i18n": {
-			"en": "An evolving Doubao model intended for adaptive reasoning and agentic experimentation.",
-			"zh": "面向自适应推理与 Agent 实验场景的持续演进型豆包模型。",
-			"ja": "適応的な推論と、エージェントの実験向けに、能力が更新され続ける Doubao です。",
-			"ko": "적응형 추론과 에이전트 실험용으로, 능력이 계속 갱신되는 Doubao입니다."
+			"en": "Doubao Seed 2.2 Turbo for general agents, office and knowledge work, and multimodal understanding of text, images, video, and audio. Context window is 1M and maximum answer is 256K. Standard online list price is CNY 3 per million non-audio input tokens, CNY 15 per million output tokens, and CNY 0.15 per million cached non-audio input tokens. Official audio-input list price is not stored in this preset: CNY 45 per million tokens (cache hit 2.25). BytePlus ModelArk does not list this model, so there is no USD price.",
+			"zh": "豆包 Seed 2.2 Turbo，面向通用 Agent、办公与知识工作，以及文本、图像、视频与音频的多模态理解。上下文窗口 1M，最大回答 256K。在线推理常规刊例为非音频输入 3 元、输出 15 元、非音频缓存命中 0.15 元，均按每百万 token。音频输入刊例价未写入价格档：人民币 45 元每百万 token（缓存命中 2.25）。BytePlus ModelArk 未上架该模型，因此没有美元刊例价。",
+			"ja": "汎用エージェント、オフィスと知識作業、それにテキスト・画像・動画・音声の理解向けの Doubao Seed 2.2 Turbo です。コンテキストは 1M、回答の上限は 256K です。通常のオンライン定価は、音声以外の入力が100万トークンあたり 3 元、出力が 15 元、音声以外のキャッシュヒットが 0.15 元です。音声入力の定価は料金ティアに入れていません。人民元は100万トークンあたり 45 元（キャッシュヒット 2.25）です。BytePlus ModelArk には載っていないため、米ドルの定価はありません。",
+			"ko": "일반 에이전트, 사무와 지식 작업, 그리고 텍스트·이미지·영상·오디오 이해용 Doubao Seed 2.2 Turbo입니다. 컨텍스트는 1M, 답변 상한은 256K입니다. 일반 온라인 정가는 오디오가 아닌 입력 100만 토큰당 3위안, 출력 15위안, 오디오가 아닌 캐시 적중 0.15위안입니다. 오디오 입력 정가는 가격 구간에 넣지 않았습니다. 위안화는 100만 토큰당 45위안(캐시 적중 2.25)입니다. BytePlus ModelArk에 올라 있지 않아 미국 달러 정가는 없습니다."
 		},
 		"vendor": "bytedance",
 		"context_window": 1000000,
 		"max_tokens": 256000,
 		"pricing": {
-			"usd": {
-				"tiers": [
-					{
-						"upto": null,
-						"input_price": 1,
-						"output_price": 5,
-						"cache_read_price": 0.2,
-						"cache_write_price": null
-					}
-				]
-			},
 			"cny": {
 				"tiers": [
 					{
 						"upto": null,
-						"input_price": 6,
-						"output_price": 30,
-						"cache_read_price": 1.2,
+						"input_price": 3,
+						"output_price": 15,
+						"cache_read_price": 0.15,
 						"cache_write_price": 0.017
 					}
 				]
@@ -570,7 +559,86 @@
 			"input": [
 				"text",
 				"image",
-				"video"
+				"video",
+				"audio"
+			],
+			"output": [
+				"text"
+			]
+		},
+		"released": "2026-12-15"
+	},
+	{
+		"id": "coze-2-2-turbo-261215",
+		"display_name": "Coze 2.2 Turbo",
+		"description": "The first Coze model on Volcengine Ark, tuned for enterprise coding and agent work, with multimodal understanding of text, images, video, and audio. Context window is 1M and maximum answer is 256K. Standard online list price matches Doubao Seed 2.2 Turbo: CNY 3 per million non-audio input tokens, CNY 15 per million output tokens, and CNY 0.15 per million cached non-audio input tokens. Official audio-input list price is not stored in this preset: CNY 45 per million tokens (cache hit 2.25). BytePlus ModelArk does not list this model, so there is no USD price.",
+		"i18n": {
+			"en": "The first Coze model on Volcengine Ark, tuned for enterprise coding and agent work, with multimodal understanding of text, images, video, and audio. Context window is 1M and maximum answer is 256K. Standard online list price matches Doubao Seed 2.2 Turbo: CNY 3 per million non-audio input tokens, CNY 15 per million output tokens, and CNY 0.15 per million cached non-audio input tokens. Official audio-input list price is not stored in this preset: CNY 45 per million tokens (cache hit 2.25). BytePlus ModelArk does not list this model, so there is no USD price.",
+			"zh": "火山方舟上的 Coze 系列首款模型，面向企业编程与 Agent，支持文本、图像、视频与音频的多模态理解。上下文窗口 1M，最大回答 256K。在线推理常规刊例与豆包 Seed 2.2 Turbo 相同：非音频输入 3 元、输出 15 元、非音频缓存命中 0.15 元，均按每百万 token。音频输入刊例价未写入价格档：人民币 45 元每百万 token（缓存命中 2.25）。BytePlus ModelArk 未上架该模型，因此没有美元刊例价。",
+			"ja": "Volcengine Ark 上の Coze シリーズ最初のモデルです。企業向けのコーディングとエージェント、それにテキスト・画像・動画・音声の理解に合わせています。コンテキストは 1M、回答の上限は 256K です。通常のオンライン定価は Doubao Seed 2.2 Turbo と同じで、音声以外の入力が100万トークンあたり 3 元、出力が 15 元、音声以外のキャッシュヒットが 0.15 元です。音声入力の定価は料金ティアに入れていません。人民元は100万トークンあたり 45 元（キャッシュヒット 2.25）です。BytePlus ModelArk には載っていないため、米ドルの定価はありません。",
+			"ko": "Volcengine Ark의 첫 Coze 모델입니다. 기업용 코딩과 에이전트, 그리고 텍스트·이미지·영상·오디오 이해에 맞춰져 있습니다. 컨텍스트는 1M, 답변 상한은 256K입니다. 일반 온라인 정가는 Doubao Seed 2.2 Turbo와 같습니다. 오디오가 아닌 입력 100만 토큰당 3위안, 출력 15위안, 오디오가 아닌 캐시 적중 0.15위안입니다. 오디오 입력 정가는 가격 구간에 넣지 않았습니다. 위안화는 100만 토큰당 45위안(캐시 적중 2.25)입니다. BytePlus ModelArk에 올라 있지 않아 미국 달러 정가는 없습니다."
+		},
+		"vendor": "bytedance",
+		"context_window": 1000000,
+		"max_tokens": 256000,
+		"pricing": {
+			"cny": {
+				"tiers": [
+					{
+						"upto": null,
+						"input_price": 3,
+						"output_price": 15,
+						"cache_read_price": 0.15,
+						"cache_write_price": 0.017
+					}
+				]
+			}
+		},
+		"modalities": {
+			"input": [
+				"text",
+				"image",
+				"video",
+				"audio"
+			],
+			"output": [
+				"text"
+			]
+		},
+		"released": "2026-12-15"
+	},
+	{
+		"id": "doubao-seed-evolving",
+		"display_name": "Doubao Seed Evolving",
+		"description": "An evolving Doubao model for deep thinking, tool calling, structured output, GUI tasks, and multimodal understanding of text, images, video, and audio. The 2026-12-15 upgrade adds audio input. Context window is 1M and maximum answer is 256K. Standard online list price is CNY 3 per million non-audio input tokens, CNY 15 per million output tokens, and CNY 0.15 per million cached non-audio input tokens. Official audio-input list price is not stored in this preset: CNY 45 per million tokens (cache hit 2.25). BytePlus ModelArk does not list this model, so there is no USD price.",
+		"i18n": {
+			"en": "An evolving Doubao model for deep thinking, tool calling, structured output, GUI tasks, and multimodal understanding of text, images, video, and audio. The 2026-12-15 upgrade adds audio input. Context window is 1M and maximum answer is 256K. Standard online list price is CNY 3 per million non-audio input tokens, CNY 15 per million output tokens, and CNY 0.15 per million cached non-audio input tokens. Official audio-input list price is not stored in this preset: CNY 45 per million tokens (cache hit 2.25). BytePlus ModelArk does not list this model, so there is no USD price.",
+			"zh": "持续演进的豆包模型，面向深度思考、工具调用、结构化输出、GUI 任务，以及文本、图像、视频与音频的多模态理解。2026-12-15 的升级新增音频输入。上下文窗口 1M，最大回答 256K。在线推理常规刊例为非音频输入 3 元、输出 15 元、非音频缓存命中 0.15 元，均按每百万 token。音频输入刊例价未写入价格档：人民币 45 元每百万 token（缓存命中 2.25）。BytePlus ModelArk 未上架该模型，因此没有美元刊例价。",
+			"ja": "深い思考、ツール呼び出し、構造化出力、GUI タスク、それにテキスト・画像・動画・音声の理解向けに、能力が更新され続ける Doubao です。2026-12-15 の更新で音声入力が加わりました。コンテキストは 1M、回答の上限は 256K です。通常のオンライン定価は、音声以外の入力が100万トークンあたり 3 元、出力が 15 元、音声以外のキャッシュヒットが 0.15 元です。音声入力の定価は料金ティアに入れていません。人民元は100万トークンあたり 45 元（キャッシュヒット 2.25）です。BytePlus ModelArk には載っていないため、米ドルの定価はありません。",
+			"ko": "깊은 사고, 도구 호출, 구조화 출력, GUI 작업, 그리고 텍스트·이미지·영상·오디오 이해용으로 능력이 계속 갱신되는 Doubao입니다. 2026-12-15 업데이트에서 오디오 입력이 추가되었습니다. 컨텍스트는 1M, 답변 상한은 256K입니다. 일반 온라인 정가는 오디오가 아닌 입력 100만 토큰당 3위안, 출력 15위안, 오디오가 아닌 캐시 적중 0.15위안입니다. 오디오 입력 정가는 가격 구간에 넣지 않았습니다. 위안화는 100만 토큰당 45위안(캐시 적중 2.25)입니다. BytePlus ModelArk에 올라 있지 않아 미국 달러 정가는 없습니다."
+		},
+		"vendor": "bytedance",
+		"context_window": 1000000,
+		"max_tokens": 256000,
+		"pricing": {
+			"cny": {
+				"tiers": [
+					{
+						"upto": null,
+						"input_price": 3,
+						"output_price": 15,
+						"cache_read_price": 0.15,
+						"cache_write_price": 0.017
+					}
+				]
+			}
+		},
+		"modalities": {
+			"input": [
+				"text",
+				"image",
+				"video",
+				"audio"
 			],
 			"output": [
 				"text"
