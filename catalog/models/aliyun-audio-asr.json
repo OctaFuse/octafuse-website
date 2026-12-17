@@ -1,5 +1,46 @@
 [
 	{
+		"id": "qwen-audio-3.1-understanding",
+		"display_name": "Qwen Audio 3.1 Understanding",
+		"description": "DashScope audio language model for speech recognition, speaker-attributed transcription, and general audio understanding of speech, environmental sound, and music. Accepts text and audio and returns text. Billed by input and output tokens. Context 64K, max output 64K.",
+		"i18n": {
+			"en": "DashScope audio language model for speech recognition, speaker-attributed transcription, and general audio understanding of speech, environmental sound, and music. Accepts text and audio and returns text. Billed by input and output tokens. Context 64K, max output 64K.",
+			"zh": "DashScope 音频语言模型，覆盖语音识别、分角色转写，以及语音、环境声和音乐的通用音频理解。接受文本与音频输入，输出文本。按输入和输出 Token 计费。上下文 64K，最大输出 64K。",
+			"ja": "DashScope の音声言語モデルです。音声認識、話者別の文字起こし、音声・環境音・音楽の一般的な理解に対応します。テキストと音声を受け取り、テキストを返します。入力と出力のトークンで課金します。コンテキストは 64K、最大出力は 64K です。",
+			"ko": "DashScope 오디오 언어 모델입니다. 음성 인식, 화자별 받아쓰기, 음성·환경음·음악의 일반 이해를 다룹니다. 텍스트와 오디오를 받고 텍스트를 냅니다. 입력과 출력 토큰으로 과금합니다. 컨텍스트 64K, 최대 출력 64K입니다."
+		},
+		"vendor": "aliyun",
+		"context_window": 64000,
+		"max_tokens": 64000,
+		"pricing": {
+			"usd": {
+				"audio_billing_mode": "token",
+				"tiers": [
+					{
+						"upto": null,
+						"input_price": 0.9,
+						"output_price": 0.41
+					}
+				]
+			},
+			"cny": {
+				"audio_billing_mode": "token",
+				"tiers": [
+					{
+						"upto": null,
+						"input_price": 6,
+						"output_price": 2.7
+					}
+				]
+			}
+		},
+		"modalities": {
+			"input": ["audio", "text"],
+			"output": ["text"]
+		},
+		"released": "2026-12-08"
+	},
+	{
 		"id": "qwen-audio-3.1-asr-flash-message",
 		"display_name": "Qwen Audio 3.1 ASR Flash Message",
 		"description": "DashScope real-time speech recognition for short utterances such as voice messages and IME input. Billed by input and output tokens. Context 8K, max output 1K.",
