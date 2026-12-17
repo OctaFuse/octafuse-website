@@ -35,7 +35,7 @@
 			}
 		},
 		"modalities": {
-			"input": ["text", "audio"],
+			"input": ["audio", "text"],
 			"output": ["text"]
 		},
 		"released": "2026-12-08"
