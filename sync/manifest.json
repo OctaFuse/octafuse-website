@@ -1,7 +1,7 @@
 {
   "source": "OctaFuse/octafuse-gateway",
-  "ref": "v2.22.0",
-  "commit": "e2387d1bcec085882c58fb1d325262446d68d9a4",
+  "ref": "v2.23.0",
+  "commit": "a07fb87219b52ec845e9acaafda9d4215b7c601d",
   "contract": "sync/contract.json",
   "targets": [
     "src/content/docs/zh/docs/github-reference.mdx",
@@ -23,6 +23,7 @@
     "docs/developers/architecture/route-topology.md",
     "docs/developers/reference/route-strategies.md",
     "docs/developers/architecture/proxy-request-lifecycle.md",
+    "docs/developers/architecture/error-handling-matrix.md",
     "docs/developers/architecture/user-keys-data-model.md",
     "docs/developers/reference/streaming-billing.md",
     "docs/developers/reference/image-models.md",
@@ -57,6 +58,7 @@
     "docs/operators/migrations/0038-provider-custom-params.md",
     "docs/operators/migrations/0039-admin-rbac.md",
     "docs/operators/migrations/0040-request-log-provider-kind.md",
+    "docs/operators/migrations/0041-minimax-image-legacy-operation.md",
     "docs/maintainers/release-versioning.md",
     "docs/CONVENTIONS.md",
     "examples/quick-curl.md"

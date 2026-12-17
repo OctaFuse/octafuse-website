@@ -1,7 +1,7 @@
 {
 	"source": {
 		"repo": "OctaFuse/octafuse-gateway",
-		"defaultRef": "v2.22.0"
+		"defaultRef": "v2.23.0"
 	},
 	"pages": {
 		"zh": {
@@ -209,6 +209,17 @@
 					}
 				},
 				{
+					"path": "docs/developers/architecture/error-handling-matrix.md",
+					"label": {
+						"zh": "Proxy 异常处理、熔断与告警策略矩阵",
+						"en": "Proxy error handling, circuits, and alert matrix"
+					},
+					"description": {
+						"zh": "11 类上游异常分类、故障转移、双层熔断、客户端取消（499）与告警分级规则。",
+						"en": "11 upstream exception classes, failover, dual-layer circuits, client cancellation (499), and alert severity rules."
+					}
+				},
+				{
 					"path": "docs/developers/architecture/user-keys-data-model.md",
 					"label": {
 						"zh": "用户与 API Key 数据模型",
@@ -334,8 +345,8 @@
 						"en": "Deployment patterns"
 					},
 					"description": {
-						"zh": "Cloudflare、Hybrid、Full self-hosted、MySQL 和 Zeabur 模式总览。",
-						"en": "Overview of Cloudflare, Hybrid, full self-hosted, MySQL, and Zeabur modes."
+						"zh": "Cloudflare、Hybrid、Full self-hosted 和 MySQL 模式总览。",
+						"en": "Overview of Cloudflare, Hybrid, full self-hosted, and MySQL modes."
 					}
 				},
 				{
@@ -356,8 +367,8 @@
 						"en": "Docker / self-hosted"
 					},
 					"description": {
-						"zh": "Docker 镜像、Compose、GHCR、Postgres / MySQL 和 Zeabur 注意事项。",
-						"en": "Docker images, Compose, GHCR, Postgres / MySQL, and Zeabur notes."
+						"zh": "Docker 镜像、Compose、GHCR 与 Postgres / MySQL 自托管说明。",
+						"en": "Docker images, Compose, GHCR, and Postgres / MySQL self-hosted notes."
 					}
 				},
 				{
@@ -589,6 +600,17 @@
 					"description": {
 						"zh": "api_key_request_logs.provider_kind 列与查询解耦。",
 						"en": "api_key_request_logs.provider_kind column and decoupled log/analytics queries."
+					}
+				},
+				{
+					"path": "docs/operators/migrations/0041-minimax-image-legacy-operation.md",
+					"label": {
+						"zh": "0041：MiniMax 生图旧版能力与适配器迁移",
+						"en": "0041: MiniMax legacy image & adapter migration"
+					},
+					"description": {
+						"zh": "旧版 MiniMax image-01* 迁至 images.generations.legacy 及适配器名称统一。",
+						"en": "Migrate legacy MiniMax image-01* routes/surfaces to images.generations.legacy and unify adapter IDs."
 					}
 				}
 			]
