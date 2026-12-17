@@ -451,6 +451,42 @@ html:not([data-has-sidebar]):has(.update-archive) {
 
 html:not([data-has-sidebar]):has(.update-page-title) {
 	--sl-content-width: min(54rem, calc(100vw - 2rem));
+	--of-bg-mesh-1: hsl(184 100% 58% / 0.045);
+	--of-bg-mesh-2: hsl(217 91% 60% / 0.03);
+}
+
+html[data-theme='light']:not([data-has-sidebar]):has(.update-page-title) {
+	--of-bg-mesh-1: hsl(190 100% 36% / 0.06);
+	--of-bg-mesh-2: hsl(213 85% 48% / 0.04);
+}
+
+html:not([data-has-sidebar]):has(.update-archive) .sl-container,
+html:not([data-has-sidebar]):has(.update-page-title) .sl-container {
+	margin-inline: auto;
+}
+
+html:not([data-has-sidebar]):has(.update-page-title) body::before {
+	opacity: 0.42;
+}
+
+html:not([data-has-sidebar]):has(.update-page-title) body::after {
+	opacity: 0.28;
+}
+
+html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content {
+	--sl-content-width: min(54rem, calc(100vw - 2rem));
+	line-height: 1.78;
+}
+
+html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > ul,
+html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > ol {
+	display: grid;
+	gap: 0.65rem;
+}
+
+html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > ul li,
+html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > ol li {
+	margin-top: 0;
 }
 
 /* Splash pages use the extra space for the capability map and card grids. */
@@ -1542,11 +1578,75 @@ html[data-theme='light'] .sl-link-card {
 	line-height: 1.35;
 }
 
-/* Starlight centers the content column from 72rem onward. */
+/* Center update screenshots at 1:1 sharpness with card framing and grouped captions. */
+.of-update-screenshot,
+html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p:has(> img:only-child),
+html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p:has(> a:only-child > img:only-child) {
+	margin: 1.65rem 0 0.75rem;
+	text-align: center;
+}
+
 @media (min-width: 72rem) {
 	.of-update-screenshot {
-		margin-inline: max(-9rem, 50% - 50vw + 2rem);
+		margin-inline: max(-4rem, 50% - 50vw + 2rem);
 	}
+}
+
+.of-update-screenshot > p {
+	margin: 0;
+}
+
+.of-update-screenshot a {
+	display: inline-block;
+	max-width: 100%;
+	border-radius: 0.75rem;
+	line-height: 0;
+}
+
+.of-update-screenshot img,
+html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p > img,
+html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p > a > img {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	margin-inline: auto;
+	border: 1px solid var(--of-card-border);
+	border-radius: 0.75rem;
+	background: var(--of-surface-card-solid);
+	box-shadow:
+		0 0 0 1px hsl(184 100% 55% / 0.08),
+		0 18px 42px hsl(225 45% 2% / 0.45);
+	transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+html[data-theme='light'] .of-update-screenshot img,
+html[data-theme='light']:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p > img,
+html[data-theme='light']:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p > a > img {
+	box-shadow:
+		0 1px 2px hsl(220 30% 10% / 0.06),
+		0 12px 30px hsl(220 30% 10% / 0.1);
+}
+
+.of-update-screenshot a:hover img {
+	border-color: var(--of-card-border-hover);
+}
+
+html:not([data-has-sidebar]):has(.update-page-title) .of-update-screenshot + p:has(> em:only-child),
+html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p:has(> img:only-child) + p:has(> em:only-child),
+html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p:has(> a:only-child > img:only-child) + p:has(> em:only-child) {
+	max-width: 46rem;
+	margin: 0.7rem auto 1.85rem;
+	color: var(--of-text-muted);
+	font-size: var(--sl-text-sm);
+	line-height: 1.6;
+	text-align: center;
+}
+
+html:not([data-has-sidebar]):has(.update-page-title) .of-update-screenshot + p:has(> em:only-child) > em,
+html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p:has(> img:only-child) + p:has(> em:only-child) > em,
+html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p:has(> a:only-child > img:only-child) + p:has(> em:only-child) > em {
+	font-style: normal;
 }
 
 .of-screenshot-grid {
