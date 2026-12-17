@@ -1,7 +1,7 @@
 ---
 title: "Maintenance Mode"
 description: "Pause new inference and tool traffic with 503 maintenance responses while keeping /health checks alive and optionally freezing Admin writes."
-gatewayRef: v2.22.0
+gatewayRef: v2.23.0
 ---
 
 Maintenance Mode lives under **System Config → Maintenance Mode** (governed by `config.read` / `config.write`). It protects consistency during database migrations or cutovers, though **it does not execute migrations for you**.
@@ -25,4 +25,4 @@ Maintenance Mode lives under **System Config → Maintenance Mode** (governed by
 > [!NOTE]
 > Proxy fails open if maintenance config cannot be read. Always inspect maintenance state after cloning or restoring a database snapshot.
 
-Allowlist details: [maintenance-mode.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/maintenance-mode.md).
+Allowlist details: [maintenance-mode.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/maintenance-mode.md).

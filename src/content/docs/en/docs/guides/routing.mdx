@@ -1,7 +1,7 @@
 ---
 title: "Routing and failover"
 description: "Configure client surfaces, pools and upstream targets, with strategies, sticky routing, custom headers and pricing."
-gatewayRef: v2.22.0
+gatewayRef: v2.23.0
 ---
 
 A call matches a **Request Surface**, enters a **Route Pool**, then tries an **Upstream Target**. The model ID, route group, protocol and operation determine the surface.
@@ -26,7 +26,7 @@ Higher `priority` is attempted first. Within one tier:
 | `weight_priority` | Fixed descending weight order within the tier |
 | `weighted_round_robin` | Weighted rotation; counters are not shared between runtime instances |
 
-A tier may override the strategy. Otherwise pool, model and global rules are inherited. See the [strategy reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/reference/route-strategies.md) for exact precedence.
+A tier may override the strategy. Otherwise pool, model and global rules are inherited. See the [strategy reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/reference/route-strategies.md) for exact precedence.
 
 ## Provider Sticky
 
@@ -54,6 +54,6 @@ Maintain Provider, Charged and Metered factors separately. Provider factors may 
 
 ## Failures and streaming
 
-Retryable supplier failures allow subsequent candidates; circuit breakers avoid repeatedly calling unavailable accounts. Streaming first-event detection ignores comment heartbeats. The default first-event timeout is 60 seconds; another usable candidate permits failover, while the last candidate falls back to the first-chunk timeout.
+Retryable provider failures trigger subsequent candidates, while dual-layer circuits prevent repeatedly hitting unavailable accounts. Failover toggles, `max_switches`, circuit cooldowns across all 11 exception classes, and client cancellation (`499`) billing rules can all be hot-configured under [System Configuration → Exception Policy](/en/docs/guides/system-config/). Streaming first-event detection ignores comment heartbeats; the legacy standalone first-event timeout has been merged into the first-chunk wait cap (default 120s, hot-configurable under **Routing & Timeouts**)—when backup candidates remain, Proxy awaits the first real SSE event within that cap and switches on `524` timeout with a fresh timer.
 
-Inspect actual attempts in the [request timeline](/en/docs/guides/request-logs/). See the [request lifecycle](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/architecture/proxy-request-lifecycle.md) for precise timeout and retry conditions.
+Inspect actual attempts in the [request timeline](/en/docs/guides/request-logs/). See the [request lifecycle](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/architecture/proxy-request-lifecycle.md) and [error-handling matrix](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/architecture/error-handling-matrix.md) for precise timeout and retry conditions.

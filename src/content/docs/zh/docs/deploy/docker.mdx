@@ -1,23 +1,23 @@
 ---
 title: "Docker 自托管部署"
 description: "使用 GHCR 预构建镜像或 Compose 模板完成 Docker + Postgres / MySQL 部署、环境变量配置、HTTPS 反代与上线验收。"
-gatewayRef: v2.22.0
+gatewayRef: v2.23.0
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 Docker 方案由三个匹配版本的容器组成，**代理（Proxy）与管理后台（Admin）必须连接同一个数据库**。代理端口默认 `8787`，管理后台端口默认 `8789`。
 
-## 1. 官方容器镜像（v2.22.0）
+## 1. 官方容器镜像（v2.23.0）
 
 仓库在 GitHub Container Registry 发布 `linux/amd64` 与 `linux/arm64` 双架构镜像：
 
-- `ghcr.io/octafuse/octafuse-gateway-proxy:v2.22.0`
-- `ghcr.io/octafuse/octafuse-gateway-admin:v2.22.0`
-- `ghcr.io/octafuse/octafuse-gateway-migrate:v2.22.0`
+- `ghcr.io/octafuse/octafuse-gateway-proxy:v2.23.0`
+- `ghcr.io/octafuse/octafuse-gateway-admin:v2.23.0`
+- `ghcr.io/octafuse/octafuse-gateway-migrate:v2.23.0`
 
 > [!TIP]
-> 生产环境建议固定具体版本标签（如 `:v2.22.0`）或镜像 Digest，不要混跑不同版本的 Proxy、Admin 与 migrate。
+> 生产环境建议固定具体版本标签（如 `:v2.23.0`）或镜像 Digest，不要混跑不同版本的 Proxy、Admin 与 migrate。
 
 ## 2. 按场景选择 Compose 启动方式
 
@@ -27,10 +27,10 @@ Docker 方案由三个匹配版本的容器组成，**代理（Proxy）与管理
 使用官方 `docker/examples/` 下的预构建模板与外置 Postgres：
 
 ```bash
-git clone --branch v2.22.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.23.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway/docker/examples
 cp env.compose.external.example .env.gateway
-# 编辑 .env.gateway：设置 IMAGE tag=v2.22.0、DATABASE_URL、ADMIN_USERNAME、ADMIN_PASSWORD
+# 编辑 .env.gateway：设置 IMAGE tag=v2.23.0、DATABASE_URL、ADMIN_USERNAME、ADMIN_PASSWORD
 
 # 1. 先执行一次性数据库迁移
 docker compose --env-file .env.gateway -f gateway.compose.yml --profile migrate run --rm migrate
@@ -64,7 +64,7 @@ docker compose -f docker/compose/node-mysql.yml up -d gateway-proxy gateway-admi
 </TabItem>
 </Tabs>
 
-- **Zeabur 等仅支持常驻 Service 的平台**：`migrate` 镜像跑完会正常退出，作为常驻 Service 会被判定重启失败；此时推荐只在 Proxy 或 Admin **其中一侧**设置 `AUTO_MIGRATE=1` 启动前自动迁移，不要两侧同时常驻运行 `migrate`。
+- **仅支持常驻 Service 的 PaaS 平台**：`migrate` 镜像跑完会正常退出，作为常驻 Service 会被判定重启失败；此时推荐只在 Proxy 或 Admin **其中一侧**设置 `AUTO_MIGRATE=1` 启动前自动迁移，不要两侧同时常驻运行 `migrate`。
 
 ## 3. 核心环境变量参考
 
@@ -76,9 +76,10 @@ docker compose -f docker/compose/node-mysql.yml up -d gateway-proxy gateway-admi
 | `DATABASE_DRIVER` | 否 | 省略默认 `postgres`；使用 MySQL 时**必须**填 `mysql` |
 | `PORT` | 否 | 默认 `8787` |
 | `AUTO_MIGRATE` | 否 | 默认关闭；设 `1` / `true` 可在启动前执行幂等迁移 |
-| `STREAM_FIRST_CHUNK_TIMEOUT_MS` | 否 | 文本流式首包上限（毫秒），默认 `120000`（2 分钟） |
+| `STREAM_FIRST_CHUNK_TIMEOUT_MS` | 否 | 文本流式首包上限（毫秒），默认 `120000`（2 分钟）；以下超时均优先读取后台「系统配置 → 路由与超时」热配置 |
 | `STREAM_IDLE_TIMEOUT_MS` | 否 | 已出内容后的流式空闲上限（毫秒），默认 `90000`（90 秒） |
 | `STREAM_HEADERS_TIMEOUT_MS` | 否 | 等待上游响应头上限（毫秒），默认 `60000`（60 秒） |
+| `IMAGE_TIMEOUT_MS` / `ASR_TIMEOUT_MS` / `TTS_TIMEOUT_MS` / `EMBEDDING_TIMEOUT_MS` | 否 | 非 LLM 上游超时兜底（毫秒），默认 `600000` / `120000` / `120000` / `60000` |
 | `USAGE_SAFETY_TIMEOUT_MS` | 否 | 流式记账兜底上限（毫秒），默认 `600000`（10 分钟） |
 
 ### `gateway-admin` 容器
@@ -110,6 +111,7 @@ docker compose -f docker/compose/node-mysql.yml up -d gateway-proxy gateway-admi
 - `/api/catalog/providers`
 - `/api/catalog/models`
 - `/api/catalog/models-by-vendor/{vendor}`
+- `/api/catalog/provider-models`（可选；用于路由编辑器的「供应商模型名称」候选，缺省时退化为纯手工输入）
 
 ## 6. HTTPS 反向代理与安全加固
 
@@ -175,4 +177,4 @@ curl -fsS https://gateway-admin.example.com/api/admin/config \
 
 随后登录 Admin 浏览器控制台，使用测试用户密钥发起一条真实调用，确认请求日志、额度扣减及（如有）WebSocket 实时音频、MCP OAuth 授权均正常。
 
-完整构建细节、Zeabur 部署及排障说明见 [GitHub docker.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/deployment/docker.md)。
+完整构建细节及排障说明见 [GitHub docker.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/deployment/docker.md)。

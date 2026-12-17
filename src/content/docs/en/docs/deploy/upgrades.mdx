@@ -1,7 +1,7 @@
 ---
 title: "Upgrades & Migrations"
-description: "Copy-paste upgrade commands for Docker GHCR, Compose, and Cloudflare Workers plus migration checklists through Gateway v2.22.0."
-gatewayRef: v2.22.0
+description: "Copy-paste upgrade commands for Docker GHCR, Compose, and Cloudflare Workers plus migration checklists through Gateway v2.23.0."
+gatewayRef: v2.23.0
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -15,7 +15,7 @@ Standard sequence: **Back up database → (optional) enable [Maintenance Mode](/
 <Tabs>
 <TabItem label="Docker GHCR Prebuilt Images">
 
-Update `GATEWAY_PROXY_IMAGE`, `GATEWAY_ADMIN_IMAGE`, and `GATEWAY_MIGRATE_IMAGE` tags in your `.env` file (e.g., `:v2.22.0`), then run:
+Update `GATEWAY_PROXY_IMAGE`, `GATEWAY_ADMIN_IMAGE`, and `GATEWAY_MIGRATE_IMAGE` tags in your `.env` file (e.g., `:v2.23.0`), then run:
 
 ```bash
 # 1. Pull target images
@@ -33,7 +33,7 @@ docker compose --env-file docker/deploy/.env.gateway -f docker/examples/gateway.
 
 ```bash
 git fetch --tags
-git checkout v2.22.0
+git checkout v2.23.0
 
 # Postgres:
 docker compose -f docker/compose/node-pg.yml --profile migrate run --rm migrate
@@ -47,7 +47,7 @@ docker compose -f docker/compose/node-pg.yml up -d --build gateway-proxy gateway
 
 ```bash
 git fetch --tags
-git checkout v2.22.0
+git checkout v2.23.0
 npm ci
 
 # Run remote D1 migrations, then deploy Proxy & Admin Workers
@@ -65,21 +65,28 @@ npx dotenv -e ./cloudflare-worker/production.env -- npm run db:migrate:remote
 
 ## 2. Recent Release Migration Notes
 
+### 2.23.0 (Idempotent data migration 0041)
+
+- **Data migration**: [`0041` MiniMax legacy image operation & adapter ID unification](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0041-minimax-image-legacy-operation.md) (idempotent `UPDATE`-only DML; updates 0 rows if no MiniMax image routes exist; when legacy `image-01*` routes exist, apply `0041` before rolling Proxy / Admin).
+- **Runtime & configuration**: Source installs and local dev require **Node.js 24.x** before `npm ci`, and GHCR images now run on Node.js 24 (Alpine 3.23); upstream timeout, exception/circuit, and alert policies hot-reload from `system_config` first (env vars remain fallbacks; legacy `STREAM_FIRST_EVENT_TIMEOUT_*` fields are merged into first-chunk wait and ignored); Zeabur deployment support and `--show-master-key` are removed.
+- **Compatibility**: Embeddings (default 60s) and TTS (default 2m) now enforce upstream timeouts (`504` on timeout, `499` on client cancel); streaming header wait timeout now returns `504` instead of `502`; exhausted provider auth/billing failures (`401/402/403`) return sanitized protocol-native `503` JSON (`upstream.provider_unavailable`).
+- **Verify after upgrade**: Check all 5 tabs in [System Configuration](/en/docs/guides/system-config/), Route Editor provider-model candidates, [Analytics](/en/docs/guides/analytics/) refresh & log drill-down, and top-level `billing_currency` on `GET /v1/models`. See [v2.23.0 release notes](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.23.0).
+
 ### 2.22.0 (Migrations 0039 and 0040 required first)
 
-- **Migrations**: [`0039` Admin RBAC roles, accounts & audit](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0039-admin-rbac.md) and [`0040` Request log `provider_kind` snapshot & join decoupling](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0040-request-log-provider-kind.md).
+- **Migrations**: [`0039` Admin RBAC roles, accounts & audit](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0039-admin-rbac.md) and [`0040` Request log `provider_kind` snapshot & join decoupling](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0040-request-log-provider-kind.md).
 - **Sessions & legacy key codes**: Existing console sessions (`admin_user_id IS NULL`) stay valid. Legacy integration key scopes (`oauth.*`, `maintenance.*`, `analytics.read`) are rewritten in `0039`; `playground.execute` is retired in favor of `routes.write`.
 - **Independent secret permissions**: `providers.secrets.read`, `rest.secrets.read`, `mcp.secrets.read`, and `config.secrets.read` operate independently per module (requiring that module's `*.read`). System Maintenance lives under System Config (`config.read` / `config.write`).
 - **Verify after upgrade**: Test Super Admin login, [RBAC role matrix](/en/docs/guides/rbac/), decoupled Request Logs & auto-refreshing analytics, and catalog import/sync currency conversion (`USD_TO_CNY_RATE`). See [v2.22.0 release notes](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.22.0).
 
 ### 2.21.0 (Migrations 0037 and 0038)
 
-- [`0037` OAuth client credentials](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0037-oauth-client-credentials.md) and [`0038` Provider custom params](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0038-provider-custom-params.md) (must run before new Proxy / Admin).
+- [`0037` OAuth client credentials](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0037-oauth-client-credentials.md) and [`0038` Provider custom params](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0038-provider-custom-params.md) (must run before new Proxy / Admin).
 - Admin reads import catalogs from `https://octafuse.dev` by default (`CATALOG_BASE_URL` for offline networks) and enforces a 5-failure / 30-min login lockout. See [v2.21.0 release notes](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.21.0).
 
 ### 2.20.0 (Migration 0036)
 
-- [`0036` Built-in OAuth authorization server](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0036-oauth-authorization-server.md) (required even if built-in OAuth remains off).
+- [`0036` Built-in OAuth authorization server](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0036-oauth-authorization-server.md) (required even if built-in OAuth remains off).
 - Adds optional `MCP_OAUTH_ISSUER`, `MCP_OAUTH_CONSENT_URL`, and `GATEWAY_PROXY_URL`. See [v2.20.0 release notes](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.20.0).
 
 ### 2.19.0 (No SQL migrations)
@@ -88,7 +95,7 @@ npx dotenv -e ./cloudflare-worker/production.env -- npm run db:migrate:remote
 
 ### 2.18.0 (Migrations 0034 and 0035)
 
-- [`0034` Sticky bindings](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0034-sticky-binding-affinity-key.md) and [`0035` OAuth access tokens](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0035-oauth-access-tokens.md). Full SQL index: [Migration index](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/README.md).
+- [`0034` Sticky bindings](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0034-sticky-binding-affinity-key.md) and [`0035` OAuth access tokens](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0035-oauth-access-tokens.md). Full SQL index: [Migration index](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/README.md).
 
 ## 3. Post-Upgrade Checklist
 

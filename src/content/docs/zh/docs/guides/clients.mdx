@@ -1,7 +1,7 @@
 ---
 title: "接入 SDK 与客户端"
 description: "直接复制 OpenAI / Anthropic / Gemini SDK、curl、Cursor 与 Claude Code 的配置示例，快速接入 OctaFuse Proxy。"
-gatewayRef: v2.22.0
+gatewayRef: v2.23.0
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -126,11 +126,12 @@ curl -sS -N "http://localhost:8787/v1beta/models/your-route-model:streamGenerate
 ## 指定模型、路由组与查询可用列表
 
 - **指定路由组**：在 `model` 字段中传入 `模型ID:路由组`（例如 `your-model:free`），即可将请求发往指定路由组；省略后缀时默认进入 `default` 路由组。
-- **按类型发现模型（用户密钥，`GET /v1/models`）**：默认仅返回 LLM 模型，支持 `?kind=image`、`?kind=asr`、`?kind=tts`、`?kind=audio`（同时返回 ASR 与 TTS）、`?kind=embedding` 与 `?kind=all`（该接口不计入用户 RPM 限流）。
+- **按类型发现模型（用户密钥，`GET /v1/models`）**：默认仅返回 LLM 模型，并在顶层返回当前 `billing_currency`；支持 `?kind=image`、`?kind=asr`、`?kind=tts`、`?kind=audio`（同时返回 ASR 与 TTS）、`?kind=embedding` 与 `?kind=all`（该接口不计入用户 RPM 限流）。
+- **浏览器跨域（CORS）兼容**：代理服务 CORS 预检按请求自动放行客户端声明的 `Access-Control-Request-Headers`，浏览器直连 Anthropic（`anthropic-version`、`anthropic-beta`、`x-api-key`）、Gemini（`x-goog-api-key`）及自定义透传头无需额外配置。
 - **门户公开目录（无需密钥，`GET /catalog/models`）**：返回当前实例已启用路由的模型列表、平台公共折扣与分时窗口，适合前端门户展示；展示用户个性化倍率请由服务端调用[管理 API](/zh/docs/guides/integration/)。
 - **查询当前密钥余额（`GET /v1/me`）**：返回周期额度（`budget_max` / `budget_spent`）、永久余额（`wallet_balance`）及总可用余量（`total_remaining`）。
 
 > [!NOTE]
 > 模型能在 `/v1/chat/completions` 调用，不代表它自动支持 `/v1/responses`、`/v1/messages` 或 Gemini 入口；遇到协议报错或 `404` 时，先在[路由配置](/zh/docs/guides/routing/)核对该模型是否已配置对应请求入口，再到[请求日志](/zh/docs/guides/request-logs/)排查上游细节。
 
-完整客户端请求字段与多模态示例见 [GitHub connect-clients.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/users/connect-clients.md)。
+完整客户端请求字段与多模态示例见 [GitHub connect-clients.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/users/connect-clients.md)。

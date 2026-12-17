@@ -1,7 +1,7 @@
 ---
 title: "Cloudflare Deployment"
 description: "Deploy Proxy Worker, Admin Worker, and shared D1 via the CLI bootstrap script or Cloudflare Workers Builds (Connect to Git)."
-gatewayRef: v2.22.0
+gatewayRef: v2.23.0
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -10,10 +10,10 @@ Cloudflare hosting deploys a **Proxy Worker** and an **Admin Worker** (OpenNext 
 
 ## Prerequisites
 
-Install Git, Node.js 22, and npm locally, then authenticate Wrangler:
+Install Git, Node.js 24, and npm locally, then authenticate Wrangler:
 
 ```bash
-git clone --branch v2.22.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.23.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 npm ci
 npx wrangler login
@@ -71,7 +71,7 @@ Bind **Proxy** and **Admin** separately in Cloudflare Dashboard → **Settings �
 | `PROXY_WORKER_NAME` / `ADMIN_WORKER_NAME` | Must match the Cloudflare Worker names exactly |
 | `D1_DATABASE_NAME` / `D1_DATABASE_ID` | Shared D1 name and UUID (`npx wrangler d1 list`) |
 | `PROXY_CUSTOM_DOMAIN` / `ADMIN_CUSTOM_DOMAIN` | Optional comma-separated custom hostnames (all zones must be in the same Cloudflare account) |
-| `STREAM_*_TIMEOUT_MS` | Optional (Proxy only) stream timeout overrides in ms |
+| `STREAM_*_TIMEOUT_MS` | Optional (Proxy only) stream timeout fallback in ms (**System Config → Routing & Timeouts** takes precedence) |
 
 Also store Admin's login secret via CLI (`npx wrangler secret put ADMIN_PASSWORD --name <ADMIN_WORKER_NAME>`) and set `GATEWAY_PROXY_URL` to your Proxy URL in Admin's runtime variables.
 
@@ -86,7 +86,7 @@ Suggested **Build watch paths (Include)** to avoid unnecessary rebuilds:
 ## Verify
 
 1. Open `<proxy-url>/health` and confirm HTTP 200 with `"status":"ok"`.
-2. Open `<admin-url>`, sign in as `admin` with your password, and follow [Configure one model](/en/docs/quick-start/#2-configure-one-model) to verify an end-to-end call.
+2. Open `<admin-url>`, sign in as `admin` with your password, create scoped keys under **System → Integration Keys** as needed, and follow [Configure one model](/en/docs/quick-start/#2-configure-one-model) to verify an end-to-end call.
 
 ## Updating & Returning to Local Dev
 
@@ -103,4 +103,4 @@ npm run gen:wrangler
 npm run db:migrate
 ```
 
-Full step-by-step details: [cloudflare.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/deployment/cloudflare.md) · [cloudflare-quickstart.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/deployment/cloudflare-quickstart.md).
+Full step-by-step details: [cloudflare.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/deployment/cloudflare.md) · [cloudflare-quickstart.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/deployment/cloudflare-quickstart.md).

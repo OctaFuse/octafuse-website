@@ -1,7 +1,7 @@
 ---
 title: "Quick Start"
 description: "Boot OctaFuse Gateway locally in 5 minutes, configure one upstream model, and complete your first authenticated request."
-gatewayRef: v2.22.0
+gatewayRef: v2.23.0
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -16,7 +16,7 @@ This guide walks you through one complete **Client → Gateway Proxy → Upstrea
 Requires Docker and Docker Compose (v2.20+):
 
 ```bash
-git clone --branch v2.22.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.23.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 docker compose -f docker/compose/quickstart.yml up --build
 ```
@@ -27,12 +27,12 @@ Once running:
 - **Admin Console**: `http://localhost:8789` (local credentials: `admin` / `changeme`)
 
 </TabItem>
-<TabItem label="Cloudflare Local Dev (Node.js 20+ & local D1)">
+<TabItem label="Cloudflare Local Dev (Node.js 24.x & local D1)">
 
-Requires Node.js 20+ and npm. Initialize the repository, then start Proxy and Admin in two terminals:
+Requires Node.js 24.x and npm. Initialize the repository, then start Proxy and Admin in two terminals:
 
 ```bash
-git clone --branch v2.22.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.23.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 npm ci
 npm run db:migrate
@@ -99,4 +99,4 @@ You can also use the [Simulator](/en/docs/features/simulator/) inside Admin to i
 - [Connect SDKs & Clients](/en/docs/guides/clients/): OpenAI / Anthropic SDK, Cursor, and Claude Code examples
 - [Choose a Deployment](/en/docs/deploy/overview/): Move to production Docker (Postgres / MySQL) or Cloudflare Workers + D1
 - [Capabilities & Limits](/en/docs/capabilities/): Review multimodal, REST tools, MCP, and RBAC boundaries
-- Low-level reference: [GitHub quickstart.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/users/quickstart.md)
+- Low-level reference: [GitHub quickstart.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/users/quickstart.md)

@@ -1,7 +1,7 @@
 ---
 title: "维护模式"
 description: "在数据库迁移或切换窗口开启维护模式，拒绝新推理与工具请求、保留 /health 检查并按需冻结管理写入。"
-gatewayRef: v2.22.0
+gatewayRef: v2.23.0
 ---
 
 维护模式入口位于 **系统配置（System Config）→ 维护模式**分区（权限复用 `config.read` / `config.write`）。它用于在数据库迁移、环境切换或紧急维护期间保护状态一致，但**不会自动帮你执行 SQL 迁移**。
@@ -25,4 +25,4 @@ gatewayRef: v2.22.0
 > [!NOTE]
 > 若存储读取临时失败，Proxy 采用 fail-open 放行策略以避免误伤；跨库克隆或还原快照后，请务必检查新环境的维护开关状态。
 
-完整例外接口清单见 [maintenance-mode.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/maintenance-mode.md)。
+完整例外接口清单见 [maintenance-mode.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/maintenance-mode.md)。

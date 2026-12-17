@@ -1,10 +1,10 @@
 ---
 title: "Capabilities & Limits"
-description: "Verified Gateway v2.22.0 capability matrix covering protocols, multimodal APIs, REST tools, MCP OAuth, RBAC, and operational boundaries."
-gatewayRef: v2.22.0
+description: "Verified Gateway v2.23.0 capability matrix covering protocols, multimodal APIs, REST tools, MCP OAuth, RBAC, and operational boundaries."
+gatewayRef: v2.23.0
 ---
 
-This page summarizes what **OctaFuse Gateway v2.22.0** implements in code today, along with explicit architectural boundaries.
+This page summarizes what **OctaFuse Gateway v2.23.0** implements in code today, along with explicit architectural boundaries.
 
 ## Capability Matrix
 
@@ -31,7 +31,7 @@ This page summarizes what **OctaFuse Gateway v2.22.0** implements in code today,
 3. **Playground vs. Simulator**: Playground talks directly to upstream (and from `v2.22.0` also lets you test disabled providers), bypassing auth, failover, and billing. Use [Simulator](/en/docs/features/simulator/) or a real key to test full gateway behavior.
 4. **RBAC & Integration Key separation**: `/api/admin/rbac/*` and `/api/admin/integration-keys/*` are browser-session only and cannot be called with Integration Keys; the environment console account (`ADMIN_USERNAME`) remains the sole Super Admin.
 
-Low-level matrices: [Native provider coverage](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/reference/native-provider-coverage.md) · [Adapters and drivers](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/architecture/adapters-and-drivers.md).
+Low-level matrices: [Native provider coverage](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/reference/native-provider-coverage.md) · [Adapters and drivers](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/architecture/adapters-and-drivers.md).
 
 ## Next Steps
 

@@ -1,7 +1,7 @@
 ---
 title: "Roles, Accounts & RBAC"
 description: "Create custom Admin roles under subset constraints, assign staff accounts, manage independent secret-read permissions, and inspect Permission Audit."
-gatewayRef: v2.22.0
+gatewayRef: v2.23.0
 ---
 
 Starting in **v2.22.0**, Admin includes built-in role-based access control (RBAC) so teams can issue individual staff logins with least-privilege scopes instead of sharing the environment Super Admin password.
@@ -46,4 +46,4 @@ User API Keys and Integration Keys return plaintext under `user_keys.read` and `
 
 Admins with `rbac.audit.read` can open **Permission Audit** to filter role/account changes by business-timezone window, action, outcome, actor, or target ID. Expand any entry to inspect before/after diffs, and copy `actor_id` or `target_id` directly into filters.
 
-Architecture details: [admin-rbac-design.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/architecture/admin-rbac-design.md) · [admin-rbac-implementation.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/reference/admin-rbac-implementation.md).
+Architecture details: [admin-rbac-design.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/architecture/admin-rbac-design.md) · [admin-rbac-implementation.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/reference/admin-rbac-implementation.md).

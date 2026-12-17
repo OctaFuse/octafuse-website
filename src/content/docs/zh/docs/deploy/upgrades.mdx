@@ -1,7 +1,7 @@
 ---
 title: "升级与数据库迁移"
 description: "按目标版本执行数据库备份、SQL 迁移与镜像 / Worker 升级，包含 Docker 与 Cloudflare 一键升级命令与历史版本要点。"
-gatewayRef: v2.22.0
+gatewayRef: v2.23.0
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -15,7 +15,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <Tabs>
 <TabItem label="Docker GHCR 预构建镜像">
 
-修改 `.env` 中的 `GATEWAY_PROXY_IMAGE`、`GATEWAY_ADMIN_IMAGE` 与 `GATEWAY_MIGRATE_IMAGE` 标签为目标版本（例如 `:v2.22.0`）后依次执行：
+修改 `.env` 中的 `GATEWAY_PROXY_IMAGE`、`GATEWAY_ADMIN_IMAGE` 与 `GATEWAY_MIGRATE_IMAGE` 标签为目标版本（例如 `:v2.23.0`）后依次执行：
 
 ```bash
 # 1. 拉取目标版本三镜像
@@ -35,7 +35,7 @@ docker compose --env-file docker/deploy/.env.gateway -f docker/examples/gateway.
 
 ```bash
 git fetch --tags
-git checkout v2.22.0
+git checkout v2.23.0
 
 # Postgres：
 docker compose -f docker/compose/node-pg.yml --profile migrate run --rm migrate
@@ -49,7 +49,7 @@ docker compose -f docker/compose/node-pg.yml up -d --build gateway-proxy gateway
 
 ```bash
 git fetch --tags
-git checkout v2.22.0
+git checkout v2.23.0
 npm ci
 
 # 先执行远程 D1 迁移，再部署同版本 Proxy 与 Admin Worker
@@ -67,21 +67,28 @@ npx dotenv -e ./cloudflare-worker/production.env -- npm run db:migrate:remote
 
 ## 2. 近期版本迁移入口
 
+### 2.23.0（幂等数据迁移 0041）
+
+- **数据迁移**：[`0041` MiniMax 生图旧版能力迁移与适配器名称统一](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0041-minimax-image-legacy-operation.md)（纯 `UPDATE` DML，幂等；未配置 MiniMax 生图路由的环境更新 0 行，存在存量 `image-01*` 路由时须在维护窗口内先于同版本 Proxy / Admin 执行）。
+- **运行时与配置**：源码部署或本地开发须先切换至 **Node.js 24.x** 再运行 `npm ci`，GHCR 三镜像已升级至 Node.js 24（Alpine 3.23）；上游超时与异常/告警策略改为优先从 `system_config` 热加载（环境变量作向后兜底，原 `STREAM_FIRST_EVENT_TIMEOUT_*` 合并入首包等待并自动忽略）；移除 Zeabur 部署支持与 `--show-master-key` 选项。
+- **兼容性影响**：向量（Embedding，默认 60 秒）与语音合成（TTS，默认 2 分钟）新增上游超时（超时返回 `504`、客户端取消返回 `499`）；流式等待响应头超时由 `502` 改为 `504`；供应商鉴权/欠费故障在故障转移耗尽后返回按入口协议脱敏的 `503` JSON（`upstream.provider_unavailable`）。
+- **升级后验收**：抽查[系统配置](/zh/docs/guides/system-config/) 5 个一级标签页、路由编辑弹窗模型候选下拉、[用量与可靠性分析](/zh/docs/guides/analytics/)刷新与下钻，以及 `GET /v1/models` 顶层 `billing_currency`。详见 [v2.23.0 发布说明](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.23.0)。
+
 ### 2.22.0（需先依次执行迁移 0039 和 0040）
 
-- **必做迁移**：[`0039` 管理后台 RBAC 角色、账号与权限审计](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0039-admin-rbac.md)、[`0040` 请求日志供应商类型快照与查询解耦](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0040-request-log-provider-kind.md)。
+- **必做迁移**：[`0039` 管理后台 RBAC 角色、账号与权限审计](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0039-admin-rbac.md)、[`0040` 请求日志供应商类型快照与查询解耦](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0040-request-log-provider-kind.md)。
 - **会话与权限码兼容**：既有环境变量控制台会话（`admin_user_id IS NULL`）升级后继续有效；存量集成密钥中的 `oauth.consent` / `oauth.write`、`oauth.read`、`maintenance.read`、`maintenance.write`、`analytics.read` 会在 `0039` 自动改写为新权限码，`playground.execute` 不再生效，需要时请改授 `routes.write`。
 - **四项独立明文权限与维护收口**：`providers.secrets.read`、`rest.secrets.read`、`mcp.secrets.read`、`config.secrets.read` 相互独立并仅依赖所属模块读权限；系统维护并入「系统配置」，复用 `config.read` / `config.write`。
 - **升级后验收**：检查环境超管登录、[角色与 RBAC 权限矩阵](/zh/docs/guides/rbac/)、请求日志与分析页定时刷新，以及供应商/模型导入目录（按 `USD_TO_CNY_RATE` 自动汇率换算）。详见 [v2.22.0 发布说明](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.22.0)。
 
 ### 2.21.0（迁移 0037 和 0038）
 
-- [`0037` OAuth 机密客户端与手工客户端](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0037-oauth-client-credentials.md)、[`0038` 供应商默认请求参数](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0038-provider-custom-params.md)（只新增可空列；必须先于新版 Proxy / Admin 执行）。
+- [`0037` OAuth 机密客户端与手工客户端](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0037-oauth-client-credentials.md)、[`0038` 供应商默认请求参数](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0038-provider-custom-params.md)（只新增可空列；必须先于新版 Proxy / Admin 执行）。
 - 管理后台默认从 `https://octafuse.dev` 读取目录，内网环境升级前须为 Admin 配置 `CATALOG_BASE_URL`；新增进程内登录失败锁定（5 次失败冷却 30 分钟）。详见 [v2.21.0 发布说明](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.21.0)。
 
 ### 2.20.0（迁移 0036）
 
-- [`0036` 内置 OAuth 授权服务器](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0036-oauth-authorization-server.md)（即使暂不启用内置 OAuth 也须先跑结构迁移）。
+- [`0036` 内置 OAuth 授权服务器](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0036-oauth-authorization-server.md)（即使暂不启用内置 OAuth 也须先跑结构迁移）。
 - 新增可选环境变量 `MCP_OAUTH_ISSUER`、`MCP_OAUTH_CONSENT_URL` 与 Admin `GATEWAY_PROXY_URL`；「调用记录」并入「请求日志」。详见 [v2.20.0 发布说明](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.20.0)。
 
 ### 2.19.0（无新 SQL 迁移）
@@ -90,7 +97,7 @@ npx dotenv -e ./cloudflare-worker/production.env -- npm run db:migrate:remote
 
 ### 2.18.0（迁移 0034 和 0035）
 
-- [`0034` 粘性绑定](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0034-sticky-binding-affinity-key.md)、[`0035` OAuth 访问令牌](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/migrations/0035-oauth-access-tokens.md)。更早版本完整 SQL 索引见 [迁移与切换索引](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/operators/README.md)。
+- [`0034` 粘性绑定](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0034-sticky-binding-affinity-key.md)、[`0035` OAuth 访问令牌](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0035-oauth-access-tokens.md)。更早版本完整 SQL 索引见 [迁移与切换索引](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/README.md)。
 
 ## 3. 升级后检查清单
 

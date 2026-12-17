@@ -1,7 +1,7 @@
 ---
 title: "Image generation and editing"
 description: "Choose adapters for OpenAI Images or native providers, separating client protocol, upstream protocol and billing."
-gatewayRef: v2.22.0
+gatewayRef: v2.23.0
 ---
 
 Choose the client interface first, then a compatible adapter. **OpenAI Images is a client protocol; the actual upstream may use a different native protocol.**
@@ -36,8 +36,10 @@ List image models using `GET /v1/models?kind=image`. `/v1/images/edits` is usabl
 
 **GPT Image 2.6** (`gpt-image-2.6-flare`, `gpt-image-2.6-sunburst`) supports only Images API generations and edits and cannot be the primary model for Chat Completions or Responses. `complexity` is forwarded as a client extra field; do not set it as a route default. The `svg` / `gif` output formats and the GIF `frame_count` and `frame_duration_ms` fields are likewise forwarded as extra fields and apply only to generations. Edits do not support these formats, and a markup file in an edit is currently not forwarded.
 
+MiniMax image endpoints are unified under the `minimax` protocol (`POST /minimax/v1/images/generations`, `/minimax/v1/images/edits`, and OpenAI adapters `minimax-image-generation` / `minimax-image-edit`, with legacy `image-01*` kept under `images.generations.legacy`). Gemini Nano Banana 3 (8K / SVG), Doubao Seedream 5.5 (transparent background / layers), xAI Grok Imagine, and `extra_body` JSON expansion are also supported; image upstream timeout can be tuned via [System Configuration → Routing & Timeouts](/en/docs/guides/system-config/) or `IMAGE_TIMEOUT_MS` (default 10m).
+
 ## Verify results and charges
 
 Check returned images, image count, usage and the request's price snapshot. Client cancellation, gateway timeout, explicit upstream errors and empty results are not charged to the user. Image output does not imply per-image billing for every model.
 
-See the [image reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/reference/image-models.md) and [provider coverage matrix](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/reference/native-provider-coverage.md) for sizes, parameters and native interfaces.
+See the [image reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/reference/image-models.md) and [provider coverage matrix](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/reference/native-provider-coverage.md) for sizes, parameters and native interfaces.

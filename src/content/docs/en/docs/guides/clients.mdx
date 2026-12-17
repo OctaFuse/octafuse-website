@@ -1,7 +1,7 @@
 ---
 title: "Connect SDKs & Clients"
 description: "Copy-paste setup snippets for OpenAI / Anthropic / Gemini SDKs, curl, Cursor, and Claude Code against OctaFuse Proxy."
-gatewayRef: v2.22.0
+gatewayRef: v2.23.0
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -126,11 +126,12 @@ Static User Key configuration in Cursor `mcp.json`:
 ## Route Groups, Model Discovery & Balance Check
 
 - **Target a route group**: Pass `model-id:route-group` (e.g., `your-model:free`) in `model`; omitting the suffix defaults to `default`.
-- **Client model list (`GET /v1/models`)**: Uses a user API key and defaults to LLM models. Filter with `?kind=image`, `?kind=asr`, `?kind=tts`, `?kind=audio` (both ASR and TTS), `?kind=embedding`, or `?kind=all` (exempt from user RPM limits).
+- **Client model list (`GET /v1/models`)**: Uses a user API key, defaults to LLM models, and returns the instance `billing_currency` at the top level. Filter with `?kind=image`, `?kind=asr`, `?kind=tts`, `?kind=audio` (both ASR and TTS), `?kind=embedding`, or `?kind=all` (exempt from user RPM limits).
+- **Browser CORS preflight**: Proxy CORS preflight automatically allows client-requested `Access-Control-Request-Headers` per request, so browser apps calling Anthropic (`anthropic-version`, `anthropic-beta`, `x-api-key`), Gemini (`x-goog-api-key`), or custom passthrough headers work without static whitelist issues.
 - **Public gateway catalog (`GET /catalog/models`)**: Unauthenticated endpoint returning models with active routes, public group discounts, and scheduled pricing windows for portals. Use [Admin APIs](/en/docs/guides/integration/) for per-user discount overlays.
 - **Check key balance (`GET /v1/me`)**: Returns periodic budget (`budget_max` / `budget_spent`), permanent wallet (`wallet_balance`), and `total_remaining`.
 
 > [!NOTE]
 > Having a working `/v1/chat/completions` route does not automatically enable `/v1/responses`, `/v1/messages`, or Gemini endpoints. If a request returns `404`, check the route's enabled surfaces in [Routing & Failover](/en/docs/guides/routing/) and inspect [Request Logs](/en/docs/guides/request-logs/).
 
-See [GitHub connect-clients.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/users/connect-clients.md) for full request schemas across multimodal endpoints.
+See [GitHub connect-clients.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/users/connect-clients.md) for full request schemas across multimodal endpoints.

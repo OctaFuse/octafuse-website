@@ -1,7 +1,7 @@
 ---
 title: "角色、账号与 RBAC 权限"
 description: "在管理后台创建子管理员角色、分配员工账号、管理四项独立敏感明文权限并追溯权限审计记录。"
-gatewayRef: v2.22.0
+gatewayRef: v2.23.0
 ---
 
 从 **v2.22.0** 起，管理后台支持完整的基于角色的访问控制（RBAC），可按成员职责创建子管理员或只读账号，不再需要多人共用环境超级管理员账号。
@@ -46,4 +46,4 @@ gatewayRef: v2.22.0
 
 拥有 `rbac.audit.read` 权限的管理员可在 **权限审计（Permission Audit）** 页面按时间范围（按业务时区）、操作类型、结果、操作者与目标 ID 检索历史变更；展开条目可查看字段前后值与权限增减明细，并支持一键复制 `actor_id` 与 `target_id` 到筛选栏继续追踪。
 
-底层实现与权限清单见 [admin-rbac-design.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/architecture/admin-rbac-design.md) 与 [admin-rbac-implementation.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.22.0/docs/developers/reference/admin-rbac-implementation.md)。
+底层实现与权限清单见 [admin-rbac-design.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/architecture/admin-rbac-design.md) 与 [admin-rbac-implementation.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/reference/admin-rbac-implementation.md)。
