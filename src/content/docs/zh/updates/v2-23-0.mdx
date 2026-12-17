@@ -1,0 +1,101 @@
+---
+title: OctaFuse 2.23.0：异常策略与上游超时全面热配置，支持客户端取消计费策略，统一 MiniMax 生图并升级 Node.js 24
+description: 管理后台「系统配置」重组为五大一级标签，实现 11 类上游异常故障转移与双层熔断、分级告警及 LLM / 多模态上游超时的 30s 缓存热加载；新增文本流首事件前客户端取消（499）计费策略；统一 MiniMax 生图至 minimax 协议并接入 Nano Banana 3、Seedream 5.5 与 Grok Imagine；路由候选改由官网目录提供，运行时与三镜像全面升级至 Node.js 24。升级含幂等数据迁移 0041。
+publishDate: 2026-12-17
+updateLabel: VERSION 2.23.0
+featuredUpdate: true
+template: splash
+prev: false
+next: false
+lastUpdated: false
+sidebar:
+  hidden: true
+---
+
+OctaFuse Gateway 2.23.0 的重点有四件事：把上游异常分类、故障转移、双层熔断和分级告警统一收口为管理后台热配置；将 LLM 流式与非 LLM 上游超时统一为 30 秒缓存热加载，并新增客户端取消（499）计费策略；扩展多模态生图与实时语音适配，同时在 `GET /v1/models` 返回计费币种并放开 CORS 预检请求头兼容；完成管理后台目录集成、请求去重以及 Node.js 24 运行时与镜像升级。
+
+**这一版包含 1 条幂等数据迁移 0041**：`0041` 仅更新存量 MiniMax `image-01*` 路由/入口及未发布的 MiniMax H3 适配器名（纯 `UPDATE` 语句，无表结构变更；未配置 MiniMax 生图路由的环境更新 0 行）。
+
+## 01｜异常策略、双层熔断与分级告警全面热配置
+
+此前故障转移开关、熔断阈值与告警规则分散在代码中或依赖固定策略，面对不同上游厂商的报错差异时不够灵活。2.23.0 将整条异常治理链路重构成可观测、可热配的统一体系：
+
+- **重构 11 类上游异常分类器**：按 HTTP 状态码分桶优先、桶内结合结构化错误码与精准模式匹配。防止 Gemini `429 RESOURCE_EXHAUSTED` 常规限流被误判为额度耗尽；跨 `400/403/422/451` 的风控响应与 MiniMax `1027` 统一归一为 `400`（`upstream.content_filter`）；供应商鉴权/欠费故障（`401/402/403`）在故障转移耗尽后按入口协议输出脱敏 `503` JSON（`upstream.provider_unavailable`），真实原因仅记入请求日志与 P1 告警；补齐火山方舟、阿里云百炼与智谱等上下文超限模式并默认关闭用户+模型熔断，普通 `400` 用户+模型熔断默认阈值放宽至 60 秒内连续 3 次；流式异常中断补写协议原生错误帧，并补充全局 `500` JSON 兜底（`gateway.internal_error`）。
+- **「系统配置」重组为五大一级标签**：`/gateway/config` 重组为「基础与计费（General & Billing）」「路由与超时（Routing & Timeouts）」「异常策略（Exception Policy）」「错误告警（Error Alerts）」与「维护模式（Maintenance mode）」，并将全局路由策略、计费币种与倍率合成模式升级为页内直选操作。
+- **异常策略与双层熔断热加载（`CIRCUIT_BREAKER_POLICY`）**：「异常策略」内置 4 套快捷场景预设（Quick Preset），将全部 11 类异常统一为左对齐的「故障转移 + 熔断保护」分组配置表，支持按异常独立开关故障转移与设置 `max_switches` 最多切换上限、按需展开供应商（`provider` / `provider_model`）与用户+模型（`user_model`）双层熔断退避阶梯，并在右上角提供「立即重置内存熔断态（Reset In-Memory Circuits Now）/ 保存（Save）」固定操作区；熔断计数与故障转移开关彻底解耦，停止故障转移时熔断计数仍独立生效。
+- **分级错误告警（`ALERT_WEBHOOK_POLICY`）**：在「错误告警」标签页支持 P1 / P2 / P3 分级与同类告警去重窗口设置，与异常策略均采用 30 秒内存缓存热加载（含并发去重与数据库异常 5 秒退避）。
+- **长跑稳定性与慢响应保护**：修复上游错误响应体返回缓慢或过大时阻塞故障转移与客户端取消的问题；用量正常返回后自动清除 LLM 用量兜底定时器（`usageSafetyTimeoutMs`）；修复双层熔断容量淘汰逻辑（改为清理无生效冷却且闲置超过 1 小时的条目），并排除已热关闭规则对同作用域冷却窗口的计算干扰。
+
+<figure class="of-update-screenshot">
+
+[![管理后台「系统配置 → 异常策略」标签页：展示五大一级标签、四套快捷预设、分组筛选与「上游异常（Upstream Errors）」中「Content Safety Filter (400/451)」的熔断配置](/screenshots/v2-23-0-error-policy-matrix.webp)](/screenshots/v2-23-0-error-policy-matrix.webp)
+
+</figure>
+
+*系统 → 系统配置 → 异常策略（英文界面）。顶部展示五大一级标签，预设区选中「Production HA (Default)」，分组筛选选中「Upstream Errors (9)」，展开「Content Safety Filter (400/451)」的 `User + Model` 熔断作用域、触发阈值与冷却阶梯，右上角提供「立即重置内存熔断态」与「保存」。*
+
+完整分类与规则边界见 [系统配置](/zh/docs/guides/system-config/) 与 [Proxy 异常处理、熔断与告警策略矩阵](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/architecture/error-handling-matrix.md)。
+
+## 02｜上游超时统一热加载与客户端取消（499）计费策略
+
+过去部分非 LLM 入口缺乏独立超时保护，流式首包与首事件超时也容易在配置时产生歧义。2.23.0 将超时与断连语义统一收口：
+
+- **上游超时统一收口（`UPSTREAM_TIMEOUT_POLICY`）**：LLM 流式三段超时（响应头 / 首包 / 空闲）与生图、ASR、TTS、向量（Embedding）超时统一在「系统配置 → 路由与超时」新增的「上游超时配置」卡片热加载（30 秒内存缓存，优先级高于环境变量）；原独立的 `stream_first_event_timeout_ms` / `STREAM_FIRST_EVENT_TIMEOUT_*` 合并入首包等待上限（存在备用候选时直接用首包等待上限预读首个有效 SSE 事件，超时返回 `524` 切换候选并重新计时）。
+- **补齐非 LLM 兜底环境变量与统一超时状态码**：新增 `IMAGE_TIMEOUT_MS`（默认 10 分钟）、`ASR_TIMEOUT_MS`（默认 2 分钟）、`TTS_TIMEOUT_MS`（默认 2 分钟）与 `EMBEDDING_TIMEOUT_MS`（默认 60 秒），Docker、Node 与 Cloudflare Worker 均可覆盖；向量与语音合成此前无上游超时，现统一在超时时返回 `504`、客户端取消时返回 `499`；流式等待响应头超时由 `502` 统一改为 `504`（连接失败仍返回 `502`）；生图与 DashScope 超时在请求日志中区分网关超时与客户端取消。
+- **客户端取消（499）计费策略**：「异常策略」新增「客户端取消（499）」开关：在文本流首个有效 SSE 事件到来前客户端断开连接时，可选择继续读取上游用量（默认）或立即中断且不向用户计费；首事件出现后断开统一按已获取的用量计费，各阶段共用默认 90 秒的断开后等待上限。客户端取消本身不触发故障转移、熔断或错误告警，独立发生的供应商故障仍按原规则记录。
+
+<figure class="of-update-screenshot">
+
+[![管理后台「系统配置 → 路由与超时」中的「上游超时配置」卡片：展示 LLM 文本流式三段超时与生图、ASR、TTS、向量请求的秒级热配置](/screenshots/v2-23-0-upstream-timeouts.webp)](/screenshots/v2-23-0-upstream-timeouts.webp)
+
+</figure>
+
+*系统 → 系统配置 → 路由与超时（英文界面）。「上游超时配置（Upstream Timeouts）」支持在 30 秒内热更新 LLM 流式响应头（60s）/ 首包（120s）/ 空闲（90s）以及生图（600s）、ASR（120s）、TTS（120s）和向量（60s）超时，右上角提供「恢复默认（Restore Defaults）」与「保存」。*
+
+详见 [路由与故障转移](/zh/docs/guides/routing/) 与 [流式计费与取消](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/reference/streaming-billing.md)。
+
+## 03｜多模态生图与实时语音扩展、模型列表币种与 CORS 预检
+
+- **MiniMax 生图统一协议与多厂商新模型适配**：MiniMax 生图统一收口至 `minimax` 协议，新增原生透传入口 `POST /minimax/v1/images/generations` 与 `POST /minimax/v1/images/edits`，以及 OpenAI 兼容适配器 `minimax-image-generation` / `minimax-image-edit`（支持 MiniMax H3 Image / Highspeed 最多 16 张参考图与 100MB 上传、32,000 字符 prompt），旧版 `image-01*` 迁至 `images.generations.legacy`（`POST /minimax/v1/image_generation`）；同步新增 Gemini Nano Banana 3（8K 分辨率/预检、SVG 输出）、Doubao Seedream 5.5（透明底、1K 模板与图层字段）与 xAI Grok Imagine 适配，统一 `extra_body` JSON 展开并补齐 OpenAI Images 原生透传参数与 32,000 字符 prompt 上限。
+- **ElevenLabs 实时转写修正**：`scribe_v3_live` 现明确路由至实时语音转写，不再被文件转写适配器的 `scribe_*` 规则误匹配。
+- **`GET /v1/models` 返回计费币种**：顶层响应新增 `billing_currency` 字段，方便客户端和门户直接获知当前实例计费币种。
+- **CORS 预检按请求自动放行**：代理 CORS 预检不再受静态请求头白名单限制，自动放行客户端声明的 `Access-Control-Request-Headers`，浏览器跨域直连 Anthropic（`anthropic-version`、`anthropic-beta`、`x-api-key`）、Gemini（`x-goog-api-key`）及路由透传自定义头时不再被预检拦截。
+
+详见 [图片生成与编辑](/zh/docs/guides/images/)、[语音与实时音频](/zh/docs/guides/audio/) 与 [接入 SDK 与客户端](/zh/docs/guides/clients/)。
+
+## 04｜管理后台目录集成、请求去重与 Node.js 24 运行时升级
+
+- **路由编辑候选改由官网目录提供**：路由编辑弹窗（Route Editor）的「供应商模型名称」候选不再在运行期直连探测供应商 `/v1/models`，而是统一由官网 `provider-models` 目录提供（新增 `/api/admin/routes/options` 接口），按当前上游操作过滤并将匹配模型的条目置顶标注「推荐」（自定义或无清单供应商退化为纯手工输入框），同时收紧下拉高度并消除弹窗滚动横向偏移。
+- **请求去重、筛选同步与分析页修复**：避免 React 严格模式首次加载重复查询，用户详情、MCP 服务与管理账号按需加载标签页数据，全局共用同一次业务时区、计费币种与维护模式查询；供应商、模型、路由、请求日志和审计日志页在浏览器内同步筛选参数，避免首次加载与筛选时额外触发服务端组件请求；旧版调用记录、维护模式与员工管理链接改为 307 直跳；仪表盘与 4 个分析页均等待时间范围与业务时区就绪后仅查询一次，下钻至请求日志时统一沿用当前统计起止时间；修复模型、供应商与用户用量页刷新后已展开明细误显无数据的问题；修正厂商字典中 `Meta` 显示名，并修复本地通过 `127.0.0.1` 访问管理后台时的开发热更新连接拦截。
+- **运行时升级 Node.js 24 与部署链路精简**：本地开发、CI 与 `proxy` / `admin` / `migrate` 三镜像统一升级至 **Node.js 24（Alpine 3.23）**；Cloudflare 初始化完成后引导在「系统 → 集成密钥」按需创建各服务独立密钥，移除 `--show-master-key` 与旧启动脚本；移除仓内 Zeabur 部署文档、示例环境变量与迁移脚本。
+
+<figure class="of-update-screenshot">
+
+[![管理后台「新建路由」弹窗中的「供应商模型名称」下拉列表：从官网目录加载候选并将匹配当前模型的条目置顶标注「Recommended」](/screenshots/v2-23-0-route-catalog-candidates.webp)](/screenshots/v2-23-0-route-catalog-candidates.webp)
+
+</figure>
+
+*路由 → 新建路由（英文界面）。为「GPT-4o mini Transcribe」选择 OpenAI 供应商后，点击「供应商模型名称（Provider model name）」即按当前 `audio.transcriptions` 操作展示来自官网目录的候选，并将 `gpt-4o-mini-transcribe` 置顶标注「Recommended」。*
+
+详见 [用量与可靠性分析](/zh/docs/guides/analytics/) 与 [Docker 自托管部署](/zh/docs/deploy/docker/)。
+
+## 升级须知
+
+**本版包含 1 条幂等数据迁移 0041**（`packages/core/migrations-{d1,postgres,mysql}/0041_minimax_image_legacy_operation.sql`），详见 [0041 迁移说明](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0041-minimax-image-legacy-operation.md)。
+
+1. 备份数据库后执行 `0041`（未使用 MiniMax 生图路由的环境将更新 0 行；存在存量 `image-01*` 路由时须在维护窗口内先执行 `0041`）。
+2. 将 `proxy`、`admin` 与 `migrate` 三个镜像更新到 `v2.23.0` 后滚动重启；源码部署或本地开发须先切换至 **Node.js 24.x** 再运行 `npm ci`。
+3. 升级后抽查「系统配置」5 个一级标签页、路由编辑弹窗模型候选下拉、仪表盘/分析页刷新与下钻日志，以及 `GET /v1/models` 响应。
+
+升级时还需留意以下兼容性变化：
+
+- **上游超时与热配置优先级**：后台「路由与超时」「异常策略」「错误告警」优先于环境变量生效，原有超时环境变量继续作兜底；已合并的 `STREAM_FIRST_EVENT_TIMEOUT_*` 字段会被自动忽略。
+- **新增非 LLM 超时与状态码调整**：向量（Embedding，默认 60s）与语音合成（TTS，默认 2m）现在超时返回 `504`、客户端取消返回 `499`，长音频识别可按需调大 `ASR_TIMEOUT_MS` 或后台配置；流式等待响应头超时由 `502` 改为 `504`；供应商鉴权/欠费故障在故障转移耗尽后输出按入口协议脱敏的 `503`（`upstream.provider_unavailable`）。
+- **已移除项**：移除 Zeabur 部署文档/脚本以及 Cloudflare 部署命令中的 `--show-master-key` 选项。
+
+完整变更见 [GitHub Release v2.23.0](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.23.0) 和 [更新记录](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/CHANGELOG.md)，升级步骤见 [升级与迁移](/zh/docs/deploy/upgrades/)。
+
+- [OctaFuse 官网](https://octafuse.dev/zh/)
+- [GitHub 仓库](https://github.com/OctaFuse/octafuse-gateway)
+
+如果 OctaFuse 对你的项目有帮助，欢迎在 GitHub 上点一个 **Star** 支持，也欢迎提交 PR。

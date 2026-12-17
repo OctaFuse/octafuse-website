@@ -1542,6 +1542,13 @@ html[data-theme='light'] .sl-link-card {
 	line-height: 1.35;
 }
 
+/* Starlight centers the content column from 72rem onward. */
+@media (min-width: 72rem) {
+	.of-update-screenshot {
+		margin-inline: max(-9rem, 50% - 50vw + 2rem);
+	}
+}
+
 .of-screenshot-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));

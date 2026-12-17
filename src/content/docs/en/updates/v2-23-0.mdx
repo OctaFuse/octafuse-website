@@ -1,0 +1,99 @@
+---
+title: 'OctaFuse 2.23.0: Hot-reloaded error policies and upstream timeouts, 499 billing controls, unified MiniMax images, and Node.js 24'
+description: Admin System Config reorganizes into five top-level tabs with 30s hot-reloaded error policies across 11 upstream exception classes, dual-layer circuits, tiered alerts, and LLM/non-LLM upstream timeouts. Adds configurable client-cancellation (499) billing rules, unifies MiniMax image routing under the minimax protocol alongside Nano Banana 3, Seedream 5.5, and Grok Imagine, moves Route Editor candidates to the official catalog, and upgrades runtime and images to Node.js 24. Includes idempotent migration 0041.
+publishDate: 2026-12-17
+updateLabel: VERSION 2.23.0
+featuredUpdate: true
+template: splash
+prev: false
+next: false
+lastUpdated: false
+sidebar:
+  hidden: true
+---
+
+OctaFuse Gateway 2.23.0 brings four major operational upgrades: hot-reloaded exception classification, failover, dual-layer circuit breaking, and tiered webhook alerts in Admin; unified 30-second cached upstream timeouts for both LLM streaming and non-LLM routes plus configurable client-cancellation (`499`) billing; expanded multimodal image and realtime audio adapters alongside `billing_currency` in `GET /v1/models` and dynamic CORS preflight headers; and Admin request deduplication, catalog-backed route candidates, and a full upgrade to Node.js 24.
+
+**This release includes one idempotent data migration (`0041`)**: `0041` updates legacy MiniMax `image-01*` routes/surfaces to `images.generations.legacy` and unifies unreleased MiniMax H3 adapter IDs (`UPDATE`-only DML with no schema changes; environments without MiniMax image routes update 0 rows).
+
+## 01 | Hot-reloaded error policies, dual-layer circuits, and tiered alerts
+
+Previously, failover switches, circuit thresholds, and alert rules were largely static or coupled across code paths. 2.23.0 turns exception governance into a unified, live-configurable control plane:
+
+- **Unified 11-class upstream exception classifier**: Classifies errors by HTTP status bucket first, then structured codes and patterns within each bucket. Prevents normal Gemini `429 RESOURCE_EXHAUSTED` rate limits from being misclassified as quota exhaustion; normalizes content-filter responses across `400/403/422/451` and MiniMax `1027` to `400` (`upstream.content_filter`); returns sanitized protocol-native `503` JSON (`upstream.provider_unavailable`) once provider auth/billing failures (`401/402/403`) exhaust failover (recording true upstream causes only in Request Logs and P1 alerts); expands context-limit patterns for Volcengine Ark, Bailian, and Zhipu while disabling user+model circuits for them by default; relaxes standard `400` user+model circuit defaults to 3 consecutive failures in 60s; emits native SSE error frames on mid-stream failures; and adds a global `500` JSON fallback (`gateway.internal_error`).
+- **Five-tab System Config reorganization**: `/gateway/config` is reorganized into **General & Billing**, **Routing & Timeouts**, **Exception Policy**, **Error Alerts**, and **Maintenance mode**, upgrading global routing strategy, billing currency, and user factor composition to inline selectors.
+- **Hot-reloaded error policy & dual-layer circuits (`CIRCUIT_BREAKER_POLICY`)**: **Exception Policy** ships 4 **Quick Preset** options and a clean two-line grouped matrix across all 11 exception classes—configuring failover toggles, per-class `max_switches`, expandable `provider` (`provider` / `provider_model`) and `user_model` circuit cooldown ladders, and a fixed top-right **Reset In-Memory Circuits Now / Save** bar. Circuit counters are decoupled from failover switches so tracking stays active even when failover is disabled.
+- **Tiered webhook alerts (`ALERT_WEBHOOK_POLICY`)**: **Error Alerts** supports P1 / P2 / P3 severity tiers and per-kind deduplication windows. Both error and alert policies hot-reload via a 30s in-memory cache (with request deduplication and a 5s DB error backoff).
+- **Long-running stability & slow-error protection**: Stops slow or oversized upstream error bodies from blocking failover or client cancellation; clears `usageSafetyTimeoutMs` timers once usage arrives; fixes circuit capacity eviction to prune entries with no active cooldown that have been idle for over 1 hour; and excludes hot-disabled rules when computing cooldown windows.
+
+<figure class="of-update-screenshot">
+
+[![The System config → Exception Policy tab in Admin: showing five top-level tabs, four Quick Preset buttons, the Upstream Errors (9) filter, and Content Safety Filter (400/451) circuit settings](/screenshots/v2-23-0-error-policy-matrix.webp)](/screenshots/v2-23-0-error-policy-matrix.webp)
+
+</figure>
+
+*System → System config → Exception Policy. Five top-level tabs sit across the top; Quick Preset is set to "Production HA (Default)", the "Upstream Errors (9)" filter is active with Content Safety Filter (400/451) showing its User + Model circuit guard, window/hit threshold, and backoff ladder, and the top-right bar provides Reset In-Memory Circuits Now and Save.*
+
+See [System configuration](/en/docs/guides/system-config/) and the [Proxy error handling, circuits, and alert matrix](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/architecture/error-handling-matrix.md) for details.
+
+## 02 | Unified upstream timeouts and client-cancellation (499) billing
+
+- **Hot-reloaded `UPSTREAM_TIMEOUT_POLICY`**: LLM streaming timeouts (header wait / first chunk / idle) and Image, ASR, TTS, and Embedding upstream timeouts now hot-reload from **System Config → Routing & Timeouts** (30s cache, taking precedence over environment variables). The standalone `stream_first_event_timeout_ms` / `STREAM_FIRST_EVENT_TIMEOUT_*` setting is merged into the first-chunk wait cap: when backup candidates remain, Proxy awaits the first real SSE event within that cap and switches on a `524` timeout with a fresh timer.
+- **New non-LLM timeout fallbacks & unified `504` / `499` semantics**: Adds `IMAGE_TIMEOUT_MS` (default 10m), `ASR_TIMEOUT_MS` (default 2m), `TTS_TIMEOUT_MS` (default 2m), and `EMBEDDING_TIMEOUT_MS` (default 60s) across Docker, Node, and Cloudflare Workers. Embeddings and TTS—which previously had no upstream timeout—now return `504` on timeout and `499` on client cancel; streaming header wait timeouts switch from `502` to `504` (connection failures remain `502`); and Image / DashScope timeouts distinguish gateway timeouts from client cancellations in Request Logs.
+- **Client cancellation (`499`) billing policy**: **Exception Policy** adds a **Client Cancellation (499)** control. When a client disconnects before the first valid SSE event on a text stream, operators can choose to keep reading upstream usage (default) or cancel immediately without charging the user; disconnects after the first event always bill reported usage, sharing a 90s post-disconnect wait cap across stages. Client cancellations do not trigger failover, circuits, or error alerts.
+
+<figure class="of-update-screenshot">
+
+[![The Upstream Timeouts card under System config → Routing & Timeouts in Admin: showing LLM Text Streaming timeouts and Multimodal & Non-LLM timeouts in seconds](/screenshots/v2-23-0-upstream-timeouts.webp)](/screenshots/v2-23-0-upstream-timeouts.webp)
+
+</figure>
+
+*System → System config → Routing & Timeouts. Upstream Timeouts hot-reloads LLM streaming Header (60s), First-Chunk (120s), and Idle (90s) timeouts alongside Image (600s), ASR (120s), TTS (120s), and Embeddings (60s) caps, with Restore Defaults and Save actions.*
+
+See [Routing and failover](/en/docs/guides/routing/) and [Streaming billing and cancellation](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/reference/streaming-billing.md).
+
+## 03 | Multimodal image & audio expansion, `billing_currency`, and CORS preflight
+
+- **Unified MiniMax image endpoints & new image models**: Unifies MiniMax images under the `minimax` protocol, adding native passthrough routes `POST /minimax/v1/images/generations` and `POST /minimax/v1/images/edits` plus OpenAI-compatible adapters `minimax-image-generation` and `minimax-image-edit` (supporting MiniMax H3 Image / Highspeed with up to 16 reference images, 100MB multipart uploads, and 32,000-character prompts), while moving legacy `image-01*` routes to `images.generations.legacy` (`POST /minimax/v1/image_generation`). Also adds Gemini Nano Banana 3 (8K resolution/preflight, SVG output), Doubao Seedream 5.5 (transparent backgrounds, 1K presets, layer fields), xAI Grok Imagine, unified `extra_body` JSON expansion, and expanded OpenAI Images passthrough parameters with a 32,000-character prompt limit.
+- **ElevenLabs `scribe_v3_live` routing**: Routes `scribe_v3_live` to realtime speech transcription instead of matching file-transcription `scribe_*` rules.
+- **Top-level `billing_currency` on `GET /v1/models`**: Clients and portals can read the instance billing currency directly from the `/v1/models` response envelope.
+- **Dynamic CORS preflight headers**: Proxy CORS preflight now permits client-declared `Access-Control-Request-Headers` per request instead of enforcing a static allowlist, unblocking browser calls with Anthropic (`anthropic-version`, `anthropic-beta`, `x-api-key`), Gemini (`x-goog-api-key`), or custom passthrough headers.
+
+See [Image generation and editing](/en/docs/guides/images/), [Speech and realtime audio](/en/docs/guides/audio/), and [Connect SDKs & Clients](/en/docs/guides/clients/).
+
+## 04 | Catalog-backed route candidates, Admin deduplication, and Node.js 24
+
+- **Catalog-backed provider model candidates**: In the Route Editor modal, **Provider model name** suggestions now come from the official `provider-models` website catalog (via the new `/api/admin/routes/options` endpoint), filtered by upstream operation with entries matching the selected model pinned as **Recommended** (custom or unlisted providers remain plain manual text inputs). Live upstream `/v1/models` probing from the route modal is removed, and scroll-container layout jitter is eliminated.
+- **Request deduplication, URL filter sync, and analytics refresh fixes**: Eliminates duplicate queries under React Strict Mode, lazy-loads tabs in User Details, MCP Servers, and Admin Accounts, and shares business timezone, billing currency, and maintenance status queries; syncs list filters in-browser across Providers, Models, Routes, Request Logs, and Audit Logs without extra RSC round-trips; converts legacy invocation/maintenance/staff routes to 307 redirects; waits for range and timezone readiness on Dashboard and Analytics before fetching once, preserving active start/end timestamps when drilling into Request Logs; fixes expanded detail rows on usage pages showing empty data after manual or auto refresh; updates the `Meta` vendor display label; and fixes Next.js HMR connections when accessing local Admin via `127.0.0.1`.
+- **Node.js 24 runtime & streamlined deployment**: Local dev, CI, and all three GHCR images (`proxy` / `admin` / `migrate`) upgrade to **Node.js 24 (Alpine 3.23)**. Cloudflare bootstrap now guides operators to create scoped keys under **System → Integration Keys** and removes `--show-master-key` and legacy start scripts; Zeabur deployment docs, env templates, and migration scripts are removed.
+
+<figure class="of-update-screenshot">
+
+[![The New Route modal in Admin with the Provider model name dropdown open: loading candidates from the official website catalog and pinning the matching entry as Recommended](/screenshots/v2-23-0-route-catalog-candidates.webp)](/screenshots/v2-23-0-route-catalog-candidates.webp)
+
+</figure>
+
+*Routes → New Route. With GPT-4o mini Transcribe and an OpenAI provider selected, clicking Provider model name lists official catalog candidates filtered for `audio.transcriptions` and pins `gpt-4o-mini-transcribe` at the top as Recommended.*
+
+See [Usage and reliability](/en/docs/guides/analytics/) and [Docker Deployment](/en/docs/deploy/docker/).
+
+## Upgrade notes
+
+**This release includes one idempotent data migration (`0041`)** (`packages/core/migrations-{d1,postgres,mysql}/0041_minimax_image_legacy_operation.sql`); see [0041 migration notes](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0041-minimax-image-legacy-operation.md).
+
+1. Back up your database and apply `0041` (updates 0 rows if you have no MiniMax image routes; if legacy `image-01*` routes exist, apply `0041` before rolling new Proxy / Admin containers).
+2. Update the `proxy`, `admin`, and `migrate` images to `v2.23.0` and perform a rolling restart. For source builds or local dev, switch to **Node.js 24.x** before running `npm ci`.
+3. Spot-check the 5 tabs in System Config, Route Editor model candidates, Analytics refresh/drill-down, and `GET /v1/models`.
+
+Also note:
+
+- **Policy precedence**: Settings in **Routing & Timeouts**, **Exception Policy**, and **Error Alerts** override environment variables, while timeout env vars remain fallbacks. Legacy `STREAM_FIRST_EVENT_TIMEOUT_*` fields are ignored automatically.
+- **New non-LLM timeouts & status codes**: Embeddings (default 60s) and TTS (default 2m) now return `504` on upstream timeout and `499` on client cancel (increase `ASR_TIMEOUT_MS` or Admin config for longer audio jobs). Streaming header timeouts change from `502` to `504`, and exhausted provider auth/billing failures (`401/402/403`) return sanitized protocol-native `503` JSON (`upstream.provider_unavailable`).
+- **Removals**: Zeabur deployment docs/scripts and `--show-master-key` are removed.
+
+See [GitHub Release v2.23.0](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.23.0) and the [changelog](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/CHANGELOG.md) for the full list, and [Upgrades and migrations](/en/docs/deploy/upgrades/) for upgrade steps.
+
+- [OctaFuse website](https://octafuse.dev/en/)
+- [GitHub repository](https://github.com/OctaFuse/octafuse-gateway)
+
+If OctaFuse helps your project, please give it a **Star** on GitHub. Your feedback helps us keep improving routing, protocol support, and the self-hosted experience.
