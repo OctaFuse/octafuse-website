@@ -3,6 +3,16 @@
 		"provider": "Google Gemini (Generative Language API)",
 		"models": [
 			{
+				"id": "gemini-helium",
+				"label": "Gemini Helium",
+				"model_id": "gemini-helium",
+				"operations": [
+					"chat",
+					"responses",
+					"models.generate"
+				]
+			},
+			{
 				"id": "gemini-4-neon",
 				"label": "Gemini 4 Neon",
 				"model_id": "gemini-4-neon",
@@ -26,16 +36,6 @@
 				"id": "gemini-4-carbon",
 				"label": "Gemini 4 Carbon",
 				"model_id": "gemini-4-carbon",
-				"operations": [
-					"chat",
-					"responses",
-					"models.generate"
-				]
-			},
-			{
-				"id": "gemini-4-argon",
-				"label": "Gemini 4 Argon",
-				"model_id": "gemini-4-argon",
 				"operations": [
 					"chat",
 					"responses",
@@ -191,6 +191,14 @@
 	{
 		"provider": "Google Vertex AI (Express Mode · API Key)",
 		"models": [
+			{
+				"id": "gemini-helium",
+				"label": "Gemini Helium",
+				"model_id": "gemini-helium",
+				"operations": [
+					"models.generate"
+				]
+			},
 			{
 				"id": "gemini-4-neon",
 				"label": "Gemini 4 Neon",
@@ -348,6 +356,16 @@
 	{
 		"provider": "Google Vertex AI",
 		"models": [
+			{
+				"id": "gemini-helium",
+				"label": "Gemini Helium",
+				"model_id": "gemini-helium",
+				"operations": [
+					"chat",
+					"responses",
+					"models.generate"
+				]
+			},
 			{
 				"id": "gemini-4-neon",
 				"label": "Gemini 4 Neon",

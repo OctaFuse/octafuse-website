@@ -1,5 +1,45 @@
 [
 	{
+		"id": "gemini-helium",
+		"display_name": "Gemini Helium",
+		"description": "Google's fast Gemini model for high-volume coding, parallel subagents, and complex everyday tasks, succeeding Gemini 4 Hydrogen. Input, thinking, and output share a 1M window; synchronous output defaults to 64K, and long decode can reach 1M. Thinking level is minimal, low, medium, high (default), or xhigh and cannot be fully turned off. Official list price is a flat $1.50 / $7.50 per 1M tokens across the whole window, with implicit cache at $0.075.",
+		"i18n": {
+			"en": "Google's fast Gemini model for high-volume coding, parallel subagents, and complex everyday tasks, succeeding Gemini 4 Hydrogen. Input, thinking, and output share a 1M window; synchronous output defaults to 64K, and long decode can reach 1M. Thinking level is minimal, low, medium, high (default), or xhigh and cannot be fully turned off. Official list price is a flat $1.50 / $7.50 per 1M tokens across the whole window, with implicit cache at $0.075.",
+			"zh": "面向高吞吐编码、并行子 Agent 与复杂日常任务的高速 Gemini 模型，接替 Gemini 4 Hydrogen。输入、思考与输出共用 1M 窗口；同步输出默认 64K，长解码最高可达 1M。思考档位为 minimal、low、medium、high（默认）或 xhigh，不能完全关闭。官方刊例为整个窗口统一每 1M token 输入 $1.50、输出 $7.50，隐式缓存 $0.075。",
+			"ja": "高スループットのコーディング、並列サブエージェント、複雑な日常タスク向けの高速な Gemini モデルで、Gemini 4 Hydrogen の後継です。入力と思考と出力は 1M のウィンドウを共有します。同期出力の初期値は 64K で、長いデコードは最大 1M です。思考レベルは minimal、low、medium、high（初期値）、xhigh で、完全にはオフにできません。公式定価はウィンドウ全体で一律、1M トークンあたり入力 $1.50、出力 $7.50、暗黙キャッシュ $0.075 です。",
+			"ko": "높은 처리량의 코딩, 병렬 서브에이전트, 복잡한 일상 작업을 위한 빠른 Gemini 모델로, Gemini 4 Hydrogen을 이어갑니다. 입력, 사고, 출력은 1M 창을 공유합니다. 동기 출력 기본값은 64K이고 긴 디코드는 최대 1M입니다. 사고 수준은 minimal, low, medium, high(기본값), xhigh이며 완전히 끌 수 없습니다. 공식 정가는 창 전체에 동일하게 1M 토큰당 입력 $1.50, 출력 $7.50, 암시적 캐시 $0.075입니다."
+		},
+		"vendor": "google",
+		"context_window": 1000000,
+		"max_tokens": 64000,
+		"pricing": {
+			"usd": {
+				"tiers": [
+					{
+						"upto": null,
+						"input_price": 1.5,
+						"output_price": 7.5,
+						"cache_read_price": 0.075,
+						"cache_write_price": null
+					}
+				]
+			}
+		},
+		"modalities": {
+			"input": [
+				"text",
+				"image",
+				"audio",
+				"video",
+				"file"
+			],
+			"output": [
+				"text"
+			]
+		},
+		"released": "2026-12-18"
+	},
+	{
 		"id": "gemini-4-neon",
 		"display_name": "Gemini 4 Neon",
 		"description": "Google's frontier-level Gemini model that balances depth and speed for complex coding, multimodal enterprise workflows, and long-running agents. Input, thinking, and output share a 1M window; synchronous output defaults to 64K, and long decode can reach 1M. Thinking level is low, medium, high (default), or xhigh and cannot be turned off. Official list price is $3 / $15 per 1M tokens with implicit cache at $0.15.",
