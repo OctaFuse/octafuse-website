@@ -1,7 +1,7 @@
 ---
 title: "额度、价格与折扣"
 description: "理解周期额度、永久额度、三种成本口径，以及路由和用户折扣如何合成。"
-gatewayRef: v2.23.0
+gatewayRef: v2.24.0
 ---
 
 额度决定还能调用多少，价格决定一次调用扣多少。先确认[系统配置](/zh/docs/guides/system-config/)中的计费币种与业务时区，再为用户设置额度和折扣。
@@ -17,7 +17,7 @@ gatewayRef: v2.23.0
 
 ![用户详情中的周期额度与永久额度](/screenshots/v2-8-0-user-dual-quota.webp)
 
-日常加购应通过 Admin 的永久额度加额接口完成，并传入唯一业务流水号保证幂等；不要通过反复增加周期预算发放购买额度。接口契约见 [Admin API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/api/admin.md)。
+日常加购应通过 Admin 的永久额度加额接口完成，并传入唯一业务流水号保证幂等；不要通过反复增加周期预算发放购买额度。接口契约见 [Admin API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/admin.md)。
 
 ## 三种金额各自代表什么
 
@@ -38,7 +38,7 @@ gatewayRef: v2.23.0
 | `multiply`（默认） | 两个倍率相乘 | 最终倍率 0.4 |
 | `min` | 取两者较小值 | 最终倍率 0.5 |
 
-最终用户费用基于**官方当刻目录价 × 合成后的用户计费倍率**。用户折扣不会修改供应成本；字段级规则见 [用户 API 与计费语义](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/api/user.md)。
+最终用户费用基于**官方当刻目录价 × 合成后的用户计费倍率**。用户折扣不会修改供应成本；字段级规则见 [用户 API 与计费语义](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/user.md)。
 
 ![按模型与路由组配置用户倍率](/screenshots/v2-14-0-user-group-factors.webp)
 
@@ -48,11 +48,19 @@ gatewayRef: v2.23.0
 
 REST 工具与 MCP 使用自己的标准价和倍率，不套用模型路由时段或用户模型折扣。MCP 当前只按成功工具调用次数计费；REST 搜索按请求，AI 检测按配置的字符单元。
 
+## 文本流中断时如何计费
+
+网关按上游已上报的用量结算，不根据屏幕上的文字估算 Token。以 Anthropic Messages 为例，首个事件中的输入和缓存用量会保留。后续事件按字段更新累计值，字段缺失或为 `null` 时沿用上次记录，明确返回 `0` 时则更新为零。
+
+Chat、Responses、Messages 和 Gemini 文本流每次收到有效 SSE 内容都会重新计算等待用量的时间。默认窗口为 10 分钟，注释心跳和空行不会延长它。若记账超时，网关仍会保留已解析的用量。客户端断开后另有等待上限，默认 90 秒。
+
+遇到 `incomplete` 或 `cancelled`，请在[请求日志](/zh/docs/guides/request-logs/)核对实际用量和用户计费。详见[流式计费与取消](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/streaming-billing.md)。
+
 ## 配好后怎么验证
 
 1. 在用户详情核对周期、永久额度与模型分组倍率。
 2. 用模拟器或真实客户端发一次请求。
-3. 在请求流程的「用量与记账」核对费用，再看账户审计中的两种额度变化。
+3. 在请求流程的「用量与记账（Accounting）」核对费用，再看账户审计中的两种额度变化。
 4. 调用用户侧 `GET /v1/me`，确认余额变化符合预期。
 
 [用户管理](/zh/docs/guides/users/) · [账户审计](/zh/docs/guides/audit-logs/) · [路由配置](/zh/docs/guides/routing/)

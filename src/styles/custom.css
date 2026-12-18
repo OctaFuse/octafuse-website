@@ -450,7 +450,7 @@ html:not([data-has-sidebar]):has(.update-archive) {
 }
 
 html:not([data-has-sidebar]):has(.update-page-title) {
-	--sl-content-width: min(54rem, calc(100vw - 2rem));
+	--sl-content-width: min(62rem, calc(100vw - 2rem));
 	--of-bg-mesh-1: hsl(184 100% 58% / 0.045);
 	--of-bg-mesh-2: hsl(217 91% 60% / 0.03);
 }
@@ -474,7 +474,7 @@ html:not([data-has-sidebar]):has(.update-page-title) body::after {
 }
 
 html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content {
-	--sl-content-width: min(54rem, calc(100vw - 2rem));
+	--sl-content-width: inherit;
 	line-height: 1.78;
 }
 
@@ -1578,18 +1578,12 @@ html[data-theme='light'] .sl-link-card {
 	line-height: 1.35;
 }
 
-/* Center update screenshots at 1:1 sharpness with card framing and grouped captions. */
+/* Keep screenshots within the article column. Full-resolution images open via their links. */
 .of-update-screenshot,
 html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p:has(> img:only-child),
 html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p:has(> a:only-child > img:only-child) {
 	margin: 1.65rem 0 0.75rem;
 	text-align: center;
-}
-
-@media (min-width: 72rem) {
-	.of-update-screenshot {
-		margin-inline: max(-4rem, 50% - 50vw + 2rem);
-	}
 }
 
 .of-update-screenshot > p {
@@ -1635,7 +1629,7 @@ html[data-theme='light']:not([data-has-sidebar]):has(.update-page-title) .sl-mar
 html:not([data-has-sidebar]):has(.update-page-title) .of-update-screenshot + p:has(> em:only-child),
 html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p:has(> img:only-child) + p:has(> em:only-child),
 html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p:has(> a:only-child > img:only-child) + p:has(> em:only-child) {
-	max-width: 46rem;
+	text-wrap: balance;
 	margin: 0.7rem auto 1.85rem;
 	color: var(--of-text-muted);
 	font-size: var(--sl-text-sm);

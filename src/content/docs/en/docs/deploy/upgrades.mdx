@@ -1,7 +1,7 @@
 ---
 title: "Upgrades & Migrations"
-description: "Copy-paste upgrade commands for Docker GHCR, Compose, and Cloudflare Workers plus migration checklists through Gateway v2.23.0."
-gatewayRef: v2.23.0
+description: "Copy-paste upgrade commands for Docker GHCR, Compose, and Cloudflare Workers plus migration checklists through Gateway v2.24.0."
+gatewayRef: v2.24.0
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -15,13 +15,13 @@ Standard sequence: **Back up database → (optional) enable [Maintenance Mode](/
 <Tabs>
 <TabItem label="Docker GHCR Prebuilt Images">
 
-Update `GATEWAY_PROXY_IMAGE`, `GATEWAY_ADMIN_IMAGE`, and `GATEWAY_MIGRATE_IMAGE` tags in your `.env` file (e.g., `:v2.23.0`), then run:
+Update `GATEWAY_PROXY_IMAGE`, `GATEWAY_ADMIN_IMAGE`, and `GATEWAY_MIGRATE_IMAGE` tags in `docker/deploy/.env.gateway` (e.g., `:v2.24.0`), then run:
 
 ```bash
 # 1. Pull target images
 docker compose --env-file docker/deploy/.env.gateway -f docker/examples/gateway.compose.yml pull
 
-# 2. Apply schema migrations first
+# 2. Apply pending migrations. Skip this step for 2.23.0 to 2.24.0.
 docker compose --env-file docker/deploy/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate run --rm migrate
 
 # 3. Roll Proxy and Admin
@@ -33,7 +33,7 @@ docker compose --env-file docker/deploy/.env.gateway -f docker/examples/gateway.
 
 ```bash
 git fetch --tags
-git checkout v2.23.0
+git checkout v2.24.0
 
 # Postgres:
 docker compose -f docker/compose/node-pg.yml --profile migrate run --rm migrate
@@ -47,7 +47,7 @@ docker compose -f docker/compose/node-pg.yml up -d --build gateway-proxy gateway
 
 ```bash
 git fetch --tags
-git checkout v2.23.0
+git checkout v2.24.0
 npm ci
 
 # Run remote D1 migrations, then deploy Proxy & Admin Workers
@@ -64,6 +64,12 @@ npx dotenv -e ./cloudflare-worker/production.env -- npm run db:migrate:remote
 </Tabs>
 
 ## 2. Recent Release Migration Notes
+
+### 2.24.0 (no new migrations)
+
+Upgrading from 2.23.0 requires no configuration or client changes. Pin all three images to `v2.24.0`, pull them, then roll out Proxy and Admin. For earlier releases, check the migration requirements below, including `0041`, before updating either service.
+
+Spot-check long and interrupted text streams in [Request Logs](/en/docs/guides/request-logs/). Compare the reported token counts with the user charge. Usage that earlier versions missed can now affect that charge. See the [v2.24.0 release notes](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.24.0).
 
 ### 2.23.0 (Idempotent data migration 0041)
 

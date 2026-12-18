@@ -1,7 +1,7 @@
 ---
 title: "Routing and failover"
 description: "Configure client surfaces, pools and upstream targets, with strategies, sticky routing, custom headers and pricing."
-gatewayRef: v2.23.0
+gatewayRef: v2.24.0
 ---
 
 A call matches a **Request Surface**, enters a **Route Pool**, then tries an **Upstream Target**. The model ID, route group, protocol and operation determine the surface.
@@ -12,6 +12,12 @@ A call matches a **Request Surface**, enters a **Route Pool**, then tries an **U
 2. Review the client protocol and operation: Chat, Responses, Messages, image, audio or embedding.
 3. Select a pool and group, enter upstream model and provider, choose priority and weight, then enable and save. When clicking Provider model name, preset providers load curated upstream model candidates from the official `provider-models` catalog (no API key or live upstream probe required), filter by the route's operation, promote entries matching the selected gateway model as Recommended, and support search by model ID or display name. Candidates only help you fill the field; you can always type any model ID manually, and custom providers or unlisted kinds remain plain manual text inputs.
 4. Probe the target in Playground and verify the full client-to-accounting path in Simulator. Route Quick Test and Playground can probe disabled Providers directly for pre-launch verification while live Proxy traffic continues to isolate them.
+
+With the candidate list open, press `Esc` to close it and keep the route draft. While the field still has focus, press `↑` to reopen the list at the last option, then `Enter` to select the highlighted option.
+
+[![Provider model name list with gpt-5.4 selected and the last option, gpt-5.4-nano, highlighted](/screenshots/v2-24-0-route-en.webp)](/screenshots/v2-24-0-route-en.webp)
+
+*Pressing ↑ reopens the list with the last option, `gpt-5.4-nano`, highlighted. The check mark stays on `gpt-5.4` until you press Enter.*
 
 An OpenAI image surface may use a supported native upstream adapter. Conversion is limited to implemented combinations; see [capability limits](/en/docs/capabilities/).
 
@@ -26,7 +32,7 @@ Higher `priority` is attempted first. Within one tier:
 | `weight_priority` | Fixed descending weight order within the tier |
 | `weighted_round_robin` | Weighted rotation; counters are not shared between runtime instances |
 
-A tier may override the strategy. Otherwise pool, model and global rules are inherited. See the [strategy reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/reference/route-strategies.md) for exact precedence.
+A tier may override the strategy. Otherwise pool, model and global rules are inherited. See the [strategy reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/route-strategies.md) for exact precedence.
 
 ## Provider Sticky
 
@@ -56,4 +62,4 @@ Maintain Provider, Charged and Metered factors separately. Provider factors may 
 
 Retryable provider failures trigger subsequent candidates, while dual-layer circuits prevent repeatedly hitting unavailable accounts. Failover toggles, `max_switches`, circuit cooldowns across all 11 exception classes, and client cancellation (`499`) billing rules can all be hot-configured under [System Configuration → Exception Policy](/en/docs/guides/system-config/). Streaming first-event detection ignores comment heartbeats; the legacy standalone first-event timeout has been merged into the first-chunk wait cap (default 120s, hot-configurable under **Routing & Timeouts**)—when backup candidates remain, Proxy awaits the first real SSE event within that cap and switches on `524` timeout with a fresh timer.
 
-Inspect actual attempts in the [request timeline](/en/docs/guides/request-logs/). See the [request lifecycle](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/architecture/proxy-request-lifecycle.md) and [error-handling matrix](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/architecture/error-handling-matrix.md) for precise timeout and retry conditions.
+Inspect actual attempts in the [request timeline](/en/docs/guides/request-logs/). See the [request lifecycle](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/architecture/proxy-request-lifecycle.md) and [error-handling matrix](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/architecture/error-handling-matrix.md) for precise timeout and retry conditions.

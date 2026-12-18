@@ -1,7 +1,7 @@
 ---
 title: "Choose a Deployment"
 description: "Compare Docker + Postgres / MySQL against Cloudflare Workers + D1 and review production readiness prerequisites."
-gatewayRef: v2.23.0
+gatewayRef: v2.24.0
 ---
 
 OctaFuse runs as two cooperating services—**Proxy** (inference & tool endpoints) and **Admin** (console UI & `/api/admin/*`)—backed by one shared database. Pick the runtime stack that fits your infrastructure:
@@ -12,7 +12,7 @@ OctaFuse runs as two cooperating services—**Proxy** (inference & tool endpoint
 |---|---|---|
 | **Best for** | Private networks, VPS/VMs, Compose/K8s | Zero-ops edge hosting, serverless budgets, Workers Free start |
 | **Database** | Postgres 16+ or MySQL 8.4+ (full control & backups) | Cloudflare D1 (managed SQLite with platform limits) |
-| **Artifacts** | Prebuilt GHCR images (`proxy` / `admin` / `migrate`:`v2.23.0`) | Two Workers deployed via `bootstrap:cloudflare` or Git Builds |
+| **Artifacts** | Prebuilt GHCR images (`proxy` / `admin` / `migrate`:`v2.24.0`) | Two Workers deployed via `bootstrap:cloudflare` or Git Builds |
 | **Streaming & WebSockets** | Native Node sockets and WebSockets with tunable timeouts | Subject to Cloudflare upstream idle limits (~100s) |
 | **Schema migrations** | One-shot `--profile migrate` job or `AUTO_MIGRATE=1` | Manual `npm run db:migrate:remote` (Git builds skip migrations) |
 | **Air-gapped catalog** | Set `CATALOG_BASE_URL` on Admin to a self-hosted catalog mirror | Outbound HTTPS access to `https://octafuse.dev` |
@@ -23,10 +23,10 @@ Next steps: [Docker Deployment](/en/docs/deploy/docker/) · [Cloudflare Deployme
 
 Before opening traffic to users:
 
-1. **Match versions everywhere**: Proxy, Admin, and migration tooling must match the same release tag (`v2.23.0`) and point to the same database.
+1. **Match versions everywhere**: Proxy, Admin, and migration tooling must match the same release tag (`v2.24.0`) and point to the same database.
 2. **Replace default secrets**: Change quickstart passwords; issue least-privilege **Integration Keys** for backend services instead of sharing console passwords.
 3. **TLS & reverse proxy routing**: Serve Admin and Proxy behind HTTPS; if using realtime audio or MCP OAuth 2.0, forward WebSocket `Upgrade`, `/oauth/*`, and `/.well-known/oauth-authorization-server*`.
 4. **UTC database timezone & backups**: Keep Postgres/MySQL in UTC and take a snapshot before every schema migration.
 5. **Upgrade & maintenance runbook**: Review [Upgrades & Migrations](/en/docs/deploy/upgrades/) and [Maintenance Mode](/en/docs/deploy/maintenance/).
 
-Full topology reference: [runtime-data.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/architecture/runtime-data.md).
+Full topology reference: [runtime-data.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/architecture/runtime-data.md).

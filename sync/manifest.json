@@ -1,7 +1,7 @@
 {
   "source": "OctaFuse/octafuse-gateway",
-  "ref": "v2.23.0",
-  "commit": "a07fb87219b52ec845e9acaafda9d4215b7c601d",
+  "ref": "v2.24.0",
+  "commit": "716ad0bd1bf71ec923e22007ae616e36f7496144",
   "contract": "sync/contract.json",
   "targets": [
     "src/content/docs/zh/docs/github-reference.mdx",

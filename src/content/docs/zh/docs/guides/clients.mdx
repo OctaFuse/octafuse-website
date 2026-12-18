@@ -1,7 +1,7 @@
 ---
 title: "接入 SDK 与客户端"
 description: "直接复制 OpenAI / Anthropic / Gemini SDK、curl、Cursor 与 Claude Code 的配置示例，快速接入 OctaFuse Proxy。"
-gatewayRef: v2.23.0
+gatewayRef: v2.24.0
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -134,4 +134,4 @@ curl -sS -N "http://localhost:8787/v1beta/models/your-route-model:streamGenerate
 > [!NOTE]
 > 模型能在 `/v1/chat/completions` 调用，不代表它自动支持 `/v1/responses`、`/v1/messages` 或 Gemini 入口；遇到协议报错或 `404` 时，先在[路由配置](/zh/docs/guides/routing/)核对该模型是否已配置对应请求入口，再到[请求日志](/zh/docs/guides/request-logs/)排查上游细节。
 
-完整客户端请求字段与多模态示例见 [GitHub connect-clients.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/users/connect-clients.md)。
+完整客户端请求字段与多模态示例见 [GitHub connect-clients.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/users/connect-clients.md)。

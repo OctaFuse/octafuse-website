@@ -1,23 +1,23 @@
 ---
 title: "Docker 自托管部署"
 description: "使用 GHCR 预构建镜像或 Compose 模板完成 Docker + Postgres / MySQL 部署、环境变量配置、HTTPS 反代与上线验收。"
-gatewayRef: v2.23.0
+gatewayRef: v2.24.0
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 Docker 方案由三个匹配版本的容器组成，**代理（Proxy）与管理后台（Admin）必须连接同一个数据库**。代理端口默认 `8787`，管理后台端口默认 `8789`。
 
-## 1. 官方容器镜像（v2.23.0）
+## 1. 官方容器镜像（v2.24.0）
 
 仓库在 GitHub Container Registry 发布 `linux/amd64` 与 `linux/arm64` 双架构镜像：
 
-- `ghcr.io/octafuse/octafuse-gateway-proxy:v2.23.0`
-- `ghcr.io/octafuse/octafuse-gateway-admin:v2.23.0`
-- `ghcr.io/octafuse/octafuse-gateway-migrate:v2.23.0`
+- `ghcr.io/octafuse/octafuse-gateway-proxy:v2.24.0`
+- `ghcr.io/octafuse/octafuse-gateway-admin:v2.24.0`
+- `ghcr.io/octafuse/octafuse-gateway-migrate:v2.24.0`
 
 > [!TIP]
-> 生产环境建议固定具体版本标签（如 `:v2.23.0`）或镜像 Digest，不要混跑不同版本的 Proxy、Admin 与 migrate。
+> 生产环境建议固定具体版本标签（如 `:v2.24.0`）或镜像 Digest，不要混跑不同版本的 Proxy、Admin 与 migrate。
 
 ## 2. 按场景选择 Compose 启动方式
 
@@ -27,10 +27,10 @@ Docker 方案由三个匹配版本的容器组成，**代理（Proxy）与管理
 使用官方 `docker/examples/` 下的预构建模板与外置 Postgres：
 
 ```bash
-git clone --branch v2.23.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway/docker/examples
 cp env.compose.external.example .env.gateway
-# 编辑 .env.gateway：设置 IMAGE tag=v2.23.0、DATABASE_URL、ADMIN_USERNAME、ADMIN_PASSWORD
+# 编辑 .env.gateway：设置 IMAGE tag=v2.24.0、DATABASE_URL、ADMIN_USERNAME、ADMIN_PASSWORD
 
 # 1. 先执行一次性数据库迁移
 docker compose --env-file .env.gateway -f gateway.compose.yml --profile migrate run --rm migrate
@@ -80,7 +80,7 @@ docker compose -f docker/compose/node-mysql.yml up -d gateway-proxy gateway-admi
 | `STREAM_IDLE_TIMEOUT_MS` | 否 | 已出内容后的流式空闲上限（毫秒），默认 `90000`（90 秒） |
 | `STREAM_HEADERS_TIMEOUT_MS` | 否 | 等待上游响应头上限（毫秒），默认 `60000`（60 秒） |
 | `IMAGE_TIMEOUT_MS` / `ASR_TIMEOUT_MS` / `TTS_TIMEOUT_MS` / `EMBEDDING_TIMEOUT_MS` | 否 | 非 LLM 上游超时兜底（毫秒），默认 `600000` / `120000` / `120000` / `60000` |
-| `USAGE_SAFETY_TIMEOUT_MS` | 否 | 流式记账兜底上限（毫秒），默认 `600000`（10 分钟） |
+| `USAGE_SAFETY_TIMEOUT_MS` | 否 | 等待用量的时间窗口，默认 `600000` 毫秒（10 分钟）。文本流收到有效 SSE 内容时重新计时，注释心跳和空行不续期。 |
 
 ### `gateway-admin` 容器
 
@@ -177,4 +177,4 @@ curl -fsS https://gateway-admin.example.com/api/admin/config \
 
 随后登录 Admin 浏览器控制台，使用测试用户密钥发起一条真实调用，确认请求日志、额度扣减及（如有）WebSocket 实时音频、MCP OAuth 授权均正常。
 
-完整构建细节及排障说明见 [GitHub docker.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/deployment/docker.md)。
+完整构建细节及排障说明见 [GitHub docker.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/operators/deployment/docker.md)。

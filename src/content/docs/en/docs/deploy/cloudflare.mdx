@@ -1,7 +1,7 @@
 ---
 title: "Cloudflare Deployment"
 description: "Deploy Proxy Worker, Admin Worker, and shared D1 via the CLI bootstrap script or Cloudflare Workers Builds (Connect to Git)."
-gatewayRef: v2.23.0
+gatewayRef: v2.24.0
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -13,7 +13,7 @@ Cloudflare hosting deploys a **Proxy Worker** and an **Admin Worker** (OpenNext 
 Install Git, Node.js 24, and npm locally, then authenticate Wrangler:
 
 ```bash
-git clone --branch v2.23.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 npm ci
 npx wrangler login
@@ -103,4 +103,4 @@ npm run gen:wrangler
 npm run db:migrate
 ```
 
-Full step-by-step details: [cloudflare.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/deployment/cloudflare.md) · [cloudflare-quickstart.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/deployment/cloudflare-quickstart.md).
+Full step-by-step details: [cloudflare.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/operators/deployment/cloudflare.md) · [cloudflare-quickstart.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/operators/deployment/cloudflare-quickstart.md).

@@ -1,7 +1,7 @@
 ---
 title: "Connect SDKs & Clients"
 description: "Copy-paste setup snippets for OpenAI / Anthropic / Gemini SDKs, curl, Cursor, and Claude Code against OctaFuse Proxy."
-gatewayRef: v2.23.0
+gatewayRef: v2.24.0
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -134,4 +134,4 @@ Static User Key configuration in Cursor `mcp.json`:
 > [!NOTE]
 > Having a working `/v1/chat/completions` route does not automatically enable `/v1/responses`, `/v1/messages`, or Gemini endpoints. If a request returns `404`, check the route's enabled surfaces in [Routing & Failover](/en/docs/guides/routing/) and inspect [Request Logs](/en/docs/guides/request-logs/).
 
-See [GitHub connect-clients.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/users/connect-clients.md) for full request schemas across multimodal endpoints.
+See [GitHub connect-clients.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/users/connect-clients.md) for full request schemas across multimodal endpoints.

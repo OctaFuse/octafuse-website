@@ -1,0 +1,117 @@
+---
+title: "OctaFuse 2.24.0 improves token accounting for long and interrupted streams"
+description: "See how OctaFuse tracks usage during long responses, preserves Anthropic input and cache counts after an interruption, and separates live throughput from historical metrics on the Dashboard."
+publishDate: 2026-12-18
+updateLabel: VERSION 2.24.0
+featuredUpdate: true
+template: splash
+prev: false
+next: false
+lastUpdated: false
+sidebar:
+  hidden: true
+---
+
+A model streams a reply for 12 minutes, but the request log shows zero tokens. Another reply cuts off almost immediately, yet the user sees a charge. What explains the difference?
+
+It depends on **when the provider reports usage**. Some providers send the counts at the end of the stream. Anthropic Messages can report input and cache usage in the very first event. OctaFuse 2.24.0 fixes cases where the gateway lost track of those counts.
+
+**Upgrading from 2.23.0 requires no new database migration, configuration change, or client update.** Some requests may now incur charges for usage that earlier versions missed. Check a few long and interrupted streams after rollout.
+
+## 01 | Long streams no longer settle early
+
+Suppose a provider streams text continuously for 12 minutes and sends usage only at the end. Earlier versions could settle the request at the 10-minute mark with zero tokens while the user was still reading the reply.
+
+The default wait for usage, `USAGE_SAFETY_TIMEOUT_MS`, is still 10 minutes. In 2.24.0, each chunk carrying meaningful SSE content restarts that timer for Chat, Responses, Messages, and Gemini text streams. In this example, the gateway can now record the counts that arrive in minute 12.
+
+Blank lines and comments such as `: keep-alive` leave the timer unchanged. If the timer expires, OctaFuse keeps any usage it has already parsed. The upstream idle timeout and the time limit for reading after a client disconnect still apply independently.
+
+## 02 | Anthropic input and cache token fixes
+
+Here is a sequence from the [Anthropic Messages tests](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/packages/proxy/src/services/egress/anthropic-driver.test.ts). The provider sends three usage updates for one request.
+
+| Event | What the provider reports | Running counts in OctaFuse |
+|---|---|---|
+| `message_start` | 10 uncached input, 6 cache reads, 2 cache writes, 1 output | 18 input, 1 output |
+| First `message_delta` | 3 output | 18 input, 3 output |
+| Second `message_delta` | 7 output, `null` for uncached input | 18 input, 7 output |
+
+The final count is **18 + 7 = 25 tokens**. Input already includes cache reads and writes. Output counts are cumulative, so the last value, 7, is the one that matters. Missing or null fields retain their previous values. An explicit zero replaces the previous count.
+
+In a second test, the provider reports 62 input tokens and 1 output token, then closes the stream without a final usage update. The request is marked `incomplete`. Those **63 reported tokens** can still incur a charge. OctaFuse never estimates missing counts from the text the user received.
+
+<figure class="of-update-screenshot">
+
+[![Accounting for an incomplete Anthropic stream shows 62 input tokens, 1 output token, and 63 total tokens](/screenshots/v2-24-0-accounting-en.webp)](/screenshots/v2-24-0-accounting-en.webp)
+
+</figure>
+
+*In this example, the provider returned HTTP 200 but the stream ended before the final usage update. Accounting still shows 62 input tokens and 1 output token. The amounts are illustrative.*
+
+To investigate a charge, find the request ID in [Request Logs](/en/docs/guides/request-logs/). Open **Accounting** and compare the input, output, and cache counts with the user charge. The message `Stream usage timeout (partial usage recorded)` means the gateway had already received some counts when the accounting timer expired.
+
+## 03 | UTF-8 fixes and multiline SSE support
+
+A multibyte UTF-8 character can straddle two network chunks. Each stream now has its own decoder, so traffic from another request cannot corrupt a character between chunks or disrupt usage parsing.
+
+All four text streaming APIs also accept events with no space after `data:` and JSON objects split across several `data:` lines. This helps the gateway recognize usage records and end-of-stream events from providers that use either format.
+
+## 04 | Live RPM and TPM move to the header
+
+Select yesterday on the [Dashboard](/en/docs/guides/analytics/) and refresh. RPM and TPM in the header can still change. They reflect request logs written in the **60 seconds before the last refresh**. To review yesterday’s performance, check the comparison period and refresh time above the main metrics.
+
+A change in success rate from 96% to 98% appears as **+2 pp**, a gain of two percentage points. Hover over or click the badge to see both rates. **Token summary** brings total, input, output, and cache counts together. Recent requests and recent errors each show the latest seven entries.
+
+<figure class="of-update-screenshot">
+
+[![Dashboard with live RPM and TPM above the 30-day success rate, token trends, and Token summary](/screenshots/v2-24-0-dashboard-en.webp)](/screenshots/v2-24-0-dashboard-en.webp)
+
+</figure>
+
+*In this example, the header shows 8 RPM and 16.8K TPM for the last 60 seconds. The 98.0% success rate and 44.8M tokens cover the last 30 days.*
+
+## 05 | Form styling and route draft fixes
+
+Form controls now share consistent sizing and focus styles. Amounts stay on one line on narrow screens.
+
+When editing a route, press `Esc` in the **Provider model name** list to close it and keep your draft. Press `↑` to reopen the list at the last option, then `Enter` to select it. Model IDs and search text are also easier to read in dark mode.
+
+<figure class="of-update-screenshot">
+
+[![Provider model name list with gpt-5.4 selected and the last option, gpt-5.4-nano, highlighted](/screenshots/v2-24-0-route-en.webp)](/screenshots/v2-24-0-route-en.webp)
+
+</figure>
+
+*Pressing ↑ reopens the list with the last option, `gpt-5.4-nano`, highlighted. The check mark stays on `gpt-5.4` until you press Enter.*
+
+## Upgrade and verify streaming charges
+
+**1. Check your current version**
+
+Upgrading from 2.23.0 requires no new database migrations or configuration changes. If you run an earlier version, follow the [migration guide](/en/docs/deploy/upgrades/) to apply pending migrations in order before updating the services.
+
+**2. Update the Docker images**
+
+Pin all three images to `v2.24.0`, pull them, then roll out Proxy and Admin.
+
+```text
+ghcr.io/octafuse/octafuse-gateway-proxy:v2.24.0
+ghcr.io/octafuse/octafuse-gateway-admin:v2.24.0
+ghcr.io/octafuse/octafuse-gateway-migrate:v2.24.0
+```
+
+**3. Verify streaming charges**
+
+Send a streaming request through a client or Simulator. Playground calls the provider directly and bypasses user billing.
+
+Find the request by ID in [Request Logs](/en/docs/guides/request-logs/). Compare the input, output, and cache counts with the provider’s usage report, then check the user charge. For an `incomplete` request, see [Streaming billing and cancellation](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/streaming-billing.md) to determine which counts contributed to the charge.
+
+---
+
+Thanks to [@mikemikimike](https://github.com/mikemikimike) for fixing early settlement on long-running streams in [#367](https://github.com/OctaFuse/octafuse-gateway/pull/367).
+
+- [Full release notes for 2.24.0](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.24.0)
+- [OctaFuse website](https://octafuse.dev/en/)
+- [GitHub repository](https://github.com/OctaFuse/octafuse-gateway)
+
+If OctaFuse helps your project, consider giving it a **Star** on GitHub. Pull requests are welcome, too!

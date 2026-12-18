@@ -1,7 +1,7 @@
 ---
 title: "请求流程与日志"
 description: "从请求 ID 定位一次模型或工具调用，按类型、模型与供应商筛选，核对故障转移、用量和记账。"
-gatewayRef: v2.23.0
+gatewayRef: v2.24.0
 ---
 
 请求日志（Request Logs）记录经过代理服务的真实调用，包括模型请求、REST 工具和 MCP 工具调用（原「调用记录」已并入这里），位于侧栏「日志」分组。调试台直连上游不会生成用户请求日志；模拟器与真实客户端会。
@@ -12,7 +12,7 @@ gatewayRef: v2.23.0
 
 - **类型**分为模型（LLM、图像、ASR、TTS、向量）与工具（各 REST 工具、各 MCP 服务），例如可以同时查看图像请求和某个工具的调用。
 - **模型**按厂商分组，**供应商**按类型分组，可以勾选整组或其中几项，面板内可搜索。每条模型请求日志还会保存当时的供应商类型快照（`provider_kind`），即使后续删除该供应商，历史日志仍可按类型筛选。
-- 选了多项时，筛选栏下方逐项列出，可单独移除。筛选之间会联动：范围里只有工具调用时，模型、供应商、协议和路由组筛选不适用。
+- 按 `Esc` 收起多选列表，焦点会回到筛选按钮。选了多项时，筛选栏下方逐项列出，可单独移除。筛选之间会联动：范围里只有工具调用时，模型、供应商、协议和路由组筛选不适用。
 
 ## 从一次错误开始
 
@@ -33,6 +33,20 @@ gatewayRef: v2.23.0
 
 ## 核对收费
 
+打开文本流的「用量与记账（Accounting）」，先看输入、输出和缓存用量，再核对用户计费。状态为 `incomplete` 时，错误信息有助于判断哪些用量已到达。
+
+| 错误信息 | 如何解读 |
+|---|---|
+| `Stream usage timeout (partial usage recorded)` | 记账超时，网关保留了部分用量。这笔请求可能有费用。 |
+| `Stream usage timeout (no usage within limit)` | 记账超时前没有可用的正数用量记录。 |
+| `Stream ended before final usage available` | Anthropic 流只上报了首帧用量就结束了。核对输入和缓存明细。 |
+
+[![未完成的 Anthropic 流式请求详情，用量与记账显示输入 62、输出 1、总计 63 个 Token](/screenshots/v2-24-0-accounting-zh.webp)](/screenshots/v2-24-0-accounting-zh.webp)
+
+*演示请求已收到 HTTP 200，但流在最终用量返回前结束。请求状态为「未完成」，下方仍记录了 62 个输入和 1 个输出 Token。图中金额仅作示例。*
+
+客户端断开时还要核对取消策略。详见[文本流计费](/zh/docs/guides/billing/)。
+
 「用量与记账」区分用户计费、供应成本和当次价格快照。核对目录官方时段、供应商倍率、路由窗口、用户模型与分组倍率，不用当前配置重新推算历史账单。
 
 周期与永久额度的实际变化在[账户审计](/zh/docs/guides/audit-logs/)查看。金额和业务日界受全局币种、业务时区影响。
@@ -41,4 +55,4 @@ gatewayRef: v2.23.0
 
 MCP 来源可按服务筛选，OAuth 调用会标明应用；费用归属令牌所属用户。粘性路由可结合绑定命中、解绑或重绑结果，与缓存读取用量和故障转移次数一起观察。
 
-单条请求说明“这次发生了什么”；跨请求趋势和供应商质量阅读[用量与可靠性分析](/zh/docs/guides/analytics/)。底层字段见 [日志 API 参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/api/admin.md)。
+单条请求说明“这次发生了什么”；跨请求趋势和供应商质量阅读[用量与可靠性分析](/zh/docs/guides/analytics/)。底层字段见 [日志 API 参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/admin.md)。

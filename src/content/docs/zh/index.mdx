@@ -8,7 +8,7 @@ hero:
   title: '<span class="of-hero-heading"><img src="/logo.svg" class="of-hero-logo" width="104" height="104" alt="" /><span class="of-hero-heading-text"><span class="of-hero-kicker">AI Gateway & Control Plane</span><span class="of-hero-title">OctaFuse</span></span></span>'
   tagline: 用一个统一入口整合多厂商模型、Agent 工具与 MCP 服务，内置精细路由、三账本计费、日志分析与系统集成。
   image:
-    html: '<div class="of-gateway-console" aria-label="OctaFuse AI 能力网关架构"><div class="of-console-top"><span></span><strong>capability.route</strong><code>v2.22.0</code></div><div class="of-console-grid"><div class="of-console-lane of-console-capabilities" aria-label="上游能力"><p class="of-console-label">Upstream capabilities</p><div class="of-console-node"><i>LLM</i><span><strong>推理模型</strong><small>chat · code · reasoning</small></span></div><div class="of-console-node"><i>IMG</i><span><strong>图像模型</strong><small>generate · edit · vision</small></span></div><div class="of-console-node"><i>AUD</i><span><strong>音频模型</strong><small>ASR · TTS · realtime</small></span></div><div class="of-console-node"><i>VEC</i><span><strong>向量模型</strong><small>embed · retrieve · RAG</small></span></div><div class="of-console-node"><i>EXT</i><span><strong>外部能力</strong><small>REST · MCP · OAuth</small></span></div></div><div class="of-console-core"><span>OctaFuse</span><strong>Capability Gateway</strong><div class="of-console-core-tags"><small>route</small><small>keys</small><small>budget</small><small>failover</small><small>billing</small><small>rbac</small></div></div><div class="of-console-lane of-console-interfaces" aria-label="统一访问面"><p class="of-console-label">Unified access</p><div class="of-console-node"><i>TXT</i><span><strong>LLM APIs</strong><small>Chat · Responses · Messages</small></span></div><div class="of-console-node"><i>IMG</i><span><strong>Images API</strong><small>generations · edits</small></span></div><div class="of-console-node"><i>AUD</i><span><strong>Audio API</strong><small>ASR · TTS · realtime</small></span></div><div class="of-console-node"><i>TOOL</i><span><strong>Tools API</strong><small>REST tools · MCP</small></span></div><div class="of-console-node"><i>ADM</i><span><strong>Admin API</strong><small>用户 · Key · 预算 · 审计</small></span></div></div></div><div class="of-console-metrics"><span><strong>93+</strong> 供应商预设</span><span><strong>208+</strong> 模型目录</span><span><strong>1</strong> 统一网关</span><span><strong>5</strong> 能力类型</span></div></div>'
+    html: '<div class="of-gateway-console" aria-label="OctaFuse AI 能力网关架构"><div class="of-console-top"><span></span><strong>capability.route</strong><code>v2.24.0</code></div><div class="of-console-grid"><div class="of-console-lane of-console-capabilities" aria-label="上游能力"><p class="of-console-label">Upstream capabilities</p><div class="of-console-node"><i>LLM</i><span><strong>推理模型</strong><small>chat · code · reasoning</small></span></div><div class="of-console-node"><i>IMG</i><span><strong>图像模型</strong><small>generate · edit · vision</small></span></div><div class="of-console-node"><i>AUD</i><span><strong>音频模型</strong><small>ASR · TTS · realtime</small></span></div><div class="of-console-node"><i>VEC</i><span><strong>向量模型</strong><small>embed · retrieve · RAG</small></span></div><div class="of-console-node"><i>EXT</i><span><strong>外部能力</strong><small>REST · MCP · OAuth</small></span></div></div><div class="of-console-core"><span>OctaFuse</span><strong>Capability Gateway</strong><div class="of-console-core-tags"><small>route</small><small>keys</small><small>budget</small><small>failover</small><small>billing</small><small>rbac</small></div></div><div class="of-console-lane of-console-interfaces" aria-label="统一访问面"><p class="of-console-label">Unified access</p><div class="of-console-node"><i>TXT</i><span><strong>LLM APIs</strong><small>Chat · Responses · Messages</small></span></div><div class="of-console-node"><i>IMG</i><span><strong>Images API</strong><small>generations · edits</small></span></div><div class="of-console-node"><i>AUD</i><span><strong>Audio API</strong><small>ASR · TTS · realtime</small></span></div><div class="of-console-node"><i>TOOL</i><span><strong>Tools API</strong><small>REST tools · MCP</small></span></div><div class="of-console-node"><i>ADM</i><span><strong>Admin API</strong><small>用户 · Key · 预算 · 审计</small></span></div></div></div><div class="of-console-metrics"><span><strong>93+</strong> 供应商预设</span><span><strong>208+</strong> 模型目录</span><span><strong>1</strong> 统一网关</span><span><strong>5</strong> 能力类型</span></div></div>'
   actions:
     - text: 快速上手
       link: /zh/docs/quick-start/
@@ -35,7 +35,7 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
   <Card title="Agent 工具与 MCP OAuth" icon="external">通过 `/v1/tools/*` 提供搜索、抓取与深度搜索，通过 `/mcp` 聚合远程 Streamable HTTP MCP 并逐项审核工具；内置 OAuth 2.0 授权服务器，一键生成 Claude Code / Cursor / VS Code / Codex 配置。</Card>
   <Card title="精细路由与高可用" icon="random">按请求入口配置独立路由池与四种分发策略（含 Prompt Cache 亲和 `hash_affinity`），支持多层主备、故障转移、熔断与供应商/路由级默认请求参数。</Card>
   <Card title="三账本与多租户计费" icon="padlock">外部系统 → 用户 → API Key 三层隔离，周期订阅额度与永久钱包余额并行。每次调用独立核算目录价、采购成本与用户扣费，支持工作日/周末峰谷倍率、用户折扣与限流。</Card>
-  <Card title="日志分析与调试排查" icon="magnifier">跨表解耦的高效请求日志还原入站、路由、上游尝试与记账时间线；4 个分析页与仪表盘均支持自动刷新，调试台与模拟器直连验证停用或启用中的上游路由。</Card>
+  <Card title="请求日志与用量分析" icon="magnifier">在仪表盘查看近 60 秒的 RPM 和 TPM，对比不同时段的成功率。打开请求日志，逐次核对路由、上游尝试、流式用量与扣费。</Card>
   <Card title="RBAC 权限与双栈部署" icon="rocket">支持多角色子管理员、四项独立敏感明文权限与权限审计。可在 Docker + Postgres / MySQL 自托管，或部署到 Cloudflare Workers + D1，并通过 Admin API 无缝集成业务门户。</Card>
 </CardGrid>
 
@@ -49,7 +49,9 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 </TabItem>
 <TabItem label="实时仪表盘">
 
-![实时仪表盘：展示请求量、成功率、首响延迟分位、成本效率与缓存命中率](/screenshots/v2-20-0-dashboard.webp)
+[![仪表盘页头显示近 60 秒的 RPM 和 TPM，下方是最近 30 天的成功率、Token 趋势和汇总](/screenshots/v2-24-0-dashboard-zh.webp)](/screenshots/v2-24-0-dashboard-zh.webp)
+
+图中为演示数据。[仪表盘指标说明](/zh/docs/guides/analytics/)
 
 </TabItem>
 <TabItem label="MCP 与 OAuth 2.0">
@@ -70,7 +72,7 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 <TabItem label="Docker Compose（推荐自托管）">
 
 ```bash
-git clone --branch v2.22.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 docker compose -f docker/compose/quickstart.yml up --build
 ```
@@ -81,7 +83,7 @@ docker compose -f docker/compose/quickstart.yml up --build
 <TabItem label="Cloudflare Workers + D1">
 
 ```bash
-git clone --branch v2.22.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 npm ci
 npx wrangler login

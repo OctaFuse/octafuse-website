@@ -1,10 +1,10 @@
 ---
 title: "支持能力与边界"
-description: "按 OctaFuse Gateway v2.23.0 实际代码核对多协议接入、多模态、Agent 工具、MCP OAuth 与 RBAC 能力边界。"
-gatewayRef: v2.23.0
+description: "按 OctaFuse Gateway v2.24.0 实际代码核对多协议接入、多模态、Agent 工具、MCP OAuth 与 RBAC 能力边界。"
+gatewayRef: v2.24.0
 ---
 
-本页对照 **OctaFuse Gateway v2.23.0** 的真实代码实现，明确支持接入的协议、跨协议适配范围以及需要提前知晓的使用边界。
+本页对照 **OctaFuse Gateway v2.24.0** 的真实代码实现，明确支持接入的协议、跨协议适配范围以及需要提前知晓的使用边界。
 
 ## 能力总览
 
@@ -31,7 +31,7 @@ gatewayRef: v2.23.0
 3. **测试工具的适用范围**：管理后台「调试台」直连上游（`v2.22.0` 起已放行停用中供应商用于连通性验证），**不经过鉴权、故障转移和用户扣费**；要完整验证整条链路，请使用「模拟器」或真实客户端密钥调用 Proxy。
 4. **RBAC 与集成密钥边界**：`/api/admin/rbac/*` 与 `/api/admin/integration-keys/*` 仅允许控制台超管或具备权限的管理账号通过浏览器会话操作，**不允许通过集成密钥调用**；环境变量配置的 `ADMIN_USERNAME` 仍是唯一超级管理员。
 
-底层支持矩阵见 [厂商能力覆盖](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/reference/native-provider-coverage.md) 与 [适配器与驱动](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/architecture/adapters-and-drivers.md)。
+底层支持矩阵见 [厂商能力覆盖](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/native-provider-coverage.md) 与 [适配器与驱动](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/architecture/adapters-and-drivers.md)。
 
 ## 下一步
 

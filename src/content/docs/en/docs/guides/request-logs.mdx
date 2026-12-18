@@ -1,7 +1,7 @@
 ---
 title: "Request flows and logs"
 description: "Locate a model or tool call by ID, filter by type, model and provider, and inspect failover, usage and accounting."
-gatewayRef: v2.23.0
+gatewayRef: v2.24.0
 ---
 
 **Request Logs**, in the Logs group of the sidebar, records real Proxy calls: model requests, REST tool calls and MCP tool calls (the former Invocations page is merged here). Direct Playground probes do not generate user request records; Simulator and real clients do.
@@ -12,13 +12,13 @@ Type, Model and Provider are two-level multi-select filters, and selections are 
 
 - **Type** splits into models (LLM, image, ASR, TTS, embeddings) and tools (each REST tool and each MCP server), so you can, for example, view image requests together with one tool's calls.
 - **Model** is grouped by vendor and **Provider** by kind. Select a whole group or individual items, and search inside the panel. Model request logs also record a `provider_kind` snapshot at request time, so historical logs remain filterable by provider kind even after a provider is deleted.
-- Multiple selections are listed below the filter bar and can be removed one by one. Filters are linked: when the scope contains only tool calls, model, provider, protocol and route-group filters do not apply.
+- Press `Esc` to close the list and return focus to the filter button. Remove individual selections below the filter bar. Filters are linked: when the scope contains only tool calls, model, provider, protocol and route-group filters do not apply.
 
 ## Start with a failed request
 
 1. Search by the returned request ID or filter by time, user, model, provider, route group and status.
 2. Compare the client interface with the actual upstream. The final provider may not be the only attempted provider.
-3. Expand the request flow: Entry → Routing and conversion → Upstream attempts → Response → Usage and accounting.
+3. Expand the request flow: Entry → Routing and conversion → Upstream attempts → Response → Accounting.
 4. Select a stage or attempt to inspect parameter changes, HTTP status, failure type, route information and raw snapshots.
 
 ![Request Logs with two-level model/tool filters, latency breakdown, and three-ledger billing](/screenshots/v2-20-0-request-log-filters.webp)
@@ -33,7 +33,21 @@ Tool call details show an overview, request, response and accounting instead of 
 
 ## Check charges
 
-Usage and accounting separates the user charge, supplier cost and recorded price snapshot. Review official schedules, Provider factors, route windows and model/group discounts. Do not recompute an old bill from today's configuration.
+For a text stream, open **Accounting** and compare input, output, and cache counts with the user charge. If the status is `incomplete`, the message helps explain which counts arrived.
+
+| Message | What to check |
+|---|---|
+| `Stream usage timeout (partial usage recorded)` | The timer expired with some usage already recorded. The request may carry a charge. |
+| `Stream usage timeout (no usage within limit)` | The gateway had no positive token counts when the timer expired. |
+| `Stream ended before final usage available` | The Anthropic stream ended with usage from the initial event only. Check the input and cache counts. |
+
+[![Accounting for an incomplete Anthropic stream shows 62 input tokens, 1 output token, and 63 total tokens](/screenshots/v2-24-0-accounting-en.webp)](/screenshots/v2-24-0-accounting-en.webp)
+
+*In this example, the provider returned HTTP 200 but the stream ended before the final usage update. Accounting still shows 62 input tokens and 1 output token. The amounts are illustrative.*
+
+For client disconnects, also check the cancellation policy. See [text stream billing](/en/docs/guides/billing/).
+
+Accounting separates the user charge, supplier cost and recorded price snapshot. Review official schedules, Provider factors, route windows and model/group discounts. Do not recompute an old bill from today's configuration.
 
 Use [Audit Logs](/en/docs/guides/audit-logs/) for changes to the budget and wallet pools. Currency and business timezone determine amount and business-day interpretation.
 
@@ -41,4 +55,4 @@ Use [Audit Logs](/en/docs/guides/audit-logs/) for changes to the budget and wall
 
 Filter MCP calls by service; OAuth calls identify the application and charge its associated user. For Sticky, combine lookup, unbind and rebound information with cache-read usage and failover counts.
 
-One request explains one execution. Use [usage and reliability](/en/docs/guides/analytics/) for trends. See the [log API reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/api/admin.md) for fields.
+One request explains one execution. Use [usage and reliability](/en/docs/guides/analytics/) for trends. See the [log API reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/admin.md) for fields.

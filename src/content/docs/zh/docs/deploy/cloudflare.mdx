@@ -1,7 +1,7 @@
 ---
 title: "Cloudflare 部署"
 description: "通过 CLI 引导脚本或 Workers Builds（Connect to Git）将 Proxy、Admin 与 D1 部署到 Cloudflare。"
-gatewayRef: v2.23.0
+gatewayRef: v2.24.0
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -13,7 +13,7 @@ Cloudflare 部署由 **Proxy Worker**、**Admin Worker**（OpenNext Cloudflare�
 在本机准备 Git、Node.js 24 与 npm，并登录 Cloudflare：
 
 ```bash
-git clone --branch v2.23.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 npm ci
 npx wrangler login
@@ -103,4 +103,4 @@ npm run gen:wrangler
 npm run db:migrate
 ```
 
-完整单步说明与排障细节见 [cloudflare.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/deployment/cloudflare.md) 与 [cloudflare-quickstart.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/deployment/cloudflare-quickstart.md)。
+完整单步说明与排障细节见 [cloudflare.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/operators/deployment/cloudflare.md) 与 [cloudflare-quickstart.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/operators/deployment/cloudflare-quickstart.md)。

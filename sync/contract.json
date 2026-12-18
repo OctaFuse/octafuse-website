@@ -1,7 +1,7 @@
 {
 	"source": {
 		"repo": "OctaFuse/octafuse-gateway",
-		"defaultRef": "v2.23.0"
+		"defaultRef": "v2.24.0"
 	},
 	"pages": {
 		"zh": {
@@ -237,8 +237,8 @@
 						"en": "Streaming billing and cancellation"
 					},
 					"description": {
-						"zh": "流式 Chat、客户端取消、usage 解析和扣费状态。",
-						"en": "Streaming chat, client cancellation, usage parsing, and charge state."
+						"zh": "文本流的用量解析、记账超时、客户端取消与扣费规则。",
+						"en": "How the gateway records token usage and handles timeouts, cancellations, and charges for text streams."
 					}
 				},
 				{

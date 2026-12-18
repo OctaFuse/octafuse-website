@@ -1,7 +1,7 @@
 ---
 title: "升级与数据库迁移"
 description: "按目标版本执行数据库备份、SQL 迁移与镜像 / Worker 升级，包含 Docker 与 Cloudflare 一键升级命令与历史版本要点。"
-gatewayRef: v2.23.0
+gatewayRef: v2.24.0
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -15,13 +15,13 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <Tabs>
 <TabItem label="Docker GHCR 预构建镜像">
 
-修改 `.env` 中的 `GATEWAY_PROXY_IMAGE`、`GATEWAY_ADMIN_IMAGE` 与 `GATEWAY_MIGRATE_IMAGE` 标签为目标版本（例如 `:v2.23.0`）后依次执行：
+修改 `docker/deploy/.env.gateway` 中的 `GATEWAY_PROXY_IMAGE`、`GATEWAY_ADMIN_IMAGE` 与 `GATEWAY_MIGRATE_IMAGE` 标签为目标版本（例如 `:v2.24.0`）后依次执行：
 
 ```bash
 # 1. 拉取目标版本三镜像
 docker compose --env-file docker/deploy/.env.gateway -f docker/examples/gateway.compose.yml pull
 
-# 2. 先执行数据库迁移
+# 2. 有待执行的迁移时先运行此步。从 2.23.0 升级至 2.24.0 可跳过
 docker compose --env-file docker/deploy/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate run --rm migrate
 
 # 3. 更新并重启 Proxy 与 Admin
@@ -35,7 +35,7 @@ docker compose --env-file docker/deploy/.env.gateway -f docker/examples/gateway.
 
 ```bash
 git fetch --tags
-git checkout v2.23.0
+git checkout v2.24.0
 
 # Postgres：
 docker compose -f docker/compose/node-pg.yml --profile migrate run --rm migrate
@@ -49,7 +49,7 @@ docker compose -f docker/compose/node-pg.yml up -d --build gateway-proxy gateway
 
 ```bash
 git fetch --tags
-git checkout v2.23.0
+git checkout v2.24.0
 npm ci
 
 # 先执行远程 D1 迁移，再部署同版本 Proxy 与 Admin Worker
@@ -66,6 +66,12 @@ npx dotenv -e ./cloudflare-worker/production.env -- npm run db:migrate:remote
 </Tabs>
 
 ## 2. 近期版本迁移入口
+
+### 2.24.0（无新增迁移）
+
+从 2.23.0 升级时，无需修改配置或调用方式。将三个镜像标签统一为 `v2.24.0`，拉取镜像后滚动更新代理服务和管理后台。若从更早版本升级，请先检查下方的迁移要求，包括 `0041`。
+
+升级后在[请求日志](/zh/docs/guides/request-logs/)中抽查长时间输出和中断的文本流，核对已上报的 Token 与用户计费。此前可能漏记的用量现在会参与结算。详见 [v2.24.0 发布说明](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.24.0)。
 
 ### 2.23.0（幂等数据迁移 0041）
 

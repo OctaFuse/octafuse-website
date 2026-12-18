@@ -1,0 +1,117 @@
+---
+title: "OctaFuse 2.24.0：修复流式用量漏记，仪表盘区分实时吞吐与历史指标"
+description: "文本流持续输出超过 10 分钟时，网关会继续等待用量。Anthropic Messages 中断后，首帧上报的输入和缓存 Token 也能参与结算。通过两个例子，看懂请求日志里的用量和仪表盘上的成功率变化。"
+publishDate: 2026-12-18
+updateLabel: VERSION 2.24.0
+featuredUpdate: true
+template: splash
+prev: false
+next: false
+lastUpdated: false
+sidebar:
+  hidden: true
+---
+
+一条回答持续输出了 12 分钟，为什么请求日志里却是 0 Token？另一条回答中途断了，为什么还有费用？
+
+这两个问题都和上游**什么时候上报用量**有关。有些接口把用量放在最后一个事件里，Anthropic Messages 则会在开头就报告输入和缓存用量。OctaFuse 2.24.0 修复了这两种情况下可能出现的漏记。
+
+**从 2.23.0 升级无需新增数据库迁移，也无需调整客户端或配置。** 此前漏记的用量可能会计入费用，升级后建议抽查长时间输出和中途结束的请求。
+
+## 01｜修复长时间流式请求提前结算的问题
+
+假设一条请求持续输出 12 分钟，上游在最后才返回用量。过去，网关可能在第 10 分钟就按零用量结算，尽管用户还在收到文字。
+
+2.24.0 保留了 `USAGE_SAFETY_TIMEOUT_MS` 默认 10 分钟的记账等待窗口。对 Chat、Responses、Messages 和 Gemini 文本流，每次收到有效的 SSE 内容，网关都会重新计时。这样，只要这条流持续输出，网关就能等到第 12 分钟上游返回的用量。
+
+空行和 `: keep-alive` 之类的注释心跳不会延长等待。如果记账超时，网关会保留已经解析到的用量。上游空闲超时和客户端断开后的等待上限仍各自生效。
+
+## 02｜Anthropic 流式请求保留首帧输入和缓存用量
+
+以 [Anthropic Messages 的测试用例](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/packages/proxy/src/services/egress/anthropic-driver.test.ts) 为例，上游分三次报告用量。
+
+| 事件 | 上游报告的数字 | 网关记录的累计用量 |
+|---|---|---|
+| `message_start` | 普通输入 10，缓存读取 6，缓存写入 2，输出 1 | 输入 18，输出 1 |
+| 第一次 `message_delta` | 输出 3 | 输入 18，输出 3 |
+| 第二次 `message_delta` | 输出 7，普通输入为 `null` | 输入 18，输出 7 |
+
+最后一条记录的总量是 **18 + 7 = 25**。缓存读写已经包含在输入里。输出是累计值，所以取最后一次上报的 7。后续事件省略的字段或 `null` 会保留前值，明确上报的 `0` 会覆盖前值。
+
+再看另一个测试。上游只在首个事件报告了 62 个输入和 1 个输出 Token，随后就结束了连接。请求会标记为 `incomplete`，已上报的 **63 个 Token** 仍可能产生费用。网关不会根据屏幕上显示了多少文字补算其余用量。
+
+<figure class="of-update-screenshot">
+
+[![未完成的 Anthropic 流式请求详情，用量与记账显示输入 62、输出 1、总计 63 个 Token](/screenshots/v2-24-0-accounting-zh.webp)](/screenshots/v2-24-0-accounting-zh.webp)
+
+</figure>
+
+*演示请求已收到 HTTP 200，但流在最终用量返回前结束。请求状态为「未完成」，下方仍记录了 62 个输入和 1 个输出 Token。图中金额仅作示例。*
+
+遇到类似情况，打开[请求日志（Request Logs）](/zh/docs/guides/request-logs/)，按请求 ID 找到这次调用，在「用量与记账（Accounting）」核对输入、输出、缓存和用户计费。若看到 `Stream usage timeout (partial usage recorded)`，说明记账等待到期时已拿到部分用量。
+
+## 03｜修复并发流乱码，兼容多行 SSE 数据
+
+一段中文可能恰好在一个 UTF-8 字符中间被拆成两个数据块。现在每条流独立解码，同一时间处理的其他请求不会干扰这个字符的拼接。
+
+有些上游会省略 `data:` 后的空格，或把同一个 JSON 对象分成多行 `data:` 发送。上述四类文本流都能处理这两种写法，减少用量漏记和响应未结束的误报。
+
+## 04｜仪表盘分开展示实时吞吐和时段统计
+
+在管理后台的[仪表盘（Dashboard）](/zh/docs/guides/analytics/)切到昨天，页头的 RPM 和 TPM 仍然会随刷新变化。它们统计的是**上次刷新前 60 秒**内写入的请求日志。要看昨天的表现，先核对核心指标区标出的对比时段和更新时间。
+
+比如成功率从 96% 升到 98%，角标会显示 **+2 pp**，表示上升了 2 个百分点。悬停或点击角标，就能看到两期的成功率。「Token 汇总（Token summary）」集中展示总量、输入、输出和缓存明细。近期请求和近期错误各显示最新 7 条记录。
+
+<figure class="of-update-screenshot">
+
+[![仪表盘页头显示近 60 秒的 RPM 和 TPM，下方是最近 30 天的成功率、Token 趋势和汇总](/screenshots/v2-24-0-dashboard-zh.webp)](/screenshots/v2-24-0-dashboard-zh.webp)
+
+</figure>
+
+*演示数据中，页头的 8 RPM 和 16.8K TPM 只统计最近 60 秒。下方 98.0% 的成功率和 44.8M Token 总量对应最近 30 天。*
+
+## 05｜统一后台表单样式，修复路由草稿丢失问题
+
+输入框、选择器和开关的尺寸与焦点样式也做了统一，窄屏上的金额会保持在同一行。
+
+编辑路由时，展开「供应商模型名称（Provider model name）」候选列表，按 `Esc` 就能收起列表并保留草稿。按 `↑` 重新打开时会定位到末项，再按 `Enter` 即可选中。深色模式下的模型 ID 和搜索文字也更容易辨认。
+
+<figure class="of-update-screenshot">
+
+[![编辑路由时展开供应商模型名称列表，当前值为 gpt-5.4，末项 gpt-5.4-nano 已高亮](/screenshots/v2-24-0-route-zh.webp)](/screenshots/v2-24-0-route-zh.webp)
+
+</figure>
+
+*按 ↑ 重新打开候选列表后，末项 `gpt-5.4-nano` 已高亮。勾选标记仍在 `gpt-5.4` 旁，按 Enter 才会改变选择。*
+
+## 升级步骤与计费验证
+
+**1. 检查当前版本**
+
+从 2.23.0 升级，无需新增数据库迁移或修改配置。如果当前版本低于 2.23.0，请先对照[升级与迁移指南](/zh/docs/deploy/upgrades/)，按顺序完成尚未执行的迁移。
+
+**2. 更新 Docker 镜像**
+
+将以下三个镜像统一更新到 `v2.24.0`，拉取镜像后滚动更新代理服务和管理后台。
+
+```text
+ghcr.io/octafuse/octafuse-gateway-proxy:v2.24.0
+ghcr.io/octafuse/octafuse-gateway-admin:v2.24.0
+ghcr.io/octafuse/octafuse-gateway-migrate:v2.24.0
+```
+
+**3. 验证流式计费**
+
+用真实客户端或模拟器发起一次流式请求。调试台会直连上游，跳过用户计费。
+
+在[请求日志](/zh/docs/guides/request-logs/)中按请求 ID 打开详情，核对上游报告的输入、输出和缓存用量，再查看用户扣费。若请求标记为 `incomplete`，可对照[流式计费与取消](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/streaming-billing.md)确认哪些用量参与了结算。
+
+---
+
+感谢 [@mikemikimike](https://github.com/mikemikimike) 在 [#367](https://github.com/OctaFuse/octafuse-gateway/pull/367) 中修复长时间输出的文本流提前结算问题。
+
+- [2.24.0 完整发布说明](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.24.0)
+- [OctaFuse 官网](https://octafuse.dev/zh/)
+- [GitHub 仓库](https://github.com/OctaFuse/octafuse-gateway)
+
+如果 OctaFuse 对你的项目有帮助，欢迎在 GitHub 上点一个 **Star** 支持，也欢迎提交 PR。

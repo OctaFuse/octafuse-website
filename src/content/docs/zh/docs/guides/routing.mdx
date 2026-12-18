@@ -1,7 +1,7 @@
 ---
 title: "路由与故障转移"
 description: "配置客户端入口、路由池和上游目标，管理策略、粘性、自定义头及计费倍率。"
-gatewayRef: v2.23.0
+gatewayRef: v2.24.0
 ---
 
 一条调用先匹配客户端的**请求入口（Request Surface）**，进入**路由池（Route Pool）**，再尝试其中的**上游目标（Upstream Target）**。模型 ID、路由组、协议和操作共同决定入口。
@@ -10,8 +10,14 @@ gatewayRef: v2.23.0
 
 1. 准备好供应商和模型，选择匹配的协议适配器。
 2. 检查客户端协议与操作，例如 Chat、Responses、Messages、图片、音频或向量。
-3. 选择路由池与分组，填写上游模型名、供应商、优先级和权重，启用并保存。点击「供应商模型名称」时，预设供应商会从官网 `provider-models` 目录加载该类型的上游模型候选（无需配置密钥，也不直接探测供应商上游），按当前路由操作自动过滤并将匹配当前模型的条目置顶标注「推荐」，支持按模型 ID 或展示名搜索；候选只是辅助填写，也可以直接手工输入任意模型 ID，自定义供应商或官网暂未收录时保持纯手工输入框。
+3. 选择路由池与分组，填写上游模型名、供应商、优先级和权重，启用并保存。点击「供应商模型名称（Provider model name）」时，预设供应商会从官网 `provider-models` 目录加载该类型的上游模型候选（无需配置密钥，也不直接探测供应商上游），按当前路由操作自动过滤并将匹配当前模型的条目置顶标注「推荐」，支持按模型 ID 或展示名搜索；候选只是辅助填写，也可以直接手工输入任意模型 ID，自定义供应商或官网暂未收录时保持纯手工输入框。
 4. 用调试台测试上游，再用模拟器验证入口到记账的完整链路。路由编辑器的「快速测试」与调试台现支持直连测试已停用的供应商（线上代理仍严格隔离停用供应商），方便上线前先验证连通性。
+
+候选列表展开时，按 `Esc` 可关闭列表并保留路由草稿。焦点仍在输入框时，按 `↑` 可重新打开列表并定位到末项，按 `Enter` 选中高亮项。
+
+[![编辑路由时展开供应商模型名称列表，当前值为 gpt-5.4，末项 gpt-5.4-nano 已高亮](/screenshots/v2-24-0-route-zh.webp)](/screenshots/v2-24-0-route-zh.webp)
+
+*按 ↑ 重新打开候选列表后，末项 `gpt-5.4-nano` 已高亮。勾选标记仍在 `gpt-5.4` 旁，按 Enter 才会改变选择。*
 
 图片客户端使用 OpenAI 接口时，上游也可以是已实现转换的原生协议；不是所有操作都可任意转换，见[能力边界](/zh/docs/capabilities/)。
 
@@ -26,7 +32,7 @@ gatewayRef: v2.23.0
 | `weight_priority` | 同层按权重从高到低固定主备 |
 | `weighted_round_robin` | 按权重轮转；运行实例间不共享计数器 |
 
-支持按优先级层覆盖策略。没有有效覆盖时逐层继承路由池、模型和全局规则，准确优先级见 [路由策略参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/reference/route-strategies.md)。
+支持按优先级层覆盖策略。没有有效覆盖时逐层继承路由池、模型和全局规则，准确优先级见 [路由策略参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/route-strategies.md)。
 
 ## 供应商粘性
 
@@ -56,4 +62,4 @@ gatewayRef: v2.23.0
 
 可重试的供应商故障会触发后续候选尝试；双层熔断避免反复请求不可用账号。11 类异常的故障转移开关、最多切换次数、熔断退避阶梯与客户端取消（499）策略均可在「[系统配置 → 异常策略](/zh/docs/guides/system-config/)」按需热配置。流式首事件判断不把注释心跳当成有效内容；原独立首事件超时已合并入首包等待上限（默认 120 秒，可在「路由与超时」热配置），有备用候选时直接用首包等待上限预读首个有效 SSE 事件，超时 `524` 即切换并重新计时。
 
-用[请求流程与时间线](/zh/docs/guides/request-logs/)查看实际尝试，不要只凭最终供应商猜测路由过程。详细错误、超时与重试条件见 [请求生命周期](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/architecture/proxy-request-lifecycle.md) 与 [异常处理矩阵](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/developers/architecture/error-handling-matrix.md)。
+用[请求流程与时间线](/zh/docs/guides/request-logs/)查看实际尝试，不要只凭最终供应商猜测路由过程。详细错误、超时与重试条件见 [请求生命周期](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/architecture/proxy-request-lifecycle.md) 与 [异常处理矩阵](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/architecture/error-handling-matrix.md)。
