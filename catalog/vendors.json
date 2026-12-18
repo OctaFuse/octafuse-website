@@ -19,6 +19,7 @@
   { "key": "huawei", "label": "Huawei Cloud" },
   { "key": "ibm", "label": "IBM" },
   { "key": "kingsoft", "label": "Kingsoft Cloud" },
+  { "key": "logits", "label": "Logits" },
   { "key": "meta", "label": "Meta" },
   { "key": "meituan", "label": "Meituan LongCat" },
   { "key": "minimax", "label": "MiniMax" },
