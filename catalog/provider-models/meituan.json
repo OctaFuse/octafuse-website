@@ -10,6 +10,15 @@
 					"responses",
 					"messages"
 				]
+			},
+			{
+				"id": "LongCat-2.6-Flash-Preview",
+				"label": "LongCat 2.6 Flash Preview",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
 			}
 		]
 	}

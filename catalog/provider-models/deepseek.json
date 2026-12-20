@@ -3,16 +3,6 @@
 		"provider": "DeepSeek",
 		"models": [
 			{
-				"id": "deepseek-v4.1-flash",
-				"label": "DeepSeek V4.1 Flash",
-				"model_id": "deepseek-v4.1-flash",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
 				"id": "deepseek-flash",
 				"label": "DeepSeek Flash (Latest)",
 				"model_id": "deepseek-v4.1-flash",
