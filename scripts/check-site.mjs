@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /** Validate the actual build: routes, fragments, assets, language pairs and public catalog contracts. */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 
 const root = process.cwd();
 const dist = join(root, 'dist');
@@ -29,7 +29,7 @@ const htmlFiles = files(dist).filter((path) => path.endsWith('.html') && !path.i
 for (const path of htmlFiles) {
   const html = read(path);
   const route = '/' + path.slice(dist.length + 1).replace(/index\.html$/, '');
-  if (path.endsWith('/404.html')) continue;
+  if (basename(path) === '404.html') continue;
   const h1 = [...html.matchAll(/<h1(?:\s|>)/g)].length;
   if (h1 !== 1 && !(route === '/' && html.includes('http-equiv="refresh"'))) errors.push(`${route}: expected one h1, found ${h1}`);
   if (html.includes('This content is not available in your language yet')) errors.push(`${route}: locale fallback`);

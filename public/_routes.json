@@ -1,10 +1,7 @@
 {
 	"version": 1,
 	"include": [
-		"/api/catalog/providers",
-		"/api/catalog/providers/",
-		"/api/catalog/models",
-		"/api/catalog/models/"
+		"/api/updates/v1/*"
 	],
 	"exclude": []
 }

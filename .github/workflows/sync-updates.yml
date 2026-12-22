@@ -1,0 +1,93 @@
+name: Sync Gateway update metadata
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: sync-gateway-update-metadata
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check synchronization credential
+        env:
+          UPDATE_SYNC_PUSH_TOKEN: ${{ secrets.UPDATE_SYNC_PUSH_TOKEN }}
+        run: |
+          if [[ -z "$UPDATE_SYNC_PUSH_TOKEN" ]]; then
+            echo "Configure UPDATE_SYNC_PUSH_TOKEN with website Contents and Pull requests write permissions." >&2
+            exit 1
+          fi
+
+      - name: Checkout website main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.UPDATE_SYNC_PUSH_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Checkout Gateway develop release files
+        uses: actions/checkout@v4
+        with:
+          repository: OctaFuse/octafuse-gateway
+          ref: develop
+          path: .gateway-update-source
+          sparse-checkout: release
+          persist-credentials: false
+
+      - name: Sync and validate both platforms
+        run: |
+          commit=$(git -C .gateway-update-source rev-parse HEAD)
+          npm run sync:updates -- --gateway-dir .gateway-update-source --gateway-commit "$commit"
+          npm run check:updates
+
+      - name: Open or update the sync pull request
+        env:
+          GH_TOKEN: ${{ secrets.UPDATE_SYNC_PUSH_TOKEN }}
+        run: |
+          git add -- updates/docker.json updates/cloudflare.json
+          if git diff --cached --quiet; then
+            echo "Gateway update metadata is already current."
+            exit 0
+          fi
+
+          branch=codex/sync-gateway-updates
+          ref="refs/heads/$branch"
+          previous=$(git ls-remote origin "$ref")
+          if [[ -n "$previous" ]]; then
+            git fetch --no-tags origin "$ref"
+            previous=$(git rev-parse FETCH_HEAD)
+          fi
+
+          main=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [[ "$main" != "$(git rev-parse HEAD)" ]]; then
+            echo "main changed during the sync. Run this workflow again." >&2
+            exit 1
+          fi
+
+          if [[ -z "$previous" ]] || ! git diff --cached --quiet "$previous" -- updates/docker.json updates/cloudflare.json; then
+            git -c user.name=octafuse-update-sync -c user.email=octafuse-update-sync@users.noreply.github.com commit -m "chore(updates): sync Gateway release metadata"
+            git push --force-with-lease="$ref:$previous" origin "HEAD:$ref"
+          fi
+
+          existing=$(gh pr list --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --state open \
+            --json url,isCrossRepository --jq 'map(select(.isCrossRepository | not)) | .[0].url // empty')
+          if [[ -n "$existing" ]]; then
+            echo "Sync pull request: $existing"
+          else
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" --draft \
+              --title "chore(updates): sync Gateway release metadata" \
+              --body "Automated Docker and Cloudflare update metadata from the Gateway repository. Review the versions, update modes, descriptions, and artifact changes before merging."
+          fi
