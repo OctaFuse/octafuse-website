@@ -2506,6 +2506,46 @@
 		}
 	},
 	{
+		"name": "Logits",
+		"vendor_key": "logits",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://api.logits.com/v1/chat/completions",
+					"responses": "https://api.logits.com/v1/responses"
+				}
+			},
+			"anthropic": {
+				"base": "https://api.logits.com"
+			}
+		},
+		"description": "OpenAI-compatible Chat Completions and Responses APIs plus the Anthropic Messages API at api.logits.com. See logits.com/docs.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "Logits",
+					"description": "Logits 的 OpenAI 兼容对话 API，提供 Kimi K3.1 Pro、DeepSeek V4.1 Flash 及定制训练模型。"
+				},
+				"en": {
+					"name": "Logits",
+					"description": "Logits' OpenAI-compatible chat API for Kimi K3.1 Pro, DeepSeek V4.1 Flash and custom-trained models."
+				},
+				"ja": {
+					"name": "Logits",
+					"description": "Kimi K3.1 Pro、DeepSeek V4.1 Flash、カスタム学習モデル向けの Logits の OpenAI 互換チャット API。"
+				},
+				"ko": {
+					"name": "Logits",
+					"description": "Kimi K3.1 Pro, DeepSeek V4.1 Flash 및 맞춤 학습 모델을 위한 Logits의 OpenAI 호환 대화 API."
+				}
+			},
+			"links": {
+				"platform": "https://logits.com/",
+				"api_keys": "https://app.logits.com/api-keys"
+			}
+		}
+	},
+	{
 		"name": "Novita AI",
 		"vendor_key": "novita",
 		"endpoints": {
