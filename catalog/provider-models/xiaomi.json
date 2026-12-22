@@ -56,16 +56,6 @@
 					"responses",
 					"messages"
 				]
-			},
-			{
-				"id": "mimo-v2.6-pro-ultraspeed",
-				"label": "MiMo V2.6 Pro UltraSpeed",
-				"model_id": "mimo-v2.6-pro-ultraspeed",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
 			}
 		]
 	},
@@ -91,16 +81,6 @@
 					"responses",
 					"messages"
 				]
-			},
-			{
-				"id": "mimo-v2.6-pro-ultraspeed",
-				"label": "MiMo V2.6 Pro UltraSpeed",
-				"model_id": "mimo-v2.6-pro-ultraspeed",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
 			}
 		]
 	},
@@ -121,16 +101,6 @@
 				"id": "mimo-v2.6-flash",
 				"label": "MiMo V2.6 Flash",
 				"model_id": "mimo-v2.6-flash",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
-				"id": "mimo-v2.6-pro-ultraspeed",
-				"label": "MiMo V2.6 Pro UltraSpeed",
-				"model_id": "mimo-v2.6-pro-ultraspeed",
 				"operations": [
 					"chat",
 					"responses",

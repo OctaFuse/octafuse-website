@@ -33,6 +33,16 @@
 				]
 			},
 			{
+				"id": "MiniMax-M4-Highspeed",
+				"label": "MiniMax M4 Highspeed",
+				"model_id": "minimax-m4-highspeed",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
 				"id": "MiniMax-H3-Image",
 				"label": "MiniMax H3 Image",
 				"model_id": "minimax-h3-image",
@@ -119,6 +129,16 @@
 				"id": "MiniMax-M4",
 				"label": "MiniMax M4",
 				"model_id": "minimax-m4",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "MiniMax-M4-Highspeed",
+				"label": "MiniMax M4 Highspeed",
+				"model_id": "minimax-m4-highspeed",
 				"operations": [
 					"chat",
 					"responses",

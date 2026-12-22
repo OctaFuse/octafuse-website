@@ -302,5 +302,53 @@
 				"text"
 			]
 		}
+	},
+	{
+		"id": "minimax-m4-highspeed",
+		"display_name": "MiniMax M4 Highspeed",
+		"description": "The high-speed version of MiniMax M4, with the same capability and about 2 to 3 times the output speed. Pay-as-you-go only. Text, image, and video input share a 1M context window, with a 256K output limit.",
+		"i18n": {
+			"en": "The high-speed version of MiniMax M4, with the same capability and about 2 to 3 times the output speed. Pay-as-you-go only. Text, image, and video input share a 1M context window, with a 256K output limit.",
+			"zh": "MiniMax M4 的高速版本，能力相同，输出速度约为 2 到 3 倍，仅对按量付费开放。文本、图片和视频输入共用 1M 上下文，最大输出 256K。",
+			"ja": "MiniMax M4 の高速版です。能力は同じで、出力速度はおよそ 2〜3 倍です。従量課金のみで利用できます。テキスト、画像、動画の入力は 1M コンテキストを共有し、最大出力は 256K です。",
+			"ko": "MiniMax M4의 고속 버전입니다. 성능은 같고 출력 속도는 약 2~3배입니다. 종량제에서만 사용할 수 있습니다. 텍스트, 이미지, 영상 입력은 1M 컨텍스트를 공유하고, 최대 출력은 256K입니다."
+		},
+		"vendor": "minimax",
+		"context_window": 1000000,
+		"max_tokens": 256000,
+		"pricing": {
+			"usd": {
+				"tiers": [
+					{
+						"upto": null,
+						"input_price": 1.6,
+						"output_price": 6.2,
+						"cache_read_price": 0.1,
+						"cache_write_price": null
+					}
+				]
+			},
+			"cny": {
+				"tiers": [
+					{
+						"upto": null,
+						"input_price": 10,
+						"output_price": 40,
+						"cache_read_price": 0.6,
+						"cache_write_price": null
+					}
+				]
+			}
+		},
+		"modalities": {
+			"input": [
+				"text",
+				"image",
+				"video"
+			],
+			"output": [
+				"text"
+			]
+		}
 	}
 ]

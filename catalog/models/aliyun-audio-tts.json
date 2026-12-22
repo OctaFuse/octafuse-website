@@ -124,7 +124,8 @@
 		"modalities": {
 			"input": ["text"],
 			"output": ["audio"]
-		}
+		},
+		"retired": "2026-10-10"
 	},
 	{
 		"id": "cosyvoice-v2",

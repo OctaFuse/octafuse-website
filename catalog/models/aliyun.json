@@ -434,7 +434,8 @@
 				"text"
 			]
 		},
-		"released": "2026-07-19"
+		"released": "2026-07-19",
+		"retired": "2026-08-05"
 	},
 	{
 		"id": "qwen3.8-flash",
