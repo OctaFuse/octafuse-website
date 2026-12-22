@@ -73,16 +73,6 @@
 				]
 			},
 			{
-				"id": "qwen3.8-max-preview",
-				"label": "Qwen3.8 Max Preview",
-				"model_id": "qwen3.8-max-preview",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
 				"id": "qwen3.8-flash",
 				"label": "Qwen3.8 Flash",
 				"model_id": "qwen3.8-flash",
@@ -126,16 +116,6 @@
 				"id": "qwen3.6-plus",
 				"label": "Qwen3.6 Plus",
 				"model_id": "qwen3.6-plus",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
-				"id": "qwen3.6-max",
-				"label": "Qwen3.6 Max",
-				"model_id": "qwen3.6-max",
 				"operations": [
 					"chat",
 					"responses",
@@ -304,16 +284,6 @@
 				"id": "qwen-audio-3.0-tts-flash",
 				"label": "Qwen Audio 3.0 TTS Flash",
 				"model_id": "qwen-audio-3.0-tts-flash",
-				"operations": [
-					"audio.speech",
-					"audio.speech.multimodal",
-					"audio.realtime.inference"
-				]
-			},
-			{
-				"id": "cosyvoice-v1",
-				"label": "CosyVoice V1",
-				"model_id": "cosyvoice-v1",
 				"operations": [
 					"audio.speech",
 					"audio.speech.multimodal",
@@ -681,16 +651,6 @@
 				]
 			},
 			{
-				"id": "qwen3.8-max-preview",
-				"label": "Qwen3.8 Max Preview",
-				"model_id": "qwen3.8-max-preview",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
 				"id": "qwen3.8-flash",
 				"label": "Qwen3.8 Flash",
 				"model_id": "qwen3.8-flash",
@@ -734,16 +694,6 @@
 				"id": "qwen3.6-plus",
 				"label": "Qwen3.6 Plus",
 				"model_id": "qwen3.6-plus",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
-				"id": "qwen3.6-max",
-				"label": "Qwen3.6 Max",
-				"model_id": "qwen3.6-max",
 				"operations": [
 					"chat",
 					"responses",
@@ -912,16 +862,6 @@
 				"id": "qwen-audio-3.0-tts-flash",
 				"label": "Qwen Audio 3.0 TTS Flash",
 				"model_id": "qwen-audio-3.0-tts-flash",
-				"operations": [
-					"audio.speech",
-					"audio.speech.multimodal",
-					"audio.realtime.inference"
-				]
-			},
-			{
-				"id": "cosyvoice-v1",
-				"label": "CosyVoice V1",
-				"model_id": "cosyvoice-v1",
 				"operations": [
 					"audio.speech",
 					"audio.speech.multimodal",
@@ -1199,16 +1139,6 @@
 				]
 			},
 			{
-				"id": "qwen3.8-max-preview",
-				"label": "Qwen3.8 Max Preview",
-				"model_id": "qwen3.8-max-preview",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
 				"id": "qwen3.8-flash",
 				"label": "Qwen3.8 Flash",
 				"model_id": "qwen3.8-flash",
@@ -1252,16 +1182,6 @@
 				"id": "qwen3.6-plus",
 				"label": "Qwen3.6 Plus",
 				"model_id": "qwen3.6-plus",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
-				"id": "qwen3.6-max",
-				"label": "Qwen3.6 Max",
-				"model_id": "qwen3.6-max",
 				"operations": [
 					"chat",
 					"responses",
@@ -1430,16 +1350,6 @@
 				"id": "qwen-audio-3.0-tts-flash",
 				"label": "Qwen Audio 3.0 TTS Flash",
 				"model_id": "qwen-audio-3.0-tts-flash",
-				"operations": [
-					"audio.speech",
-					"audio.speech.multimodal",
-					"audio.realtime.inference"
-				]
-			},
-			{
-				"id": "cosyvoice-v1",
-				"label": "CosyVoice V1",
-				"model_id": "cosyvoice-v1",
 				"operations": [
 					"audio.speech",
 					"audio.speech.multimodal",
@@ -1709,16 +1619,6 @@
 				]
 			},
 			{
-				"id": "qwen3.8-max-preview",
-				"label": "Qwen3.8 Max Preview",
-				"model_id": "qwen3.8-max-preview",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
 				"id": "qwen3.8-flash",
 				"label": "Qwen3.8 Flash",
 				"model_id": "qwen3.8-flash",
@@ -1762,16 +1662,6 @@
 				"id": "qwen3.6-plus",
 				"label": "Qwen3.6 Plus",
 				"model_id": "qwen3.6-plus",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
-				"id": "qwen3.6-max",
-				"label": "Qwen3.6 Max",
-				"model_id": "qwen3.6-max",
 				"operations": [
 					"chat",
 					"responses",
@@ -1940,16 +1830,6 @@
 				"id": "qwen-audio-3.0-tts-flash",
 				"label": "Qwen Audio 3.0 TTS Flash",
 				"model_id": "qwen-audio-3.0-tts-flash",
-				"operations": [
-					"audio.speech",
-					"audio.speech.multimodal",
-					"audio.realtime.inference"
-				]
-			},
-			{
-				"id": "cosyvoice-v1",
-				"label": "CosyVoice V1",
-				"model_id": "cosyvoice-v1",
 				"operations": [
 					"audio.speech",
 					"audio.speech.multimodal",

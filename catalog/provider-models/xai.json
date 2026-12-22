@@ -3,15 +3,6 @@
 		"provider": "xAI (Grok)",
 		"models": [
 			{
-				"id": "grok-build-0.1",
-				"label": "Grok Build 0.1",
-				"model_id": "grok-build-0.1",
-				"operations": [
-					"chat",
-					"responses"
-				]
-			},
-			{
 				"id": "grok-4.20-0309-reasoning",
 				"label": "Grok 4.20 Reasoning",
 				"model_id": "grok-4.20-0309-reasoning",
