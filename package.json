@@ -14,17 +14,25 @@
 	"scripts": {
 		"dev": "astro dev",
 		"start": "astro dev",
+		"prebuild": "npm run check:updates",
 		"build": "astro build",
 		"preview": "astro preview",
 		"astro": "astro",
 		"sync:gateway": "node scripts/sync-from-gateway.mjs",
 		"sync:gateway:check": "node scripts/sync-from-gateway.mjs --dry-run",
-		"check:site": "node scripts/check-site.mjs"
+		"sync:updates": "node scripts/sync-update-metadata.mjs",
+		"check:updates": "node scripts/check-update-metadata.mjs",
+		"check:site": "node scripts/check-site.mjs",
+		"test:updates": "node --test scripts/update-metadata.test.mjs",
+		"build:functions": "wrangler pages functions build functions --outdir .worker-build"
 	},
 	"dependencies": {
 		"@astrojs/starlight": "^0.39.2",
 		"@lobehub/icons-static-svg": "1.94.0",
 		"astro": "^6.3.1",
 		"sharp": "^0.34.5"
+	},
+	"devDependencies": {
+		"wrangler": "4.156.0"
 	}
 }

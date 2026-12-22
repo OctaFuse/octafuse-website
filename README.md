@@ -121,3 +121,30 @@ Agent 指令见 [AGENTS.md](AGENTS.md)。
 - 启动 `npm run dev`，逐页确认内容与截图，并在桌面和手机宽度检查导航、表格、代码块与目录筛选。
 
 公共目录 API `/api/catalog/models`、`/api/catalog/providers`、`/api/catalog/provider-models` 与 `/catalog/models.json`、`/catalog/providers.json`、`/catalog/provider-models.json` 在构建时由同一份模板生成静态响应，不依赖运行时限流绑定。跨域与缓存头由 `public/_headers` 提供；客户端应缓存公开快照。
+
+## Gateway 更新目录
+
+官网的 [同步工作流](.github/workflows/sync-updates.yml) 每 6 小时读取 `OctaFuse/octafuse-gateway` 的 `develop`，从同一个提交导入两平台的 `release/*-update.json` 和 `release/artifacts/` 制品描述。两平台校验通过且有变化时，工作流创建或更新同一个草稿 PR。维护者审核并合入 `main` 后，由 Cloudflare Pages Git 集成发布。
+
+在官网 GitHub 仓库的 **Settings → Secrets and variables → Actions** 配置 `UPDATE_SYNC_PUSH_TOKEN`。使用限定到官网仓库的细粒度 GitHub PAT，授予 `Contents: Read and write` 和 `Pull requests: Read and write`。工作流通过专用分支 `codex/sync-gateway-updates` 维护 PR。如分支规则要求审批，使用独立于审核人的令牌身份。
+
+官网 `fresh=1` 通过 GitHub API 复核同一仓库的 `develop`。公开仓库可匿名读取。如需更高 API 额度，在 Cloudflare Pages 配置只读密钥 `GATEWAY_METADATA_READ_TOKEN`。
+
+工作流进入默认分支后，维护者可以通过命令行立即触发同一流程：
+
+```bash
+gh workflow run sync-updates.yml --ref main
+```
+
+可用已检出的 Gateway 仓库在本地预检。命令默认固定该检出的 `HEAD`，联调时可用 `--gateway-commit <完整 SHA>` 指定本地已有提交。
+
+```bash
+npm run sync:updates -- --gateway-dir ../octafuse-gateway --dry-run
+npm run check:updates -- --published
+```
+
+`main` 的 Pages 构建会校验两份快照覆盖生产历史。回退页面或代码时保留最新快照，再从 Git 发布。
+
+提交前执行 `npm run test:updates`、`npm run build:functions`、`npm run build` 和 `npm run check:site`。本地再用锁定版本的 `npx wrangler pages dev dist` 验证动态接口。发布后逐平台检查 `/api/updates/v1/{platform}/latest`、带已知 `current` 的区间和响应中的制品 URL，再用 `fresh=1` 复核最新版。目录为空时接口返回待同步。契约与完整流程见[仓库来源修正方案](sync/update-metadata-repository-source-correction.md)。
+
+首次上线时两平台快照为空是预期状态，不代表已经发布可安装版本。Gateway 必须先在 `develop` 提供支持基线、目标记录及每版同名制品描述；工作流进入 website `main`、写入令牌配置完成、同步 PR 合并且 Pages 发布成功后，用户才会发现新版。真实工作流权限、Pages 部署及 Gateway 安装仍须在测试环境验收，本地回归不能替代这些验证。

@@ -5,6 +5,10 @@ dist/
 # Cloudflare local/build artifacts
 .wrangler/
 _worker.bundle
+updates/*.lock
+updates/*.tmp
+.gateway-update-source/
+.dev.vars
 
 # dependencies
 node_modules/
@@ -22,3 +26,9 @@ pnpm-debug.log*
 
 # macOS-specific files
 .DS_Store
+
+.idea/
+
+.tmp/
+
+.worker-build/

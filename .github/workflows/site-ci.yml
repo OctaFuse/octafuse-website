@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -28,6 +30,17 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Check append-only update history
+        env:
+          UPDATE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: npm run check:updates -- --base "$UPDATE_BASE"
+
+      - name: Test update synchronization and API
+        run: npm run test:updates
+
+      - name: Build update Functions
+        run: npm run build:functions
 
       - name: Build site
         run: npm run build
