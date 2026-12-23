@@ -76,6 +76,7 @@ var _hmt = _hmt || [];
 				},
 			],
 			components: {
+				Hero: './src/components/Hero.astro',
 				Header: './src/components/Header.astro',
 				Footer: './src/components/Footer.astro',
 				Pagination: './src/components/updates/UpdatePagination.astro',

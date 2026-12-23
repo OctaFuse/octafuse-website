@@ -33,6 +33,10 @@ for (const path of htmlFiles) {
   const h1 = [...html.matchAll(/<h1(?:\s|>)/g)].length;
   if (h1 !== 1 && !(route === '/' && html.includes('http-equiv="refresh"'))) errors.push(`${route}: expected one h1, found ${h1}`);
   if (html.includes('This content is not available in your language yet')) errors.push(`${route}: locale fallback`);
+  const home = /^\/(zh|en)\/$/.exec(route);
+  const demo = html.match(/<svg\b[^>]*class="of-map"[^>]*>/)?.[0];
+  if (home && !demo?.includes(`lang="${home[1]}"`)) errors.push(`${route}: missing localized gateway animation`);
+  if (!home && demo) errors.push(`${route}: gateway animation outside the homepage`);
   let links = 0;
   let images = 0;
   for (const match of html.matchAll(/\s(href|src)="([^"]*)"/g)) {

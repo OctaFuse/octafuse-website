@@ -1,0 +1,34 @@
+---
+import DefaultHero from '@astrojs/starlight/components/Hero.astro';
+import flowZh from '../assets/gateway-flow-zh.svg?raw';
+import flowEn from '../assets/gateway-flow-en.svg?raw';
+import { modelCatalog, providerCatalog } from '../lib/catalog';
+import manifest from '../../sync/manifest.json';
+
+const home = /^\/(zh|en)\/?$/.test(Astro.url.pathname);
+const en = Astro.locals.starlightRoute.lang.startsWith('en');
+const base = en ? '/en' : '/zh';
+---
+
+{home ? (
+	<div class="of-home-hero">
+		<DefaultHero />
+		<figure class="of-home-demo" data-pagefind-ignore>
+			<Fragment set:html={en ? flowEn : flowZh} />
+			<figcaption>
+				<a href={base + '/updates/'}>{manifest.ref}</a>
+				<a href={base + '/catalog/providers/'}>{providerCatalog.count}{en ? ' providers' : ' 家供应商'}</a>
+				<a href={base + '/catalog/models/'}>{modelCatalog.count}{en ? ' models' : ' 个模型'}</a>
+				<label class="of-demo-toggle">
+					<input type="checkbox" aria-label={en ? 'Pause animation' : '暂停动画'} />
+					<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+						<path d="M3 2h3v12H3zm7 0h3v12h-3z" />
+						<path d="M4 2v12l10-6z" />
+					</svg>
+					<span>{en ? 'Pause' : '暂停'}</span>
+					<span>{en ? 'Play' : '播放'}</span>
+				</label>
+			</figcaption>
+		</figure>
+	</div>
+) : <DefaultHero />}
