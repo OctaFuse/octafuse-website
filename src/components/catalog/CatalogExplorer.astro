@@ -56,6 +56,7 @@ interface Props {
 }
 
 const { kind, locale } = Astro.props;
+const apiPath = `/api/catalog/${kind}`;
 const isProviders = kind === 'providers';
 const catalog = isProviders ? providerCatalog : modelCatalog;
 const items = catalog.items;
@@ -66,15 +67,15 @@ const editRoot = isProviders
 
 const copy = {
 	zh: {
-		eyebrow: 'IMPORT CATALOG',
 		providers: 'Provider',
 		models: 'Model',
-		browseProviders: 'Providers',
-		browseModels: 'Models',
-		customTitle: 'Catalog 是起点，不是限制',
-		customBody:
-			'这里展示的是 OctaFuse Gateway 管理后台默认读取、可直接导入的预设目录。Gateway 仍支持创建任意自定义 Provider、Model 和兼容端点；未列出不代表不支持。',
-		customLink: '了解如何自定义配置',
+		browseProviders: '供应商',
+		browseModels: '模型',
+		customBody: '可直接导入目录预设，也可自行添加供应商、模型和兼容端点。',
+		customLink: '自定义配置',
+		apiNote: '免费公共接口，无需 API Key。请缓存静态快照，按需刷新。',
+		copyApi: '复制接口地址',
+		copy: '复制',
 		searchProviders: '搜索 Provider、厂商或 Endpoint…',
 		searchModels: '搜索模型名称、ID 或厂商…',
 		searchHint: '按 / 快速搜索',
@@ -140,15 +141,15 @@ const copy = {
 		currency: '币种',
 	},
 	en: {
-		eyebrow: 'IMPORT CATALOG',
 		providers: 'Provider',
 		models: 'Model',
 		browseProviders: 'Providers',
 		browseModels: 'Models',
-		customTitle: 'A starting point, not a limitation',
-		customBody:
-			'This catalog lists the presets that the OctaFuse Gateway Admin reads by default for direct import. Gateway still lets you create any custom Provider, Model, or compatible endpoint. Not listed does not mean unsupported.',
-		customLink: 'Learn about custom configuration',
+		customBody: 'Import these presets or add your own providers, models, and compatible endpoints.',
+		customLink: 'Custom configuration',
+		apiNote: 'Free public API, no key required. Cache the static snapshot and refresh as needed.',
+		copyApi: 'Copy API endpoint',
+		copy: 'Copy',
 		searchProviders: 'Search providers, vendors, or endpoints…',
 		searchModels: 'Search model names, IDs, or vendors…',
 		searchHint: 'Press / to search',
@@ -506,33 +507,33 @@ function contributionUrl(item: ProviderItem | ModelItem) {
 ---
 
 <section class="catalog-explorer" data-catalog-root data-kind={kind} data-locale={locale}>
-	<nav class="catalog-switcher" aria-label={locale === 'zh' ? 'Catalog 类型' : 'Catalog type'}>
-		<a class:list={{ active: isProviders }} href={`/${locale}/catalog/providers/`}>
-			<span class="switcher-icon" aria-hidden="true">P</span>
-			<span>
-				<small>{t.eyebrow}</small>
-				<strong>{t.browseProviders}</strong>
-			</span>
-			<em>{providerCatalog.count}</em>
-		</a>
-		<a class:list={{ active: !isProviders }} href={`/${locale}/catalog/models/`}>
-			<span class="switcher-icon" aria-hidden="true">M</span>
-			<span>
-				<small>{t.eyebrow}</small>
-				<strong>{t.browseModels}</strong>
-			</span>
-			<em>{modelCatalog.count}</em>
-		</a>
-	</nav>
-
-	<div class="catalog-boundary">
-		<div class="boundary-mark" aria-hidden="true">↗</div>
-		<div>
-			<strong>{t.customTitle}</strong>
-			<p>{t.customBody}</p>
+	<div class="catalog-heading">
+		<nav class="catalog-switcher" aria-label={locale === 'zh' ? '目录类型' : 'Catalog type'}>
+			<a aria-current={isProviders ? 'page' : undefined} href={`/${locale}/catalog/providers/`}>
+				{t.browseProviders} <em>{providerCatalog.count}</em>
+			</a>
+			<a aria-current={!isProviders ? 'page' : undefined} href={`/${locale}/catalog/models/`}>
+				{t.browseModels} <em>{modelCatalog.count}</em>
+			</a>
+		</nav>
+		<div class="catalog-api">
+			<a href={apiPath} target="_blank" rel="noreferrer" title={t.apiNote}>
+				<strong>GET</strong> {apiPath} ↗
+			</a>
+			<button
+				type="button"
+				data-label={t.copy}
+				data-copy-value={apiPath}
+				data-copied={t.copied}
+				aria-label={t.copyApi}
+			><span data-copy-state>{t.copy}</span></button>
 		</div>
-		<a href={`/${locale}/docs/guides/${isProviders ? 'providers' : 'models'}/`}>{t.customLink} <span aria-hidden="true">→</span></a>
 	</div>
+
+	<p class="catalog-boundary">
+		{t.customBody}
+		<a href={`/${locale}/docs/guides/${isProviders ? 'providers' : 'models'}/`}>{t.customLink} →</a>
+	</p>
 
 	<div class:list={['catalog-browser', { 'model-browser': !isProviders }]}>
 		{
@@ -988,37 +989,6 @@ function contributionUrl(item: ProviderItem | ModelItem) {
 </section>
 
 <script>
-	function initializeCatalogApiCopy() {
-		document.querySelectorAll<HTMLButtonElement>('[data-catalog-api-copy]').forEach((button) => {
-			if (button.dataset.ready === 'true') return;
-			button.dataset.ready = 'true';
-			button.addEventListener('click', async () => {
-				const raw = button.dataset.copyValue ?? '';
-				const value = raw.startsWith('/') ? new URL(raw, window.location.origin).href : raw;
-				try {
-					await navigator.clipboard.writeText(value.startsWith('/') ? new URL(value, window.location.origin).href : value);
-				} catch {
-					const textarea = document.createElement('textarea');
-					textarea.value = value;
-					textarea.style.position = 'fixed';
-					textarea.style.opacity = '0';
-					document.body.append(textarea);
-					textarea.select();
-					document.execCommand('copy');
-					textarea.remove();
-				}
-				const state = button.querySelector<HTMLElement>('[data-copy-state]');
-				const original = button.dataset.copyLabel ?? 'Copy';
-				if (state) state.textContent = button.dataset.copiedLabel ?? 'Copied';
-				button.classList.add('copied');
-				window.setTimeout(() => {
-					if (state) state.textContent = original;
-					button.classList.remove('copied');
-				}, 1400);
-			});
-		});
-	}
-
 	function initializeCatalogs() {
 		document.querySelectorAll<HTMLElement>('[data-catalog-root]').forEach((root) => {
 			if (root.dataset.ready === 'true') return;
@@ -1152,9 +1122,10 @@ function contributionUrl(item: ProviderItem | ModelItem) {
 				});
 			});
 
-			const writeClipboard = async (value: string, button: HTMLButtonElement) => {
+			const writeClipboard = async (raw: string, button: HTMLButtonElement) => {
+				const value = raw.startsWith('/') ? new URL(raw, window.location.origin).href : raw;
 				try {
-					await navigator.clipboard.writeText(value.startsWith('/') ? new URL(value, window.location.origin).href : value);
+					await navigator.clipboard.writeText(value);
 				} catch {
 					const textarea = document.createElement('textarea');
 					textarea.value = value;
@@ -1167,10 +1138,14 @@ function contributionUrl(item: ProviderItem | ModelItem) {
 				}
 				const oldLabel = button.getAttribute('aria-label');
 				button.classList.add('copied');
-				button.setAttribute('aria-label', button.dataset.copied ?? 'Copied');
+				const copied = button.dataset.copied ?? 'Copied';
+				button.setAttribute('aria-label', copied);
+				const state = button.querySelector('[data-copy-state]');
+				if (state) state.textContent = copied;
 				window.setTimeout(() => {
 					button.classList.remove('copied');
 					if (oldLabel) button.setAttribute('aria-label', oldLabel);
+					if (state) state.textContent = button.dataset.label ?? 'Copy';
 				}, 1400);
 			};
 
@@ -1199,9 +1174,7 @@ function contributionUrl(item: ProviderItem | ModelItem) {
 		});
 	}
 
-	initializeCatalogApiCopy();
 	initializeCatalogs();
-	document.addEventListener('astro:page-load', initializeCatalogApiCopy);
 	document.addEventListener('astro:page-load', initializeCatalogs);
 </script>
 
@@ -1239,128 +1212,94 @@ function contributionUrl(item: ProviderItem | ModelItem) {
 		border: 0;
 	}
 
-	.catalog-switcher {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+	.catalog-heading,
+	.catalog-switcher,
+	.catalog-switcher a,
+	.catalog-api {
+		display: flex;
+		align-items: center;
+	}
+
+	.catalog-heading {
+		justify-content: space-between;
+		flex-wrap: wrap;
 		gap: 0.75rem;
-		margin-bottom: 1rem;
+		padding-block: 0.65rem;
+		border-bottom: 1px solid var(--of-border-default);
+	}
+
+	.catalog-switcher {
+		gap: 1.5rem;
 	}
 
 	.catalog-switcher a {
-		display: grid;
-		grid-template-columns: auto 1fr auto;
-		gap: 0.85rem;
-		align-items: center;
-		min-width: 0;
-		padding: 0.85rem 1rem;
-		border: 1px solid var(--of-border-default);
-		border-radius: 0.85rem;
 		color: var(--of-text-secondary);
+		font-weight: 600;
+		gap: 0.5rem;
+		padding-block: 0.4rem;
 		text-decoration: none;
-		background: var(--catalog-panel);
-		box-shadow: var(--sl-shadow-sm);
-		transition: border-color 160ms ease, transform 160ms ease, background 160ms ease;
 	}
 
-	.catalog-switcher a:hover {
-		border-color: var(--of-border-strong);
-		transform: translateY(-1px);
-	}
-
-	.catalog-switcher a.active {
-		border-color: color-mix(in srgb, var(--catalog-cyan) 58%, transparent);
-		color: var(--of-text-primary);
-		background:
-			linear-gradient(115deg, color-mix(in srgb, var(--catalog-cyan) 13%, transparent), transparent 50%),
-			var(--catalog-panel);
-	}
-
-	.switcher-icon {
-		display: grid;
-		place-items: center;
-		width: 2.35rem;
-		height: 2.35rem;
-		border: 1px solid var(--of-card-icon-border);
-		border-radius: 0.65rem;
-		font: 600 0.85rem/1 var(--sl-font-mono);
-		color: var(--catalog-cyan);
-		background: var(--of-card-icon-bg);
-	}
-
-	.catalog-switcher small,
-	.catalog-switcher strong {
-		display: block;
-	}
-
-	.catalog-switcher small {
-		margin-bottom: 0.1rem;
-		font: 500 0.61rem/1.2 var(--sl-font-mono);
-		letter-spacing: 0.11em;
-		color: var(--of-text-muted);
-	}
-
-	.catalog-switcher strong {
-		font-size: 0.96rem;
+	.catalog-switcher a:hover,
+	.catalog-switcher a[aria-current] {
+		color: var(--of-accent);
 	}
 
 	.catalog-switcher em {
-		display: grid;
-		place-items: center;
-		min-width: 2.1rem;
-		height: 1.65rem;
-		padding-inline: 0.4rem;
-		border-radius: 999px;
-		font: 500 0.72rem/1 var(--sl-font-mono);
-		font-style: normal;
-		color: var(--of-text-muted);
-		background: color-mix(in srgb, var(--of-text-primary) 7%, transparent);
+		background: var(--of-surface-code);
+		border-radius: 1rem;
+		padding: 0.25rem 0.5rem;
+		font: 550 0.78rem/1 var(--sl-font);
+	}
+
+	.catalog-switcher a[aria-current] em {
+		background: var(--of-accent-soft);
+	}
+
+	.catalog-api {
+		margin: 0;
+		padding: 0.25rem 0.35rem 0.25rem 0.7rem;
+		gap: 0.85rem;
+		border-radius: 0.55rem;
+		background: var(--of-surface-code);
+	}
+
+	.catalog-api a {
+		font: 500 0.78rem/1.5 var(--sl-font-mono);
+		color: var(--of-text-secondary);
+		text-decoration: none;
+	}
+
+	.catalog-api strong,
+	.catalog-api a:hover {
+		color: var(--of-accent);
+	}
+
+	.catalog-api button {
+		background: var(--of-bg-elevated);
+		border: 1px solid var(--of-border-default);
+		border-radius: 0.4rem;
+		padding: 0.3rem 0.5rem;
+		color: var(--of-text-secondary);
+		cursor: pointer;
+		font: 550 0.78rem/1.3 var(--sl-font);
+	}
+
+	.catalog-api button.copied,
+	.catalog-api button:hover {
+		border-color: var(--of-accent);
 	}
 
 	.catalog-boundary {
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr) auto;
-		gap: 1rem;
-		align-items: center;
-		padding: 0.78rem 1rem;
-		margin-bottom: 1rem;
-		border: 1px solid color-mix(in srgb, var(--of-signal-warn) 38%, var(--of-border-default));
-		border-radius: 0.85rem;
-		background:
-			linear-gradient(110deg, color-mix(in srgb, var(--of-signal-warn) 9%, transparent), transparent 60%),
-			var(--catalog-panel);
-	}
-
-	.boundary-mark {
-		display: grid;
-		place-items: center;
-		width: 2.25rem;
-		height: 2.25rem;
-		border-radius: 0.6rem;
-		color: var(--of-signal-warn);
-		background: color-mix(in srgb, var(--of-signal-warn) 13%, transparent);
-		font-weight: 700;
-	}
-
-	.catalog-boundary strong {
-		display: block;
-		margin-bottom: 0.18rem;
-		color: var(--of-text-primary);
-	}
-
-	.catalog-boundary p {
-		max-width: 62rem;
-		margin: 0;
+		margin-block: 0.875rem 1.25rem;
 		color: var(--of-text-muted);
-		font-size: 0.82rem;
-		line-height: 1.48;
+		font-size: 0.875rem;
 	}
 
 	.catalog-boundary a {
-		white-space: nowrap;
-		font-size: 0.8rem;
-		font-weight: 600;
-		color: var(--of-signal-warn);
+		color: var(--of-accent-strong);
 		text-decoration: none;
+		white-space: nowrap;
 	}
 
 	.catalog-browser,
@@ -2701,18 +2640,6 @@ function contributionUrl(item: ProviderItem | ModelItem) {
 	}
 
 	@media (max-width: 44rem) {
-		.catalog-switcher {
-			grid-template-columns: 1fr;
-		}
-
-		.catalog-boundary {
-			grid-template-columns: auto 1fr;
-		}
-
-		.catalog-boundary a {
-			grid-column: 2;
-		}
-
 		.catalog-toolbar {
 			padding: 0.7rem;
 		}
@@ -2795,8 +2722,7 @@ function contributionUrl(item: ProviderItem | ModelItem) {
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.catalog-card,
-		.catalog-switcher a {
+		.catalog-card {
 			transition: none;
 		}
 	}

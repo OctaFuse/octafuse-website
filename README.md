@@ -8,7 +8,7 @@ OctaFuse 官网与文档站（[Astro](https://astro.build) + [Starlight](https:/
 
 - `public/logo.svg` 用于页头、首页与页脚，与 Gateway 的 `packages/admin/public/brand/octafuse-symbol.svg` 保持一致。
 - `public/favicon.svg` 与多尺寸 `public/favicon.ico` 用于浏览器标签页，`public/apple-touch-icon.png` 用于 Apple 主屏图标。
-- 中英文首页共用品牌标记；深浅主题的蓝青强调色统一在 `src/styles/custom.css` 中维护。
+- 中英文首页共用品牌标记；深浅主题的蓝色强调色统一在 `src/styles/custom.css` 中维护。首次访问使用浅色主题，手动选择深色或跟随系统后保留用户选择。
 - 首页动图来自 Gateway 登录页。更新时先按 Gateway 的 `docs/developers/local-development.md` 重新生成，再在本站根目录运行 `cp ../octafuse-gateway/docs/assets/brand/gateway-flow-{zh,en}.svg src/assets/`。两份 SVG 随本站提交，构建时无需启动 Gateway。
 
 ## 本地开发

@@ -5,36 +5,37 @@ template: splash
 sidebar:
   hidden: true
 hero:
-  title: '<span class="of-hero-heading"><img src="/logo.svg" class="of-hero-logo" width="104" height="104" alt="" /><span class="of-hero-heading-text"><span class="of-hero-kicker">AI Gateway & Control Plane</span><span class="of-hero-title">OctaFuse</span></span></span>'
-  tagline: Connect agents and business apps to models, tools, and MCP servers through one gateway. Track usage by user and compare list price, upstream cost, and user charges for each call.
+  title: 'One gateway for <span>models and tools</span>'
+  tagline: OctaFuse is an open-source AI gateway for agents and enterprise apps. Route model requests, connect MCP tools, and track usage and costs per user.
   actions:
     - text: Quick start
       link: /en/docs/quick-start/
-      icon: rocket
+      icon: right-arrow
       variant: primary
-    - text: Production deploy
-      link: /en/docs/deploy/overview/
-      icon: laptop
-      variant: secondary
     - text: Read the docs
       link: /en/docs/
       icon: open-book
-      variant: minimal
+      variant: secondary
 ---
 
 import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 
-**Bring scattered AI models, tools, and usage under one controlled entry point.** OctaFuse consolidates multimodal inference, Agent tools, and remote MCP servers behind a single Base URL while keeping provider keys, failover, three-ledger billing, RBAC permissions, and logs centralized in Admin.
-
-## What you can do
-
 <CardGrid>
-  <Card title="Multimodal APIs & live catalog sync" icon="puzzle">Serve Chat, Responses, Messages, Gemini, Images, Speech/Realtime audio, and Embeddings with explicit adapters. Sync provider and model templates from the official catalog with automatic currency conversion and deterministic geometric icons for custom providers.</Card>
-  <Card title="Agent tools & MCP OAuth 2.0" icon="external">Expose search, fetch, and deep-search engines via `/v1/tools/*` and aggregate remote Streamable HTTP MCP servers with tool review at `/mcp`. Built-in OAuth 2.0 server includes presets for Claude Code, Cursor, VS Code, and Codex.</Card>
-  <Card title="Fine-grained routing & failover" icon="random">Configure per-surface route pools with four strategies—including Prompt Cache affinity (`hash_affinity`)—tiered failover, circuit breaking, sticky bindings, and provider/route default parameters.</Card>
-  <Card title="Three-ledger & multi-tenant billing" icon="padlock">Isolate tenants by External System → User → API Key with recurring budgets and permanent credit. Record catalog price, upstream cost, and user charge separately with peak/off-peak schedules, discounts, and rate limits.</Card>
-  <Card title="Request logs and analytics" icon="magnifier">Check RPM and TPM for the last 60 seconds and compare success rates across periods. Open Request Logs to trace routing decisions, upstream attempts, token usage, and charges for each stream.</Card>
-  <Card title="RBAC access & dual-stack deploy" icon="rocket">Manage staff roles under permission-subset constraints with four independent secret-read toggles and audit trails. Run on Docker + Postgres / MySQL or Cloudflare Workers + D1, and integrate portals via Admin APIs.</Card>
+  <Card title="Model routing" icon="random">
+    Route requests across providers, keep prompt caches warm, and switch to a backup when a service fails.
+
+    [Explore routing →](/en/docs/guides/routing/)
+  </Card>
+  <Card title="Tools for agents" icon="puzzle">
+    Give agents search, web access, and approved MCP tools through one endpoint. Use OAuth to connect your IDE.
+
+    [Connect MCP tools →](/en/docs/guides/mcp/)
+  </Card>
+  <Card title="Per-user billing" icon="document">
+    Map requests to users in your own systems. Compare list price, provider cost, and user charges for each call.
+
+    [See how billing works →](/en/docs/guides/billing/)
+  </Card>
 </CardGrid>
 
 ## Admin Console Preview
@@ -67,7 +68,7 @@ Sample data. [Dashboard guide](/en/docs/guides/analytics/)
 ## Run locally in 5 minutes
 
 <Tabs>
-<TabItem label="Docker Compose (Self-Hosting)">
+<TabItem label="Docker Compose">
 
 ```bash
 git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
@@ -93,14 +94,4 @@ The bootstrap script provisions or reuses a D1 database, runs migrations, and de
 </TabItem>
 </Tabs>
 
-## Choose a use case
-
-- **Solo developers / OPCs**: consolidate official APIs, Coding Plans, Token Plans, and self-hosted endpoints behind one URL with backup routes.
-- **Agent & AI app builders**: serve multimodal models, search/fetch REST engines, and OAuth-protected MCP servers from one endpoint.
-- **Teams & API operators**: isolate members or customers with keys and quotas, track margins via three ledgers, delegate Admin access with RBAC, and integrate via [Admin APIs](/en/docs/guides/integration/).
-
-## Next steps
-
-[Quick start](/en/docs/quick-start/) → [Production deploy](/en/docs/deploy/overview/) → [Connect SDKs & clients](/en/docs/guides/clients/) → [FAQ](/en/docs/faq/)
-
-[Provider catalog](/en/catalog/providers/) · [Model catalog](/en/catalog/models/) · [Docs](/en/docs/) · [Updates](/en/updates/) · [GitHub](https://github.com/OctaFuse/octafuse-gateway)
+[Production deployment](/en/docs/deploy/overview/) · [Connect a client](/en/docs/guides/clients/) · [Admin API](/en/docs/guides/integration/) · [FAQ](/en/docs/faq/)

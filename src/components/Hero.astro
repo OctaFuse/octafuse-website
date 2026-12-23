@@ -1,10 +1,26 @@
 ---
+import '../styles/home.css';
 import DefaultHero from '@astrojs/starlight/components/Hero.astro';
+import { Icon } from '@astrojs/starlight/components';
+import openai from '@lobehub/icons-static-svg/icons/openai.svg?url';
+import claude from '@lobehub/icons-static-svg/icons/claude.svg?url';
+import gemini from '@lobehub/icons-static-svg/icons/gemini.svg?url';
+import deepseek from '@lobehub/icons-static-svg/icons/deepseek.svg?url';
+import qwen from '@lobehub/icons-static-svg/icons/qwen.svg?url';
+import mistral from '@lobehub/icons-static-svg/icons/mistral.svg?url';
 import flowZh from '../assets/gateway-flow-zh.svg?raw';
 import flowEn from '../assets/gateway-flow-en.svg?raw';
 import { modelCatalog, providerCatalog } from '../lib/catalog';
 import manifest from '../../sync/manifest.json';
 
+const brands = [
+	[openai, 'OpenAI'],
+	[claude, 'Claude'],
+	[gemini, 'Gemini'],
+	[deepseek, 'DeepSeek'],
+	[qwen, 'Qwen'],
+	[mistral, 'Mistral AI'],
+];
 const home = /^\/(zh|en)\/?$/.test(Astro.url.pathname);
 const en = Astro.locals.starlightRoute.lang.startsWith('en');
 const base = en ? '/en' : '/zh';
@@ -12,13 +28,22 @@ const base = en ? '/en' : '/zh';
 
 {home ? (
 	<div class="of-home-hero">
-		<DefaultHero />
+		<div class="of-intro">
+			<a class="release-link" href={base + '/updates/'}>
+				<strong>{manifest.ref}</strong>
+				{en ? 'See what’s new' : '查看版本更新'}
+				<Icon name="right-arrow" size="1rem" />
+			</a>
+			<DefaultHero />
+			<div class="deploy-links">
+				<a href={base + '/docs/deploy/docker/'}><Icon name="laptop" />Docker</a>
+				<a href={base + '/docs/deploy/cloudflare/'}><Icon name="cloudflare" />Cloudflare</a>
+				<a href="https://github.com/OctaFuse/octafuse-gateway"><Icon name="github" />GitHub</a>
+			</div>
+		</div>
 		<figure class="of-home-demo" data-pagefind-ignore>
 			<Fragment set:html={en ? flowEn : flowZh} />
 			<figcaption>
-				<a href={base + '/updates/'}>{manifest.ref}</a>
-				<a href={base + '/catalog/providers/'}>{providerCatalog.count}{en ? ' providers' : ' 家供应商'}</a>
-				<a href={base + '/catalog/models/'}>{modelCatalog.count}{en ? ' models' : ' 个模型'}</a>
 				<label class="of-demo-toggle">
 					<input type="checkbox" aria-label={en ? 'Pause animation' : '暂停动画'} />
 					<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -30,5 +55,17 @@ const base = en ? '/en' : '/zh';
 				</label>
 			</figcaption>
 		</figure>
+	</div>
+	<div class="of-ecosystem" data-pagefind-ignore>
+		<div class="catalog-counts">
+			<a href={base + '/catalog/providers/'}><strong>{providerCatalog.count}</strong>{en ? ' providers' : ' 家供应商'}</a>
+			<span>·</span>
+			<a href={base + '/catalog/models/'}><strong>{modelCatalog.count}</strong>{en ? ' models' : ' 个模型'}</a>
+		</div>
+		<div class="brand-strip">
+			{brands.map(([icon, name]) => (
+				<span><img src={icon} width="32" height="32" alt="" />{name}</span>
+			))}
+		</div>
 	</div>
 ) : <DefaultHero />}

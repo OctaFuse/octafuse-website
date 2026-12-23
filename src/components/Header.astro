@@ -1,4 +1,5 @@
 ---
+import { Icon } from '@astrojs/starlight/components';
 import config from 'virtual:starlight/user-config';
 
 import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
@@ -7,6 +8,7 @@ import SiteTitle from 'virtual:starlight/components/SiteTitle';
 import SocialIcons from 'virtual:starlight/components/SocialIcons';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 
+const { hasSidebar } = Astro.locals.starlightRoute;
 const shouldRenderSearch =
 	config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
 const isEnglish = Astro.url.pathname.startsWith('/en/');
@@ -37,14 +39,13 @@ const isUpdatesPage = Astro.url.pathname.startsWith(`${localePrefix}/updates`);
 				href={`${localePrefix}/docs/`}
 				aria-current={Astro.url.pathname.startsWith(`${localePrefix}/docs`) ? 'page' : undefined}
 			>
-				{isEnglish ? 'Docs' : '文档'}
+				{isEnglish ? 'Docs' : '产品文档'}
 			</a>
 			<details class="catalog-menu" data-current={isCatalogPage ? 'true' : undefined}>
 				<summary>
-					{isEnglish ? 'Catalog' : '目录'}
+					{isEnglish ? 'Catalog' : '资源目录'}<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
 				</summary>
-				<div class="catalog-menu-panel">
-					<span>{isEnglish ? 'Import catalog' : '导入目录'}</span>
+				<div class="menu-panel">
 					{
 						catalogLinks.map((item) => (
 							<a
@@ -70,7 +71,7 @@ const isUpdatesPage = Astro.url.pathname.startsWith(`${localePrefix}/updates`);
 				href={`${localePrefix}/updates/`}
 				aria-current={isUpdatesPage ? 'page' : undefined}
 			>
-				{isEnglish ? 'Updates' : '动态'}
+				{isEnglish ? 'Updates' : '版本动态'}
 			</a>
 		</nav>
 	</div>
@@ -84,211 +85,237 @@ const isUpdatesPage = Astro.url.pathname.startsWith(`${localePrefix}/updates`);
 		<ThemeSelect />
 		<LanguageSelect />
 	</div>
+	{!hasSidebar && (
+		<details class="mobile-menu print:hidden">
+			<summary aria-label={isEnglish ? 'Navigation' : '导航'}><Icon name="bars" size="1.5rem" /></summary>
+			<nav class="menu-panel">
+				<a href={localePrefix + '/docs/'}>{isEnglish ? 'Docs' : '产品文档'}</a>
+				{catalogLinks.map(({ href, label }) => <a href={href}>{label}</a>)}
+				<a href={localePrefix + '/updates/'}>{isEnglish ? 'Updates' : '版本动态'}</a>
+				<div class="mobile-options"><SocialIcons /><ThemeSelect /><LanguageSelect /></div>
+			</nav>
+		</details>
+	)}
 </div>
 
 <script>
-	const catalogMenu = document.querySelector<HTMLDetailsElement>('.catalog-menu');
-
-	if (catalogMenu) {
-		const catalogSummary = catalogMenu.querySelector<HTMLElement>('summary');
-		const closeCatalogMenu = () => catalogMenu.removeAttribute('open');
+	for (const menu of document.querySelectorAll<HTMLDetailsElement>('.catalog-menu, .mobile-menu')) {
+		const summary = menu.querySelector<HTMLElement>('summary');
+		const closeMenu = () => menu.removeAttribute('open');
 
 		document.addEventListener('pointerdown', (event) => {
-			if (event.target instanceof Node && !catalogMenu.contains(event.target)) {
-				closeCatalogMenu();
+			if (event.target instanceof Node && !menu.contains(event.target)) {
+				closeMenu();
 			}
 		});
 
 		document.addEventListener('focusin', (event) => {
-			if (event.target instanceof Node && !catalogMenu.contains(event.target)) {
-				closeCatalogMenu();
+			if (event.target instanceof Node && !menu.contains(event.target)) {
+				closeMenu();
 			}
 		});
 
 		document.addEventListener('keydown', (event) => {
-			if (event.key === 'Escape' && catalogMenu.open) {
-				closeCatalogMenu();
-				catalogSummary?.focus();
+			if (event.key === 'Escape' && menu.open) {
+				closeMenu();
+				summary?.focus();
 			}
 		});
 
-		catalogMenu.querySelectorAll('a').forEach((link) => {
-			link.addEventListener('click', closeCatalogMenu);
+		menu.querySelectorAll('a').forEach((link) => {
+			link.addEventListener('click', closeMenu);
 		});
 	}
 </script>
 
 <style>
-	@layer starlight.core {
-		.header {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(12rem, 24rem) auto;
-			gap: clamp(0.75rem, 1.8vw, 1.5rem);
-			align-items: center;
-			height: 100%;
-		}
+	.header {
+		display: grid;
+		grid-auto-flow: column;
+		grid-template-columns: minmax(0, 1fr) clamp(9rem, 16vw, 14rem) auto;
+		gap: clamp(0.75rem, 1.8vw, 1.5rem);
+		align-items: center;
+		height: 100%;
+	}
 
-		.brand-group {
-			display: flex;
-			align-items: center;
-			gap: clamp(1rem, 2vw, 1.8rem);
-			min-width: 0;
-		}
+	.brand-group {
+		display: flex;
+		align-items: center;
+		gap: clamp(1rem, 3vw, 3rem);
+		min-width: 0;
+	}
 
-		.title-wrapper {
-			flex: 0 0 auto;
-			overflow: clip;
-			padding: 0.25rem;
-			margin: -0.25rem;
-			min-width: 0;
-		}
+	.title-wrapper {
+		flex: 0 0 auto;
+		overflow: clip;
+		padding: 0.25rem;
+		margin: -0.25rem;
+		min-width: 0;
+	}
 
+	.primary-nav {
+		display: none;
+		align-items: center;
+		gap: clamp(0.15rem, 1.5vw - 0.9rem, 0.65rem);
+		white-space: nowrap;
+	}
+
+	.primary-nav > a,
+	.catalog-menu > summary {
+		position: relative;
+		padding: 0.45rem 0.65rem;
+		border-radius: 0.4rem;
+		color: var(--of-text-secondary);
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+		line-height: 1;
+		text-decoration: none;
+		cursor: pointer;
+		transition:
+			color 0.15s ease,
+			background 0.15s ease;
+	}
+
+	.primary-nav > a:hover,
+	.catalog-menu > summary:hover,
+	.catalog-menu[open] > summary {
+		color: var(--of-text-primary);
+		background: var(--of-surface-code);
+	}
+
+	.primary-nav > a[aria-current='page'],
+	.catalog-menu[data-current='true'] > summary {
+		color: var(--of-accent-strong);
+	}
+
+	.catalog-menu {
+		position: relative;
+	}
+
+	.catalog-menu > summary {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		list-style: none;
+	}
+
+	:is(.catalog-menu, .mobile-menu) > summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.menu-panel {
+		position: absolute;
+		top: calc(100% + 0.75rem);
+		left: 0;
+		z-index: 20;
+		display: grid;
+		width: 17.5rem;
+		padding: 0.55rem;
+		border: 1px solid var(--of-card-border);
+		border-radius: 0.55rem;
+		background: var(--of-surface-card-solid);
+		box-shadow: var(--sl-shadow-md);
+	}
+
+	.menu-panel a {
+		color: var(--of-text-primary);
+		display: grid;
+		gap: 0.18rem;
+		padding: 0.65rem;
+		border: 1px solid transparent;
+		border-radius: 0.42rem;
+		text-decoration: none;
+		transition:
+			border-color 0.15s ease,
+			background 0.15s ease;
+	}
+
+	.menu-panel a:hover,
+	.menu-panel a[aria-current='page'] {
+		border-color: var(--of-card-border);
+		background: var(--of-surface-code);
+	}
+
+	.menu-panel strong {
+		color: var(--of-text-primary);
+		font-size: var(--sl-text-sm);
+	}
+
+	.menu-panel small {
+		color: var(--of-text-muted);
+		font-size: var(--sl-text-xs);
+	}
+
+	.search-wrapper {
+		min-width: 0;
+	}
+
+	.right-group,
+	.social-icons {
+		gap: 1rem;
+		align-items: center;
+	}
+
+	.social-icons::after {
+		content: '';
+		height: 1.25rem;
+		border-inline-end: 1px solid var(--sl-color-gray-5);
+	}
+
+	.mobile-menu {
+		display: none;
+	}
+
+	@media (min-width: 64rem) {
 		.primary-nav {
-			display: none;
-			align-items: center;
-			gap: 0.2rem;
+			display: flex;
+		}
+	}
+
+	@media (width < 64rem) {
+		.mobile-menu {
+			display: block;
+			position: relative;
 		}
 
-		.primary-nav > a,
-		.catalog-menu > summary {
-			position: relative;
-			padding: 0.45rem 0.65rem;
-			border-radius: 0.4rem;
-			color: var(--of-text-muted);
-			font-size: var(--sl-text-sm);
-			font-weight: 600;
-			line-height: 1;
-			text-decoration: none;
+		.mobile-menu summary {
+			display: grid;
+			place-items: center;
+			list-style: none;
 			cursor: pointer;
-			transition:
-				color 0.15s ease,
-				background 0.15s ease;
+			width: 2rem;
+			height: 2rem;
 		}
 
-		.primary-nav > a:hover,
-		.catalog-menu > summary:hover,
-		.catalog-menu[open] > summary {
-			color: var(--of-text-primary);
-			background: hsl(184 100% 55% / 0.08);
+		.mobile-menu .menu-panel {
+			left: auto;
+			right: 0;
+			width: min(21rem, 90vw);
+			max-height: 80vh;
+			overflow: auto;
 		}
 
-		.primary-nav > a[aria-current='page'],
-		.catalog-menu[data-current='true'] > summary {
-			color: var(--of-accent-strong);
-			background: hsl(184 100% 55% / 0.11);
+		.mobile-options {
+			display: none;
 		}
+	}
 
-		.primary-nav > a[aria-current='page']::after,
-		.catalog-menu[data-current='true'] > summary::after {
-			position: absolute;
-			right: 0.65rem;
-			bottom: 0.18rem;
-			left: 0.65rem;
-			height: 1px;
-			content: '';
-			background: var(--of-accent);
-		}
-
-		.catalog-menu {
-			position: relative;
-		}
-
-		.catalog-menu > summary {
+	@media (max-width: 49.99rem) {
+		.mobile-options {
 			display: flex;
 			align-items: center;
-			gap: 0.4rem;
-			list-style: none;
+			justify-content: space-around;
+			padding-block: 0.65rem;
+			border-top: 1px solid var(--of-card-border);
 		}
 
-		.catalog-menu > summary::-webkit-details-marker {
-			display: none;
-		}
-
-		.catalog-menu-panel {
-			position: absolute;
-			top: calc(100% + 0.75rem);
-			left: 0;
-			z-index: 20;
-			display: grid;
-			width: 17.5rem;
-			padding: 0.55rem;
-			border: 1px solid var(--of-card-border);
-			border-radius: 0.55rem;
-			background:
-				linear-gradient(135deg, hsl(184 100% 55% / 0.08), transparent 45%),
-				var(--of-surface-card-solid);
-			box-shadow: var(--sl-shadow-lg);
-		}
-
-		.catalog-menu-panel > span {
-			padding: 0.35rem 0.55rem 0.5rem;
-			color: var(--of-text-muted);
-			font-family: var(--sl-font-mono);
-			font-size: 0.62rem;
-			font-weight: 600;
-			letter-spacing: 0.1em;
-			text-transform: uppercase;
-		}
-
-		.catalog-menu-panel a {
-			display: grid;
-			gap: 0.18rem;
-			padding: 0.65rem;
-			border: 1px solid transparent;
-			border-radius: 0.42rem;
-			text-decoration: none;
-			transition:
-				border-color 0.15s ease,
-				background 0.15s ease;
-		}
-
-		.catalog-menu-panel a:hover,
-		.catalog-menu-panel a[aria-current='page'] {
-			border-color: var(--of-card-border);
-			background: hsl(184 100% 55% / 0.07);
-		}
-
-		.catalog-menu-panel strong {
-			color: var(--of-text-primary);
-			font-size: var(--sl-text-sm);
-		}
-
-		.catalog-menu-panel small {
-			color: var(--of-text-muted);
-			font-size: var(--sl-text-xs);
+		.header {
+			display: flex;
+			justify-content: space-between;
 		}
 
 		.search-wrapper {
-			min-width: 0;
-		}
-
-		.right-group,
-		.social-icons {
-			gap: 1rem;
-			align-items: center;
-		}
-
-		.social-icons::after {
-			content: '';
-			height: 2rem;
-			border-inline-end: 1px solid var(--sl-color-gray-5);
-		}
-
-		@media (min-width: 72rem) {
-			.primary-nav {
-				display: flex;
-			}
-		}
-
-		@media (max-width: 49.99rem) {
-			.header {
-				display: flex;
-				justify-content: space-between;
-			}
-
-			.search-wrapper {
-				margin-inline-start: auto;
-			}
+			margin-inline-start: auto;
 		}
 	}
 </style>

@@ -51,25 +51,13 @@ const {
 		border-radius: 0.85rem;
 		color: inherit;
 		text-decoration: none;
-		background:
-			linear-gradient(145deg, hsl(184 100% 55% / 0.075), transparent 44%),
-			var(--of-surface-card);
+		background: var(--of-surface-card);
 		box-shadow: var(--sl-shadow-sm);
 		transition:
 			transform 160ms ease,
 			border-color 160ms ease,
 			box-shadow 160ms ease;
 		overflow: hidden;
-	}
-
-	.update-card::before {
-		position: absolute;
-		inset: 0 auto auto 0;
-		width: 100%;
-		height: 2px;
-		content: '';
-		background: linear-gradient(90deg, var(--of-accent), var(--of-accent-hover), transparent 76%);
-		opacity: 0.45;
 	}
 
 	.update-card:hover {
@@ -80,10 +68,7 @@ const {
 
 	.update-card.featured {
 		grid-column: 1 / -1;
-		background:
-			linear-gradient(120deg, hsl(184 100% 55% / 0.14), transparent 40%),
-			linear-gradient(300deg, hsl(142 92% 62% / 0.07), transparent 42%),
-			var(--of-surface-card-solid);
+		background: var(--of-surface-table-stripe);
 	}
 
 	article {
@@ -107,7 +92,7 @@ const {
 
 	.update-label {
 		padding: 0.22rem 0.48rem;
-		border: 1px solid var(--of-card-icon-border);
+		border: 1px solid var(--of-border-default);
 		border-radius: 999px;
 		color: var(--of-accent-strong);
 		font-family: var(--sl-font-mono);

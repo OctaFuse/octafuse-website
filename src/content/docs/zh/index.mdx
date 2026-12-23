@@ -5,36 +5,37 @@ template: splash
 sidebar:
   hidden: true
 hero:
-  title: '<span class="of-hero-heading"><img src="/logo.svg" class="of-hero-logo" width="104" height="104" alt="" /><span class="of-hero-heading-text"><span class="of-hero-kicker">AI Gateway & Control Plane</span><span class="of-hero-title">OctaFuse</span></span></span>'
-  tagline: 智能体和企业应用通过一个网关调用模型、工具与 MCP 服务。接入业务系统的用户体系后，可按用户统计用量，逐笔核算目录价、供应成本和用户扣费。
+  title: '一个 AI 网关<span>连接模型与工具</span>'
+  tagline: OctaFuse 是开源、可自托管的企业级 AI 网关。为智能体和业务系统统一接入模型与 MCP 工具，按用户追踪用量与费用。
   actions:
-    - text: 快速上手
+    - text: 快速开始
       link: /zh/docs/quick-start/
-      icon: rocket
+      icon: right-arrow
       variant: primary
-    - text: 生产部署
-      link: /zh/docs/deploy/overview/
-      icon: laptop
-      variant: secondary
     - text: 阅读文档
       link: /zh/docs/
       icon: open-book
-      variant: minimal
+      variant: secondary
 ---
 
 import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 
-**把分散的模型、工具与用量收进一个可控入口。** OctaFuse 将多厂商推理能力、Agent 工具与 MCP 服务收敛到统一 Base URL；应用只需持有网关密钥，供应商凭据、故障转移、三账本计费、RBAC 权限与请求追踪全部在控制面集中维护。
-
-## 你可以用它做什么
-
 <CardGrid>
-  <Card title="多协议模型与目录同步" icon="puzzle">统一接入 Chat、Responses、Messages、Gemini、图像、语音/实时音频与 Embeddings，支持跨协议适配。从官网目录同步供应商与模型模板，支持汇率自动换算与自定义供应商几何图标。</Card>
-  <Card title="Agent 工具与 MCP OAuth" icon="external">通过 `/v1/tools/*` 提供搜索、抓取与深度搜索，通过 `/mcp` 聚合远程 Streamable HTTP MCP 并逐项审核工具；内置 OAuth 2.0 授权服务器，一键生成 Claude Code / Cursor / VS Code / Codex 配置。</Card>
-  <Card title="精细路由与高可用" icon="random">按请求入口配置独立路由池与四种分发策略（含 Prompt Cache 亲和 `hash_affinity`），支持多层主备、故障转移、熔断与供应商/路由级默认请求参数。</Card>
-  <Card title="三账本与多租户计费" icon="padlock">外部系统 → 用户 → API Key 三层隔离，周期订阅额度与永久钱包余额并行。每次调用独立核算目录价、采购成本与用户扣费，支持工作日/周末峰谷倍率、用户折扣与限流。</Card>
-  <Card title="请求日志与用量分析" icon="magnifier">在仪表盘查看近 60 秒的 RPM 和 TPM，对比不同时段的成功率。打开请求日志，逐次核对路由、上游尝试、流式用量与扣费。</Card>
-  <Card title="RBAC 权限与双栈部署" icon="rocket">支持多角色子管理员、四项独立敏感明文权限与权限审计。可在 Docker + Postgres / MySQL 自托管，或部署到 Cloudflare Workers + D1，并通过 Admin API 无缝集成业务门户。</Card>
+  <Card title="跨供应商路由" icon="random">
+    按模型和请求类型分配流量，优先复用提示词缓存。上游不可用时，自动切换到备用线路。
+
+    [配置路由策略 →](/zh/docs/guides/routing/)
+  </Card>
+  <Card title="智能体工具接入" icon="puzzle">
+    为智能体提供搜索、网页抓取和经过审核的 MCP 工具。开发者可通过 OAuth 授权 IDE 访问。
+
+    [接入 MCP 工具 →](/zh/docs/guides/mcp/)
+  </Card>
+  <Card title="按用户独立核算" icon="document">
+    对接已有的业务系统和用户体系，逐笔记录目录价、供应成本与用户扣费，按客户或团队核对账单。
+
+    [了解三账本计费 →](/zh/docs/guides/billing/)
+  </Card>
 </CardGrid>
 
 ## 管理后台一览
@@ -67,7 +68,7 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 ## 5 分钟本地跑起来
 
 <Tabs>
-<TabItem label="Docker Compose（推荐自托管）">
+<TabItem label="Docker Compose">
 
 ```bash
 git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
@@ -93,14 +94,4 @@ npm run bootstrap:cloudflare
 </TabItem>
 </Tabs>
 
-## 适合谁使用
-
-- **个人开发者 / 超级个体（OPC）**：把官方 API、Coding / Token Plan 与自建模型统一收进一个入口，配置主备路由与预算提醒。
-- **Agent 与 AI 应用开发者**：在同一个端点里向应用、IDE 或 CLI 同时交付多模态模型、搜索/抓取 REST 工具和 OAuth 保护的 MCP 工具。
-- **企业团队与 API 运营方**：按团队或客户划分独立密钥与配额，用三账本核算毛利、用 RBAC 分权协作，并通过 [Admin API](/zh/docs/guides/integration/) 对接既有系统。
-
-## 下一步
-
-[快速上手](/zh/docs/quick-start/) → [生产部署](/zh/docs/deploy/overview/) → [接入 SDK 与客户端](/zh/docs/guides/clients/) → [常见问题](/zh/docs/faq/)
-
-[供应商目录](/zh/catalog/providers/) · [模型目录](/zh/catalog/models/) · [文档概览](/zh/docs/) · [版本动态](/zh/updates/) · [GitHub](https://github.com/OctaFuse/octafuse-gateway)
+[生产部署](/zh/docs/deploy/overview/) · [接入客户端](/zh/docs/guides/clients/) · [Admin API](/zh/docs/guides/integration/) · [常见问题](/zh/docs/faq/)

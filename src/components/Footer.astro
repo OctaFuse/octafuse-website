@@ -51,10 +51,10 @@ const groups = isEnglish
 				],
 			},
 			{
-				title: 'Catalog',
+				title: '资源目录',
 				links: [
-					{ label: 'Provider Catalog', href: `${localePrefix}/catalog/providers/` },
-					{ label: 'Model Catalog', href: `${localePrefix}/catalog/models/` },
+					{ label: '供应商目录', href: `${localePrefix}/catalog/providers/` },
+					{ label: '模型目录', href: `${localePrefix}/catalog/models/` },
 				],
 			},
 			{
@@ -91,11 +91,11 @@ const groups = isEnglish
 			<p>
 				{
 					isEnglish
-						? 'A self-hostable AI capability gateway and operations control plane.'
-						: '可自托管的 AI 能力网关与运营控制面。'
+						? 'An open-source AI gateway for agents and enterprise apps.'
+						: '面向智能体与业务系统的开源企业级 AI 网关。'
 				}
 			</p>
-			<span>{isEnglish ? 'Open source · Built for control' : '开源 · 自托管 · 为可控而生'}</span>
+
 		</div>
 
 		<div class="footer-links">
@@ -118,13 +118,14 @@ const groups = isEnglish
 
 	<div class="footer-bottom">
 		<span>© {year} OctaFuse</span>
-		<span>{isEnglish ? 'Gateway clarity, from upstream to every call.' : '从上游能力到每一次调用，保持清晰。'}</span>
+
 	</div>
 </footer>
 
 <style>
 	@layer starlight.core {
 		.site-footer {
+			container-type: inline-size;
 			display: flex;
 			flex-direction: column;
 			gap: 1.5rem;
@@ -147,13 +148,8 @@ const groups = isEnglish
 			display: grid;
 			grid-template-columns: minmax(15rem, 1.05fr) minmax(0, 1.6fr);
 			gap: clamp(2rem, 6vw, 5rem);
-			padding: clamp(1.5rem, 4vw, 2.5rem);
-			border: 1px solid var(--of-card-border);
-			border-radius: 0.65rem;
-			background:
-				linear-gradient(120deg, hsl(184 100% 55% / 0.08), transparent 38%),
-				var(--of-surface-card);
-			box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.05), var(--sl-shadow-sm);
+			padding-top: 2.5rem;
+			border-top: 1px solid var(--of-card-border);
 		}
 
 		.footer-brand {
@@ -181,13 +177,6 @@ const groups = isEnglish
 			line-height: 1.65;
 		}
 
-		.footer-brand span {
-			color: var(--of-text-muted);
-			font-family: var(--sl-font-mono);
-			font-size: var(--sl-text-xs);
-			letter-spacing: 0.04em;
-		}
-
 		.footer-links {
 			display: grid;
 			grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -197,8 +186,7 @@ const groups = isEnglish
 		.footer-links h2 {
 			margin: 0 0 0.85rem;
 			color: var(--of-text-primary);
-			font-family: var(--sl-font-mono);
-			font-size: 0.72rem;
+			font-size: 0.875rem;
 			letter-spacing: 0.1em;
 			text-transform: uppercase;
 		}
@@ -233,13 +221,9 @@ const groups = isEnglish
 			font-size: var(--sl-text-xs);
 		}
 
-		@media (max-width: 48rem) {
+		@container (max-width: 50rem) {
 			.footer-panel {
 				grid-template-columns: 1fr;
-			}
-
-			.footer-links {
-				grid-template-columns: repeat(2, minmax(0, 1fr));
 			}
 
 			.footer-bottom {
@@ -247,9 +231,9 @@ const groups = isEnglish
 			}
 		}
 
-		@media (max-width: 30rem) {
+		@container (max-width: 26rem) {
 			.footer-links {
-				grid-template-columns: 1fr;
+				grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
 			}
 		}
 	}
