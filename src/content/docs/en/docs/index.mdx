@@ -72,4 +72,4 @@ After go-live, inspect [Request flows & logs](/en/docs/guides/request-logs/) to 
 
 - **Official preset catalog**: Admin fetches [Provider catalog](/en/catalog/providers/) and [Model catalog](/en/catalog/models/) from `https://octafuse.dev` for one-click import and field-by-field sync (with automatic exchange-rate conversion).
 - **Gateway public catalog `GET /catalog/models`**: Unauthenticated endpoint listing models with active routes and public group discounts on your instance, intended for storefront portals.
-- **Client model list `GET /v1/models`**: Authenticated with a user key; returns models visible to that user with user-level discounts (`kind=llm|image|asr|tts|embedding|audio|all`).
+- **Client model list `GET /v1/models`** uses a user key. It defaults to language models in `default` and `free` and includes user discounts. Filter by [model type and route group](/en/docs/guides/models/).

@@ -4,6 +4,8 @@ description: "Pause new inference and tool traffic with 503 maintenance response
 gatewayRef: v2.24.0
 ---
 
+import { Aside } from '@astrojs/starlight/components';
+
 Maintenance Mode lives under **System Config → Maintenance Mode** (governed by `config.read` / `config.write`). It protects consistency during database migrations or cutovers, though **it does not execute migrations for you**.
 
 ## Behavior While Enabled
@@ -22,7 +24,8 @@ Maintenance Mode lives under **System Config → Maintenance Mode** (governed by
 3. Run your database backup, SQL migrations, and service rollout.
 4. Disable Maintenance Mode on the live environment and send one real verification call.
 
-> [!NOTE]
-> Proxy fails open if maintenance config cannot be read. Always inspect maintenance state after cloning or restoring a database snapshot.
+<Aside type="note">
+  Proxy fails open if maintenance config cannot be read. Always inspect maintenance state after cloning or restoring a database snapshot.
+</Aside>
 
 Allowlist details: [maintenance-mode.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/operators/maintenance-mode.md).

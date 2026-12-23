@@ -27,6 +27,8 @@ Use the Admin wallet credit operation for top-ups, with a unique business refere
 
 Routes configure Charged and Metered factors separately. A Provider factor applies to both while valid, without changing Standard. Keep official model schedules separate from route schedules. Preview prices before saving, then inspect the request's recorded snapshot in [logs](/en/docs/guides/request-logs/).
 
+Suppose one call by [CRM user U-1024](/en/docs/guides/integration/) has a list price of **$1.00**. With an effective supplier factor of 0.6 and a final user factor of 0.85, the gateway records **$0.60** in provider costs and deducts **$0.85** from the user’s balance.
+
 ## User discounts have two composition modes
 
 A user may have one factor per model or different factors per route group. An exact group takes precedence over `*`; no match leaves the route price unchanged.

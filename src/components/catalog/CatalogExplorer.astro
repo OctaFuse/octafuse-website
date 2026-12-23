@@ -76,7 +76,7 @@ const copy = {
 		apiNote: '免费公共接口，无需 API Key。请缓存静态快照，按需刷新。',
 		copyApi: '复制接口地址',
 		copy: '复制',
-		searchProviders: '搜索 Provider、厂商或 Endpoint…',
+		searchProviders: '搜索供应商、厂商或端点…',
 		searchModels: '搜索模型名称、ID 或厂商…',
 		searchHint: '按 / 快速搜索',
 		all: '全部',
@@ -150,8 +150,8 @@ const copy = {
 		apiNote: 'Free public API, no key required. Cache the static snapshot and refresh as needed.',
 		copyApi: 'Copy API endpoint',
 		copy: 'Copy',
-		searchProviders: 'Search providers, vendors, or endpoints…',
-		searchModels: 'Search model names, IDs, or vendors…',
+		searchProviders: 'Provider, vendor or endpoint…',
+		searchModels: 'Name, ID or vendor…',
 		searchHint: 'Press / to search',
 		all: 'All',
 		allVendors: 'All vendors',
@@ -688,7 +688,7 @@ function contributionUrl(item: ProviderItem | ModelItem) {
 									</div>
 									<div class="protocol-stack" aria-label="Protocols">
 										{item.protocols.map((protocol) => (
-											<span>{protocol}</span>
+											<span>{protocolLabels[protocol] ?? protocol}</span>
 										))}
 									</div>
 								</div>
@@ -704,7 +704,7 @@ function contributionUrl(item: ProviderItem | ModelItem) {
 												<span class={`protocol-dot protocol-${endpoint.protocol}`} aria-hidden="true"></span>
 												<div>
 													<small>
-														{endpoint.protocol} · {endpoint.capability}
+														{protocolLabels[endpoint.protocol] ?? endpoint.protocol} · {endpoint.capability}
 													</small>
 													<code title={endpoint.url}>{endpoint.url}</code>
 												</div>
@@ -1661,6 +1661,10 @@ function contributionUrl(item: ProviderItem | ModelItem) {
 		box-shadow: var(--sl-shadow-md);
 	}
 
+	.provider-card {
+		container-type: inline-size;
+	}
+
 	.card-head {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr) auto;
@@ -1724,7 +1728,7 @@ function contributionUrl(item: ProviderItem | ModelItem) {
 
 	.card-identity {
 		min-width: 0;
-		transform: translateY(-4px);
+		margin-top: 0;
 	}
 
 	.card-identity p {
@@ -1739,16 +1743,15 @@ function contributionUrl(item: ProviderItem | ModelItem) {
 
 	.card-identity h2 {
 		margin: 0;
-		overflow: hidden;
+		overflow-wrap: anywhere;
 		color: var(--of-text-primary);
 		font-size: 1rem;
 		line-height: 1.25;
 		letter-spacing: -0.015em;
-		text-overflow: ellipsis;
-		white-space: nowrap;
 	}
 
 	.protocol-stack {
+		margin-top: 0;
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: flex-end;
@@ -1763,6 +1766,9 @@ function contributionUrl(item: ProviderItem | ModelItem) {
 		color: var(--of-text-muted);
 		background: color-mix(in srgb, var(--of-bg-base) 64%, transparent);
 		font: 500 0.6875rem/1 var(--sl-font-mono);
+	}
+
+	.model-kind {
 		text-transform: uppercase;
 	}
 
@@ -1873,7 +1879,6 @@ function contributionUrl(item: ProviderItem | ModelItem) {
 		margin-bottom: 0.16rem;
 		color: var(--of-text-muted);
 		font-size: 0.75rem;
-		text-transform: capitalize;
 	}
 
 	.endpoint-row code {
@@ -1990,11 +1995,6 @@ function contributionUrl(item: ProviderItem | ModelItem) {
 	.model-id-row svg {
 		width: 0.78rem;
 		height: 0.78rem;
-	}
-
-	.model-card .card-identity {
-		margin-top: 0;
-		transform: none;
 	}
 
 	.model-card {
@@ -2720,14 +2720,17 @@ function contributionUrl(item: ProviderItem | ModelItem) {
 		.catalog-contribute .contribute-primary {
 			justify-self: start;
 		}
+	}
 
+	@container (max-width: 32rem) {
 		.provider-card .card-head {
 			grid-template-columns: auto minmax(0, 1fr);
+			row-gap: 0.5rem;
 		}
 
 		.provider-card .protocol-stack {
 			grid-column: 2;
-			justify-self: start;
+			justify-content: flex-start;
 		}
 	}
 

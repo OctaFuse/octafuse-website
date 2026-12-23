@@ -4,7 +4,7 @@ description: "通过 CLI 引导脚本或 Workers Builds（Connect to Git）将 P
 gatewayRef: v2.24.0
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
 Cloudflare 部署由 **Proxy Worker**、**Admin Worker**（OpenNext Cloudflare）与一个共享 **D1 数据库**构成，可在 Workers Free 套餐和免费 `workers.dev` 域名下直接运行。
 
@@ -61,8 +61,9 @@ unset BOOTSTRAP_ADMIN_PASSWORD
 | **Proxy** | `npm ci && npm run gen:wrangler` | `npm run deploy -w @octafuse/proxy` |
 | **Admin** | `npm ci && npm run gen:wrangler && npm run build:cf -w @octafuse/admin` | `cd packages/admin && npx opennextjs-cloudflare deploy` |
 
-> [!IMPORTANT]
-> Deploy command 不要填 `npm run deploy:proxy` / `npm run deploy:admin`，否则会重复生成配置文件。D1 迁移不会随 Git push 自动运行，版本含新 SQL 时须在本地先跑 `npm run deploy:cloudflare -- <instance> --migrate` 或 `npm run db:migrate:remote`。
+<Aside type="caution">
+  Deploy command 不要填 `npm run deploy:proxy` / `npm run deploy:admin`，否则会重复生成配置文件。D1 迁移不会随 Git push 自动运行，版本含新 SQL 时须在本地先跑 `npm run deploy:cloudflare -- <instance> --migrate` 或 `npm run db:migrate:remote`。
+</Aside>
 
 **Build variables（两个 Worker 各自填写，生产 UUID 只放 Dashboard，勿提交 Git）**：
 

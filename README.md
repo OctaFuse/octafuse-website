@@ -118,6 +118,7 @@ Agent 指令见 [AGENTS.md](AGENTS.md)。
 - 技术行为、字段与迁移先更新 Gateway 文档；官网保留任务摘要和对应版本的参考入口。
 - 更新 `sync/contract.json` 的正式版 ref。同步脚本会从该 ref 的独立快照读取，既不切换开发工作区，也不读取未提交文件。
 - 执行 `npm run sync:gateway`，检查参考变更；再执行 `npm run sync:gateway:check` 确认无漂移。
+- MDX 提示框使用 Starlight 的 `Aside` 组件，示例见 [快速开始](src/content/docs/zh/docs/quick-start.mdx)。构建检查会拦截正文中未渲染的 GitHub 提示标记。
 - 执行 `npm run build && npm run check:site`。检查器逐页验证语言配对、唯一标题、站内链接、锚点、静态资源、目录协议与六个 JSON 地址的一致性。
 - 启动 `npm run dev`，逐页确认内容与截图，并在桌面和手机宽度检查导航、表格、代码块与目录筛选。
 

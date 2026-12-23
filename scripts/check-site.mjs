@@ -33,6 +33,9 @@ for (const path of htmlFiles) {
   const h1 = [...html.matchAll(/<h1(?:\s|>)/g)].length;
   if (h1 !== 1 && !(route === '/' && html.includes('http-equiv="refresh"'))) errors.push(`${route}: expected one h1, found ${h1}`);
   if (html.includes('This content is not available in your language yet')) errors.push(`${route}: locale fallback`);
+  if (/<blockquote\b[^>]*>\s*<p>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/i.test(html)) {
+    errors.push(`${route}: unrendered alert marker, use Starlight Aside`);
+  }
   const home = /^\/(zh|en)\/$/.exec(route);
   const demo = html.match(/<svg\b[^>]*class="of-map"[^>]*>/)?.[0];
   if (home && !demo?.includes(`lang="${home[1]}"`)) errors.push(`${route}: missing localized gateway animation`);

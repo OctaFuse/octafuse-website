@@ -4,6 +4,8 @@ description: "在数据库迁移或切换窗口开启维护模式，拒绝新推
 gatewayRef: v2.24.0
 ---
 
+import { Aside } from '@astrojs/starlight/components';
+
 维护模式入口位于 **系统配置（System Config）→ 维护模式**分区（权限复用 `config.read` / `config.write`）。它用于在数据库迁移、环境切换或紧急维护期间保护状态一致，但**不会自动帮你执行 SQL 迁移**。
 
 ## 开启后的行为
@@ -22,7 +24,8 @@ gatewayRef: v2.24.0
 3. 执行数据库备份、迁移或服务版本切换。
 4. 在实际承接流量的新环境中**关闭维护模式**，并发送一条真实请求验证整条链路恢复正常。
 
-> [!NOTE]
-> 若存储读取临时失败，Proxy 采用 fail-open 放行策略以避免误伤；跨库克隆或还原快照后，请务必检查新环境的维护开关状态。
+<Aside type="note">
+  若存储读取临时失败，Proxy 采用 fail-open 放行策略以避免误伤；跨库克隆或还原快照后，请务必检查新环境的维护开关状态。
+</Aside>
 
 完整例外接口清单见 [maintenance-mode.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/operators/maintenance-mode.md)。

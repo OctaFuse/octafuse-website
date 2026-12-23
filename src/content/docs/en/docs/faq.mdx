@@ -17,7 +17,7 @@ Admin fetches presets from `CATALOG_BASE_URL=https://octafuse.dev` by default (c
 
 ### 2. Why do I get `429` on Admin login or get bounced back to login over HTTP/HTTPS?
 
-- **HTTP `429`**: Admin enforces an in-process login lockout (5 failed attempts within 30 minutes trigger a 30-minute cooldown per Admin instance). Wait out the cooldown or restart the Admin container.
+- **HTTP `429`**. Admin tracks failures per IP and across the process. Five consecutive failures within 30 minutes trigger a 30-minute cooldown. A global cooldown also affects other accounts on that instance. Stop automated retries with stale credentials and wait for the countdown to finish.
 - **Session cookie dropped**: Ensure your reverse proxy forwards `X-Forwarded-Proto $scheme`, and only set `ADMIN_COOKIE_SECURE=1` when serving Admin over HTTPS (setting it on plain `http://localhost` makes browsers drop the cookie).
 
 ### 3. Why does MCP OAuth dynamic client registration or discovery fail behind a reverse proxy?
@@ -45,6 +45,14 @@ Importing a provider or model does **not** create routes automatically. Verify t
 2. At least one **active route** binds that model and provider;
 3. The client hits a matching enabled Request Surface (e.g., `/v1/chat/completions` vs `/v1/responses`) and route group (`default` when omitted).
 
+For a `404`, check `X-OctaFuse-Error-Code` when present.
+
+| Error code | What to check |
+|---|---|
+| `gateway.model_not_found` | Compare the client model ID with the gateway model ID. |
+| `gateway.no_route` | Check the protocol, operation and group in [Routing](/en/docs/guides/routing/). |
+| `upstream.not_found` | Verify the upstream model name and resource path with the provider. |
+
 ### 7. Request logs or errors show `/v1/v1/chat/completions`?
 
 OpenAI SDKs expect Base URLs **with `/v1`** (`https://gateway.example.com/v1`), whereas Anthropic SDKs append `/v1/messages` themselves (`https://gateway.example.com`). Match your client against [Connect SDKs & Clients](/en/docs/guides/clients/).
@@ -64,4 +72,4 @@ npm run db:migrate
 
 ### 9. After upgrading to `v2.22.0`, why does an existing Integration Key get `403` on Playground or RBAC endpoints?
 
-Migration `0039` rewrites legacy `oauth.*`, `maintenance.*`, and `analytics.read` scopes, while `playground.execute` is retired without auto-upgrading to write access—grant `routes.write` under **System → Integration Keys** if needed. Note that `/api/admin/rbac/*` and `/api/admin/integration-keys/*` always require a browser Admin session and never accept Integration Keys.
+Migration `0039` rewrites legacy `oauth.*`, `maintenance.*`, and `analytics.read` scopes, while `playground.execute` is retired without auto-upgrading to write access—grant `routes.write` under **System → Integration Keys** if needed. Note that `/api/admin/rbac/*` and `/api/admin/access-keys/*` always require a browser Admin session and never accept Integration Keys.

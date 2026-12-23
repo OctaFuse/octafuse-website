@@ -35,7 +35,9 @@ Imported records and the website catalog are different data sets. Refreshing the
 ## Three discovery interfaces
 
 - Website catalog: the import presets Gateway Admin reads by default, available once the website is published, including models not enabled in your deployment.
-- Your gateway's public `GET /catalog/models`: capabilities with active routes.
-- User-authenticated `GET /v1/models`: LLMs by default, with `kind=image/asr/tts/embedding` and other filters.
+- Public `GET /catalog/models` lists models with active routes on this instance across all active groups by default.
+- Authenticated `GET /v1/models` includes user discounts and defaults to language models in the `default` and `free` groups.
+
+`kind=all` removes only the type filter. To discover models that exist only in `web` alongside both default groups, request `GET /v1/models?kind=all&route_groups=default,free,web`. Append `:web` to the model ID when calling that group.
 
 See the [model-kind reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/model-kinds.md) and [client configuration](/en/docs/guides/clients/) for IDs and route groups.

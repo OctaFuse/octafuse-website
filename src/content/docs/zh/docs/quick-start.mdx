@@ -4,7 +4,7 @@ description: "5 分钟在本地启动 OctaFuse Gateway，完成第一个模型�
 gatewayRef: v2.24.0
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
 本指南帮你在本地完成一次 **客户端 → 网关（Proxy）→ 上游模型 → 请求日志与扣费** 的完整闭环。
 
@@ -53,8 +53,9 @@ npm run dev:admin
 </TabItem>
 </Tabs>
 
-> [!CAUTION]
-> 以上默认密码仅用于本地验证。生产部署请按 [Docker 自托管部署](/zh/docs/deploy/docker/) 或 [Cloudflare 部署](/zh/docs/deploy/cloudflare/) 修改管理员强密码并启用 HTTPS。
+<Aside type="caution">
+  默认密码仅供本地测试。通过 [Docker](/zh/docs/deploy/docker/) 或 [Cloudflare](/zh/docs/deploy/cloudflare/) 上线前，请设置管理员强密码并启用 HTTPS。
+</Aside>
 
 ## 2. 配置一个模型
 

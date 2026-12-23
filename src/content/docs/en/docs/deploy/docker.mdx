@@ -4,9 +4,9 @@ description: "Self-host OctaFuse Gateway with prebuilt GHCR images or Compose te
 gatewayRef: v2.24.0
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-Docker self-hosting runs matching versions of **Proxy** (`:8787`) and **Admin** (`:8789`) against a **shared Postgres or MySQL database**.
+Run matching versions of **Proxy** and **Admin** against a **shared Postgres or MySQL database**. They listen on ports `8787` and `8789` inside their containers. Host ports depend on the template.
 
 ## 1. Official Container Images (`v2.24.0`)
 
@@ -16,8 +16,9 @@ Multi-arch images (`linux/amd64` and `linux/arm64`) are published to GHCR:
 - `ghcr.io/octafuse/octafuse-gateway-admin:v2.24.0`
 - `ghcr.io/octafuse/octafuse-gateway-migrate:v2.24.0`
 
-> [!TIP]
-> Pin matching release tags (e.g., `:v2.24.0`) or digests in production; never mix versions across Proxy, Admin, and migrate.
+<Aside type="tip">
+  Pin matching release tags (e.g., `:v2.24.0`) or digests in production; never mix versions across Proxy, Admin, and migrate.
+</Aside>
 
 ## 2. Deployment Templates
 
@@ -26,18 +27,20 @@ Multi-arch images (`linux/amd64` and `linux/arm64`) are published to GHCR:
 
 ```bash
 git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
-cd octafuse-gateway/docker/examples
-cp env.compose.external.example .env.gateway
-# Edit .env.gateway: set v2.24.0 image tags, DATABASE_URL, ADMIN_USERNAME, ADMIN_PASSWORD
+cd octafuse-gateway
+cp docker/examples/env.compose.external.example docker/examples/.env.gateway
+# Edit docker/examples/.env.gateway to set all three v2.24.0 image tags, DATABASE_URL and Admin credentials
 
 # 1. Run one-shot schema migration first
-docker compose --env-file .env.gateway -f gateway.compose.yml --profile migrate run --rm migrate
+docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate run --rm migrate
 
 # 2. Start Proxy and Admin
-docker compose --env-file .env.gateway -f gateway.compose.yml up -d
+docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml up -d
 ```
 
-Split templates (`gateway.proxy.yml` + `env.proxy.example`, `gateway.admin.yml` + `env.admin.example`) live in the same folder.
+The external Postgres template publishes Proxy on host port **18787** and Admin on **18789**. To change them, set `GATEWAY_PROXY_PORT` and `GATEWAY_ADMIN_PORT` in `docker/examples/.env.gateway`.
+
+Split templates (`gateway.proxy.yml` + `env.proxy.example`, `gateway.admin.yml` + `env.admin.example`) are in `docker/examples/`.
 
 </TabItem>
 <TabItem label="Bundled Postgres (Local Build)">
@@ -65,6 +68,8 @@ MySQL requires `DATABASE_DRIVER=mysql` and `DATABASE_URL=mysql://...` on Proxy, 
 - **Always-on PaaS platforms**: `migrate` exits on completion, which always-on PaaS services flag as a restart loop. On those platforms, set `AUTO_MIGRATE=1` on **one** service (Proxy or Admin) instead of running `migrate` as a persistent service.
 
 ## 3. Environment Variables
+
+Containers read the variables below at runtime. Compose uses `--env-file` for substitution. For variables omitted from `gateway.compose.yml`, such as `AUTO_MIGRATE` and `CATALOG_BASE_URL`, add an explicit entry to the relevant service’s `environment`.
 
 ### `gateway-proxy` Container
 
@@ -113,9 +118,11 @@ Admin pulls provider and model import presets from `https://octafuse.dev` by def
 
 ## 6. HTTPS Reverse Proxy & Login Lockout
 
-Admin enforces an in-process **login failure lockout**: 5 failed logins from an origin or account trigger a 30-minute `429` cooldown (per Admin instance).
+Admin tracks login failures per source IP and across the entire process. Five consecutive failures within 30 minutes trigger a 30-minute cooldown (`429`). A process-wide cooldown blocks new logins for every account on that instance. Replicas count independently.
 
 Terminate TLS with Nginx or Caddy, preserving WebSocket `Upgrade` headers for realtime audio and forwarding MCP OAuth paths (`/.well-known/oauth-authorization-server*`, `/oauth/*`):
+
+These examples run the reverse proxy on the host with the external Postgres template’s default ports. For quickstart use `8787` and `8789`. Adjust both upstreams if you changed the port mappings.
 
 ```nginx
 server {
@@ -123,7 +130,7 @@ server {
   server_name gateway.example.com;
 
   location / {
-    proxy_pass http://127.0.0.1:8787;
+    proxy_pass http://127.0.0.1:18787;
     proxy_http_version 1.1;
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection "upgrade";
@@ -138,7 +145,7 @@ server {
   server_name gateway-admin.example.com;
 
   location / {
-    proxy_pass http://127.0.0.1:8789;
+    proxy_pass http://127.0.0.1:18789;
     proxy_http_version 1.1;
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection "upgrade";
@@ -153,10 +160,10 @@ Caddy equivalent:
 
 ```text
 gateway.example.com {
-  reverse_proxy 127.0.0.1:8787
+  reverse_proxy 127.0.0.1:18787
 }
 gateway-admin.example.com {
-  reverse_proxy 127.0.0.1:8789
+  reverse_proxy 127.0.0.1:18789
 }
 ```
 

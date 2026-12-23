@@ -16,7 +16,7 @@ Type, Model and Provider are two-level multi-select filters, and selections are 
 
 ## Start with a failed request
 
-1. Search by the returned request ID or filter by time, user, model, provider, route group and status.
+1. Search for the exact value of the `X-OctaFuse-Request-Id` response header. If absent, filter by time, user or model. Requests rejected early may have no log entry. Check the [response error code](/en/docs/faq/) first.
 2. Compare the client interface with the actual upstream. The final provider may not be the only attempted provider.
 3. Expand the request flow: Entry → Routing and conversion → Upstream attempts → Response → Accounting.
 4. Select a stage or attempt to inspect parameter changes, HTTP status, failure type, route information and raw snapshots.

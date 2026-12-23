@@ -15,18 +15,20 @@ Standard sequence: **Back up database → (optional) enable [Maintenance Mode](/
 <Tabs>
 <TabItem label="Docker GHCR Prebuilt Images">
 
-Update `GATEWAY_PROXY_IMAGE`, `GATEWAY_ADMIN_IMAGE`, and `GATEWAY_MIGRATE_IMAGE` tags in `docker/deploy/.env.gateway` (e.g., `:v2.24.0`), then run:
+From the repository root, update `GATEWAY_PROXY_IMAGE`, `GATEWAY_ADMIN_IMAGE`, and `GATEWAY_MIGRATE_IMAGE` tags in `docker/examples/.env.gateway` (e.g., `:v2.24.0`), then run:
 
 ```bash
 # 1. Pull target images
-docker compose --env-file docker/deploy/.env.gateway -f docker/examples/gateway.compose.yml pull
+docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate pull
 
 # 2. Apply pending migrations. Skip this step for 2.23.0 to 2.24.0.
-docker compose --env-file docker/deploy/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate run --rm migrate
+docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate run --rm migrate
 
 # 3. Roll Proxy and Admin
-docker compose --env-file docker/deploy/.env.gateway -f docker/examples/gateway.compose.yml up -d
+docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml up -d
 ```
+
+The external Postgres template uses a separate migration job. Setting `AUTO_MIGRATE=1` in `.env.gateway` alone has no effect. To enable automatic migrations, set it in the `environment` of just one service, either Proxy or Admin.
 
 </TabItem>
 <TabItem label="Docker Compose Local Build">
@@ -36,7 +38,7 @@ git fetch --tags
 git checkout v2.24.0
 
 # Postgres:
-docker compose -f docker/compose/node-pg.yml --profile migrate run --rm migrate
+docker compose -f docker/compose/node-pg.yml --profile migrate run --rm --build migrate
 docker compose -f docker/compose/node-pg.yml up -d --build gateway-proxy gateway-admin
 
 # Replace node-pg.yml with node-mysql.yml for MySQL 8.4

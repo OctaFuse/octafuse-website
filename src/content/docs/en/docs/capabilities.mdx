@@ -29,7 +29,7 @@ This page summarizes what **OctaFuse Gateway v2.24.0** implements in code today,
 1. **Remote Streamable HTTP MCP only**: Gateway does not spawn local `stdio` MCP processes or auto-wrap `/v1/tools/*` REST tools into MCP endpoints.
 2. **WebSocket forwarding for realtime audio**: DashScope and ElevenLabs realtime audio use WebSocket upgrades (`Upgrade` / `Connection` headers must pass through reverse proxies).
 3. **Playground vs. Simulator**: Playground talks directly to upstream (and from `v2.22.0` also lets you test disabled providers), bypassing auth, failover, and billing. Use [Simulator](/en/docs/features/simulator/) or a real key to test full gateway behavior.
-4. **RBAC & Integration Key separation**: `/api/admin/rbac/*` and `/api/admin/integration-keys/*` are browser-session only and cannot be called with Integration Keys; the environment console account (`ADMIN_USERNAME`) remains the sole Super Admin.
+4. **RBAC & Integration Key separation**: `/api/admin/rbac/*` and `/api/admin/access-keys/*` are browser-session only and cannot be called with Integration Keys; the environment console account (`ADMIN_USERNAME`) remains the sole Super Admin.
 
 Low-level matrices: [Native provider coverage](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/native-provider-coverage.md) · [Adapters and drivers](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/architecture/adapters-and-drivers.md).
 

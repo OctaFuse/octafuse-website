@@ -15,20 +15,20 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <Tabs>
 <TabItem label="Docker GHCR 预构建镜像">
 
-修改 `docker/deploy/.env.gateway` 中的 `GATEWAY_PROXY_IMAGE`、`GATEWAY_ADMIN_IMAGE` 与 `GATEWAY_MIGRATE_IMAGE` 标签为目标版本（例如 `:v2.24.0`）后依次执行：
+在仓库根目录下，修改 `docker/examples/.env.gateway` 中的 `GATEWAY_PROXY_IMAGE`、`GATEWAY_ADMIN_IMAGE` 与 `GATEWAY_MIGRATE_IMAGE` 标签为目标版本（例如 `:v2.24.0`）后依次执行：
 
 ```bash
 # 1. 拉取目标版本三镜像
-docker compose --env-file docker/deploy/.env.gateway -f docker/examples/gateway.compose.yml pull
+docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate pull
 
 # 2. 有待执行的迁移时先运行此步。从 2.23.0 升级至 2.24.0 可跳过
-docker compose --env-file docker/deploy/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate run --rm migrate
+docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate run --rm migrate
 
 # 3. 更新并重启 Proxy 与 Admin
-docker compose --env-file docker/deploy/.env.gateway -f docker/examples/gateway.compose.yml up -d
+docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml up -d
 ```
 
-若启用了 `AUTO_MIGRATE=1`，可在 `pull` 后直接 `up -d`；涉及重度变更的窗口仍建议先用独立 `migrate` 任务完成迁移并抽检后再切流量。
+外置 Postgres 模板默认使用独立迁移任务。仅在 `.env.gateway` 写入 `AUTO_MIGRATE=1` 不会启动自动迁移。若需要自动迁移，请在 Proxy 或 Admin 其中一个服务的 `environment` 中显式设置它。
 
 </TabItem>
 <TabItem label="Docker Compose 本地源码构建">
@@ -38,7 +38,7 @@ git fetch --tags
 git checkout v2.24.0
 
 # Postgres：
-docker compose -f docker/compose/node-pg.yml --profile migrate run --rm migrate
+docker compose -f docker/compose/node-pg.yml --profile migrate run --rm --build migrate
 docker compose -f docker/compose/node-pg.yml up -d --build gateway-proxy gateway-admin
 
 # MySQL 8.4 将文件名替换为 docker/compose/node-mysql.yml

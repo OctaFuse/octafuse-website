@@ -14,17 +14,31 @@ gatewayRef: v2.24.0
 | `GATEWAY_MASTER_URL` | Admin 根地址，服务端在其下调用 `/api/admin/*` |
 | `GATEWAY_MASTER_KEY` | 具名 Admin 集成密钥；变量名沿用历史约定，不表示使用旧的共享 Master Key |
 
-在系统 → 集成密钥（Integration Keys）中，由环境超级管理员或内置 `administrator` 角色通过浏览器会话为不同业务创建最小权限密钥（`/api/admin/rbac/*` 与 `/api/admin/integration-keys/*` 仅限浏览器会话操作，不接受集成密钥调用）。它们只放在受信任服务端，不作为浏览器或普通 SDK 的模型调用密钥。
+在 **系统 → 集成密钥** 中为每个业务系统创建独立密钥，只授予所需权限。集成密钥仅保存在服务端。`/api/admin/rbac/*` 和 `/api/admin/access-keys/*` 仅允许已登录的管理员通过浏览器会话操作。权限范围见 [RBAC 指南](/zh/docs/guides/rbac/)。
 
-权限按侧栏模块分为只读（`*.read`）与读写（`*.write`）两档；供应商（`providers.secrets.read`）、REST 服务（`rest.secrets.read`）、MCP 服务（`mcp.secrets.read`）与系统配置（`config.secrets.read`）各自提供独立的敏感凭据明文权限。业务 API Key 随 `user_keys.read` 返回明文；调试台与模拟器使用 `routes.write`；升级迁移 `0039` 会自动将存量密钥中的 `oauth.*`、`maintenance.*` 与 `analytics.read` 改写为对应新权限码，详见[角色、账号与 RBAC 权限](/zh/docs/guides/rbac/)。
+## 给 CRM 用户开通 AI 助手
 
-## 常见业务流程
+用户首次打开助手时，CRM 后端用系统标识 `crm` 和用户编号 `U-1024` 查找或创建网关用户，并为助手签发一把用户密钥。以下请求需要 `user_keys.write`。
 
-1. 业务注册或开通完成，用外部系统与用户编号幂等解析网关用户。
-2. 设置周期套餐，或使用永久额度加额接口发放购买额度；每笔加额传唯一业务引用。
-3. 创建对应用户调用密钥，按信任边界交付或保存在服务端。
-4. 应用通过 Proxy 调用；平台通过管理接口读取用量与审计信息。
-5. 需要用户模型折扣时，支持按模型和分组配置，并保持与全局合成模式一致。
+```bash
+curl -sS "$GATEWAY_MASTER_URL/api/admin/keys" \
+  -H "Authorization: Bearer $GATEWAY_MASTER_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "external_system": "crm",
+    "external_user_id": "U-1024",
+    "email": "u1024@example.com",
+    "name": "crm-assistant"
+  }'
+```
+
+保存返回的 `data.user_id` 和 `data.key_id`，将 `data.key` 存入服务端密钥库。同一对外部标识会关联到同一用户，**每次成功请求都会新建一把密钥**。超时后先核对发放记录，避免重复发放。ERP 中同号的用户可用 `erp` 作为系统标识单独管理。
+
+## 从调用到对账
+
+1. 为用户**分配额度**。可以设置周期额度，或按购买金额发放永久额度。每笔加额使用唯一业务引用。同一用户的多把密钥共享额度。
+2. CRM 后端用用户密钥向 Proxy 请求 `GET /v1/me` 核对归属和余额，再按[客户端示例](/zh/docs/guides/clients/)**调用已配置路由的模型**。
+3. **核对费用**时，在[用户用量](/zh/docs/guides/analytics/)查看汇总，在[请求日志](/zh/docs/guides/request-logs/)中按请求 ID 核对这一笔的[目录价、供应成本和用户扣费](/zh/docs/guides/billing/)。
 
 模型公开目录、用户模型列表与官网预设目录的区别见[模型指南](/zh/docs/guides/models/)。MCP 登录接入需额外完成[授权服务器对接](/zh/docs/guides/oauth/)。
 

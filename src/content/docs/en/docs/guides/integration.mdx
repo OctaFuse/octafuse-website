@@ -4,7 +4,7 @@ description: "Provision users, keys and wallet credit through server-side Admin 
 gatewayRef: v2.24.0
 ---
 
-Separate two paths: applications call **Proxy** with user credentials; a trusted business backend calls **Admin APIs** with named integration keys to maintain users, keys, quotas and configuration.
+Applications call **Proxy** with user credentials. A trusted backend uses a named integration key to manage users, keys, quotas and configuration through the **Admin API**.
 
 ## URLs and credentials
 
@@ -14,17 +14,31 @@ Separate two paths: applications call **Proxy** with user credentials; a trusted
 | `GATEWAY_MASTER_URL` | Admin root URL, with management calls under `/api/admin/*` |
 | `GATEWAY_MASTER_KEY` | A named Admin integration key; the historical variable name does not require the old shared Master Key |
 
-Have the environment super administrator or a built-in `administrator` account create least-privilege keys under **System → Integration Keys** (`/api/admin/rbac/*` and `/api/admin/integration-keys/*` require a browser Admin session and reject Integration Keys). Keep them on trusted servers, not in browser apps or ordinary inference SDK credentials.
+Create a separate key for each backend under **System → Integration Keys**. Grant only the permissions it needs and keep the key on the server. Only signed-in administrators using browser sessions can manage `/api/admin/rbac/*` and `/api/admin/access-keys/*`. See [roles and permissions](/en/docs/guides/rbac/).
 
-Permissions follow sidebar modules in read (`*.read`) and write (`*.write`) tiers, with independent module secret-read permissions (`providers.secrets.read`, `rest.secrets.read`, `mcp.secrets.read`, `config.secrets.read`). User API keys return plaintext under `user_keys.read`, while Playground and Simulator use `routes.write`. Migration `0039` automatically upgrades legacy `oauth.*`, `maintenance.*`, and `analytics.read` key scopes to the current permission codes; see [Roles, Accounts & RBAC](/en/docs/guides/rbac/).
+## Give a CRM user access to an AI assistant
 
-## Typical provisioning flow
+When U-1024 first opens the assistant, the CRM backend uses the pair `crm` and `U-1024` to find or create the gateway user and issue a user key. The request requires `user_keys.write`.
 
-1. Resolve a gateway user idempotently from external system and user identifiers after business signup.
-2. Set a periodic plan or add permanent wallet credit, using a unique reference for each credit operation.
-3. Issue a user key and deliver it according to your trust boundary, or retain it server-side.
-4. Send application calls to Proxy; read usage and audit through management interfaces.
-5. Configure optional model/group discounts consistently with the global factor composition mode.
+```bash
+curl -sS "$GATEWAY_MASTER_URL/api/admin/keys" \
+  -H "Authorization: Bearer $GATEWAY_MASTER_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "external_system": "crm",
+    "external_user_id": "U-1024",
+    "email": "u1024@example.com",
+    "name": "crm-assistant"
+  }'
+```
+
+Save `data.user_id` and `data.key_id` and store `data.key` in a server-side secret store. The same external pair resolves to the same user. **Every successful request issues a new key.** If a request times out, check existing keys before retrying. Use a separate system identifier such as `erp` for an ERP user with the same ID.
+
+## Verify a call and reconcile charges
+
+1. **Allocate credit.** Set a periodic budget or add permanent wallet credit with a unique reference per purchase. All keys for this user share the same balance.
+2. **Make a call.** Have the CRM backend call `GET /v1/me` on Proxy with the user key to verify the account and balance. Follow the [client examples](/en/docs/guides/clients/) to call a model with an active route.
+3. **Reconcile costs.** Check totals in [User Usage](/en/docs/guides/analytics/). Find the request ID in [Request Logs](/en/docs/guides/request-logs/) to compare the [list price, supplier cost and user charge](/en/docs/guides/billing/).
 
 See [Models](/en/docs/guides/models/) for the distinction between public discovery, user model lists and website presets. MCP sign-in requires an additional [authorization-server integration](/en/docs/guides/oauth/).
 

@@ -4,7 +4,7 @@ description: "Boot OctaFuse Gateway locally in 5 minutes, configure one upstream
 gatewayRef: v2.24.0
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
 This guide walks you through one complete **Client → Gateway Proxy → Upstream Model → Request Logs & Billing** loop locally.
 
@@ -53,8 +53,9 @@ npm run dev:admin
 </TabItem>
 </Tabs>
 
-> [!CAUTION]
-> Default passwords above are for local testing only. Set a strong admin password and HTTPS before exposing your deployment; see [Docker deployment](/en/docs/deploy/docker/) or [Cloudflare deployment](/en/docs/deploy/cloudflare/).
+<Aside type="caution">
+  Default passwords are for local testing only. Set a strong admin password and enable HTTPS before going live on [Docker](/en/docs/deploy/docker/) or [Cloudflare](/en/docs/deploy/cloudflare/).
+</Aside>
 
 ## 2. Configure one model
 

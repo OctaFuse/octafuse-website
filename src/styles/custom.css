@@ -221,6 +221,19 @@ header.header > .header {
 	[data-has-sidebar] .sl-markdown-content table:has(th:nth-child(3)) {
 		display: block;
 		overflow-x: auto;
+		@supports (animation-timeline: scroll(self inline)) {
+			animation: table-scroll-hint linear both;
+			animation-timeline: scroll(self inline);
+		}
+	}
+
+	@keyframes table-scroll-hint {
+		0%, 95% {
+			mask-image: linear-gradient(to left, transparent, black 1.5rem);
+		}
+		100% {
+			mask-image: none;
+		}
 	}
 
 	[data-has-sidebar] .sl-markdown-content table:has(th:nth-child(3)) th {

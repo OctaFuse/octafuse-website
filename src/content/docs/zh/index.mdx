@@ -32,9 +32,9 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
     [接入 MCP 工具 →](/zh/docs/guides/mcp/)
   </Card>
   <Card title="按用户独立核算" icon="document">
-    对接已有的业务系统和用户体系，逐笔记录目录价、供应成本与用户扣费，按客户或团队核对账单。
+    沿用业务系统的用户 ID，通过[三账本](/zh/docs/guides/billing/)逐笔核对目录价、供应成本和用户扣费。
 
-    [了解三账本计费 →](/zh/docs/guides/billing/)
+    [接入业务系统 →](/zh/docs/guides/integration/)
   </Card>
 </CardGrid>
 
@@ -43,7 +43,7 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 <Tabs>
 <TabItem label="路由拓扑">
 
-![按请求入口、路由组、策略与分时倍率展示的多协议模型路由](/screenshots/v2-21-0-route-list.webp)
+[![按请求入口、路由组、策略与分时倍率展示的多协议模型路由](/screenshots/v2-21-0-route-list.webp)](/screenshots/v2-21-0-route-list.webp)
 
 </TabItem>
 <TabItem label="实时仪表盘">
@@ -53,12 +53,12 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 </TabItem>
 <TabItem label="MCP 与 OAuth 2.0">
 
-![MCP 服务与客户端接入：内置 OAuth 2.0 授权服务器、客户端预设与用户授权明细](/screenshots/v2-20-0-mcp-oauth-modes.webp)
+[![MCP 服务与客户端接入：内置 OAuth 2.0 授权服务器、客户端预设与用户授权明细](/screenshots/v2-20-0-mcp-oauth-modes.webp)](/screenshots/v2-20-0-mcp-oauth-modes.webp)
 
 </TabItem>
 <TabItem label="三账本用量分析">
 
-![模型用量分析：按模型与路由组统计请求量、缓存命中率以及目录价/用户价/成本价三账本](/screenshots/v2-13-0-model-usage.webp)
+[![模型用量演示，按模型与路由组对比标准金额、用户计费与供应成本](/screenshots/v2-24-0-model-usage-zh.webp)](/screenshots/v2-24-0-model-usage-zh.webp)
 
 </TabItem>
 </Tabs>

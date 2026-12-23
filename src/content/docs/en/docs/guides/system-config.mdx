@@ -14,7 +14,7 @@ Use **System → Config** to maintain global defaults across five top-level tabs
 | Global routing strategy (Routing & Timeouts) | Default candidate selection when no more specific rule applies (direct inline selection) |
 | User factor composition (Routing & Timeouts) | `multiply` combines factors; `min` chooses the smaller route/user factor (direct inline selection) |
 | Upstream Timeouts (Routing & Timeouts) | `UPSTREAM_TIMEOUT_POLICY` (30s cached hot-reload, overrides env vars): configures LLM streaming header / first-chunk / idle timeouts and Image, ASR, TTS, and Embedding upstream timeouts |
-| Exception Policy (Exception Policy) | `CIRCUIT_BREAKER_POLICY` (30s cached hot-reload): 4 Quick Presets, per-class failover toggles and `max_switches` across 11 exception classes, provider / user+model dual-layer circuits, client cancellation (`499`) billing policy, and one-click **Reset In-Memory Circuits Now** |
+| Exception policy | `CIRCUIT_BREAKER_POLICY` refreshes every 30 seconds. Choose from four presets or set failover and `max_switches` for each of 11 error classes. Manage provider and user–model circuit breakers, reset in-memory state and configure billing for cancellations (499) before the first text stream event. |
 | Error Alerts (Error Alerts) | `ALERT_WEBHOOK_POLICY`: P1 / P2 / P3 severity tiers, webhook delivery, and deduplication windows |
 | Maintenance mode (Maintenance mode) | Maintenance window toggle, duration, and client message (`config.read` / `config.write`) |
 

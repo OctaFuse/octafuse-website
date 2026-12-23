@@ -4,9 +4,9 @@ description: "使用 GHCR 预构建镜像或 Compose 模板完成 Docker + Postg
 gatewayRef: v2.24.0
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components';
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-Docker 方案由三个匹配版本的容器组成，**代理（Proxy）与管理后台（Admin）必须连接同一个数据库**。代理端口默认 `8787`，管理后台端口默认 `8789`。
+Docker 方案由三个匹配版本的容器组成，**代理（Proxy）与管理后台（Admin）必须连接同一个数据库**。容器内 Proxy 监听 `8787`，Admin 监听 `8789`。宿主机端口取决于所选模板。
 
 ## 1. 官方容器镜像（v2.24.0）
 
@@ -16,8 +16,9 @@ Docker 方案由三个匹配版本的容器组成，**代理（Proxy）与管理
 - `ghcr.io/octafuse/octafuse-gateway-admin:v2.24.0`
 - `ghcr.io/octafuse/octafuse-gateway-migrate:v2.24.0`
 
-> [!TIP]
-> 生产环境建议固定具体版本标签（如 `:v2.24.0`）或镜像 Digest，不要混跑不同版本的 Proxy、Admin 与 migrate。
+<Aside type="tip">
+  生产环境建议固定具体版本标签（如 `:v2.24.0`）或镜像 Digest，不要混跑不同版本的 Proxy、Admin 与 migrate。
+</Aside>
 
 ## 2. 按场景选择 Compose 启动方式
 
@@ -28,18 +29,20 @@ Docker 方案由三个匹配版本的容器组成，**代理（Proxy）与管理
 
 ```bash
 git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
-cd octafuse-gateway/docker/examples
-cp env.compose.external.example .env.gateway
-# 编辑 .env.gateway：设置 IMAGE tag=v2.24.0、DATABASE_URL、ADMIN_USERNAME、ADMIN_PASSWORD
+cd octafuse-gateway
+cp docker/examples/env.compose.external.example docker/examples/.env.gateway
+# 编辑 docker/examples/.env.gateway，设置三个镜像的 v2.24.0 标签、数据库地址和管理员凭证
 
 # 1. 先执行一次性数据库迁移
-docker compose --env-file .env.gateway -f gateway.compose.yml --profile migrate run --rm migrate
+docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate run --rm migrate
 
 # 2. 启动 Proxy 与 Admin
-docker compose --env-file .env.gateway -f gateway.compose.yml up -d
+docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml up -d
 ```
 
-如需单独拆分部署，同目录也提供 `gateway.proxy.yml`（+ `env.proxy.example`）和 `gateway.admin.yml`（+ `env.admin.example`）。
+外置 Postgres 模板将 Proxy 和 Admin 分别映射到宿主机的 **18787** 和 **18789**。可在 `docker/examples/.env.gateway` 中修改 `GATEWAY_PROXY_PORT` 和 `GATEWAY_ADMIN_PORT`。
+
+如需单独拆分部署，`docker/examples/` 也提供 `gateway.proxy.yml`（+ `env.proxy.example`）和 `gateway.admin.yml`（+ `env.admin.example`）。
 
 </TabItem>
 <TabItem label="自带 Postgres（源码构建）">
@@ -67,6 +70,8 @@ docker compose -f docker/compose/node-mysql.yml up -d gateway-proxy gateway-admi
 - **仅支持常驻 Service 的 PaaS 平台**：`migrate` 镜像跑完会正常退出，作为常驻 Service 会被判定重启失败；此时推荐只在 Proxy 或 Admin **其中一侧**设置 `AUTO_MIGRATE=1` 启动前自动迁移，不要两侧同时常驻运行 `migrate`。
 
 ## 3. 核心环境变量参考
+
+以下变量由容器内的进程读取。Compose 的 `--env-file` 为模板提供替换值。使用 `gateway.compose.yml` 时，`AUTO_MIGRATE`、`CATALOG_BASE_URL` 等未在模板里声明的变量还需显式加入对应服务的 `environment`。
 
 ### `gateway-proxy` 容器
 
@@ -115,18 +120,20 @@ docker compose -f docker/compose/node-mysql.yml up -d gateway-proxy gateway-admi
 
 ## 6. HTTPS 反向代理与安全加固
 
-管理后台默认开启进程内**登录失败锁定**：同一来源或账号连续失败 5 次后，新登录请求进入 30 分钟冷却并返回 `429`（多副本场景各自独立计数）。
+Admin 按来源 IP 和进程全局分别统计登录失败。任一维度在 30 分钟内连续失败 5 次，便会触发 30 分钟冷却（`429`）。全局冷却期间，该进程上的所有账号都无法新登录。各副本独立计数。
 
 生产环境请使用 Nginx、Caddy 或 Traefik 配置 TLS 反向代理，并同时覆盖 **实时音频 WebSocket** 与 **MCP OAuth 2.0 发现路径**：
 
+以下示例假设反向代理运行在宿主机上，使用外置 Postgres 模板的默认映射。快速启动模板使用 `8787` 和 `8789`。如已改过端口，请以实际映射为准。
+
 ```nginx
-# Proxy（示例域名 gateway.example.com -> 127.0.0.1:8787）
+# Proxy（示例域名 gateway.example.com -> 127.0.0.1:18787）
 server {
   listen 443 ssl;
   server_name gateway.example.com;
 
   location / {
-    proxy_pass http://127.0.0.1:8787;
+    proxy_pass http://127.0.0.1:18787;
     proxy_http_version 1.1;
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection "upgrade";
@@ -136,13 +143,13 @@ server {
   }
 }
 
-# Admin（示例域名 gateway-admin.example.com -> 127.0.0.1:8789）
+# Admin（示例域名 gateway-admin.example.com -> 127.0.0.1:18789）
 server {
   listen 443 ssl;
   server_name gateway-admin.example.com;
 
   location / {
-    proxy_pass http://127.0.0.1:8789;
+    proxy_pass http://127.0.0.1:18789;
     proxy_http_version 1.1;
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection "upgrade";
@@ -157,10 +164,10 @@ server {
 
 ```text
 gateway.example.com {
-  reverse_proxy 127.0.0.1:8787
+  reverse_proxy 127.0.0.1:18787
 }
 gateway-admin.example.com {
-  reverse_proxy 127.0.0.1:8789
+  reverse_proxy 127.0.0.1:18789
 }
 ```
 

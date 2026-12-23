@@ -4,6 +4,8 @@ description: "Create custom Admin roles under subset constraints, assign staff a
 gatewayRef: v2.24.0
 ---
 
+import { Aside } from '@astrojs/starlight/components';
+
 Starting in **v2.22.0**, Admin includes built-in role-based access control (RBAC) so teams can issue individual staff logins with least-privilege scopes instead of sharing the environment Super Admin password.
 
 ## 1. Three Admin Identity Tiers
@@ -14,12 +16,13 @@ Starting in **v2.22.0**, Admin includes built-in role-based access control (RBAC
 | **Built-in `administrator` role** | Dynamically resolves to full Admin permissions and can manage all roles & staff accounts | Seeded skeleton role; **cannot be edited or deleted**. Staff accounts using it retain individual audit attribution |
 | **Custom role accounts** | Access restricted to granted modules; with `rbac.read` / `rbac.write`, enforced by **permission-subset constraints** | May manage only custom roles whose permissions are a subset of their own; cannot modify/assign `administrator` or reassign their own role |
 
-> [!NOTE]
-> `/api/admin/rbac/*` and `/api/admin/integration-keys/*` are browser-session only and reject Integration Keys (`api_key`).
+<Aside type="note">
+  `/api/admin/rbac/*` and `/api/admin/access-keys/*` are browser-session only and reject Integration Keys (`api_key`).
+</Aside>
 
 ## 2. Permission Matrix & Four Independent Secret Permissions
 
-Permissions match Admin sidebar modules in two tiers: **Read (`*.read`)** and **Write (`*.write`, which implies `*.read`)**.
+Dashboard, analytics, logs and audit modules are read-only. Where a module supports writes, `*.write` includes its corresponding `*.read` permission.
 
 ![Role creation modal showing sidebar-grouped permission toggles, Only Granted filter, and independent secret-read switches](/screenshots/v2-22-0-rbac-role-permissions.webp)
 
@@ -32,7 +35,9 @@ Four modules handling sensitive credentials define **independent secret-read per
 | `mcp.secrets.read` | `mcp.read` | MCP upstream URLs and auth headers |
 | `config.secrets.read` | `config.read` | Sensitive system configs such as alert webhooks |
 
-User API Keys and Integration Keys return plaintext under `user_keys.read` and `admin_keys.read` respectively. Playground & Simulator require `routes.write`; Maintenance Mode uses `config.read` / `config.write`.
+- `user_keys.read` allows access to user API keys in plaintext.
+- The integration key list shows masked values. To view an existing secret, the browser session calls `GET /api/admin/access-keys/:id/secret`. The operator needs `admin_keys.read` and must be able to manage all permissions granted to the target key.
+- Playground and Simulator require `routes.write`. Maintenance mode uses `config.read` and `config.write`.
 
 ## 3. Managing Roles & Staff Accounts
 

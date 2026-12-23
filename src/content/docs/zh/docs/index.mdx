@@ -72,4 +72,4 @@ import { Card } from '@astrojs/starlight/components';
 
 - **官网预设目录**：管理后台默认从 `https://octafuse.dev` 读取[供应商目录](/zh/catalog/providers/)与[模型目录](/zh/catalog/models/)，用于一键导入与字段级对比同步（支持汇率自动换算）。
 - **网关公开目录 `GET /catalog/models`**：无需用户密钥，返回你当前实例已启用路由的模型与公共折扣信息，适合门户展示。
-- **客户端模型列表 `GET /v1/models`**：使用用户密钥调用，按该用户可见的模型与计费折扣返回列表（支持 `kind=llm|image|asr|tts|embedding|audio|all` 筛选）。
+- **客户端模型列表 `GET /v1/models`** 使用用户密钥查询，默认返回 `default`、`free` 两组的语言模型和用户折扣。可按[模型类型和路由组](/zh/docs/guides/models/)筛选。

@@ -35,7 +35,9 @@ gatewayRef: v2.24.0
 ## 三个发现入口
 
 - 官网目录：Gateway 管理后台默认读取的导入预设，官网发布后即可导入，可包含尚未在你部署中启用的模型。
-- 你的网关 `GET /catalog/models`：公开发现有活跃路由的能力。
-- 用户 `GET /v1/models`：客户端模型列表；默认 LLM，其他类型使用 `kind=image/asr/tts/embedding` 等筛选。
+- `GET /catalog/models` 公开列出当前实例有活跃路由的模型，默认覆盖所有活跃路由组。
+- `GET /v1/models` 使用用户密钥查询，返回用户折扣，默认只列出 `default` 和 `free` 组的语言模型。
+
+`kind=all` 只取消模型类型筛选。假如一个模型只配置在 `web` 组，客户端要同时发现它和默认两组的模型，可请求 `GET /v1/models?kind=all&route_groups=default,free,web`。调用时在模型 ID 后加 `:web`。
 
 协议、模态和类型判定见 [模型类型参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/model-kinds.md)；[接入客户端](/zh/docs/guides/clients/)说明模型 ID 和路由组的写法。

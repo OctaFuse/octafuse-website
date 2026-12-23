@@ -28,8 +28,8 @@ gatewayRef: v2.24.0
 
 1. **MCP 仅支持远程 Streamable HTTP**：网关不托管本地 `stdio` 子进程，也不自动把内置 `/v1/tools/*` REST 工具包装成 MCP 工具。
 2. **实时音频依赖长连接链路**：DashScope 与 ElevenLabs 实时语音识别/合成走 WebSocket（HTTP Upgrade），经过 Nginx / CDN 时须放行 `Upgrade` 与 `Connection` 请求头。
-3. **测试工具的适用范围**：管理后台「调试台」直连上游（`v2.22.0` 起已放行停用中供应商用于连通性验证），**不经过鉴权、故障转移和用户扣费**；要完整验证整条链路，请使用「模拟器」或真实客户端密钥调用 Proxy。
-4. **RBAC 与集成密钥边界**：`/api/admin/rbac/*` 与 `/api/admin/integration-keys/*` 仅允许控制台超管或具备权限的管理账号通过浏览器会话操作，**不允许通过集成密钥调用**；环境变量配置的 `ADMIN_USERNAME` 仍是唯一超级管理员。
+3. **测试工具的适用范围**：管理后台「调试台」直连上游（`v2.22.0` 起已放行停用中供应商用于连通性验证），**不经过鉴权、故障转移和用户扣费**；要完整验证整条链路，请使用[模拟器](/zh/docs/features/simulator/)或真实客户端密钥调用 Proxy。
+4. **RBAC 与集成密钥边界**：`/api/admin/rbac/*` 与 `/api/admin/access-keys/*` 仅允许控制台超管或具备权限的管理账号通过浏览器会话操作，**不允许通过集成密钥调用**；环境变量配置的 `ADMIN_USERNAME` 仍是唯一超级管理员。
 
 底层支持矩阵见 [厂商能力覆盖](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/native-provider-coverage.md) 与 [适配器与驱动](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/architecture/adapters-and-drivers.md)。
 
