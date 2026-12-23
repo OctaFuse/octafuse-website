@@ -4,24 +4,67 @@ description: "Deploy, configure, and operate OctaFuse Gateway v2.24.0 across fou
 gatewayRef: v2.24.0
 ---
 
-These docs match **OctaFuse Gateway v2.24.0** and are organized into four sections: **Quick Start**, **Production Deployment**, **Feature Guides**, and **Appendix**. For raw internal schemas, API specs, and migration files, see [GitHub Technical Reference](/en/docs/github-reference/).
+import { Card } from '@astrojs/starlight/components';
+
+These guides cover OctaFuse Gateway v2.24.0. Start with the [quick start](/en/docs/quick-start/) or check the [release notes](/en/updates/) before upgrading.
 
 ## Navigate by Stage
 
-| Section | What It Helps You Do | Key Pages |
-|---|---|---|
-| **1. Quick Start** | Run your first call locally, connect SDKs/IDEs, and check supported protocols & limits | [Quick start](/en/docs/quick-start/) · [Connect SDKs & clients](/en/docs/guides/clients/) · [Capabilities & limits](/en/docs/capabilities/) |
-| **2. Production Deployment** | Choose Docker or Cloudflare, configure TLS/reverse proxies, upgrade, and run maintenance windows | [Choose deployment](/en/docs/deploy/overview/) · [Docker deployment](/en/docs/deploy/docker/) · [Cloudflare deployment](/en/docs/deploy/cloudflare/) · [Upgrades & migrations](/en/docs/deploy/upgrades/) |
-| **3. Feature Guides** | Onboard providers/models, configure routing & three-ledger billing, enable MCP OAuth, delegate RBAC roles, and debug logs | [Routing & failover](/en/docs/guides/routing/) · [Quotas, pricing & discounts](/en/docs/guides/billing/) · [MCP & OAuth](/en/docs/guides/mcp/) · [Roles & RBAC](/en/docs/guides/rbac/) · [Request flows & logs](/en/docs/guides/request-logs/) |
-| **4. Appendix** | Look up common troubleshooting issues & env vars, browse provider/model catalogs, or open repo references | [FAQ & environment variables](/en/docs/faq/) · [Provider catalog](/en/catalog/providers/) · [Model catalog](/en/catalog/models/) · [GitHub technical reference](/en/docs/github-reference/) |
+<div class="of-doc-path-grid not-content">
+  <Card icon="rocket" title="Quick start">
+    Make a local request and connect your apps.
+
+    - [Quick start](/en/docs/quick-start/)
+    - [Supported capabilities](/en/docs/capabilities/)
+    - [Provider setup](/en/docs/guides/providers/)
+    - [SDKs and clients](/en/docs/guides/clients/)
+  </Card>
+  <Card icon="server" title="Production deployment">
+    Choose a hosting option and plan upgrades.
+
+    - [Compare deployment options](/en/docs/deploy/overview/)
+    - [Self-host with Docker](/en/docs/deploy/docker/)
+    - [Deploy to Cloudflare](/en/docs/deploy/cloudflare/)
+    - [Upgrades and migrations](/en/docs/deploy/upgrades/)
+  </Card>
+  <Card icon="setting" title="Feature guides">
+    Control routing, billing, and access.
+
+    - [Routing and failover](/en/docs/guides/routing/)
+    - [Quotas, pricing, and discounts](/en/docs/guides/billing/)
+    - [MCP and OAuth](/en/docs/guides/mcp/)
+    - [Roles and RBAC](/en/docs/guides/rbac/)
+  </Card>
+  <Card icon="open-book" title="Appendix">
+    Find presets, settings, and API references.
+
+    - [FAQ and environment variables](/en/docs/faq/)
+    - [Provider catalog](/en/catalog/providers/)
+    - [Model catalog](/en/catalog/models/)
+    - [GitHub technical reference](/en/docs/github-reference/)
+  </Card>
+</div>
 
 ## Shortest Setup Path
 
-You do not need to configure every feature up front. Follow these five steps to complete your first end-to-end call:
+Once the gateway is running, test your route in the playground before sending a request with a user API key.
 
-**Import a Provider → Import a Model → Add a Route (test in Playground) → Create a User & API Key → Send your first request**
+<div class="of-flow not-content">
 
-![Model routes grouped by request surface, route group, strategy, and scheduled multipliers](/screenshots/v2-21-0-route-list.webp)
+1. [Import a provider](/en/docs/guides/providers/)
+2. [Import a model](/en/docs/guides/models/)
+3. [Test a route](/en/docs/guides/routing/)
+4. [Create a user and key](/en/docs/quick-start/#2-configure-one-model)
+5. [Send a request](/en/docs/quick-start/#3-send-your-first-real-request)
+
+</div>
+
+<details>
+<summary>View the route list in the admin console</summary>
+
+[![Model routes grouped by request surface, route group, strategy, and scheduled multipliers](/screenshots/v2-21-0-route-list.webp)](/screenshots/v2-21-0-route-list.webp)
+
+</details>
 
 After go-live, inspect [Request flows & logs](/en/docs/guides/request-logs/) to trace upstream attempts and charges, then tune weights or circuit breakers in [Usage & reliability analytics](/en/docs/guides/analytics/).
 
@@ -30,5 +73,3 @@ After go-live, inspect [Request flows & logs](/en/docs/guides/request-logs/) to 
 - **Official preset catalog**: Admin fetches [Provider catalog](/en/catalog/providers/) and [Model catalog](/en/catalog/models/) from `https://octafuse.dev` for one-click import and field-by-field sync (with automatic exchange-rate conversion).
 - **Gateway public catalog `GET /catalog/models`**: Unauthenticated endpoint listing models with active routes and public group discounts on your instance, intended for storefront portals.
 - **Client model list `GET /v1/models`**: Authenticated with a user key; returns models visible to that user with user-level discounts (`kind=llm|image|asr|tts|embedding|audio|all`).
-
-See [Updates](/en/updates/) for release notes across versions.
