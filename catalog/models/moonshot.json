@@ -341,5 +341,54 @@
 			]
 		},
 		"released": "2026-10-23"
+	},
+	{
+		"id": "kimi-k3.2-flash",
+		"display_name": "Kimi K3.2 Flash",
+		"description": "Kimi's first Flash model for everyday, high-frequency, and latency-sensitive work. It has a 1M context window and native image and video input, with a focus on speed and cost. K3.1 Pro remains stronger on harder tasks.",
+		"i18n": {
+			"en": "Kimi's first Flash model for everyday, high-frequency, and latency-sensitive work. It has a 1M context window and native image and video input, with a focus on speed and cost. K3.1 Pro remains stronger on harder tasks.",
+			"zh": "Kimi 首个 Flash 模型，面向日常高频与低延迟任务。支持 1M 上下文，原生支持图片和视频输入，侧重速度与成本。更难的任务仍以 K3.1 Pro 更强。",
+			"ja": "日常の高頻度・低遅延向けの、Kimi 初の Flash モデルです。1M コンテキストと画像・動画のネイティブ入力に対応し、速度とコストを重視します。より難しい作業では K3.1 Pro の方が強いです。",
+			"ko": "일상적인 고빈도·저지연 작업을 위한 Kimi 최초의 Flash 모델입니다. 1M 컨텍스트와 이미지·비디오 네이티브 입력을 지원하며 속도와 비용에 초점을 둡니다. 더 어려운 작업에서는 K3.1 Pro가 더 강합니다."
+		},
+		"vendor": "moonshot",
+		"context_window": 1000000,
+		"max_tokens": 1000000,
+		"pricing": {
+			"usd": {
+				"tiers": [
+					{
+						"upto": null,
+						"input_price": 0.3,
+						"output_price": 1.2,
+						"cache_read_price": 0.006,
+						"cache_write_price": 0.3
+					}
+				]
+			},
+			"cny": {
+				"tiers": [
+					{
+						"upto": null,
+						"input_price": 2,
+						"output_price": 8,
+						"cache_read_price": 0.04,
+						"cache_write_price": 2
+					}
+				]
+			}
+		},
+		"modalities": {
+			"input": [
+				"text",
+				"image",
+				"video"
+			],
+			"output": [
+				"text"
+			]
+		},
+		"released": "2026-12-22"
 	}
 ]
