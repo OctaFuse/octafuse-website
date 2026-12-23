@@ -24,6 +24,10 @@
 	--sl-shadow-sm: 0 1px 3px #0002;
 	--sl-shadow-md: 0 8px 28px #0003;
 	--sl-shadow-lg: 0 16px 52px #0005;
+	--of-screenshot-shadow:
+		0 1px 2px #0004,
+		0 6px 14px -6px #0006,
+		0 22px 48px -20px #000a;
 }
 
 :root[data-theme='light'],
@@ -51,6 +55,10 @@
 	--sl-shadow-sm: 0 1px 3px #162c5108;
 	--sl-shadow-md: 0 8px 28px #1736640f;
 	--sl-shadow-lg: 0 16px 52px #17366417;
+	--of-screenshot-shadow:
+		0 1px 2px #10234b0d,
+		0 6px 14px -6px #10234b1a,
+		0 22px 48px -20px #17366438;
 }
 
 :root,
@@ -203,15 +211,6 @@ header.header > .header {
 	[data-has-sidebar] .sl-markdown-content :is(th, td, table code) {
 		overflow-wrap: anywhere;
 	}
-
-	[data-has-sidebar] main h1 {
-		font-size: clamp(1.85rem, 3vw, 2.4rem);
-		letter-spacing: -0.025em;
-	}
-
-	[data-has-sidebar] .sl-markdown-content .sl-heading-wrapper {
-		margin-top: 2rem;
-	}
 }
 
 @media screen and (max-width: 40rem) {
@@ -292,7 +291,56 @@ header.header > .header {
 	}
 }
 
-/* Main prose */
+/* Article typography */
+html:not([data-has-hero]) main h1,
+html:has(.catalog-explorer) .hero h1 {
+	font-size: clamp(1.875rem, 3vw, 2.5rem);
+	line-height: 1.25;
+	letter-spacing: -0.025em;
+	text-wrap: balance;
+}
+
+.sl-markdown-content {
+	--sl-content-width: min(78rem, calc(100vw - 2rem));
+	--sl-text-h2: clamp(1.375rem, 2vw, 1.625rem);
+	--sl-text-h3: clamp(1.1875rem, 1.6vw, 1.3125rem);
+	--sl-text-h4: 1.125rem;
+	--sl-text-h5: 1rem;
+	--sl-line-height-headings: 1.35;
+}
+
+.sl-markdown-content .sl-heading-wrapper {
+	letter-spacing: -0.015em;
+	text-wrap: pretty;
+}
+
+.sl-markdown-content .sl-heading-wrapper:where(:not(:first-child)) {
+	margin-top: 1.75rem;
+}
+
+.sl-markdown-content .level-h2:where(:not(:first-child)) {
+	margin-top: clamp(2rem, 3vw, 2.5rem);
+}
+
+.sl-markdown-content .sl-heading-wrapper + :is(p, ul, ol, table) {
+	margin-top: 0.75rem;
+}
+
+.sl-markdown-content > :is(p, ul, ol) {
+	line-height: 1.8;
+	overflow-wrap: anywhere;
+}
+
+.sl-markdown-content > :is(ul, ol) > li + li {
+	margin-top: 0.5rem;
+}
+
+.sl-markdown-content table {
+	font-size: 0.9375rem;
+	line-height: 1.65;
+}
+
+/* Content layout */
 main .content-panel {
 	border-radius: 0;
 }
@@ -302,10 +350,6 @@ main a:not([class]) {
 	text-decoration-color: var(--of-link-underline);
 	text-underline-offset: 0.15em;
 	transition: color 0.15s ease, text-decoration-color 0.15s ease;
-}
-
-.sl-markdown-content {
-	--sl-content-width: min(78rem, calc(100vw - 2rem));
 }
 
 /* Updates are a standalone editorial section, not part of the docs shell. */
@@ -321,22 +365,10 @@ html:not([data-has-sidebar]):has(.update-archive) .sl-container,
 html:not([data-has-sidebar]):has(.update-page-title) .sl-container {
 	margin-inline: auto;
 }
+
 html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content {
 	--sl-content-width: inherit;
-	line-height: 1.78;
 }
-
-html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > ul,
-html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > ol {
-	display: grid;
-	gap: 0.65rem;
-}
-
-html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > ul li,
-html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > ol li {
-	margin-top: 0;
-}
-
 
 html[data-has-hero]:not([data-has-sidebar]) .sl-container {
 	margin-inline: auto;
@@ -404,7 +436,7 @@ main pre {
 }
 
 /* Expressive Code only shows a title bar for terminals by default. */
-[data-has-sidebar] .expressive-code .frame:not(.has-title) {
+.sl-markdown-content .expressive-code .frame:not(.has-title) {
 	--bar-height: 2.75rem;
 	border: 1px solid var(--of-border-default);
 	border-radius: 0.75rem;
@@ -496,16 +528,6 @@ main pre {
 	background: var(--of-card-icon-bg);
 	color: var(--of-accent);
 	border: 0;
-}
-
-.sl-markdown-content .sl-heading-wrapper h2 {
-	margin-block: 0 0.5rem;
-	font-size: clamp(1.35rem, 2vw, 1.65rem);
-	letter-spacing: -0.02em;
-}
-
-.sl-markdown-content .sl-heading-wrapper h3 {
-	margin-top: 0;
 }
 
 .sl-markdown-content hr {
@@ -657,11 +679,26 @@ main pre {
 	}
 }
 
-/* Keep screenshots within the article column. Full-resolution images open via their links. */
+/* Product screenshots share the same frame across Markdown, figures and tabs. */
+.sl-markdown-content img[src^="/screenshots/"] {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin-inline: auto;
+	border: 1px solid var(--of-card-border);
+	border-radius: clamp(0.5rem, 1vw, 0.875rem);
+	background: var(--of-surface-card-solid);
+	box-shadow: var(--of-screenshot-shadow);
+	transition: border-color 0.18s ease;
+}
+
+.sl-markdown-content a:is(:hover, :focus-visible) img[src^="/screenshots/"] {
+	border-color: var(--of-card-border-hover);
+}
+
 .of-update-screenshot,
-html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p:has(> img:only-child),
-html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p:has(> a:only-child > img:only-child) {
-	margin: 1.65rem 0 0.75rem;
+.sl-markdown-content > p:has(img[src^="/screenshots/"]) {
+	margin: 1.75rem 0 2rem;
 	text-align: center;
 }
 
@@ -672,54 +709,25 @@ html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p:ha
 .of-update-screenshot a {
 	display: inline-block;
 	max-width: 100%;
-	border-radius: 0.75rem;
 	line-height: 0;
 }
 
-.of-update-screenshot img,
-html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p > img,
-html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p > a > img {
-	display: block;
-	width: auto;
-	max-width: 100%;
-	height: auto;
-	margin-inline: auto;
-	border: 1px solid var(--of-card-border);
-	border-radius: 0.75rem;
-	background: var(--of-surface-card-solid);
-	box-shadow:
-		0 0 0 1px var(--of-accent-soft),
-		0 18px 42px hsl(225 45% 2% / 0.45);
-	transition: border-color 0.18s ease, box-shadow 0.18s ease;
+.sl-markdown-content > :is(.of-update-screenshot, p:has(img[src^="/screenshots/"])):has(+ p > em:only-child) {
+	margin-bottom: 0;
 }
 
-html[data-theme='light'] .of-update-screenshot img,
-html[data-theme='light']:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p > img,
-html[data-theme='light']:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p > a > img {
-	box-shadow:
-		0 1px 2px hsl(220 30% 10% / 0.06),
-		0 12px 30px hsl(220 30% 10% / 0.1);
-}
-
-.of-update-screenshot a:hover img {
-	border-color: var(--of-card-border-hover);
-}
-
-html:not([data-has-sidebar]):has(.update-page-title) .of-update-screenshot + p:has(> em:only-child),
-html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p:has(> img:only-child) + p:has(> em:only-child),
-html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p:has(> a:only-child > img:only-child) + p:has(> em:only-child) {
-	text-wrap: balance;
-	margin: 0.7rem auto 1.85rem;
+.sl-markdown-content > :is(.of-update-screenshot, p:has(img[src^="/screenshots/"])) + p:has(> em:only-child),
+.of-doc-figure figcaption {
+	margin: 1rem auto 1.75rem;
 	color: var(--of-text-muted);
 	font-size: var(--sl-text-sm);
 	line-height: 1.6;
 	text-align: center;
-}
+	text-wrap: balance;
 
-html:not([data-has-sidebar]):has(.update-page-title) .of-update-screenshot + p:has(> em:only-child) > em,
-html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p:has(> img:only-child) + p:has(> em:only-child) > em,
-html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p:has(> a:only-child > img:only-child) + p:has(> em:only-child) > em {
-	font-style: normal;
+	& > em {
+		font-style: normal;
+	}
 }
 
 .of-screenshot-grid {
@@ -742,19 +750,7 @@ html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p:ha
 }
 
 .of-doc-figure img {
-	display: block;
 	width: 100%;
-	border: 1px solid var(--of-card-border);
-	border-radius: 0.55rem;
-	background: var(--of-surface-card-solid);
-	box-shadow: var(--sl-shadow-md);
-}
-
-.of-doc-figure figcaption {
-	margin-top: 0.55rem;
-	color: var(--of-text-muted);
-	font-size: var(--sl-text-sm);
-	line-height: 1.45;
 }
 
 @media (max-width: 58rem) {
@@ -766,11 +762,6 @@ html:not([data-has-sidebar]):has(.update-page-title) .sl-markdown-content > p:ha
 html:has(.catalog-explorer) .hero {
 	grid-template-columns: minmax(0, 1fr);
 	padding-block: 1.5rem 0.5rem;
-}
-
-html:has(.catalog-explorer) .hero h1 {
-	font-size: clamp(2rem, 3.4vw, 2.65rem);
-	letter-spacing: -0.03em;
 }
 
 html:has(.catalog-explorer) .hero .tagline {

@@ -43,17 +43,6 @@ const base = en ? '/en' : '/zh';
 		</div>
 		<figure class="of-home-demo" data-pagefind-ignore>
 			<Fragment set:html={en ? flowEn : flowZh} />
-			<figcaption>
-				<label class="of-demo-toggle">
-					<input type="checkbox" aria-label={en ? 'Pause animation' : '暂停动画'} />
-					<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-						<path d="M3 2h3v12H3zm7 0h3v12h-3z" />
-						<path d="M4 2v12l10-6z" />
-					</svg>
-					<span>{en ? 'Pause' : '暂停'}</span>
-					<span>{en ? 'Play' : '播放'}</span>
-				</label>
-			</figcaption>
 		</figure>
 	</div>
 	<div class="of-ecosystem" data-pagefind-ignore>

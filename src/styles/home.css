@@ -163,47 +163,6 @@
 	mask-image: radial-gradient(ellipse, black 25%, transparent 72%);
 }
 
-.of-home-demo figcaption {
-	position: absolute;
-	bottom: -0.6rem;
-	right: 0;
-	font-size: 0.78rem;
-	color: var(--of-text-muted);
-}
-
-.of-demo-toggle {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.4rem;
-	min-height: 2rem;
-	cursor: pointer;
-}
-
-.of-demo-toggle input {
-	position: absolute;
-	opacity: 0;
-}
-
-.of-demo-toggle:focus-within {
-	outline: 2px solid var(--of-accent-strong);
-	outline-offset: 3px;
-}
-
-.of-demo-toggle:not(:has(:checked)) :is(path, span):last-child,
-.of-demo-toggle:has(:checked) :is(path, span):first-of-type {
-	display: none;
-}
-
-.of-home-demo:has(input:checked) .of-map * {
-	animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.of-demo-toggle {
-		display: none;
-	}
-}
-
 .of-ecosystem {
 	display: grid;
 	gap: 1.8rem;
@@ -299,7 +258,8 @@ html:has(.of-home-hero) .card .icon {
 html:has(.of-home-hero) .card .body {
 	display: flex;
 	flex-direction: column;
-	font-size: 0.96rem;
+	font-size: 1rem;
+	line-height: 1.7;
 	text-wrap: pretty;
 }
 
@@ -330,9 +290,6 @@ html:has(.of-home-hero) starlight-tabs {
 
 html:has(.of-home-hero) [role='tabpanel'] img {
 	width: 100%;
-	border: 1px solid var(--of-border-default);
-	border-radius: 0.85rem;
-	box-shadow: var(--sl-shadow-lg);
 }
 
 html:has(.of-home-hero) .sl-markdown-content > p:last-child {
@@ -404,18 +361,5 @@ html:has(.of-home-hero) .sl-markdown-content > p:last-child {
 
 	.brand-strip {
 		grid-template-columns: repeat(2, 1fr);
-	}
-
-	.of-home-demo figcaption {
-		bottom: -1rem;
-	}
-
-	.of-demo-toggle {
-		width: 2rem;
-		justify-content: center;
-	}
-
-	.of-demo-toggle span {
-		display: none;
 	}
 }
