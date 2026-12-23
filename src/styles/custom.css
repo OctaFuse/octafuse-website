@@ -208,36 +208,124 @@ header.header > .header {
 		table-layout: auto;
 	}
 
-	[data-has-sidebar] .sl-markdown-content :is(th, td, table code) {
+	[data-has-sidebar] .sl-markdown-content table code {
 		overflow-wrap: anywhere;
 	}
 }
 
+/* Reference entries keep long commands and explanations out of narrow cells. */
+.sl-markdown-content dl {
+	overflow-wrap: anywhere;
+}
+
+.sl-markdown-content dt {
+	color: var(--of-text-primary);
+	font-weight: 600;
+}
+
+.sl-markdown-content dd {
+	margin: 0.25rem 0 0;
+	padding-inline-start: 0;
+}
+
+.sl-markdown-content dd + dt {
+	margin-top: 1rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--sl-color-hairline-light);
+}
+
+.sl-markdown-content dt small {
+	display: inline-block;
+	margin-inline-start: 0.4rem;
+	font-size: 0.875rem;
+	color: var(--of-text-muted);
+	font-weight: 400;
+}
+
+.sl-markdown-content .of-issues dt::before {
+	content: '';
+	display: inline-block;
+	width: 0.45rem;
+	height: 0.45rem;
+	margin-inline-end: 0.55rem;
+	border-radius: 50%;
+	background: #ec9236;
+	vertical-align: 0.12em;
+}
+
+.sl-markdown-content .of-issues dd {
+	padding-inline-start: 1rem;
+}
+
+.sl-markdown-content .of-issues dd > code:first-child {
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--of-text-muted);
+}
+
+@media (min-width: 48rem) {
+	.sl-markdown-content .of-pairs {
+		display: grid;
+		grid-template-columns: 32% minmax(0, 1fr);
+	}
+
+	.sl-markdown-content .of-pairs :is(dt, dd) {
+		margin: 0;
+		padding-block: 0.75rem;
+		border-bottom: 1px solid var(--sl-color-hairline-light);
+		border-top: none;
+	}
+
+	.sl-markdown-content .of-pairs dt {
+		padding-inline-end: 1rem;
+	}
+}
+
+@media screen and (min-width: 40rem) {
+	.of-deployment th:first-child {
+		width: 18%;
+	}
+}
+
 @media screen and (max-width: 40rem) {
-	[data-has-sidebar] .sl-markdown-content th:first-child {
-		min-width: 7.5rem;
+	[data-has-sidebar] .sl-markdown-content :is(th, td) {
+		padding: 0.55rem;
 	}
 
-	[data-has-sidebar] .sl-markdown-content table:has(th:nth-child(3)) {
+	/* Keep both deployment options together under each criterion. */
+	.of-deployment thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.of-deployment :is(tbody, tr, td) {
 		display: block;
-		overflow-x: auto;
-		@supports (animation-timeline: scroll(self inline)) {
-			animation: table-scroll-hint linear both;
-			animation-timeline: scroll(self inline);
-		}
+		margin: 0;
 	}
 
-	@keyframes table-scroll-hint {
-		0%, 95% {
-			mask-image: linear-gradient(to left, transparent, black 1.5rem);
-		}
-		100% {
-			mask-image: none;
-		}
+	.of-deployment tr {
+		padding: 0.75rem 0.9rem;
 	}
 
-	[data-has-sidebar] .sl-markdown-content table:has(th:nth-child(3)) th {
-		min-width: 10rem;
+	[data-has-sidebar] .of-deployment td {
+		padding: 0;
+		border: 0;
+	}
+
+	.of-deployment td + td::before {
+		display: block;
+		margin-top: 0.5rem;
+		font-weight: 600;
+		color: var(--of-accent-strong);
+		content: 'Docker';
+	}
+
+	.of-deployment td:last-child::before {
+		content: 'Cloudflare Workers';
 	}
 }
 
@@ -335,7 +423,7 @@ html:has(.catalog-explorer) .hero h1 {
 	margin-top: clamp(2rem, 3vw, 2.5rem);
 }
 
-.sl-markdown-content .sl-heading-wrapper + :is(p, ul, ol, table) {
+.sl-markdown-content .sl-heading-wrapper + :is(p, ul, ol, table, dl) {
 	margin-top: 0.75rem;
 }
 

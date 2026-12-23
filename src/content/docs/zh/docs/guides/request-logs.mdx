@@ -35,11 +35,16 @@ gatewayRef: v2.24.0
 
 打开文本流的「用量与记账（Accounting）」，先看输入、输出和缓存用量，再核对用户计费。状态为 `incomplete` 时，错误信息有助于判断哪些用量已到达。
 
-| 错误信息 | 如何解读 |
-|---|---|
-| `Stream usage timeout (partial usage recorded)` | 记账超时，网关保留了部分用量。这笔请求可能有费用。 |
-| `Stream usage timeout (no usage within limit)` | 记账超时前没有可用的正数用量记录。 |
-| `Stream ended before final usage available` | Anthropic 流只上报了首帧用量就结束了。核对输入和缓存明细。 |
+<dl class="of-issues">
+  <dt>记账超时，已记录部分用量</dt>
+  <dd>`Stream usage timeout (partial usage recorded)`<br />这笔请求可能产生费用。打开「用量与记账」，核对已记录的输入、输出和缓存用量。</dd>
+
+  <dt>记账超时，未收到有效用量</dt>
+  <dd>`Stream usage timeout (no usage within limit)`<br />等待窗口结束前没有收到正数用量。核对超时设置和上游返回的用量事件。</dd>
+
+  <dt>流提前结束，只收到首帧用量</dt>
+  <dd>`Stream ended before final usage available`<br />Anthropic 的首帧可能已经包含输入和缓存用量。先核对这两项，再看用户扣费。</dd>
+</dl>
 
 [![未完成的 Anthropic 流式请求详情，用量与记账显示输入 62、输出 1、总计 63 个 Token](/screenshots/v2-24-0-accounting-zh.webp)](/screenshots/v2-24-0-accounting-zh.webp)
 

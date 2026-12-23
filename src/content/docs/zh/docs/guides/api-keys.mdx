@@ -21,11 +21,18 @@ gatewayRef: v2.24.0
 
 ## 四种凭证的用途
 
-| 凭证 | 保存或使用位置 |
-|---|---|
-| 上游供应商凭证 | 供应商配置，用于网关请求上游 |
-| 用户 `sk-…` | 客户端请求 Proxy，费用归属用户 |
-| MCP `oat_…` | OAuth 客户端访问 MCP，仅限 MCP 作用域 |
-| Admin 集成密钥 | 受信任服务端调用管理接口，按最小权限分发 |
+<dl class="of-pairs">
+  <dt>上游供应商凭证</dt>
+  <dd>供应商配置，用于网关请求上游</dd>
+
+  <dt>用户 `sk-…`</dt>
+  <dd>客户端请求 Proxy，费用归属用户</dd>
+
+  <dt>MCP `oat_…`</dt>
+  <dd>OAuth 客户端访问 MCP，仅限 MCP 作用域</dd>
+
+  <dt>Admin 集成密钥</dt>
+  <dd>受信任服务端调用管理接口，按最小权限分发</dd>
+</dl>
 
 [用户管理](/zh/docs/guides/users/) · [系统集成](/zh/docs/guides/integration/) · [MCP OAuth](/zh/docs/guides/oauth/)

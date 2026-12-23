@@ -21,11 +21,18 @@ Model listing and user quota queries do not consume key/user RPM and can support
 
 ## Four credential types
 
-| Credential | Purpose |
-|---|---|
-| Provider credential | Gateway calls to the upstream provider |
-| User `sk-…` key | Client requests to Proxy, charged to the user |
-| MCP `oat_…` token | OAuth access to MCP endpoints only |
-| Admin integration key | Trusted server calls to scoped management APIs |
+<dl class="of-pairs">
+  <dt>Provider credential</dt>
+  <dd>Gateway calls to the upstream provider</dd>
+
+  <dt>User `sk-…` key</dt>
+  <dd>Client requests to Proxy, charged to the user</dd>
+
+  <dt>MCP `oat_…` token</dt>
+  <dd>OAuth access to MCP endpoints only</dd>
+
+  <dt>Admin integration key</dt>
+  <dd>Trusted server calls to scoped management APIs</dd>
+</dl>
 
 [Users](/en/docs/guides/users/) · [System integration](/en/docs/guides/integration/) · [MCP OAuth](/en/docs/guides/oauth/)

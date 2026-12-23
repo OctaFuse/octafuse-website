@@ -73,34 +73,98 @@ docker compose -f docker/compose/node-mysql.yml up -d gateway-proxy gateway-admi
 
 以下变量由容器内的进程读取。Compose 的 `--env-file` 为模板提供替换值。使用 `gateway.compose.yml` 时，`AUTO_MIGRATE`、`CATALOG_BASE_URL` 等未在模板里声明的变量还需显式加入对应服务的 `environment`。
 
+除标注「必填」的变量外，其余变量均可选。
+
 ### `gateway-proxy` 容器
 
-| 变量 | 必填 | 默认值 / 说明 |
-|---|---|---|
-| `DATABASE_URL` | 是 | Postgres 连接串或 `mysql://` 连接串 |
-| `DATABASE_DRIVER` | 否 | 省略默认 `postgres`；使用 MySQL 时**必须**填 `mysql` |
-| `PORT` | 否 | 默认 `8787` |
-| `AUTO_MIGRATE` | 否 | 默认关闭；设 `1` / `true` 可在启动前执行幂等迁移 |
-| `STREAM_FIRST_CHUNK_TIMEOUT_MS` | 否 | 文本流式首包上限（毫秒），默认 `120000`（2 分钟）；以下超时均优先读取后台「系统配置 → 路由与超时」热配置 |
-| `STREAM_IDLE_TIMEOUT_MS` | 否 | 已出内容后的流式空闲上限（毫秒），默认 `90000`（90 秒） |
-| `STREAM_HEADERS_TIMEOUT_MS` | 否 | 等待上游响应头上限（毫秒），默认 `60000`（60 秒） |
-| `IMAGE_TIMEOUT_MS` / `ASR_TIMEOUT_MS` / `TTS_TIMEOUT_MS` / `EMBEDDING_TIMEOUT_MS` | 否 | 非 LLM 上游超时兜底（毫秒），默认 `600000` / `120000` / `120000` / `60000` |
-| `USAGE_SAFETY_TIMEOUT_MS` | 否 | 等待用量的时间窗口，默认 `600000` 毫秒（10 分钟）。文本流收到有效 SSE 内容时重新计时，注释心跳和空行不续期。 |
+<dl>
+  <dt>`DATABASE_URL` <small>必填</small></dt>
+  <dd>填写 Postgres 连接串或以 `mysql://` 开头的 MySQL 连接串。</dd>
+
+  <dt>`DATABASE_DRIVER` <small>默认 `postgres`</small></dt>
+  <dd>使用 MySQL 时必须设为 `mysql`。</dd>
+
+  <dt>`PORT` <small>默认 `8787`</small></dt>
+  <dd>容器内的监听端口。</dd>
+
+  <dt>`AUTO_MIGRATE` <small>默认 关闭</small></dt>
+  <dd>设为 `1` 或 `true`，服务启动前会执行幂等迁移。</dd>
+</dl>
+
+**上游超时**
+
+以下超时均以毫秒为单位。后台「系统配置 → 路由与超时」的设置优先，未配置时才使用环境变量。
+
+<dl>
+  <dt>`STREAM_HEADERS_TIMEOUT_MS` <small>默认 `60000` ms</small></dt>
+  <dd>等待上游响应头，默认 60 秒。</dd>
+
+  <dt>`STREAM_FIRST_CHUNK_TIMEOUT_MS` <small>默认 `120000` ms</small></dt>
+  <dd>等待文本流的首个内容块，默认 2 分钟。</dd>
+
+  <dt>`STREAM_IDLE_TIMEOUT_MS` <small>默认 `90000` ms</small></dt>
+  <dd>文本流开始输出后，允许的空闲时间默认 90 秒。</dd>
+
+  <dt>`IMAGE_TIMEOUT_MS` <small>默认 `600000` ms</small></dt>
+  <dd>图片请求。</dd>
+
+  <dt>`ASR_TIMEOUT_MS` <small>默认 `120000` ms</small></dt>
+  <dd>语音识别请求。</dd>
+
+  <dt>`TTS_TIMEOUT_MS` <small>默认 `120000` ms</small></dt>
+  <dd>语音合成请求。</dd>
+
+  <dt>`EMBEDDING_TIMEOUT_MS` <small>默认 `60000` ms</small></dt>
+  <dd>向量请求。</dd>
+</dl>
+
+**用量等待窗口**
+
+<dl>
+  <dt>`USAGE_SAFETY_TIMEOUT_MS` <small>默认 `600000` ms</small></dt>
+  <dd>默认等待 10 分钟。文本流收到有效 SSE 内容时重新计时，注释心跳和空行不续期。</dd>
+</dl>
 
 ### `gateway-admin` 容器
 
-| 变量 | 必填 | 默认值 / 说明 |
-|---|---|---|
-| `DATABASE_URL` | 是 | 须与 `gateway-proxy` 指向**同一数据库** |
-| `DATABASE_DRIVER` | 否 | 省略默认 `postgres`；使用 MySQL 时**必须**填 `mysql` |
-| `ADMIN_USERNAME` | 是 | 环境变量超级管理员用户名 |
-| `ADMIN_PASSWORD` | 是 | 环境变量超级管理员密码（生产请设强密码） |
-| `PORT` | 否 | 默认 `8789` |
-| `ADMIN_COOKIE_SECURE` | 否 | **生产 HTTPS 建议开启**：设为 `1` 为登录会话 Cookie 添加 `Secure` 标记（HTTP 本地验证保持不设） |
-| `GATEWAY_PROXY_URL` | 否 | 浏览器可访问的 Proxy 根地址（如 `https://gateway.example.com`，勿带 `/v1` 或 `/mcp`），用于 REST 文档、模拟器与 MCP 接入展示 |
-| `AUTO_MIGRATE` | 否 | 同 Proxy，建议只在一侧开启或改用独立 `migrate` 任务 |
-| `CATALOG_BASE_URL` | 否 | 官网导入目录源地址，默认 `https://octafuse.dev` |
-| `CATALOG_TIMEOUT_MS` / `CATALOG_TTL_MS` | 否 | 目录拉取超时（默认 `3000` ms）与内存缓存时长（默认 `300000` ms） |
+<dl>
+  <dt>`DATABASE_URL` <small>必填</small></dt>
+  <dd>必须与 `gateway-proxy` 指向同一数据库。</dd>
+
+  <dt>`DATABASE_DRIVER` <small>默认 `postgres`</small></dt>
+  <dd>使用 MySQL 时必须设为 `mysql`。</dd>
+
+  <dt>`ADMIN_USERNAME` <small>必填</small></dt>
+  <dd>环境变量超级管理员的用户名。</dd>
+
+  <dt>`ADMIN_PASSWORD` <small>必填</small></dt>
+  <dd>超级管理员密码。生产环境请设置强密码。</dd>
+
+  <dt>`PORT` <small>默认 `8789`</small></dt>
+  <dd>容器内的监听端口。</dd>
+
+  <dt>`ADMIN_COOKIE_SECURE`</dt>
+  <dd>生产环境使用 HTTPS 时建议设为 `1`，为登录会话 Cookie（`admin_session`）添加 `Secure` 标记。本地 HTTP 验证时留空。</dd>
+
+  <dt>`GATEWAY_PROXY_URL`</dt>
+  <dd>浏览器可访问的 Proxy 根地址（如 `https://gateway.example.com`，勿带 `/v1` 或 `/mcp`），用于 REST 文档、模拟器与 MCP 接入展示。</dd>
+
+  <dt>`AUTO_MIGRATE` <small>默认 关闭</small></dt>
+  <dd>与 Proxy 相同。只在一侧开启，或使用独立的 `migrate` 任务。</dd>
+</dl>
+
+**目录导入**
+
+<dl>
+  <dt>`CATALOG_BASE_URL` <small>默认 `https://octafuse.dev`</small></dt>
+  <dd>导入供应商与模型时使用的目录源地址。</dd>
+
+  <dt>`CATALOG_TIMEOUT_MS` <small>默认 `3000` ms</small></dt>
+  <dd>拉取目录的超时时间。</dd>
+
+  <dt>`CATALOG_TTL_MS` <small>默认 `300000` ms</small></dt>
+  <dd>目录在内存中的缓存时长。</dd>
+</dl>
 
 ## 4. 数据库时区要求（重要）
 

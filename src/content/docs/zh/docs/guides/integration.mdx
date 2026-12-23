@@ -8,11 +8,16 @@ gatewayRef: v2.24.0
 
 ## 地址与凭证
 
-| 常见环境变量 | 用途 |
-|---|---|
-| `GATEWAY_URL` | Proxy 根地址，用于模型与工具调用 |
-| `GATEWAY_MASTER_URL` | Admin 根地址，服务端在其下调用 `/api/admin/*` |
-| `GATEWAY_MASTER_KEY` | 具名 Admin 集成密钥；变量名沿用历史约定，不表示使用旧的共享 Master Key |
+<dl class="of-pairs">
+  <dt>`GATEWAY_URL`</dt>
+  <dd>Proxy 根地址，用于模型与工具调用</dd>
+
+  <dt>`GATEWAY_MASTER_URL`</dt>
+  <dd>Admin 根地址，服务端在其下调用 `/api/admin/*`</dd>
+
+  <dt>`GATEWAY_MASTER_KEY`</dt>
+  <dd>具名 Admin 集成密钥；变量名沿用历史约定，不表示使用旧的共享 Master Key</dd>
+</dl>
 
 在 **系统 → 集成密钥** 中为每个业务系统创建独立密钥，只授予所需权限。集成密钥仅保存在服务端。`/api/admin/rbac/*` 和 `/api/admin/access-keys/*` 仅允许已登录的管理员通过浏览器会话操作。权限范围见 [RBAC 指南](/zh/docs/guides/rbac/)。
 

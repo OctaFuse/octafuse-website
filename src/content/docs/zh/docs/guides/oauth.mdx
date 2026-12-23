@@ -10,11 +10,16 @@ OAuth 适用于把 Gateway 的 MCP 服务提供给外部用户、又不希望他
 
 在 MCP 服务页的「客户端接入」分区找到「OAuth 2.0 授权登录（可选）」卡片，选择一种模式：
 
-| 模式 | 适用场景 |
-|------|------|
-| 内置授权服务器 | 推荐。Gateway 自己登记客户端、签发和刷新令牌；你的业务系统只负责登录与同意，不保存任何 OAuth 状态。 |
-| 外部授权服务器 | 已经有一套授权服务器，并通过 Admin API 为 Gateway 签发令牌时选它。Gateway 只提供资源元数据。 |
-| 关闭 | 不公开 OAuth 发现，客户端只能用 API Key 接入。 |
+<dl>
+  <dt>内置授权服务器</dt>
+  <dd>推荐。Gateway 自己登记客户端、签发和刷新令牌；你的业务系统只负责登录与同意，不保存任何 OAuth 状态。</dd>
+
+  <dt>外部授权服务器</dt>
+  <dd>已经有一套授权服务器，并通过 Admin API 为 Gateway 签发令牌时选它。Gateway 只提供资源元数据。</dd>
+
+  <dt>关闭</dt>
+  <dd>不公开 OAuth 发现，客户端只能用 API Key 接入。</dd>
+</dl>
 
 ![MCP OAuth 2.0 授权模式、应用目录与用户授权管理](/screenshots/v2-20-0-mcp-oauth-modes.webp)
 
@@ -34,24 +39,40 @@ OAuth 只用于 MCP 入口，不是模型接口的通用登录方式，也不会
 
 应用的回调规则每行一条，可以写：
 
-| 写法 | 含义 |
-|------|------|
-| `https://chatgpt.com/connector_platform_oauth_redirect` | 具体地址，精确匹配 |
-| `http://127.0.0.1/callback`、`http://localhost/callback`、`http://[::1]/callback` | 本机回环，忽略端口，路径仍须一致 |
-| `cursor://anysphere.cursor-mcp/oauth/callback` | 自定义 scheme（桌面或命令行客户端），精确匹配 |
-| `https://*.workbuddy.cn` | 任意子域、任意路径；只允许 https，不匹配裸域名 |
-| `http://127.0.0.1/*` | 末尾 `*` 按路径前缀匹配 |
+<dl>
+  <dt>具体地址，精确匹配</dt>
+  <dd>`https://chatgpt.com/connector_platform_oauth_redirect`</dd>
+
+  <dt>本机回环，忽略端口，路径仍须一致</dt>
+  <dd>`http://127.0.0.1/callback`、`http://localhost/callback`、`http://[::1]/callback`</dd>
+
+  <dt>自定义 scheme（桌面或命令行客户端），精确匹配</dt>
+  <dd>`cursor://anysphere.cursor-mcp/oauth/callback`</dd>
+
+  <dt>任意子域、任意路径；只允许 https，不匹配裸域名</dt>
+  <dd>`https://*.workbuddy.cn`</dd>
+
+  <dt>末尾 `*` 按路径前缀匹配</dt>
+  <dd>`http://127.0.0.1/*`</dd>
+</dl>
 
 通配只能写在 Admin 的应用规则里，客户端注册时提交的回调必须是具体地址。多个应用都覆盖同一回调时，先看客户端名称是否命中某个应用的名称关键字，再取匹配最精确的应用，具体地址优先于通配；仍无法区分则拒绝注册。所以「Local MCP clients」不会抢走 Codex、Claude Code 的注册。
 
 ## 客户端类型
 
-| 类型 | 适用场景 | 说明 |
-|------|------|------|
-| 公开客户端 | 大多数桌面与命令行客户端 | 动态注册，必须带 PKCE（`S256`） |
-| 机密客户端 | 服务端托管的客户端 | 动态注册时声明 `client_secret_basic` 或 `client_secret_post`，注册响应里**只显示一次** `client_secret`；令牌与撤销端点都支持这两种认证方式，PKCE 可选 |
-| 手工客户端 | 不支持动态注册、要求填写固定 client_id / client_secret 的平台 | 在某个应用下点击「手工凭据」签发，可重置密钥或删除；不会被 7 天未使用清理 |
-| 元数据文档客户端（CIMD） | 较新的 MCP 客户端，`client_id` 是一个 https 地址 | 默认关闭；在「OAuth 2.0 授权登录」卡片中开启，或设置 `MCP_OAUTH_CIMD_ENABLED=true`。Gateway 会抓取该地址上的元数据，部署在可访问敏感内网的环境前请先阅读技术参考中的限制 |
+<dl>
+  <dt>公开客户端</dt>
+  <dd>大多数桌面与命令行客户端。动态注册，必须带 PKCE（`S256`）。</dd>
+
+  <dt>机密客户端</dt>
+  <dd>服务端托管的客户端。动态注册时声明 `client_secret_basic` 或 `client_secret_post`，注册响应里**只显示一次** `client_secret`；令牌与撤销端点都支持这两种认证方式，PKCE 可选。</dd>
+
+  <dt>手工客户端</dt>
+  <dd>不支持动态注册、要求填写固定 client_id / client_secret 的平台。在某个应用下点击「手工凭据」签发，可重置密钥或删除；不会被 7 天未使用清理。</dd>
+
+  <dt>元数据文档客户端（CIMD）</dt>
+  <dd>较新的 MCP 客户端，`client_id` 是一个 https 地址。默认关闭；在「OAuth 2.0 授权登录」卡片中开启，或设置 `MCP_OAUTH_CIMD_ENABLED=true`。Gateway 会抓取该地址上的元数据，部署在可访问敏感内网的环境前请先阅读技术参考中的限制。</dd>
+</dl>
 
 secret 只保存哈希，丢失后只能重置。手工客户端适合接入要求填写「服务端认证」信息的平台：把授权地址 `{issuer}/oauth/authorize`、令牌地址 `{issuer}/oauth/token`、scope `mcp`、`client_id` 和 `client_secret` 填到对方平台，并把对方给出的回调域名写进应用规则。
 

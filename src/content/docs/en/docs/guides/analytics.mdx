@@ -17,11 +17,16 @@ gatewayRef: v2.24.0
 
 Check the RPM and TPM in the Dashboard header for a sudden change in traffic. Both use request logs written in the 60 seconds before the last refresh. Selecting yesterday leaves this live window unchanged. Auto-refresh is off by default. You can set it to an interval between 10 seconds and 5 minutes.
 
-| Question | Where to look |
-|---|---|
-| How did success rates change? | Check the comparison period and refresh time above the metrics. Hover over or click the change badge to see both rates. A rise from 96% to 98% is a gain of 2 percentage points (pp). |
-| How does caching affect token totals? | **Token summary** breaks down input, output, and cache usage. Input already includes cache reads and writes. Adding them again would double-count those tokens. |
-| What just failed? | Recent requests and recent errors each show the latest seven entries across the gateway, regardless of the selected period. For historical incidents, open Request Logs from a metric for that period. |
+<dl>
+  <dt>How did success rates change?</dt>
+  <dd>Check the comparison period and refresh time above the metrics. Hover over or click the change badge to see both rates. A rise from 96% to 98% is a gain of 2 percentage points (pp).</dd>
+
+  <dt>How does caching affect token totals?</dt>
+  <dd>**Token summary** breaks down input, output, and cache usage. Input already includes cache reads and writes. Adding them again would double-count those tokens.</dd>
+
+  <dt>What just failed?</dt>
+  <dd>Recent requests and recent errors each show the latest seven entries across the gateway, regardless of the selected period. For historical incidents, open Request Logs from a metric for that period.</dd>
+</dl>
 
 [![Dashboard with live RPM and TPM above the 30-day success rate, token trends, and Token summary](/screenshots/v2-24-0-dashboard-en.webp)](/screenshots/v2-24-0-dashboard-en.webp)
 

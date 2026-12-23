@@ -10,12 +10,19 @@ Maintenance Mode lives under **System Config → Maintenance Mode** (governed by
 
 ## Behavior While Enabled
 
-| Traffic / Action | Behavior During Maintenance |
-|---|---|
-| New LLM, image, audio, REST tool, MCP & realtime requests | Rejected with `503` and maintenance notice before auth; **does not write logs, deduct quotas, or count against RPM** |
-| Health & read-only endpoints | `/health` stays `200` (with maintenance status); `GET /v1/models`, `GET /v1/me`, and `GET /catalog/models` remain readable |
-| In-flight streaming calls | Allowed to finish and billed normally |
-| Admin writes | Optionally frozen (on by default); turning maintenance off and allowlisted emergency endpoints remain open |
+<dl>
+  <dt>New LLM, image, audio, REST tool, MCP & realtime requests</dt>
+  <dd>Proxy returns `503` with a maintenance notice and `Retry-After` before authentication. **Rejected requests generate no request logs, incur no charge and do not count toward RPM.**</dd>
+
+  <dt>Health & read-only endpoints</dt>
+  <dd>`/health` stays `200` (with maintenance status); `GET /v1/models`, `GET /v1/me`, and `GET /catalog/models` remain readable.</dd>
+
+  <dt>In-flight streaming calls</dt>
+  <dd>Allowed to finish and billed normally.</dd>
+
+  <dt>Admin writes</dt>
+  <dd>Optionally frozen (on by default); turning maintenance off and allowlisted emergency endpoints remain open.</dd>
+</dl>
 
 ## Maintenance Window Procedure
 

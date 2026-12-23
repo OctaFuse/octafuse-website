@@ -8,11 +8,16 @@ Choose the client interface first, then a compatible adapter. **OpenAI Images is
 
 ## Choose a path
 
-| Path | Configuration | Important limits |
-|---|---|---|
-| OpenAI-compatible generation / editing | Matching OpenAI surface and upstream endpoint | Check generation and multipart edits separately |
-| OpenAI interface to a native image API | A DashScope, MiniMax, Volcengine / BytePlus or Gemini image adapter | Only declared operations and mappings; generation support does not imply edits support |
-| Provider-native interface | Supported native protocol with passthrough | Request, response and streaming follow that protocol |
+<dl>
+  <dt>OpenAI-compatible generation / editing</dt>
+  <dd>Configure the matching OpenAI interface and upstream endpoint. Check generation and multipart edits separately.</dd>
+
+  <dt>OpenAI interface to a native image API</dt>
+  <dd>Select a DashScope, MiniMax, Volcengine / BytePlus or Gemini image adapter. Check the supported operations and parameters separately for generation and edits.</dd>
+
+  <dt>Provider-native interface</dt>
+  <dd>Use a supported native protocol with a passthrough adapter. Request, response and streaming follow that protocol.</dd>
+</dl>
 
 ## Configure it
 

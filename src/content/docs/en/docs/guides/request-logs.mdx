@@ -35,11 +35,16 @@ Tool call details show an overview, request, response and accounting instead of 
 
 For a text stream, open **Accounting** and compare input, output, and cache counts with the user charge. If the status is `incomplete`, the message helps explain which counts arrived.
 
-| Message | What to check |
-|---|---|
-| `Stream usage timeout (partial usage recorded)` | The timer expired with some usage already recorded. The request may carry a charge. |
-| `Stream usage timeout (no usage within limit)` | The gateway had no positive token counts when the timer expired. |
-| `Stream ended before final usage available` | The Anthropic stream ended with usage from the initial event only. Check the input and cache counts. |
+<dl class="of-issues">
+  <dt>Timeout with partial usage</dt>
+  <dd>`Stream usage timeout (partial usage recorded)`<br />The request may carry a charge. Open **Accounting** and check the recorded input, output and cache counts.</dd>
+
+  <dt>Timeout without usage</dt>
+  <dd>`Stream usage timeout (no usage within limit)`<br />The timer expired before the gateway received a positive usage count. Check the timeout and the usage events from the provider.</dd>
+
+  <dt>Stream ended after the initial usage report</dt>
+  <dd>`Stream ended before final usage available`<br />The first Anthropic event may already include input and cache counts. Check both before reviewing the user charge.</dd>
+</dl>
 
 [![Accounting for an incomplete Anthropic stream shows 62 input tokens, 1 output token, and 63 total tokens](/screenshots/v2-24-0-accounting-en.webp)](/screenshots/v2-24-0-accounting-en.webp)
 

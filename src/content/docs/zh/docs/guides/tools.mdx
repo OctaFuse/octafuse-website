@@ -6,12 +6,19 @@ gatewayRef: v2.24.0
 
 REST 服务（REST Services）通过 `/v1/tools/*` 为应用和 Agent 提供独立工具 API。它们不是模型对话协议的一部分；模型产生工具调用后，由客户端执行对应工具请求。
 
-| 服务 | 入口 | 已实现引擎示例 |
-|---|---|---|
-| 网页搜索 | `/v1/tools/web-search` | 博查、Tavily、CleverSee、腾讯云 WSA、DeepSeek |
-| 网页抓取 | `/v1/tools/web-fetch` | Firecrawl、Tavily Extract、Jina Reader、DeepSeek |
-| 深度搜索 | `/v1/tools/web-deep-search` | Firecrawl Search、Jina Search、DeepSeek |
-| AI 率检测 | `/v1/tools/ai-detection` | 腾讯云 TMS |
+<dl>
+  <dt>网页搜索</dt>
+  <dd>`/v1/tools/web-search`<br />引擎示例包括 博查、Tavily、CleverSee、腾讯云 WSA、DeepSeek。</dd>
+
+  <dt>网页抓取</dt>
+  <dd>`/v1/tools/web-fetch`<br />引擎示例包括 Firecrawl、Tavily Extract、Jina Reader、DeepSeek。</dd>
+
+  <dt>深度搜索</dt>
+  <dd>`/v1/tools/web-deep-search`<br />引擎示例包括 Firecrawl Search、Jina Search、DeepSeek。</dd>
+
+  <dt>AI 率检测</dt>
+  <dd>`/v1/tools/ai-detection`<br />引擎示例包括 腾讯云 TMS。</dd>
+</dl>
 
 ## 配置与启用
 

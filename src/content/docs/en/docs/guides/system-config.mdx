@@ -4,19 +4,35 @@ description: "Configure basic & billing defaults, routing & upstream timeouts, 1
 gatewayRef: v2.24.0
 ---
 
-Use **System → Config** to maintain global defaults across five top-level tabs: **General & Billing**, **Routing & Timeouts**, **Exception Policy**, **Error Alerts**, and **Maintenance mode**. Model and route rules may override specific settings according to their precedence.
+Use the five tabs in **System → Config** to set global defaults. Model and route rules can override some settings.
 
-| Setting (tab) | Effect |
-|---|---|
-| Business timezone (General & Billing) | Price windows, business-day usage, resets, and Admin time display |
-| Billing currency (General & Billing) | Interpretation of model/tool prices, charges, and statistics (direct inline selection) |
-| USD to CNY rate (`USD_TO_CNY_RATE`, General & Billing) | Default `7`; converts missing USD or CNY list prices during model import and official sync |
-| Global routing strategy (Routing & Timeouts) | Default candidate selection when no more specific rule applies (direct inline selection) |
-| User factor composition (Routing & Timeouts) | `multiply` combines factors; `min` chooses the smaller route/user factor (direct inline selection) |
-| Upstream Timeouts (Routing & Timeouts) | `UPSTREAM_TIMEOUT_POLICY` (30s cached hot-reload, overrides env vars): configures LLM streaming header / first-chunk / idle timeouts and Image, ASR, TTS, and Embedding upstream timeouts |
-| Exception policy | `CIRCUIT_BREAKER_POLICY` refreshes every 30 seconds. Choose from four presets or set failover and `max_switches` for each of 11 error classes. Manage provider and user–model circuit breakers, reset in-memory state and configure billing for cancellations (499) before the first text stream event. |
-| Error Alerts (Error Alerts) | `ALERT_WEBHOOK_POLICY`: P1 / P2 / P3 severity tiers, webhook delivery, and deduplication windows |
-| Maintenance mode (Maintenance mode) | Maintenance window toggle, duration, and client message (`config.read` / `config.write`) |
+## General & Billing
+
+- **Business timezone** determines pricing windows, daily usage boundaries, budget resets and the times displayed in Admin.
+- **Billing currency** sets the currency for model and tool prices, charges and reports.
+- **USD to CNY rate** (`USD_TO_CNY_RATE`) defaults to `7`. During model imports and official catalog syncs, the gateway uses this rate to fill in missing USD or CNY list prices.
+
+## Routing & Timeouts
+
+- **Global routing strategy** determines which upstream to select when no more specific rule applies.
+- **User factor composition** either multiplies the route and user factors (`multiply`) or takes the smaller of the two (`min`).
+- **Upstream timeouts** (`UPSTREAM_TIMEOUT_POLICY`) take precedence over environment variables and are cached for 30 seconds. Set separate limits for response headers, the first chunk and idle time in text streams. Images, ASR, TTS and embeddings each have their own timeout.
+
+## Exception Policy
+
+`CIRCUIT_BREAKER_POLICY` refreshes every 30 seconds. Choose one of four presets or adjust the settings individually.
+
+- Configure failover and the maximum number of switches (`max_switches`) for each of 11 error classes.
+- Manage circuit breakers for providers and user–model pairs. Reset their in-memory state manually when needed.
+- Choose how to bill requests canceled before the first text stream event (499).
+
+## Error Alerts
+
+Use `ALERT_WEBHOOK_POLICY` to set P1, P2 and P3 severity levels, webhook channels and deduplication windows for similar alerts.
+
+## Maintenance mode
+
+Set the maintenance switch, expected duration and client message. Viewing these settings requires `config.read` and changing them requires `config.write`.
 
 ## Before and after a change
 

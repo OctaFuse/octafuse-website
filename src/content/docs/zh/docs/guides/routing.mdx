@@ -25,12 +25,19 @@ gatewayRef: v2.24.0
 
 `priority` 越大越先尝试。同一层由生效策略决定顺序：
 
-| 策略 | 适用方式 |
-|---|---|
-| `hash_affinity`（默认） | 稳定首选，保持同用户、模型、分组与协议的缓存连续性 |
-| `weighted_random` | 按权重随机分流 |
-| `weight_priority` | 同层按权重从高到低固定主备 |
-| `weighted_round_robin` | 按权重轮转；运行实例间不共享计数器 |
+<dl class="of-pairs">
+  <dt>`hash_affinity`（默认）</dt>
+  <dd>稳定首选，保持同用户、模型、分组与协议的缓存连续性</dd>
+
+  <dt>`weighted_random`</dt>
+  <dd>按权重随机分流</dd>
+
+  <dt>`weight_priority`</dt>
+  <dd>同层按权重从高到低固定主备</dd>
+
+  <dt>`weighted_round_robin`</dt>
+  <dd>按权重轮转；运行实例间不共享计数器</dd>
+</dl>
 
 支持按优先级层覆盖策略。没有有效覆盖时逐层继承路由池、模型和全局规则，准确优先级见 [路由策略参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/route-strategies.md)。
 

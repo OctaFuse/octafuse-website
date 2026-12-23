@@ -10,12 +10,19 @@ Applications connect to the **Proxy Base URL** using a **User API Key (`sk-...`)
 
 ## Choose Your Entry Point
 
-| Client / Protocol | Base URL or Endpoint | Auth & Prerequisites |
-|---|---|---|
-| OpenAI-compatible SDK / IDE / CLI | `http://localhost:8787/v1` | `Authorization: Bearer sk-...`; requires `openai.chat` or `openai.responses` route surface |
-| Anthropic Messages / Claude Code | `http://localhost:8787` (SDK appends `/v1/messages`) | `x-api-key` or `Authorization: Bearer`; requires `anthropic.messages` route surface |
-| Google Gemini native client | `http://localhost:8787/v1beta/models/{model}:generateContent` | Query `?key=`, `x-goog-api-key`, or `Bearer`; requires `gemini.generate` route surface |
-| MCP clients (Cursor / Claude Code / VS Code) | `http://localhost:8787/mcp` or `/mcp/{slug}` | `Bearer sk-...` or [MCP OAuth 2.0](/en/docs/guides/oauth/) |
+<dl>
+  <dt>OpenAI-compatible SDK / IDE / CLI</dt>
+  <dd>`http://localhost:8787/v1`<br />`Authorization: Bearer sk-...`; requires `openai.chat` or `openai.responses` route surface.</dd>
+
+  <dt>Anthropic Messages / Claude Code</dt>
+  <dd>`http://localhost:8787` (SDK appends `/v1/messages`)<br />`x-api-key` or `Authorization: Bearer`; requires `anthropic.messages` route surface.</dd>
+
+  <dt>Google Gemini native client</dt>
+  <dd>`http://localhost:8787/v1beta/models/{model}:generateContent`<br />Query `?key=`, `x-goog-api-key`, or `Bearer`; requires `gemini.generate` route surface.</dd>
+
+  <dt>MCP clients (Cursor / Claude Code / VS Code)</dt>
+  <dd>`http://localhost:8787/mcp` or `/mcp/{slug}`<br />`Bearer sk-...` or [MCP OAuth 2.0](/en/docs/guides/oauth/).</dd>
+</dl>
 
 <Aside type="tip">
   SDKs differ on whether they append `/v1` automatically (for instance, Anthropic SDKs append `/v1/messages` to the base URL). Double-check the resolved request path to avoid `/v1/v1/...`.

@@ -10,11 +10,16 @@ Starting in **v2.22.0**, Admin includes built-in role-based access control (RBAC
 
 ## 1. Three Admin Identity Tiers
 
-| Identity | Scope & Authority | Notes |
-|---|---|---|
-| **Super Admin (env account)** | Full access to every Admin surface and API | Defined by `ADMIN_USERNAME` / `ADMIN_PASSWORD`; remains the single console root account |
-| **Built-in `administrator` role** | Dynamically resolves to full Admin permissions and can manage all roles & staff accounts | Seeded skeleton role; **cannot be edited or deleted**. Staff accounts using it retain individual audit attribution |
-| **Custom role accounts** | Access restricted to granted modules; with `rbac.read` / `rbac.write`, enforced by **permission-subset constraints** | May manage only custom roles whose permissions are a subset of their own; cannot modify/assign `administrator` or reassign their own role |
+<dl>
+  <dt>Super Admin (env account)</dt>
+  <dd>Full access to every Admin surface and API. Defined by `ADMIN_USERNAME` / `ADMIN_PASSWORD`; remains the single console root account.</dd>
+
+  <dt>Built-in `administrator` role</dt>
+  <dd>Includes all current Admin permissions and allows staff to manage all roles and accounts, including assigning `administrator`. The role **cannot be edited or deleted**. Audit logs identify the individual staff account.</dd>
+
+  <dt>Custom role accounts</dt>
+  <dd>Access restricted to granted modules; with `rbac.read` / `rbac.write`, enforced by **permission-subset constraints**. May manage only custom roles whose permissions are a subset of their own; cannot modify/assign `administrator` or reassign their own role.</dd>
+</dl>
 
 <Aside type="note">
   `/api/admin/rbac/*` and `/api/admin/access-keys/*` are browser-session only and reject Integration Keys (`api_key`).
@@ -28,12 +33,19 @@ Dashboard, analytics, logs and audit modules are read-only. Where a module suppo
 
 Four modules handling sensitive credentials define **independent secret-read permissions** orthogonal to `*.write` (having write access does not imply plaintext viewing; each requires only its module's `*.read`):
 
-| Secret Permission | Required Module Permission | Protected Fields |
-|---|---|---|
-| `providers.secrets.read` | `providers.read` | Upstream provider API keys |
-| `rest.secrets.read` | `rest.read` | REST tool engine credential fields |
-| `mcp.secrets.read` | `mcp.read` | MCP upstream URLs and auth headers |
-| `config.secrets.read` | `config.read` | Sensitive system configs such as alert webhooks |
+<dl>
+  <dt>Upstream provider API keys</dt>
+  <dd>`providers.secrets.read` requires `providers.read`</dd>
+
+  <dt>REST tool engine credential fields</dt>
+  <dd>`rest.secrets.read` requires `rest.read`</dd>
+
+  <dt>MCP upstream URLs and auth headers</dt>
+  <dd>`mcp.secrets.read` requires `mcp.read`</dd>
+
+  <dt>Sensitive system configs such as alert webhooks</dt>
+  <dd>`config.secrets.read` requires `config.read`</dd>
+</dl>
 
 - `user_keys.read` allows access to user API keys in plaintext.
 - The integration key list shows masked values. To view an existing secret, the browser session calls `GET /api/admin/access-keys/:id/secret`. The operator needs `admin_keys.read` and must be able to manage all permissions granted to the target key.

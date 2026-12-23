@@ -47,11 +47,16 @@ Postgres 与 MySQL 实例建议统一保持 **UTC**（Postgres 连接串加 `?op
 
 若响应带有 `X-OctaFuse-Error-Code`，可进一步区分三种 `404`。
 
-| 错误码 | 检查位置 |
-|---|---|
-| `gateway.model_not_found` | 检查网关中的模型 ID 是否与客户端一致。 |
-| `gateway.no_route` | 检查[路由](/zh/docs/guides/routing/)的入口协议、操作与分组。 |
-| `upstream.not_found` | 检查供应商实际接受的上游模型名称和资源路径。 |
+<dl class="of-issues">
+  <dt>网关找不到模型</dt>
+  <dd>`gateway.model_not_found`<br />检查网关中的模型 ID 是否与客户端一致。</dd>
+
+  <dt>没有匹配的路由</dt>
+  <dd>`gateway.no_route`<br />检查[路由](/zh/docs/guides/routing/)的入口协议、操作与分组。</dd>
+
+  <dt>上游找不到资源</dt>
+  <dd>`upstream.not_found`<br />检查供应商实际接受的上游模型名称和资源路径。</dd>
+</dl>
 
 ### 7. 调用报错路径 `404` 且日志里看到 `/v1/v1/chat/completions`？
 

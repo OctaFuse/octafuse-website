@@ -47,11 +47,16 @@ Importing a provider or model does **not** create routes automatically. Verify t
 
 For a `404`, check `X-OctaFuse-Error-Code` when present.
 
-| Error code | What to check |
-|---|---|
-| `gateway.model_not_found` | Compare the client model ID with the gateway model ID. |
-| `gateway.no_route` | Check the protocol, operation and group in [Routing](/en/docs/guides/routing/). |
-| `upstream.not_found` | Verify the upstream model name and resource path with the provider. |
+<dl class="of-issues">
+  <dt>Model missing from the gateway</dt>
+  <dd>`gateway.model_not_found`<br />Compare the client model ID with the gateway model ID.</dd>
+
+  <dt>No matching route</dt>
+  <dd>`gateway.no_route`<br />Check the protocol, operation and group in [Routing](/en/docs/guides/routing/).</dd>
+
+  <dt>Resource missing upstream</dt>
+  <dd>`upstream.not_found`<br />Verify the upstream model name and resource path with the provider.</dd>
+</dl>
 
 ### 7. Request logs or errors show `/v1/v1/chat/completions`?
 

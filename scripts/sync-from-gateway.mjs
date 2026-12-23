@@ -179,11 +179,10 @@ function renderCards(locale, data, meta) {
 }
 
 function renderSection(locale, section, meta) {
-	const what = locale === 'zh' ? '内容' : 'What it covers';
-	const rows = section.items
-		.map((item) => `| [${item.label[locale]}](${meta.blobBase}/${item.path}) | ${item.description[locale]} |`)
-		.join('\n');
-	return `## ${section.title[locale]}\n\n| Doc | ${what} |\n|-----|----------------|\n${rows}`;
+	const entries = section.items
+		.map((item) => `  <dt>[${item.label[locale]}](${meta.blobBase}/${item.path})</dt>\n  <dd>${item.description[locale]}</dd>`)
+		.join('\n\n');
+	return `## ${section.title[locale]}\n\n<dl class="of-pairs">\n${entries}\n</dl>`;
 }
 
 function quoteYaml(value) {

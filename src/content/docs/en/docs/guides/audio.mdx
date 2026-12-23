@@ -8,13 +8,22 @@ ASR converts audio to text; TTS converts text to audio. Synchronous files, async
 
 ## Choose an interface
 
-| Use case | Interface |
-|---|---|
-| OpenAI-compatible file transcription | `/v1/audio/transcriptions` with a supported passthrough or conversion adapter |
-| OpenAI-compatible speech synthesis | `/v1/audio/speech`, with upstream-compatible voice and output format |
-| Native DashScope recognition, synthesis or asynchronous tasks | Matching DashScope surfaces; pair submissions and queries using the supported task protocol |
-| Native MiniMax or ElevenLabs | Implemented native interfaces and provider request formats |
-| Realtime recognition or synthesis | Supported native DashScope / ElevenLabs WebSocket paths |
+<dl class="of-pairs">
+  <dt>OpenAI-compatible file transcription</dt>
+  <dd>`/v1/audio/transcriptions` with a supported passthrough or conversion adapter</dd>
+
+  <dt>OpenAI-compatible speech synthesis</dt>
+  <dd>`/v1/audio/speech`, with upstream-compatible voice and output format</dd>
+
+  <dt>Native DashScope recognition, synthesis or asynchronous tasks</dt>
+  <dd>Matching DashScope surfaces; pair submissions and queries using the supported task protocol</dd>
+
+  <dt>Native MiniMax or ElevenLabs</dt>
+  <dd>Implemented native interfaces and provider request formats</dd>
+
+  <dt>Realtime recognition or synthesis</dt>
+  <dd>Supported native DashScope / ElevenLabs WebSocket paths</dd>
+</dl>
 
 Realtime support does not cover every provider's speech-to-speech model and does not provide universal OpenAI Realtime conversion.
 

@@ -25,12 +25,19 @@ An OpenAI image surface may use a supported native upstream adapter. Conversion 
 
 Higher `priority` is attempted first. Within one tier:
 
-| Strategy | Use |
-|---|---|
-| `hash_affinity` (default) | Stable preference by user, model, group and protocol for cache continuity |
-| `weighted_random` | Random selection proportional to weight |
-| `weight_priority` | Fixed descending weight order within the tier |
-| `weighted_round_robin` | Weighted rotation; counters are not shared between runtime instances |
+<dl class="of-pairs">
+  <dt>`hash_affinity` (default)</dt>
+  <dd>Stable preference by user, model, group and protocol for cache continuity</dd>
+
+  <dt>`weighted_random`</dt>
+  <dd>Random selection proportional to weight</dd>
+
+  <dt>`weight_priority`</dt>
+  <dd>Fixed descending weight order within the tier</dd>
+
+  <dt>`weighted_round_robin`</dt>
+  <dd>Weighted rotation; counters are not shared between runtime instances</dd>
+</dl>
 
 A tier may override the strategy. Otherwise pool, model and global rules are inherited. See the [strategy reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/route-strategies.md) for exact precedence.
 

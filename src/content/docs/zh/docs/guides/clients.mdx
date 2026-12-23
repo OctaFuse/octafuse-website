@@ -10,12 +10,19 @@ import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
 ## 按协议选择入口地址
 
-| 客户端 / 协议类型 | 请求地址或 Base URL | 认证方式与前置要求 |
-|---|---|---|
-| OpenAI 兼容 SDK / IDE / CLI | `http://localhost:8787/v1` | `Authorization: Bearer sk-...`；模型须配置 `openai.chat` 或 `openai.responses` 入口 |
-| Anthropic Messages / Claude Code | `http://localhost:8787`（SDK 自动拼 `/v1/messages`） | `x-api-key` 或 `Authorization: Bearer`；模型须配置 `anthropic.messages` 入口 |
-| Google Gemini 原生客户端 | `http://localhost:8787/v1beta/models/{model}:generateContent` | 查询参数 `key`、`x-goog-api-key` 或 `Bearer`；须配置 `gemini.generate` 入口 |
-| MCP 客户端（Cursor / Claude Code / VS Code） | `http://localhost:8787/mcp` 或 `/mcp/{slug}` | `Bearer sk-...` 或 [MCP OAuth 授权](/zh/docs/guides/oauth/) |
+<dl>
+  <dt>OpenAI 兼容 SDK / IDE / CLI</dt>
+  <dd>`http://localhost:8787/v1`<br />`Authorization: Bearer sk-...`；模型须配置 `openai.chat` 或 `openai.responses` 入口。</dd>
+
+  <dt>Anthropic Messages / Claude Code</dt>
+  <dd>`http://localhost:8787`（SDK 自动拼 `/v1/messages`）<br />`x-api-key` 或 `Authorization: Bearer`；模型须配置 `anthropic.messages` 入口。</dd>
+
+  <dt>Google Gemini 原生客户端</dt>
+  <dd>`http://localhost:8787/v1beta/models/{model}:generateContent`<br />查询参数 `key`、`x-goog-api-key` 或 `Bearer`；须配置 `gemini.generate` 入口。</dd>
+
+  <dt>MCP 客户端（Cursor / Claude Code / VS Code）</dt>
+  <dd>`http://localhost:8787/mcp` 或 `/mcp/{slug}`<br />`Bearer sk-...` 或 [MCP OAuth 授权](/zh/docs/guides/oauth/)。</dd>
+</dl>
 
 <Aside type="tip">
   不同 SDK 对是否自动追加 `/v1` 行为不一致（例如 Anthropic SDK 默认请求 `{BASE_URL}/v1/messages`）。保存前请检查最终路径，避免出现 `/v1/v1/...` 重复前缀。

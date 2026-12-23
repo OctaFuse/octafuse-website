@@ -8,11 +8,16 @@ Applications call **Proxy** with user credentials. A trusted backend uses a name
 
 ## URLs and credentials
 
-| Conventional variable | Purpose |
-|---|---|
-| `GATEWAY_URL` | Proxy root URL for model and tool requests |
-| `GATEWAY_MASTER_URL` | Admin root URL, with management calls under `/api/admin/*` |
-| `GATEWAY_MASTER_KEY` | A named Admin integration key; the historical variable name does not require the old shared Master Key |
+<dl class="of-pairs">
+  <dt>`GATEWAY_URL`</dt>
+  <dd>Proxy root URL for model and tool requests</dd>
+
+  <dt>`GATEWAY_MASTER_URL`</dt>
+  <dd>Admin root URL, with management calls under `/api/admin/*`</dd>
+
+  <dt>`GATEWAY_MASTER_KEY`</dt>
+  <dd>A named Admin integration key; the historical variable name does not require the old shared Master Key</dd>
+</dl>
 
 Create a separate key for each backend under **System → Integration Keys**. Grant only the permissions it needs and keep the key on the server. Only signed-in administrators using browser sessions can manage `/api/admin/rbac/*` and `/api/admin/access-keys/*`. See [roles and permissions](/en/docs/guides/rbac/).
 

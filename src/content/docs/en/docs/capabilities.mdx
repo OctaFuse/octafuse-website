@@ -1,6 +1,6 @@
 ---
 title: "Capabilities & Limits"
-description: "Verified Gateway v2.24.0 capability matrix covering protocols, multimodal APIs, REST tools, MCP OAuth, RBAC, and operational boundaries."
+description: "Explore Gateway v2.24.0 support for protocols, multimodal APIs, REST tools, MCP OAuth, RBAC, and operational boundaries."
 gatewayRef: v2.24.0
 ---
 
@@ -8,15 +8,75 @@ This page summarizes what **OctaFuse Gateway v2.24.0** implements in code today,
 
 ## Capability Matrix
 
-| Area | Client Surfaces / Protocols | Upstream & Adapter Notes | Guide |
-|---|---|---|---|
-| **Chat & Reasoning (LLM)** | OpenAI `/v1/chat/completions`, `/v1/responses`; Anthropic `/v1/messages`; Gemini `:generateContent` / `:streamGenerateContent` | One gateway model can bind multiple surfaces; chat does not perform arbitrary cross-protocol conversion | [Routing](/en/docs/guides/routing/) |
-| **Images** | OpenAI `/v1/images/generations`, `/v1/images/edits`; native DashScope, Volcengine Ark, MiniMax, Gemini | OpenAI Images can route across protocols to Qwen/Wan Image, Seedream, MiniMax, or Gemini image adapters | [Images](/en/docs/guides/images/) |
-| **Speech & Realtime Audio** | OpenAI `/v1/audio/transcriptions`, `/v1/audio/speech`; native DashScope, MiniMax, ElevenLabs & realtime WebSockets | Sync, async, and WebSocket coverage depends on adapter; no generic OpenAI Realtime wrapper | [Audio](/en/docs/guides/audio/) |
-| **Embeddings** | OpenAI `/v1/embeddings`; Gemini `:embedContent` / `:batchEmbedContents` | Billed strictly on upstream-reported input tokens; requires `?kind=embedding` in `GET /v1/models` | [Embeddings](/en/docs/guides/embeddings/) |
-| **REST Agent Tools** | `POST /v1/tools/web-search`, `web-fetch`, `web-deep-search`, `ai-detection` | Supports Bocha, Tavily, Alibaba CleverSee, Tencent WSA/TMS, Firecrawl, Jina, and DeepSeek Search/Fetch | [REST Services](/en/docs/guides/tools/) |
-| **MCP & OAuth 2.0** | `/mcp` (aggregated), `/mcp/{slug}` (single server) | Aggregates remote Streamable HTTP MCP servers with tool review; User Keys or built-in/external OAuth 2.0 | [MCP](/en/docs/guides/mcp/) · [OAuth](/en/docs/guides/oauth/) |
-| **Billing & RBAC** | Proxy auth + Admin UI / `/api/admin/*` | External System → User → Key isolation, three ledgers & schedules; RBAC roles, 4 independent secret permissions & audit | [Billing](/en/docs/guides/billing/) · [RBAC](/en/docs/guides/rbac/) |
+<details open>
+  <summary>Chat & Reasoning (LLM)</summary>
+
+  OpenAI `/v1/chat/completions`, `/v1/responses`; Anthropic `/v1/messages`; Gemini `:generateContent` / `:streamGenerateContent`
+
+  One gateway model can bind multiple surfaces; chat does not perform arbitrary cross-protocol conversion.
+
+  [Routing](/en/docs/guides/routing/)
+</details>
+
+<details>
+  <summary>Images</summary>
+
+  OpenAI `/v1/images/generations`, `/v1/images/edits`; native DashScope, Volcengine Ark, MiniMax, Gemini
+
+  OpenAI Images can route across protocols to Qwen/Wan Image, Seedream, MiniMax, or Gemini image adapters.
+
+  [Images](/en/docs/guides/images/)
+</details>
+
+<details>
+  <summary>Speech & Realtime Audio</summary>
+
+  OpenAI `/v1/audio/transcriptions`, `/v1/audio/speech`; native DashScope, MiniMax, ElevenLabs & realtime WebSockets
+
+  Sync, async, and WebSocket coverage depends on adapter; no generic OpenAI Realtime wrapper.
+
+  [Audio](/en/docs/guides/audio/)
+</details>
+
+<details>
+  <summary>Embeddings</summary>
+
+  OpenAI `/v1/embeddings`; Gemini `:embedContent` / `:batchEmbedContents`
+
+  Billed strictly on upstream-reported input tokens; use `?kind=embedding` or `?kind=all` with `GET /v1/models`.
+
+  [Embeddings](/en/docs/guides/embeddings/)
+</details>
+
+<details>
+  <summary>REST Agent Tools</summary>
+
+  `POST /v1/tools/web-search`, `web-fetch`, `web-deep-search`, `ai-detection`
+
+  Supports Bocha, Tavily, Alibaba CleverSee, Tencent WSA/TMS, Firecrawl, Jina, and DeepSeek Search/Fetch.
+
+  [REST Services](/en/docs/guides/tools/)
+</details>
+
+<details>
+  <summary>MCP & OAuth 2.0</summary>
+
+  `/mcp` (aggregated), `/mcp/{slug}` (single server)
+
+  Aggregates remote Streamable HTTP MCP servers with tool review; User Keys or built-in/external OAuth 2.0.
+
+  [MCP](/en/docs/guides/mcp/) · [OAuth](/en/docs/guides/oauth/)
+</details>
+
+<details>
+  <summary>Billing & RBAC</summary>
+
+  Proxy auth + Admin UI / `/api/admin/*`
+
+  External System → User → Key isolation, three ledgers & schedules; RBAC roles, 4 independent secret permissions & audit.
+
+  [Billing](/en/docs/guides/billing/) · [RBAC](/en/docs/guides/rbac/)
+</details>
 
 ## Catalog Presets vs. Live Routes
 

@@ -4,18 +4,22 @@ description: "对比 Docker + Postgres / MySQL 与 Cloudflare Workers + D1 两�
 gatewayRef: v2.24.0
 ---
 
-OctaFuse 由 **Proxy（推理与工具代理）** 和 **Admin（管理控制台与 `/api/admin/*`）** 两个协同服务组成，两者必须连接同一个数据库。根据你的基础设施选定一种部署形态：
+OctaFuse 由 **Proxy（推理与工具代理）** 和 **Admin（管理控制台与 `/api/admin/*`）** 两个协同服务组成，两者必须连接同一个数据库。已有服务器或需要内网部署时，优先考虑 Docker。希望由平台托管运行环境时，可以选择 Cloudflare Workers。
 
 ## 两种运行栈对比
 
+<div class="of-deployment">
+
 | 对比维度 | Docker + Postgres / MySQL | Cloudflare Workers + D1 |
 |---|---|---|
-| **适用场景** | 自有服务器、私有内网、K8s / Compose | 个人与轻量化上线、零服务器运维、Workers Free 起步 |
+| **适用场景** | 自有服务器、内网、Kubernetes 或 Compose | 轻量应用，可从 Workers Free 起步 |
 | **数据库** | Postgres 16+ 或 MySQL 8.4+（自主备份、高连接上限） | Cloudflare D1（托管 SQLite，受平台配额与连接约束） |
-| **镜像 / 运行时** | GHCR 预构建三镜像（`proxy` / `admin` / `migrate`:`v2.24.0`） | 两个独立 Worker（`npm run bootstrap:cloudflare` 或 Git Builds） |
-| **实时长连接与超时** | 原生 Node 长连接与 WebSocket，流式超时可按需调宽 | 受 Workers 平台约束（上游约 100s 无响应可能被平台掐断） |
-| **数据库迁移方式** | 独立 `--profile migrate` 一次性任务，或设 `AUTO_MIGRATE=1` | 手动执行 `npm run db:migrate:remote`（Git 构建不自动跑迁移） |
-| **内网导入目录** | 内网无法出站时设 `CATALOG_BASE_URL` 指向自建镜像 | 默认可出站访问 `https://octafuse.dev` |
+| **运行环境** | GHCR 提供 `proxy`、`admin`、`migrate` 三个镜像，标签均为 `v2.24.0` | 两个独立 Worker（`npm run bootstrap:cloudflare` 或 Git Builds） |
+| **长连接** | 原生 Node 长连接与 WebSocket，流式超时可按需调宽 | 上游约 100 秒无响应时，Workers 可能断开连接 |
+| **数据库迁移** | 用 `--profile migrate` 运行一次迁移，或在单个服务中设置 `AUTO_MIGRATE=1` | 手动执行 `npm run db:migrate:remote`（Git 构建不自动跑迁移） |
+| **目录导入** | 内网无法出站时设 `CATALOG_BASE_URL` 指向自建镜像 | 默认可出站访问 `https://octafuse.dev` |
+
+</div>
 
 详细指南：[Docker 自托管部署](/zh/docs/deploy/docker/) · [Cloudflare Workers 部署](/zh/docs/deploy/cloudflare/)
 

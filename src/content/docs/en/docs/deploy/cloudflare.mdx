@@ -56,10 +56,25 @@ unset BOOTSTRAP_ADMIN_PASSWORD
 
 Bind **Proxy** and **Admin** separately in Cloudflare Dashboard → **Settings → Builds**, leaving **Root directory blank** for both:
 
-| Worker | Build command | Deploy command |
-|---|---|---|
-| **Proxy** | `npm ci && npm run gen:wrangler` | `npm run deploy -w @octafuse/proxy` |
-| **Admin** | `npm ci && npm run gen:wrangler && npm run build:cf -w @octafuse/admin` | `cd packages/admin && npx opennextjs-cloudflare deploy` |
+**Proxy**
+
+<dl class="of-pairs">
+  <dt>Build command</dt>
+  <dd>`npm ci && npm run gen:wrangler`</dd>
+
+  <dt>Deploy command</dt>
+  <dd>`npm run deploy -w @octafuse/proxy`</dd>
+</dl>
+
+**Admin**
+
+<dl class="of-pairs">
+  <dt>Build command</dt>
+  <dd>`npm ci && npm run gen:wrangler && npm run build:cf -w @octafuse/admin`</dd>
+
+  <dt>Deploy command</dt>
+  <dd>`cd packages/admin && npx opennextjs-cloudflare deploy`</dd>
+</dl>
 
 <Aside type="caution">
   Do not put `npm run deploy:proxy` or `npm run deploy:admin` in Deploy command—`gen:wrangler` already runs in Build. Git builds do not apply D1 SQL migrations automatically; run `npm run db:migrate:remote` (or `deploy:cloudflare -- <instance> --migrate`) before pushing new schema changes.
@@ -67,12 +82,19 @@ Bind **Proxy** and **Admin** separately in Cloudflare Dashboard → **Settings �
 
 **Build variables (configure per Worker; never commit production `D1_DATABASE_ID`)**:
 
-| Variable | Notes |
-|---|---|
-| `PROXY_WORKER_NAME` / `ADMIN_WORKER_NAME` | Must match the Cloudflare Worker names exactly |
-| `D1_DATABASE_NAME` / `D1_DATABASE_ID` | Shared D1 name and UUID (`npx wrangler d1 list`) |
-| `PROXY_CUSTOM_DOMAIN` / `ADMIN_CUSTOM_DOMAIN` | Optional comma-separated custom hostnames (all zones must be in the same Cloudflare account) |
-| `STREAM_*_TIMEOUT_MS` | Optional (Proxy only) stream timeout fallback in ms (**System Config → Routing & Timeouts** takes precedence) |
+<dl>
+  <dt>`PROXY_WORKER_NAME` / `ADMIN_WORKER_NAME`</dt>
+  <dd>Must match the Cloudflare Worker names exactly</dd>
+
+  <dt>`D1_DATABASE_NAME` / `D1_DATABASE_ID`</dt>
+  <dd>Shared D1 name and UUID (`npx wrangler d1 list`)</dd>
+
+  <dt>`PROXY_CUSTOM_DOMAIN` / `ADMIN_CUSTOM_DOMAIN`</dt>
+  <dd>Optional comma-separated custom hostnames (all zones must be in the same Cloudflare account)</dd>
+
+  <dt>`STREAM_*_TIMEOUT_MS`</dt>
+  <dd>Optional (Proxy only) stream timeout fallback in ms (**System Config → Routing & Timeouts** takes precedence)</dd>
+</dl>
 
 Also store Admin's login secret via CLI (`npx wrangler secret put ADMIN_PASSWORD --name <ADMIN_WORKER_NAME>`) and set `GATEWAY_PROXY_URL` to your Proxy URL in Admin's runtime variables.
 

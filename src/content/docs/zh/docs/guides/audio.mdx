@@ -8,13 +8,22 @@ gatewayRef: v2.24.0
 
 ## 选择客户端入口
 
-| 场景 | 接入方式 |
-|---|---|
-| OpenAI 兼容文件转写 | `/v1/audio/transcriptions`，选择可用的透传或转换适配器 |
-| OpenAI 兼容语音合成 | `/v1/audio/speech`，按上游配置 voice 与输出格式 |
-| DashScope 原生识别、合成或异步任务 | 对应 DashScope 请求入口；异步提交与查询按支持的任务协议组合 |
-| MiniMax、ElevenLabs 原生能力 | 对应已实现的原生入口，按厂商请求格式调用 |
-| 实时识别或合成 | 支持的 DashScope / ElevenLabs WebSocket 原生路径 |
+<dl class="of-pairs">
+  <dt>OpenAI 兼容文件转写</dt>
+  <dd>`/v1/audio/transcriptions`，选择可用的透传或转换适配器</dd>
+
+  <dt>OpenAI 兼容语音合成</dt>
+  <dd>`/v1/audio/speech`，按上游配置 voice 与输出格式</dd>
+
+  <dt>DashScope 原生识别、合成或异步任务</dt>
+  <dd>对应 DashScope 请求入口；异步提交与查询按支持的任务协议组合</dd>
+
+  <dt>MiniMax、ElevenLabs 原生能力</dt>
+  <dd>对应已实现的原生入口，按厂商请求格式调用</dd>
+
+  <dt>实时识别或合成</dt>
+  <dd>支持的 DashScope / ElevenLabs WebSocket 原生路径</dd>
+</dl>
 
 实时路径不代表支持所有厂商的语音对语音模型，也不提供通用的 OpenAI Realtime 转换。
 

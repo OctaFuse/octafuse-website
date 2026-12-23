@@ -10,11 +10,16 @@ OAuth fits when you offer the Gateway's MCP services to outside users and do not
 
 Open the Client access & authorization section on the MCP Servers page and find the OAuth 2.0 sign-in (optional) card. Choose one mode:
 
-| Mode | When to use it |
-|------|------|
-| Built-in authorization server | Recommended. The Gateway registers clients and issues and refreshes tokens itself. Your business system only handles sign-in and consent and stores no OAuth state. |
-| External authorization server | You already run an authorization server that issues gateway tokens through the Admin API. The Gateway only serves resource metadata. |
-| Off | No OAuth discovery. Clients connect with an API key. |
+<dl>
+  <dt>Built-in authorization server</dt>
+  <dd>Recommended. The Gateway registers clients and issues and refreshes tokens itself. Your business system only handles sign-in and consent and stores no OAuth state.</dd>
+
+  <dt>External authorization server</dt>
+  <dd>You already run an authorization server that issues gateway tokens through the Admin API. The Gateway only serves resource metadata.</dd>
+
+  <dt>Off</dt>
+  <dd>No OAuth discovery. Clients connect with an API key.</dd>
+</dl>
 
 ![MCP OAuth 2.0 modes, application catalog, and user grant controls](/screenshots/v2-20-0-mcp-oauth-modes.webp)
 
@@ -34,24 +39,40 @@ When switching from an external server, existing grants stop working once their 
 
 An application's redirect rules are one per line. You can write:
 
-| Form | Meaning |
-|------|------|
-| `https://chatgpt.com/connector_platform_oauth_redirect` | A specific address, matched exactly |
-| `http://127.0.0.1/callback`, `http://localhost/callback`, `http://[::1]/callback` | Loopback; the port is ignored, the path must still match |
-| `cursor://anysphere.cursor-mcp/oauth/callback` | A custom scheme (desktop or CLI clients), matched exactly |
-| `https://*.workbuddy.cn` | Any subdomain and path; https only, the bare domain does not match |
-| `http://127.0.0.1/*` | A trailing `*` matches by path prefix |
+<dl>
+  <dt>A specific address, matched exactly</dt>
+  <dd>`https://chatgpt.com/connector_platform_oauth_redirect`</dd>
+
+  <dt>Loopback URLs match by path, ignoring the port</dt>
+  <dd>`http://127.0.0.1/callback`, `http://localhost/callback`, `http://[::1]/callback`</dd>
+
+  <dt>A custom scheme (desktop or CLI clients), matched exactly</dt>
+  <dd>`cursor://anysphere.cursor-mcp/oauth/callback`</dd>
+
+  <dt>Any HTTPS subdomain and path, excluding the bare domain</dt>
+  <dd>`https://*.workbuddy.cn`</dd>
+
+  <dt>A trailing `*` matches by path prefix</dt>
+  <dd>`http://127.0.0.1/*`</dd>
+</dl>
 
 Wildcards are allowed only in application rules in Admin; the redirect URIs a client submits at registration must be specific addresses. When several applications cover the same redirect URI, an application whose name keyword matches the client name wins, then the most specific match, with specific addresses beating wildcards. If it is still ambiguous, registration is rejected. This is why Local MCP clients does not take over Codex or Claude Code registrations.
 
 ## Client types
 
-| Type | When to use it | Notes |
-|------|------|------|
-| Public client | Most desktop and CLI clients | Dynamic registration; PKCE (`S256`) is required |
-| Confidential client | Server-hosted clients | Declare `client_secret_basic` or `client_secret_post` at registration. The `client_secret` is shown **only once** in the response. The token and revocation endpoints accept both methods; PKCE is optional |
-| Manual client | Platforms that cannot register dynamically and ask for a fixed client_id / client_secret | Issue under an application with Manual credentials; the secret can be reset and the client deleted. It is not removed by the 7-day unused cleanup |
-| Client ID metadata document (CIMD) | Newer MCP clients whose `client_id` is an https URL | Off by default. Enable it on the OAuth 2.0 sign-in card or with `MCP_OAUTH_CIMD_ENABLED=true`. The Gateway fetches the metadata at that URL; read the limits in the technical reference before enabling it where the host can reach sensitive internal networks |
+<dl>
+  <dt>Public client</dt>
+  <dd>Most desktop and CLI clients. Dynamic registration; PKCE (`S256`) is required.</dd>
+
+  <dt>Confidential client</dt>
+  <dd>Server-hosted clients. Declare `client_secret_basic` or `client_secret_post` at registration. The `client_secret` is shown **only once** in the response. The token and revocation endpoints accept both methods; PKCE is optional.</dd>
+
+  <dt>Manual client</dt>
+  <dd>Platforms that cannot register dynamically and ask for a fixed client_id / client_secret. Issue under an application with Manual credentials; the secret can be reset and the client deleted. It is not removed by the 7-day unused cleanup.</dd>
+
+  <dt>Client ID metadata document (CIMD)</dt>
+  <dd>Newer MCP clients whose `client_id` is an HTTPS URL. Off by default. Enable it on the OAuth 2.0 sign-in card or with `MCP_OAUTH_CIMD_ENABLED=true`. The Gateway fetches the metadata at that URL; read the limits in the technical reference before enabling it where the host can reach sensitive internal networks.</dd>
+</dl>
 
 Secrets are stored only as hashes, so a lost secret can only be reset. For a platform that asks for server-side authentication, enter the authorization URL `{issuer}/oauth/authorize`, the token URL `{issuer}/oauth/token`, scope `mcp`, the `client_id` and the `client_secret`, and add the redirect domain the platform gives you to the application rules.
 

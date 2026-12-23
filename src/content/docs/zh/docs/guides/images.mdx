@@ -8,11 +8,16 @@ gatewayRef: v2.24.0
 
 ## 选择接入路径
 
-| 路径 | 配置方式 | 需要注意 |
-|---|---|---|
-| OpenAI 兼容生成 / 编辑 | 配置对应 OpenAI 请求入口和兼容端点 | 生成与 multipart 编辑分别检查 |
-| OpenAI 入口 → 厂商图片接口 | 选择 DashScope、MiniMax、火山方舟 / BytePlus 或 Gemini 图片适配器 | 仅支持适配器声明的操作与参数；生成不等于支持 edits |
-| 厂商原生入口 | 使用已实现的原生协议与透传适配器 | 请求、响应和流式能力按该协议处理 |
+<dl>
+  <dt>OpenAI 兼容生成 / 编辑</dt>
+  <dd>配置对应 OpenAI 请求入口和兼容端点。生成与 multipart 编辑分别检查。</dd>
+
+  <dt>OpenAI 入口 → 厂商图片接口</dt>
+  <dd>选择 DashScope、MiniMax、火山方舟 / BytePlus 或 Gemini 图片适配器。仅支持适配器声明的操作与参数；生成不等于支持 edits。</dd>
+
+  <dt>厂商原生入口</dt>
+  <dd>使用已实现的原生协议与透传适配器。请求、响应和流式能力按该协议处理。</dd>
+</dl>
 
 ## 完成配置
 

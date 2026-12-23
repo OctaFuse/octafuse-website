@@ -56,10 +56,25 @@ unset BOOTSTRAP_ADMIN_PASSWORD
 
 适合将自己 fork 后的仓库接入 Cloudflare Git 自动构建。**Proxy** 与 **Admin** 需在 Cloudflare Dashboard 各自绑定为一个 Worker，且 **Root directory 均留空**（从 monorepo 根运行）：
 
-| Worker | Build command | Deploy command |
-|---|---|---|
-| **Proxy** | `npm ci && npm run gen:wrangler` | `npm run deploy -w @octafuse/proxy` |
-| **Admin** | `npm ci && npm run gen:wrangler && npm run build:cf -w @octafuse/admin` | `cd packages/admin && npx opennextjs-cloudflare deploy` |
+**Proxy**
+
+<dl class="of-pairs">
+  <dt>Build command</dt>
+  <dd>`npm ci && npm run gen:wrangler`</dd>
+
+  <dt>Deploy command</dt>
+  <dd>`npm run deploy -w @octafuse/proxy`</dd>
+</dl>
+
+**Admin**
+
+<dl class="of-pairs">
+  <dt>Build command</dt>
+  <dd>`npm ci && npm run gen:wrangler && npm run build:cf -w @octafuse/admin`</dd>
+
+  <dt>Deploy command</dt>
+  <dd>`cd packages/admin && npx opennextjs-cloudflare deploy`</dd>
+</dl>
 
 <Aside type="caution">
   Deploy command 不要填 `npm run deploy:proxy` / `npm run deploy:admin`，否则会重复生成配置文件。D1 迁移不会随 Git push 自动运行，版本含新 SQL 时须在本地先跑 `npm run deploy:cloudflare -- <instance> --migrate` 或 `npm run db:migrate:remote`。
@@ -67,12 +82,19 @@ unset BOOTSTRAP_ADMIN_PASSWORD
 
 **Build variables（两个 Worker 各自填写，生产 UUID 只放 Dashboard，勿提交 Git）**：
 
-| 变量 | 说明 |
-|---|---|
-| `PROXY_WORKER_NAME` / `ADMIN_WORKER_NAME` | 须与 Cloudflare Dashboard 中对应的 Worker 名完全一致 |
-| `D1_DATABASE_NAME` / `D1_DATABASE_ID` | 共享 D1 数据库名称与 UUID（`npx wrangler d1 list` 查看） |
-| `PROXY_CUSTOM_DOMAIN` / `ADMIN_CUSTOM_DOMAIN` | 可选；自定义域名（多个用逗号分隔，所有域名须位于同一 Cloudflare 账号） |
-| `STREAM_*_TIMEOUT_MS` | 可选（仅 Proxy）；覆盖默认流式超时毫秒数（现优先从管理后台「系统配置 → 路由与超时」热配置，环境变量作兜底） |
+<dl>
+  <dt>`PROXY_WORKER_NAME` / `ADMIN_WORKER_NAME`</dt>
+  <dd>须与 Cloudflare Dashboard 中对应的 Worker 名完全一致</dd>
+
+  <dt>`D1_DATABASE_NAME` / `D1_DATABASE_ID`</dt>
+  <dd>共享 D1 数据库名称与 UUID（`npx wrangler d1 list` 查看）</dd>
+
+  <dt>`PROXY_CUSTOM_DOMAIN` / `ADMIN_CUSTOM_DOMAIN`</dt>
+  <dd>可选；自定义域名（多个用逗号分隔，所有域名须位于同一 Cloudflare 账号）</dd>
+
+  <dt>`STREAM_*_TIMEOUT_MS`</dt>
+  <dd>可选（仅 Proxy）；覆盖默认流式超时毫秒数（现优先从管理后台「系统配置 → 路由与超时」热配置，环境变量作兜底）</dd>
+</dl>
 
 此外需在 Admin Worker 通过 CLI 写入 Secret：`npx wrangler secret put ADMIN_PASSWORD --name <ADMIN_WORKER_NAME>`，并建议在 Admin 的 **Runtime Variables** 配置 `GATEWAY_PROXY_URL`（Proxy 公开域名）。
 

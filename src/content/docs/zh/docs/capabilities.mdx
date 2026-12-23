@@ -8,15 +8,75 @@ gatewayRef: v2.24.0
 
 ## 能力总览
 
-| 能力领域 | 客户端入口 / 协议 | 上游支持与跨协议适配 | 详细指南 |
-|---|---|---|---|
-| **对话与推理（LLM）** | OpenAI `/v1/chat/completions`、`/v1/responses`；Anthropic `/v1/messages`；Gemini `:generateContent` / `:streamGenerateContent` | 同一网关模型可绑定多个入口；对话接口不提供任意协议自动互转，需按路由选对应适配器 | [路由](/zh/docs/guides/routing/) |
-| **图片生成与编辑** | OpenAI `/v1/images/generations`、`/v1/images/edits`；百炼 / 火山方舟 / MiniMax / Gemini 原生入口 | 支持通过 OpenAI Images 入口跨协议路由至百炼千问/万相、Seedream、MiniMax 或 Gemini 图像模型 | [图片](/zh/docs/guides/images/) |
-| **语音识别与合成** | OpenAI `/v1/audio/transcriptions`、`/v1/audio/speech`；DashScope / MiniMax / ElevenLabs 原生及实时 WebSocket 入口 | 同步与实时能力按所选适配器和入口区分；不支持把任意厂商实时协议转为 OpenAI Realtime | [语音](/zh/docs/guides/audio/) |
-| **向量 Embeddings** | OpenAI `/v1/embeddings`；Gemini `:embedContent` / `:batchEmbedContents` | 按上游返回的输入 Token 数量计费；默认不出现在 `GET /v1/models`，需传 `?kind=embedding` | [向量](/zh/docs/guides/embeddings/) |
-| **REST 智能体工具** | `POST /v1/tools/web-search`、`web-fetch`、`web-deep-search`、`ai-detection` | 集成博查、Tavily、阿里云 CleverSee、腾讯云 WSA / TMS、Firecrawl、Jina、DeepSeek 等引擎 | [REST 服务](/zh/docs/guides/tools/) |
-| **MCP 聚合与 OAuth 2.0** | `/mcp`（聚合入口）、`/mcp/{slug}`（单服务入口） | 聚合远程 Streamable HTTP MCP 服务并逐项审核工具；支持用户密钥及内置/外部 OAuth 2.0 | [MCP](/zh/docs/guides/mcp/) · [OAuth](/zh/docs/guides/oauth/) |
-| **多租户计费与 RBAC** | Proxy 鉴权 + Admin UI / `/api/admin/*` | 外部系统-用户-密钥三层治理，三账本与峰谷计价；RBAC 多角色、四项独立明文权限与权限审计 | [计费](/zh/docs/guides/billing/) · [RBAC](/zh/docs/guides/rbac/) |
+<details open>
+  <summary>对话与推理（LLM）</summary>
+
+  OpenAI `/v1/chat/completions`、`/v1/responses`；Anthropic `/v1/messages`；Gemini `:generateContent` / `:streamGenerateContent`
+
+  同一网关模型可绑定多个入口；对话接口不提供任意协议自动互转，需按路由选对应适配器。
+
+  [路由](/zh/docs/guides/routing/)
+</details>
+
+<details>
+  <summary>图片生成与编辑</summary>
+
+  OpenAI `/v1/images/generations`、`/v1/images/edits`；百炼 / 火山方舟 / MiniMax / Gemini 原生入口
+
+  支持通过 OpenAI Images 入口跨协议路由至百炼千问/万相、Seedream、MiniMax 或 Gemini 图像模型。
+
+  [图片](/zh/docs/guides/images/)
+</details>
+
+<details>
+  <summary>语音识别与合成</summary>
+
+  OpenAI `/v1/audio/transcriptions`、`/v1/audio/speech`；DashScope / MiniMax / ElevenLabs 原生及实时 WebSocket 入口
+
+  同步与实时能力按所选适配器和入口区分；不支持把任意厂商实时协议转为 OpenAI Realtime。
+
+  [语音](/zh/docs/guides/audio/)
+</details>
+
+<details>
+  <summary>向量 Embeddings</summary>
+
+  OpenAI `/v1/embeddings`；Gemini `:embedContent` / `:batchEmbedContents`
+
+  按上游返回的输入 Token 数量计费；默认不出现在 `GET /v1/models`，查询时传 `?kind=embedding` 或 `?kind=all`。
+
+  [向量](/zh/docs/guides/embeddings/)
+</details>
+
+<details>
+  <summary>REST 智能体工具</summary>
+
+  `POST /v1/tools/web-search`、`web-fetch`、`web-deep-search`、`ai-detection`
+
+  集成博查、Tavily、阿里云 CleverSee、腾讯云 WSA / TMS、Firecrawl、Jina、DeepSeek 等引擎。
+
+  [REST 服务](/zh/docs/guides/tools/)
+</details>
+
+<details>
+  <summary>MCP 聚合与 OAuth 2.0</summary>
+
+  `/mcp`（聚合入口）、`/mcp/{slug}`（单服务入口）
+
+  聚合远程 Streamable HTTP MCP 服务并逐项审核工具；支持用户密钥及内置/外部 OAuth 2.0。
+
+  [MCP](/zh/docs/guides/mcp/) · [OAuth](/zh/docs/guides/oauth/)
+</details>
+
+<details>
+  <summary>多租户计费与 RBAC</summary>
+
+  Proxy 鉴权 + Admin UI / `/api/admin/*`
+
+  外部系统-用户-密钥三层治理，三账本与峰谷计价；RBAC 多角色、四项独立明文权限与权限审计。
+
+  [计费](/zh/docs/guides/billing/) · [RBAC](/zh/docs/guides/rbac/)
+</details>
 
 ## 入口、路由与模型预设的边界
 

@@ -6,12 +6,19 @@ gatewayRef: v2.24.0
 
 **REST Services** exposes independent tool APIs under `/v1/tools/*`. They are separate from model conversation protocols: the client executes these requests after a model asks to use a tool.
 
-| Service | Endpoint | Implemented engine examples |
-|---|---|---|
-| Web search | `/v1/tools/web-search` | Bocha, Tavily, CleverSee, Tencent WSA, DeepSeek |
-| Web fetch | `/v1/tools/web-fetch` | Firecrawl, Tavily Extract, Jina Reader, DeepSeek |
-| Deep search | `/v1/tools/web-deep-search` | Firecrawl Search, Jina Search, DeepSeek |
-| AI detection | `/v1/tools/ai-detection` | Tencent TMS |
+<dl>
+  <dt>Web search</dt>
+  <dd>`/v1/tools/web-search`<br />Supported engines include Bocha, Tavily, CleverSee, Tencent WSA, DeepSeek.</dd>
+
+  <dt>Web fetch</dt>
+  <dd>`/v1/tools/web-fetch`<br />Supported engines include Firecrawl, Tavily Extract, Jina Reader, DeepSeek.</dd>
+
+  <dt>Deep search</dt>
+  <dd>`/v1/tools/web-deep-search`<br />Supported engines include Firecrawl Search, Jina Search, DeepSeek.</dd>
+
+  <dt>AI detection</dt>
+  <dd>`/v1/tools/ai-detection`<br />Supported engines include Tencent TMS.</dd>
+</dl>
 
 ## Configure and activate
 

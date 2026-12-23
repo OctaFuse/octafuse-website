@@ -10,11 +10,16 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## 1. 三类管理身份
 
-| 身份类型 | 权限与管理范围 | 说明 |
-|---|---|---|
-| **超级管理员（环境账号）** | 拥有全部后台权限，无管理范围限制 | 来自环境变量 `ADMIN_USERNAME` / `ADMIN_PASSWORD`，是唯一环境控制台账号 |
-| **系统内置 `administrator` 角色** | 动态拥有全部后台权限，可管理全部角色与员工账号（含分配 `administrator`） | 预置骨架角色，**不可编辑或删除**；每个管理者拥有独立账号，操作都会记录到审计 |
-| **自定义角色账号** | 按所授模块权限访问对应页面；若授予 `rbac.read` / `rbac.write`，受**权限子集约束** | 只能查看或管理权限完全被自己覆盖的自定义角色，不可修改/分配 `administrator`，也不能给自己改派角色 |
+<dl>
+  <dt>超级管理员（环境账号）</dt>
+  <dd>拥有全部后台权限，无管理范围限制。来自环境变量 `ADMIN_USERNAME` / `ADMIN_PASSWORD`，是唯一环境控制台账号。</dd>
+
+  <dt>系统内置 `administrator` 角色</dt>
+  <dd>动态拥有全部后台权限，可管理全部角色与员工账号（含分配 `administrator`）。该角色**不可编辑或删除**。每位管理者使用独立账号，操作可在审计日志中追溯。</dd>
+
+  <dt>自定义角色账号</dt>
+  <dd>按所授模块权限访问对应页面；若授予 `rbac.read` / `rbac.write`，受**权限子集约束**。只能查看或管理权限完全被自己覆盖的自定义角色，不可修改/分配 `administrator`，也不能给自己改派角色。</dd>
+</dl>
 
 <Aside type="note">
   `/api/admin/rbac/*` 与 `/api/admin/access-keys/*` 仅允许浏览器登录会话访问，**不允许使用集成密钥（`api_key`）调用**。
@@ -28,12 +33,19 @@ import { Aside } from '@astrojs/starlight/components';
 
 四项包含敏感凭据的模块拥有**独立的明文查看权限**，与同模块的 `*.write` 相互正交（即授予读写也不自动拥有明文查看权），开启前仅需先勾选对应模块的只读权限：
 
-| 独立明文权限 | 依赖的模块权限 | 受保护的敏感内容 |
-|---|---|---|
-| `providers.secrets.read` | `providers.read` | 供应商上游 API Key |
-| `rest.secrets.read` | `rest.read` | REST 服务工具引擎凭据字段 |
-| `mcp.secrets.read` | `mcp.read` | MCP 服务上游地址与鉴权请求头 |
-| `config.secrets.read` | `config.read` | 告警 Webhook 等敏感系统配置 |
+<dl>
+  <dt>供应商上游 API Key</dt>
+  <dd>`providers.secrets.read` 依赖 `providers.read`</dd>
+
+  <dt>REST 服务工具引擎凭据字段</dt>
+  <dd>`rest.secrets.read` 依赖 `rest.read`</dd>
+
+  <dt>MCP 服务上游地址与鉴权请求头</dt>
+  <dd>`mcp.secrets.read` 依赖 `mcp.read`</dd>
+
+  <dt>告警 Webhook 等敏感系统配置</dt>
+  <dd>`config.secrets.read` 依赖 `config.read`</dd>
+</dl>
 
 - `user_keys.read` 允许查看用户 API Key 明文。
 - 集成密钥列表只显示掩码。查看已有密钥明文时，浏览器会话需单独请求 `GET /api/admin/access-keys/:id/secret`。操作人需有 `admin_keys.read` 且管理范围覆盖目标密钥的权限。

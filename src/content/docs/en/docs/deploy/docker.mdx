@@ -71,34 +71,98 @@ MySQL requires `DATABASE_DRIVER=mysql` and `DATABASE_URL=mysql://...` on Proxy, 
 
 Containers read the variables below at runtime. Compose uses `--env-file` for substitution. For variables omitted from `gateway.compose.yml`, such as `AUTO_MIGRATE` and `CATALOG_BASE_URL`, add an explicit entry to the relevant service’s `environment`.
 
+Only variables marked **Required** are mandatory.
+
 ### `gateway-proxy` Container
 
-| Variable | Required | Default / Notes |
-|---|---|---|
-| `DATABASE_URL` | Yes | Postgres DSN or `mysql://` DSN |
-| `DATABASE_DRIVER` | No | Defaults to `postgres`; **must** be `mysql` for MySQL |
-| `PORT` | No | `8787` |
-| `AUTO_MIGRATE` | No | Off by default; set `1` / `true` to run idempotent migrations before boot |
-| `STREAM_FIRST_CHUNK_TIMEOUT_MS` | No | Max wait before first content SSE chunk (`120000` ms / 2 min); all upstream timeouts below read **System Config → Routing & Timeouts** first |
-| `STREAM_IDLE_TIMEOUT_MS` | No | Idle gap between SSE chunks (`90000` ms / 90 s) |
-| `STREAM_HEADERS_TIMEOUT_MS` | No | Max wait for upstream response headers (`60000` ms / 60 s) |
-| `IMAGE_TIMEOUT_MS` / `ASR_TIMEOUT_MS` / `TTS_TIMEOUT_MS` / `EMBEDDING_TIMEOUT_MS` | No | Non-LLM upstream timeout fallbacks in ms (`600000` / `120000` / `120000` / `60000`) |
-| `USAGE_SAFETY_TIMEOUT_MS` | No | Time to wait for usage, default `600000` ms (10 min). Each meaningful SSE event in a text stream restarts the timer. Comment heartbeats and blank lines do not. |
+<dl>
+  <dt>`DATABASE_URL` <small>Required</small></dt>
+  <dd>Use a Postgres connection string or a MySQL connection string starting with `mysql://`.</dd>
+
+  <dt>`DATABASE_DRIVER` <small>Default `postgres`</small></dt>
+  <dd>Set this to `mysql` for MySQL.</dd>
+
+  <dt>`PORT` <small>Default `8787`</small></dt>
+  <dd>Listening port inside the container.</dd>
+
+  <dt>`AUTO_MIGRATE` <small>Default off</small></dt>
+  <dd>Set to `1` or `true` to run idempotent migrations before startup.</dd>
+</dl>
+
+**Upstream timeouts**
+
+All values are in milliseconds. Settings in **System Config → Routing & Timeouts** take precedence over environment variables.
+
+<dl>
+  <dt>`STREAM_HEADERS_TIMEOUT_MS` <small>Default `60000` ms</small></dt>
+  <dd>Wait for upstream response headers (60 seconds).</dd>
+
+  <dt>`STREAM_FIRST_CHUNK_TIMEOUT_MS` <small>Default `120000` ms</small></dt>
+  <dd>Wait for the first text stream content chunk (2 minutes).</dd>
+
+  <dt>`STREAM_IDLE_TIMEOUT_MS` <small>Default `90000` ms</small></dt>
+  <dd>Allow up to 90 seconds of inactivity once streaming begins.</dd>
+
+  <dt>`IMAGE_TIMEOUT_MS` <small>Default `600000` ms</small></dt>
+  <dd>Image requests.</dd>
+
+  <dt>`ASR_TIMEOUT_MS` <small>Default `120000` ms</small></dt>
+  <dd>Speech recognition requests.</dd>
+
+  <dt>`TTS_TIMEOUT_MS` <small>Default `120000` ms</small></dt>
+  <dd>Speech synthesis requests.</dd>
+
+  <dt>`EMBEDDING_TIMEOUT_MS` <small>Default `60000` ms</small></dt>
+  <dd>Embedding requests.</dd>
+</dl>
+
+**Usage reporting**
+
+<dl>
+  <dt>`USAGE_SAFETY_TIMEOUT_MS` <small>Default `600000` ms</small></dt>
+  <dd>Wait up to 10 minutes for usage. Each meaningful SSE event in a text stream restarts the timer. Comment heartbeats and blank lines do not.</dd>
+</dl>
 
 ### `gateway-admin` Container
 
-| Variable | Required | Default / Notes |
-|---|---|---|
-| `DATABASE_URL` | Yes | Must point to the **same database** as `gateway-proxy` |
-| `DATABASE_DRIVER` | No | Defaults to `postgres`; **must** be `mysql` for MySQL |
-| `ADMIN_USERNAME` | Yes | Environment Super Admin login username |
-| `ADMIN_PASSWORD` | Yes | Environment Super Admin login password |
-| `PORT` | No | `8789` |
-| `ADMIN_COOKIE_SECURE` | No | **Recommended for HTTPS**: set to `1` to add the `Secure` attribute on `admin_session` cookies |
-| `GATEWAY_PROXY_URL` | No | Browser-reachable Proxy root URL (e.g., `https://gateway.example.com`, no `/v1` or `/mcp`) shown in REST docs, Simulator, and MCP setup |
-| `AUTO_MIGRATE` | No | Same as Proxy; enable on at most one service if not using `migrate` |
-| `CATALOG_BASE_URL` | No | Official catalog origin; defaults to `https://octafuse.dev` |
-| `CATALOG_TIMEOUT_MS` / `CATALOG_TTL_MS` | No | Fetch timeout (`3000` ms) and in-memory TTL (`300000` ms) |
+<dl>
+  <dt>`DATABASE_URL` <small>Required</small></dt>
+  <dd>Must point to the same database as `gateway-proxy`.</dd>
+
+  <dt>`DATABASE_DRIVER` <small>Default `postgres`</small></dt>
+  <dd>Set this to `mysql` for MySQL.</dd>
+
+  <dt>`ADMIN_USERNAME` <small>Required</small></dt>
+  <dd>Username for the environment-defined super admin.</dd>
+
+  <dt>`ADMIN_PASSWORD` <small>Required</small></dt>
+  <dd>Super admin password. Use a strong password in production.</dd>
+
+  <dt>`PORT` <small>Default `8789`</small></dt>
+  <dd>Listening port inside the container.</dd>
+
+  <dt>`ADMIN_COOKIE_SECURE`</dt>
+  <dd>Set to `1` in production over HTTPS to mark the `admin_session` cookie as `Secure`. Leave unset for local HTTP testing.</dd>
+
+  <dt>`GATEWAY_PROXY_URL`</dt>
+  <dd>Browser-reachable Proxy root URL (e.g., `https://gateway.example.com`, no `/v1` or `/mcp`) shown in REST docs, Simulator, and MCP setup.</dd>
+
+  <dt>`AUTO_MIGRATE` <small>Default off</small></dt>
+  <dd>Same as Proxy. Enable on one service only or run a separate `migrate` job.</dd>
+</dl>
+
+**Catalog imports**
+
+<dl>
+  <dt>`CATALOG_BASE_URL` <small>Default `https://octafuse.dev`</small></dt>
+  <dd>Catalog source for provider and model imports.</dd>
+
+  <dt>`CATALOG_TIMEOUT_MS` <small>Default `3000` ms</small></dt>
+  <dd>Timeout for fetching the catalog.</dd>
+
+  <dt>`CATALOG_TTL_MS` <small>Default `300000` ms</small></dt>
+  <dd>Time to keep the catalog in memory.</dd>
+</dl>
 
 ## 4. Database Timezone (UTC)
 
