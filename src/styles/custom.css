@@ -103,7 +103,7 @@
 	border-bottom-color: var(--of-border-default);
 }
 
-html:not([data-has-sidebar]) header.header > .header {
+header.header > .header {
 	max-width: var(--of-page-width);
 	margin-inline: auto;
 }
@@ -244,11 +244,6 @@ html:not([data-has-sidebar]) header.header > .header {
 
 	[data-has-sidebar] .sidebar-pane {
 		inset-inline-start: max(0px, (100% - var(--of-docs-width)) / 2);
-	}
-
-	[data-has-sidebar] header.header > .header {
-		max-width: calc(var(--of-docs-width) - 2 * var(--sl-nav-pad-x));
-		margin-inline: auto;
 	}
 
 	[data-has-sidebar] .main-pane {
@@ -406,6 +401,79 @@ main pre {
 	border-radius: 0.5rem;
 	border: 1px solid var(--sl-color-hairline);
 	background: var(--of-surface-code);
+}
+
+/* Expressive Code only shows a title bar for terminals by default. */
+[data-has-sidebar] .expressive-code .frame:not(.has-title) {
+	--bar-height: 2.75rem;
+	border: 1px solid var(--of-border-default);
+	border-radius: 0.75rem;
+	background: var(--of-surface-code);
+
+	& > .header {
+		display: flex;
+		align-items: center;
+		height: var(--bar-height);
+		padding: 0;
+		background: color-mix(in srgb, var(--of-text-primary) 4%, var(--of-surface-code));
+		border: 0;
+		border-bottom: 1px solid var(--of-border-default);
+		border-radius: inherit;
+		border-bottom-left-radius: 0;
+		border-bottom-right-radius: 0;
+	}
+
+	& > .header::before {
+		content: '';
+		position: absolute;
+		left: 1rem;
+		width: 0.6875rem;
+		height: 0.6875rem;
+		border-radius: 50%;
+		background: #ff5f57;
+		box-shadow: 1.0625rem 0 #febc2e, 2.125rem 0 #28c840;
+		mask: none;
+		opacity: 1;
+	}
+
+	& > .header::after {
+		content: none;
+	}
+
+	& > pre {
+		border: 0;
+		border-radius: 0 0 0.75rem 0.75rem;
+		background: transparent;
+	}
+
+	& > pre::before {
+		content: attr(data-language);
+		position: absolute;
+		inset: 0 0 auto;
+		z-index: 1;
+		text-align: center;
+		font: 600 0.75rem / var(--bar-height) var(--sl-font);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--of-text-secondary);
+		pointer-events: none;
+	}
+
+	& > .copy {
+		inset-block-start: 0.125rem;
+		z-index: 2;
+	}
+
+	& > .copy button {
+		width: 2.5rem;
+		height: 2.5rem;
+		background: transparent;
+		opacity: 0.8;
+	}
+
+	& > .copy button:not(:hover, :focus-visible)::before {
+		opacity: 0;
+	}
 }
 
 .starlight-aside,
