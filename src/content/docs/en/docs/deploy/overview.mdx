@@ -1,7 +1,6 @@
 ---
 title: "Choose a Deployment"
 description: "Compare Docker + Postgres / MySQL against Cloudflare Workers + D1 and review production readiness prerequisites."
-gatewayRef: v2.24.0
 ---
 
 OctaFuse runs as two cooperating services—**Proxy** (inference & tool endpoints) and **Admin** (console UI & `/api/admin/*`)—backed by one shared database. Choose Docker for your own servers or a private network. Choose Cloudflare Workers for a managed runtime.
@@ -16,7 +15,7 @@ OctaFuse runs as two cooperating services—**Proxy** (inference & tool endpoint
 | **Database** | Postgres 16+ or MySQL 8.4+ (full control & backups) | Cloudflare D1 (managed SQLite with platform limits) |
 | **Artifacts** | GHCR images `proxy`, `admin` and `migrate` tagged `v2.24.0` | Two Workers deployed via `npm run bootstrap:cloudflare` or Git Builds |
 | **Streaming** | Native Node sockets and WebSockets with tunable timeouts | Subject to Cloudflare upstream idle limits (~100s) |
-| **Migrations** | Run a one-shot `--profile migrate` job or set `AUTO_MIGRATE=1` on one service | Manual `npm run db:migrate:remote` (Git builds skip migrations) |
+| **Migrations** | Run a one-shot `--profile migrate` job or set `AUTO_MIGRATE=1` on one service | Follow the [upgrade guide](/en/docs/deploy/upgrades/) to migrate the target D1 database. Git builds skip migrations. |
 | **Catalog access** | Set `CATALOG_BASE_URL` on Admin to a self-hosted catalog mirror | Outbound HTTPS access to `https://octafuse.dev` |
 
 </div>
@@ -28,7 +27,7 @@ Next steps: [Docker Deployment](/en/docs/deploy/docker/) · [Cloudflare Deployme
 Before opening traffic to users:
 
 1. **Match versions everywhere**: Proxy, Admin, and migration tooling must match the same release tag (`v2.24.0`) and point to the same database.
-2. **Replace default secrets**: Change quickstart passwords; issue least-privilege **Integration Keys** for backend services instead of sharing console passwords.
+2. **Check passwords and integration keys.** Set a strong `ADMIN_PASSWORD` and issue a separate, least-privilege key for each backend. In **System → Integration Keys**, revoke `legacy-master` if unused. For [existing integrations](/en/docs/guides/integration/#existing-integrations), switch callers to their new keys before rotating or revoking the old key.
 3. **TLS & reverse proxy routing**: Serve Admin and Proxy behind HTTPS; if using realtime audio or MCP OAuth 2.0, forward WebSocket `Upgrade`, `/oauth/*`, and `/.well-known/oauth-authorization-server*`.
 4. **UTC database timezone & backups**: Keep Postgres/MySQL in UTC and take a snapshot before every schema migration.
 5. **Upgrade & maintenance runbook**: Review [Upgrades & Migrations](/en/docs/deploy/upgrades/) and [Maintenance Mode](/en/docs/deploy/maintenance/).

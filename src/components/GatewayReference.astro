@@ -1,0 +1,47 @@
+---
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import reference from '../config/gateway-reference.json';
+import version from '../config/gateway-version.json';
+
+interface Props {
+	section?: string;
+}
+
+const { section } = Astro.props;
+const { source, ref, commit } = version;
+const { sections } = reference;
+const locale = Astro.currentLocale === 'en' ? 'en' : 'zh';
+const base = `https://github.com/${source}/blob/${ref}/`;
+const group = sections.find(({ id }) => id === section);
+if (section && !group) throw new Error(`Unknown Gateway reference section: ${section}`);
+
+const items = sections.flatMap((group) => group.items);
+const featured = [
+	'docs/users/quickstart.md',
+	'docs/developers/api/user.md',
+	'docs/developers/api/admin.md',
+	'docs/operators/deployment/docker.md',
+];
+---
+
+{group ? (
+	<dl class="of-pairs">
+		{group.items.map((item) => (
+			<>
+				<dt><a href={base + item.path}>{item.label[locale]}</a></dt>
+				<dd>{item.description[locale]}</dd>
+			</>
+		))}
+	</dl>
+) : (
+	<>
+		<p>Gateway <code>{ref}</code> · <a href={`https://github.com/${source}/commit/${commit}`}><code>{commit.slice(0, 12)}</code></a></p>
+		<CardGrid>
+			{featured.map((path) => {
+				const item = items.find((item) => item.path === path);
+				if (!item) throw new Error(`Missing featured Gateway document: ${path}`);
+				return <LinkCard title={item.label[locale]} description={item.description[locale]} href={base + path} />;
+			})}
+		</CardGrid>
+	</>
+)}

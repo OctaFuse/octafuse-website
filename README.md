@@ -56,15 +56,17 @@ npm run preview
 | --- | --- | --- |
 | [`.github/workflows/site-ci.yml`](.github/workflows/site-ci.yml) | `pull_request`、推送到 `main` | `npm ci`、`npm run build` 与 `npm run check:site`，校验静态站 |
 
-生产发布由 Cloudflare Pages 的 Git 集成完成：合并到配置的生产分支后自动构建。技术参考页在本机用 `npm run sync:gateway` 生成。
+生产发布由 Cloudflare Pages 的 Git 集成完成：合并到配置的生产分支后自动构建。构建使用仓内的版本记录和双语索引，独立于 Gateway 仓库。
 
 ## 内容结构
 
 ```
 src/content/docs/
   zh/             # 中文（默认语言）
+    docs/         # 产品指南与技术参考入口
     updates/      # 动态与版本发布文章
   en/             # 英文镜像
+    docs/         # Product guides and technical references
     updates/      # Updates and release posts
 ```
 
@@ -77,12 +79,12 @@ src/content/docs/
 技术文档的单一事实来源在 `octafuse-gateway/docs`：
 
 - API、部署、迁移、架构、计费、审计、时间语义：维护在 `octafuse-gateway`。
-- 官网正文：维护品牌、首页、导航、SEO、多语言，以及面向使用者的轻量任务指南。
-- 官网 [GitHub 技术参考](src/content/docs/zh/docs/github-reference.mdx) 根据 [同步契约](sync/contract.json) 生成。新增技术文档时，先更新 Gateway 文档，再按需把入口加入契约。
+- 官网负责中英文产品教程、常用参数、操作示例、排障步骤与截图。Gateway 仓内保留当前代码的最短运行路径和最小请求，详细技术规则由对应版本的仓内文档维护。
+- 官网 [GitHub 技术参考](src/content/docs/zh/docs/github-reference.mdx) 由 Astro 在构建时渲染。新增入口或切换正式版本见[版本与技术参考](#版本与技术参考)。
 
 ### 供应商和模型模板
 
-Gateway 管理后台通过目录 API 读取「导入」和「同步」使用的模板，默认访问 `https://octafuse.dev`。两类模板都在本仓库维护，Gateway 仓库不再保存副本。Gateway 的单元测试和生图文档直接读取本仓库 `catalog/`：把两个仓库克隆到同一级目录，或设置 `OCTAFUSE_WEBSITE_ROOT` 指向本仓库根目录。内网镜像配置见 [Gateway 目录说明](https://github.com/OctaFuse/octafuse-gateway/blob/main/docs/developers/reference/provider-import-presets.md#数据来源)。
+Gateway 管理后台通过目录 API 读取「导入」和「同步」使用的模板，默认访问 `https://octafuse.dev`。两类模板都在本仓库维护，Gateway 仓库不再保存副本。修改模板后，在同级 Gateway 仓库运行 `npm run check:website-catalog` 核对兼容性。仓库位置不同时，用 `OCTAFUSE_WEBSITE_ROOT` 指向本仓库根目录。内网镜像配置见 [Gateway 目录说明](https://github.com/OctaFuse/octafuse-gateway/blob/main/docs/developers/reference/provider-import-presets.md#数据来源)。
 
 | 修改内容 | 编辑位置 |
 | --- | --- |
@@ -113,13 +115,25 @@ Agent 指令见 [AGENTS.md](AGENTS.md)。
 
 ## 内容维护与验收
 
-长期指南以 `gatewayRef` 标记核验过的正式版本；`sync/manifest.json` 记录生成技术参考页时使用的 Gateway 版本。发布新版本时，同时检查首页能力、受影响任务指南、中英文内容和截图，不能只增加更新文章。
+日常指南直接编辑 `src/content/docs/zh/docs/` 与 `src/content/docs/en/docs/`。普通页面、样式和目录改动只需在本站构建检查。
 
-- 技术行为、字段与迁移先更新 Gateway 文档；官网保留任务摘要和对应版本的参考入口。
-- 更新 `sync/contract.json` 的正式版 ref。同步脚本会从该 ref 的独立快照读取，既不切换开发工作区，也不读取未提交文件。
-- 执行 `npm run sync:gateway`，检查参考变更；再执行 `npm run sync:gateway:check` 确认无漂移。
 - MDX 提示框使用 Starlight 的 `Aside` 组件，示例见 [快速开始](src/content/docs/zh/docs/quick-start.mdx)。构建检查会拦截正文中未渲染的 GitHub 提示标记。
 - 执行 `npm run build && npm run check:site`。检查器逐页验证语言配对、唯一标题、站内链接、锚点、静态资源、目录协议与六个 JSON 地址的一致性。
 - 启动 `npm run dev`，逐页确认内容与截图，并在桌面和手机宽度检查导航、表格、代码块与目录筛选。
 
 公共目录 API `/api/catalog/models`、`/api/catalog/providers`、`/api/catalog/provider-models` 与 `/catalog/models.json`、`/catalog/providers.json`、`/catalog/provider-models.json` 在构建时由同一份模板生成静态响应，不依赖运行时限流绑定。跨域与缓存头由 `public/_headers` 提供；客户端应缓存公开快照。
+
+## 版本与技术参考
+
+- [gateway-version.json](src/config/gateway-version.json) 记录正式标签和提交，供首页与技术参考共用。
+- [gateway-reference.json](src/config/gateway-reference.json) 维护路径、双语标题与摘要。[技术参考组件](src/components/GatewayReference.astro) 负责渲染。新增分组时在双语 `github-reference.mdx` 中添加对应章节。
+- 修改技术参考或指南中的 Gateway 文档链接后，运行 `npm run check:gateway-reference`。它读取同级 `octafuse-gateway` 的 Git 标签，检查索引和正文链接的文件路径。可追加 `-- --gateway-dir /path/to/gateway` 指定仓库。默认位置没有仓库时，临时从 GitHub 获取所需标签。
+
+切换正式版前，按 [Gateway 发版检查](https://github.com/OctaFuse/octafuse-gateway/blob/develop/docs/maintainers/release-versioning.md#官网文档影响检查) 对比上次记录的提交与新标签。核对首页、双语教程、示例、图片和版本动态，更新当前版本的引用，保留历史迁移链接。确认标签已发布后，将下面的 `vX.Y.Z` 换成正式版本。
+
+```bash
+npm run set:gateway-version -- vX.Y.Z
+npm run build && npm run check:site
+```
+
+设置命令先校验引用，成功后只更新版本记录。若同一标签解析到不同提交，请核实发布记录。技术含义、译文和 GitHub 章节锚点需人工核对。

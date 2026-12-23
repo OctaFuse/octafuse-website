@@ -1,7 +1,6 @@
 ---
 title: "Quotas, pricing and discounts"
 description: "Understand periodic budgets, permanent credit, the three cost ledgers and route or user discounts."
-gatewayRef: v2.24.0
 ---
 
 Quotas determine how much a user can consume; pricing determines the charge for a request. Check the billing currency and business timezone in [System configuration](/en/docs/guides/system-config/) before setting quotas and discounts.
@@ -24,7 +23,7 @@ Use the Admin wallet credit operation for top-ups, with a unique business refere
 
 ## Three separate amounts
 
-- **Standard**: catalog pricing with the active official model schedule.
+- **Standard**: the amount calculated from this request’s usage, the prices saved on your instance and the applicable model schedule. A website price change affects future requests only after you apply it on the [Models page](/en/docs/guides/models/) or edit local prices.
 - **Metered**: the request's calculated supplier cost.
 - **Charged**: the amount charged to the user and deducted from quota.
 
@@ -43,7 +42,7 @@ A user may have one factor per model or different factors per route group. An ex
 | `multiply` | 0.8 × 0.5 | **0.4** |
 | `min` | Minimum | **0.5** |
 
-The user charge is based on **the current official catalog price × the composed Charged factor**. A user discount does not change supplier cost. See the [user API and billing reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/user.md) for exact rules.
+**User charge = Standard amount for this request × the combined Charged factor**. A user discount does not change supplier cost. See the [user API and billing reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/user.md) for exact rules.
 
 ![Model and route-group user discounts](/screenshots/v2-14-0-user-group-factors.webp)
 

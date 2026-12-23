@@ -1,7 +1,6 @@
 ---
 title: "系统集成"
 description: "通过服务端管理 API 开通用户、发放密钥与永久额度，并把客户端流量发送到 Proxy。"
-gatewayRef: v2.24.0
 ---
 
 集成时区分两条链路：应用使用用户凭证调用 **Proxy**；业务服务端使用具名集成密钥调用 **Admin API**，维护用户、密钥、额度与配置。
@@ -41,7 +40,7 @@ curl -sS "$GATEWAY_MASTER_URL/api/admin/keys" \
 
 ## 从调用到对账
 
-1. 为用户**分配额度**。可以设置周期额度，或按购买金额发放永久额度。每笔加额使用唯一业务引用。同一用户的多把密钥共享额度。
+1. **分配额度**。上述接口新建的用户初始周期额度为零。通过管理 API 调整周期额度或发放永久额度需要 `users.write`。每笔加额使用唯一的 `external_ref`，同一笔重试时复用原值。用户的所有密钥共享额度。
 2. CRM 后端用用户密钥向 Proxy 请求 `GET /v1/me` 核对归属和余额，再按[客户端示例](/zh/docs/guides/clients/)**调用已配置路由的模型**。
 3. **核对费用**时，在[用户用量](/zh/docs/guides/analytics/)查看汇总，在[请求日志](/zh/docs/guides/request-logs/)中按请求 ID 核对这一笔的[目录价、供应成本和用户扣费](/zh/docs/guides/billing/)。
 

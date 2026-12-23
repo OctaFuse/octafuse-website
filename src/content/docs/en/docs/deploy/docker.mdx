@@ -1,7 +1,6 @@
 ---
 title: "Docker Deployment"
 description: "Self-host OctaFuse Gateway with prebuilt GHCR images or Compose templates, full env var reference, UTC timezone setup, and HTTPS reverse proxy configs."
-gatewayRef: v2.24.0
 ---
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
@@ -173,7 +172,7 @@ Keep database sessions and timestamps aligned on **UTC**:
 
 ## 5. Catalog Mirror and Offline Networks
 
-Admin pulls provider and model import presets from `https://octafuse.dev` by default. In air-gapped or restricted networks, host an HTTPS catalog mirror and set `CATALOG_BASE_URL` on Admin to serve:
+Admin pulls provider and model import presets from `https://octafuse.dev` by default. In air-gapped or restricted networks, host an HTTPS catalog mirror and point Admin’s `CATALOG_BASE_URL` at it. The mirror serves the following endpoints.
 
 - `/api/catalog/providers`
 - `/api/catalog/models`
@@ -233,12 +232,14 @@ gateway-admin.example.com {
 
 ## 7. Post-Deployment Verification
 
+Review credentials in the [production checklist](/en/docs/deploy/overview/#production-readiness-checklist) and replace both hostnames below. The first request checks that Proxy responds. The second verifies Admin API access. Set `GATEWAY_MASTER_KEY` to a named integration key with `config.read`.
+
 ```bash
 curl -fsS https://gateway.example.com/health
-curl -fsS https://gateway-admin.example.com/api/admin/config \
-  -H 'Authorization: Bearer <ADMIN_API_KEY>'
+curl -fsS https://gateway-admin.example.com/api/admin/business-timezone \
+  -H "Authorization: Bearer $GATEWAY_MASTER_KEY"
 ```
 
-Then sign in to Admin, send a real request with a test user key, and confirm Request Logs, quota deductions, and any WebSocket audio or MCP OAuth flows.
+Then send a [real model request](/en/docs/quick-start/#3-send-your-first-real-request) with a test user key and confirm Request Logs, quota deductions, and any WebSocket audio or MCP OAuth flows.
 
 Full build internals and PaaS notes: [GitHub docker.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/operators/deployment/docker.md).

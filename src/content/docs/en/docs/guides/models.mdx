@@ -1,7 +1,6 @@
 ---
 title: "Models and catalog sync"
 description: "Import models, maintain modalities and prices, review official changes and distinguish presets from deployed availability."
-gatewayRef: v2.24.0
 ---
 
 **Models** defines client-facing IDs, vendors, modalities and catalog pricing. Routes map these IDs to upstream model names so clients can use a stable name.
@@ -13,9 +12,19 @@ gatewayRef: v2.24.0
 3. Review context, maximum output, release date, notes and pricing. Tags are administrator-managed; import does not create routes.
 4. Add a usable upstream and active surface under [Routes](/en/docs/guides/routing/), then make a real call.
 
+## Check related routes before deleting a model
+
+Open **Related routes** in the model editor to review providers, upstream models and groups. Select all applies only to the current search results. Remove every related route, including disabled routes, before deleting the model.
+
+**Confirming a route deletion stops traffic through that route immediately.** Closing or canceling the editor cannot restore the route. Before a bulk deletion, check that active clients have another route available.
+
 ## Sync with the official catalog
 
-Manually trigger **Sync**; it compares first and applies only after you confirm. It compares names, modalities, specifications, descriptions and prices. Choose official or local values per model or in bulk. **Prices are kept by default; inspect affected routes before applying changes.** Missing official fields do not clear local values.
+Select **Sync** on the Models page to compare display name, vendor, context length, maximum output, release date, input and output modalities, and pricing by model ID. Choose fields for one model or in bulk. **Local prices are kept by default.** Review affected routes before applying price changes.
+
+Catalog descriptions, local notes, tags and routing policies are excluded. Local names, specifications and modalities are preserved when omitted from the catalog.
+
+**Applying catalog prices replaces the entire model pricing profile**, including custom tiers and schedules. If the new catalog schedule is nonempty and its time windows change, routes with scheduled pricing adopt the new windows. Their window multipliers reset to `1` while default multipliers stay unchanged. Record custom multipliers before syncing and review them on the [Routes page](/en/docs/guides/routing/#prices-and-validity-windows) afterward.
 
 Import preview, import, and sync automatically convert missing USD or CNY catalog prices using `system_config.USD_TO_CNY_RATE` (default `7`) and reject invalid price numbers. Models that currently have no local price can also adopt official pricing during catalog sync.
 

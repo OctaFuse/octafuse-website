@@ -1,7 +1,6 @@
 ---
 title: "Upgrades & Migrations"
 description: "Copy-paste upgrade commands for Docker GHCR, Compose, and Cloudflare Workers plus migration checklists through Gateway v2.24.0."
-gatewayRef: v2.24.0
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
@@ -83,7 +82,7 @@ Spot-check long and interrupted text streams in [Request Logs](/en/docs/guides/r
 ### 2.22.0 (Migrations 0039 and 0040 required first)
 
 - **Migrations**: [`0039` Admin RBAC roles, accounts & audit](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0039-admin-rbac.md) and [`0040` Request log `provider_kind` snapshot & join decoupling](https://github.com/OctaFuse/octafuse-gateway/blob/v2.23.0/docs/operators/migrations/0040-request-log-provider-kind.md).
-- **Sessions & legacy key codes**: Existing console sessions (`admin_user_id IS NULL`) stay valid. Legacy integration key scopes (`oauth.*`, `maintenance.*`, `analytics.read`) are rewritten in `0039`; `playground.execute` is retired in favor of `routes.write`.
+- **Sessions & legacy key codes**: Existing console sessions (`admin_user_id IS NULL`) stay valid. Migration `0039` rewrites `oauth.consent`, `oauth.write`, `oauth.read`, `maintenance.read`, `maintenance.write` and `analytics.read`. It retires `playground.execute` without granting write access. Grant `routes.write` separately if required.
 - **Independent secret permissions**: `providers.secrets.read`, `rest.secrets.read`, `mcp.secrets.read`, and `config.secrets.read` operate independently per module (requiring that module's `*.read`). System Maintenance lives under System Config (`config.read` / `config.write`).
 - **Verify after upgrade**: Test Super Admin login, [RBAC role matrix](/en/docs/guides/rbac/), decoupled Request Logs & auto-refreshing analytics, and catalog import/sync currency conversion (`USD_TO_CNY_RATE`). See [v2.22.0 release notes](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.22.0).
 

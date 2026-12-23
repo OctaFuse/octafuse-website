@@ -1,7 +1,6 @@
 ---
 title: "Connect SDKs & Clients"
 description: "Copy-paste setup snippets for OpenAI / Anthropic / Gemini SDKs, curl, Cursor, and Claude Code against OctaFuse Proxy."
-gatewayRef: v2.24.0
 ---
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
@@ -18,7 +17,7 @@ Applications connect to the **Proxy Base URL** using a **User API Key (`sk-...`)
   <dd>`http://localhost:8787` (SDK appends `/v1/messages`)<br />`x-api-key` or `Authorization: Bearer`; requires `anthropic.messages` route surface.</dd>
 
   <dt>Google Gemini native client</dt>
-  <dd>`http://localhost:8787/v1beta/models/{model}:generateContent`<br />Query `?key=`, `x-goog-api-key`, or `Bearer`; requires `gemini.generate` route surface.</dd>
+  <dd>`http://localhost:8787/v1beta/models/{model}:generateContent`<br />Query `?key=`, `x-goog-api-key`, or `Bearer`; requires `gemini.models.generate` route surface.</dd>
 
   <dt>MCP clients (Cursor / Claude Code / VS Code)</dt>
   <dd>`http://localhost:8787/mcp` or `/mcp/{slug}`<br />`Bearer sk-...` or [MCP OAuth 2.0](/en/docs/guides/oauth/).</dd>
@@ -143,4 +142,4 @@ Static User Key configuration in Cursor `mcp.json`:
   Having a working `/v1/chat/completions` route does not automatically enable `/v1/responses`, `/v1/messages`, or Gemini endpoints. If a request returns `404`, check the route's enabled surfaces in [Routing & Failover](/en/docs/guides/routing/) and inspect [Request Logs](/en/docs/guides/request-logs/).
 </Aside>
 
-See [GitHub connect-clients.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/users/connect-clients.md) for full request schemas across multimodal endpoints.
+See [user API reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/user.md) for full request schemas across multimodal endpoints.

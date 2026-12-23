@@ -1,7 +1,6 @@
 ---
 title: "MCP OAuth 授权"
 description: "让 MCP 客户端用业务系统账号登录授权，无需填写 API Key；可用内置授权服务器，也可对接外部授权服务器。"
-gatewayRef: v2.24.0
 ---
 
 OAuth 适用于把 Gateway 的 MCP 服务提供给外部用户、又不希望他们手动粘贴 API Key 的场景。用户在 ChatGPT、Claude、Codex 等客户端里点击连接，跳到你的业务系统登录并同意，客户端就拿到一个只能访问 MCP 的令牌。现有 API Key 接入不受影响。

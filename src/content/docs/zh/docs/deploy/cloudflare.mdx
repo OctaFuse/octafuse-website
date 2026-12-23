@@ -1,7 +1,6 @@
 ---
 title: "Cloudflare 部署"
 description: "通过 CLI 引导脚本或 Workers Builds（Connect to Git）将 Proxy、Admin 与 D1 部署到 Cloudflare。"
-gatewayRef: v2.24.0
 ---
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
@@ -77,7 +76,7 @@ unset BOOTSTRAP_ADMIN_PASSWORD
 </dl>
 
 <Aside type="caution">
-  Deploy command 不要填 `npm run deploy:proxy` / `npm run deploy:admin`，否则会重复生成配置文件。D1 迁移不会随 Git push 自动运行，版本含新 SQL 时须在本地先跑 `npm run deploy:cloudflare -- <instance> --migrate` 或 `npm run db:migrate:remote`。
+  构建阶段已生成配置，部署命令请使用上方写法。Workers Builds 不会自动执行 D1 迁移。版本含新 SQL 时，先核对目标数据库，按[升级指南](/zh/docs/deploy/upgrades/)执行远程迁移，再推送触发构建。
 </Aside>
 
 **Build variables（两个 Worker 各自填写，生产 UUID 只放 Dashboard，勿提交 Git）**：
@@ -110,6 +109,8 @@ unset BOOTSTRAP_ADMIN_PASSWORD
 
 1. 打开 **Proxy** 地址的 `/health`，确认返回 HTTP 200 且包含 `"status":"ok"`。
 2. 打开 **Admin** 地址，使用 `admin` 和刚设置的密码登录，可在「系统 → 集成密钥」按需创建各服务独立密钥，并按[配置一个模型](/zh/docs/quick-start/#2-配置一个模型)接入第一个供应商完成真实调用测试。
+
+对外开放前，按[生产上线前检查清单](/zh/docs/deploy/overview/#生产上线前检查清单)核对登录密码和集成密钥。
 
 ## 日常更新与切换回本地开发
 

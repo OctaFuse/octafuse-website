@@ -1,7 +1,6 @@
 ---
 title: "额度、价格与折扣"
 description: "理解周期额度、永久额度、三种成本口径，以及路由和用户折扣如何合成。"
-gatewayRef: v2.24.0
 ---
 
 额度决定还能调用多少，价格决定一次调用扣多少。先确认[系统配置](/zh/docs/guides/system-config/)中的计费币种与业务时区，再为用户设置额度和折扣。
@@ -24,7 +23,7 @@ gatewayRef: v2.24.0
 
 ## 三种金额各自代表什么
 
-- **目录标准价（Standard）**：模型的目录价与命中的模型官方时段规则。
+- **目录标准价（Standard）**：按实例中保存的模型单价、适用时段和本次用量计算的金额。官网调价后，须在[模型页](/zh/docs/guides/models/)确认同步或手动改价才会影响后续请求。
 - **供应成本（Metered）**：本次向上游供应商支付的估算成本。
 - **用户计费（Charged）**：本次向用户计算的费用，用于扣减额度。
 
@@ -43,7 +42,7 @@ gatewayRef: v2.24.0
 | `multiply` | 0.8 × 0.5 | **0.4** |
 | `min` | 取较小值 | **0.5** |
 
-最终用户费用基于**官方当刻目录价 × 合成后的用户计费倍率**。用户折扣不会修改供应成本；字段级规则见 [用户 API 与计费语义](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/user.md)。
+**用户计费 = 本次目录标准金额 × 合成后的用户计费倍率**。用户折扣不会修改供应成本；字段级规则见 [用户 API 与计费语义](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/user.md)。
 
 ![按模型与路由组配置用户倍率](/screenshots/v2-14-0-user-group-factors.webp)
 

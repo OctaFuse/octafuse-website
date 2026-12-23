@@ -1,7 +1,6 @@
 ---
 title: "System integration"
 description: "Provision users, keys and wallet credit through server-side Admin APIs while clients call Proxy."
-gatewayRef: v2.24.0
 ---
 
 Applications call **Proxy** with user credentials. A trusted backend uses a named integration key to manage users, keys, quotas and configuration through the **Admin API**.
@@ -41,7 +40,7 @@ Save `data.user_id` and `data.key_id` and store `data.key` in a server-side secr
 
 ## Verify a call and reconcile charges
 
-1. **Allocate credit.** Set a periodic budget or add permanent wallet credit with a unique reference per purchase. All keys for this user share the same balance.
+1. **Allocate credit.** Users created by this endpoint start with a zero periodic budget. Setting a budget or crediting the wallet via the Admin API requires `users.write`. Supply a unique `external_ref` for each purchase and reuse it for retries of that purchase. All keys for this user share the same balance.
 2. **Make a call.** Have the CRM backend call `GET /v1/me` on Proxy with the user key to verify the account and balance. Follow the [client examples](/en/docs/guides/clients/) to call a model with an active route.
 3. **Reconcile costs.** Check totals in [User Usage](/en/docs/guides/analytics/). Find the request ID in [Request Logs](/en/docs/guides/request-logs/) to compare the [list price, supplier cost and user charge](/en/docs/guides/billing/).
 

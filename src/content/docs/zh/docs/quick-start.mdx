@@ -1,7 +1,6 @@
 ---
 title: "快速开始"
 description: "5 分钟在本地启动 OctaFuse Gateway，完成第一个模型接入并用用户密钥跑通首次调用。"
-gatewayRef: v2.24.0
 ---
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
@@ -63,7 +62,7 @@ npm run dev:admin
 
 1. **导入供应商（Providers）**：进入「供应商 → 导入」，选择一个你已持有密钥的官方或兼容供应商模板，填入上游 API Key 并保存（自定义渠道也可手动新建）。
    - 管理后台默认从 `https://octafuse.dev` 读取目录；内网无法访问公网时，请参见 [Docker 部署中的目录镜像配置](/zh/docs/deploy/docker/#5-导入目录与内网部署)。
-2. **导入模型（Models）**：进入「模型 → 导入」，选择该供应商支持调用的模型（例如 `deepseek-v4.1-flash`、`gpt-6.2-sol` 等）。导入仅创建模型目录记录，**不会自动创建路由**。
+2. **导入模型（Models）**：进入「模型 → 导入」，选择你的上游账号有权调用的对话模型。导入仅创建模型目录记录，**不会自动创建路由**。
 3. **添加路由（Routes）**：进入「路由 → 添加路由」，关联刚才导入的供应商与模型，确认客户端请求入口（例如 OpenAI `/v1/chat/completions`）、协议适配器与上游实际模型 ID。初次测试保留默认的 `default` 路由组即可。
 4. **调试台直连测试（Playground）**：打开「调试台」，选择刚配置的路由发送一句测试提问，确认上游地址、密钥与模型名称完全通畅。
 5. **创建用户与 API 密钥（Users & API Keys）**：在「用户」中新建一个用户并设置[周期额度或永久额度](/zh/docs/guides/billing/)，随后为该用户签发一条 `sk-...` 用户密钥。

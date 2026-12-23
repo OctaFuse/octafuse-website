@@ -2,7 +2,11 @@
 /** Validate the actual build: routes, fragments, assets, language pairs and public catalog contracts. */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import reference from '../src/config/gateway-reference.json' with { type: 'json' };
+import version from '../src/config/gateway-version.json' with { type: 'json' };
 
+const { source, ref, commit } = version;
+const base = `https://github.com/${source}/blob/`;
 const root = process.cwd();
 const dist = join(root, 'dist');
 const errors = [];
@@ -40,6 +44,7 @@ for (const path of htmlFiles) {
   const demo = html.match(/<svg\b[^>]*class="of-map"[^>]*>/)?.[0];
   if (home && !demo?.includes(`lang="${home[1]}"`)) errors.push(`${route}: missing localized gateway animation`);
   if (!home && demo) errors.push(`${route}: gateway animation outside the homepage`);
+  const currentGuide = /^\/(zh|en)\/docs\//.test(route) && !route.endsWith('/deploy/upgrades/');
   let links = 0;
   let images = 0;
   for (const match of html.matchAll(/\s(href|src)="([^"]*)"/g)) {
@@ -47,6 +52,12 @@ for (const path of htmlFiles) {
     const value = decode(raw);
     if (!value || /^(data:|mailto:|tel:|javascript:)/.test(value)) continue;
     const url = new URL(value, 'https://octafuse.dev' + route);
+    if (currentGuide && value.startsWith(base)) {
+      const [tag, directory] = value.slice(base.length).split('/');
+      if ((directory === 'docs' || directory === 'examples' || directory === 'cloudflare-worker') && tag !== ref) {
+        errors.push(`${route}: expected Gateway ${ref} in ${value}`);
+      }
+    }
     if (url.origin !== 'https://octafuse.dev') continue;
     const destination = target(url.pathname);
     if (!existsSync(destination)) { errors.push(`${route}: missing ${attr} ${value}`); continue; }
@@ -63,14 +74,20 @@ const pairs = files(join(docs, 'zh')).filter((x) => x.endsWith('.mdx')).map((x) 
 const en = new Set(files(join(docs, 'en')).filter((x) => x.endsWith('.mdx')).map((x) => x.slice(join(docs, 'en').length)));
 for (const path of pairs) {
   if (!en.delete(path)) errors.push(`Missing English page: ${path}`);
-  if (path.startsWith('/docs/') && path !== '/docs/github-reference.mdx') {
-    for (const lang of ['zh', 'en']) {
-      const body = read(join(docs, lang, path));
-      if (!body.includes('gatewayRef: ' + JSON.parse(read(join(root, 'sync/manifest.json'))).ref)) errors.push(`Review source version missing: ${lang}${path}`);
+}
+for (const path of en) errors.push(`Missing Chinese page: ${path}`);
+// This check runs on the built site without a Gateway checkout.
+const referenceItems = reference.sections.flatMap(({ items }) => items);
+for (const lang of ['zh', 'en']) {
+  const page = read(join(dist, lang, 'docs/github-reference/index.html'));
+  if (!page.includes(`/commit/${commit}`)) errors.push(`${lang}: wrong Gateway commit`);
+  for (const item of referenceItems) {
+    if (!item.label[lang] || !item.description[lang] || !page.includes(`href="${base}${ref}/${item.path}"`)) {
+      errors.push(`${lang}: missing Gateway reference ${item.path}`);
     }
   }
 }
-for (const path of en) errors.push(`Missing Chinese page: ${path}`);
+
 const modelTemplateDir = join(root, 'catalog/models');
 const modelTemplateRows = readdirSync(modelTemplateDir)
   .filter((file) => file.endsWith('.json'))

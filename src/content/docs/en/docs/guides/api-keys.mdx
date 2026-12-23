@@ -1,7 +1,6 @@
 ---
 title: "API keys and rate limits"
 description: "Issue user keys, configure user and key RPM limits, and distinguish provider credentials, OAuth tokens and integration keys."
-gatewayRef: v2.24.0
 ---
 
 Create calling credentials under **API Keys**. Clients send `Authorization: Bearer sk-…` to Proxy. Provider credentials stay on the gateway; Admin APIs use separate named integration keys.
@@ -15,7 +14,9 @@ Create calling credentials under **API Keys**. Clients send `Authorization: Bear
 
 ## Two RPM limits
 
-Configure requests per minute for a user and for an individual key. Both layers must allow the request; extra keys do not bypass the user limit. Quota exhaustion and rate limiting require different responses: inspect the quota pools for the former and reduce request frequency for the latter.
+Model requests must pass both the key limit and the user limit. All keys belonging to one user share the user limit on a given proxy instance. Each proxy process or Worker instance tracks its own rolling 60-second window.
+
+For `429 gateway.rate_limited`, check both settings. Leaving a limit unset allows unlimited requests at that layer. **`rpm: 0` blocks all counted requests**. For positive limits, wait for the interval in `Retry-After` before retrying.
 
 Model listing and user quota queries do not consume key/user RPM and can support read-only diagnostics. See the [user API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/user.md) for endpoint-specific counting.
 

@@ -1,29 +1,7 @@
 {
-	"source": {
-		"repo": "OctaFuse/octafuse-gateway",
-		"defaultRef": "v2.24.0"
-	},
-	"pages": {
-		"zh": {
-			"target": "src/content/docs/zh/docs/github-reference.mdx",
-			"title": "GitHub 技术参考",
-			"description": "octafuse-gateway 仓库中的权威工程文档：API、迁移、运维与架构。日常使用请优先阅读本站指南。",
-			"intro": "以下入口由 sync/contract.json 生成，指向 octafuse-gateway 仓库内的权威技术文档。官网只维护面向使用者的轻量指南；API、部署、迁移、架构和行为语义以 gateway 仓库为准。"
-		},
-		"en": {
-			"target": "src/content/docs/en/docs/github-reference.mdx",
-			"title": "GitHub technical reference",
-			"description": "Canonical engineering docs in octafuse-gateway—APIs, migrations, operations, and architecture. Prefer this site’s guides for day-to-day use.",
-			"intro": "This page is generated from sync/contract.json and points to canonical technical docs in the octafuse-gateway repository. This website keeps user-facing summaries; APIs, deployments, migrations, architecture, and behavior semantics live with gateway code."
-		}
-	},
 	"sections": [
 		{
 			"id": "start",
-			"title": {
-				"zh": "读者入口",
-				"en": "Reader entry points"
-			},
 			"items": [
 				{
 					"path": "docs/README.md",
@@ -43,8 +21,8 @@
 						"en": "Quickstart"
 					},
 					"description": {
-						"zh": "Docker 与 Cloudflare 本地 D1 的最小启动路径。",
-						"en": "Minimal Docker and Cloudflare local D1 startup paths."
+						"zh": "本地 D1 启动、首次模型调用与 Cloudflare 部署。",
+						"en": "Local D1 setup, your first model call and Cloudflare deployment."
 					}
 				},
 				{
@@ -76,18 +54,14 @@
 						"en": "Connect clients"
 					},
 					"description": {
-						"zh": "SDK、客户端和多模态调用的最小示例。",
-						"en": "Minimal SDK, client and multimodal requests."
+						"zh": "客户端地址、鉴权与最小请求示例。",
+						"en": "Client endpoints, authentication and minimal requests."
 					}
 				}
 			]
 		},
 		{
 			"id": "developers",
-			"title": {
-				"zh": "开发者与集成",
-				"en": "Developers and integration"
-			},
 			"items": [
 				{
 					"path": "docs/developers/integration.md",
@@ -159,10 +133,6 @@
 		},
 		{
 			"id": "architecture",
-			"title": {
-				"zh": "架构与行为语义",
-				"en": "Architecture and behavior semantics"
-			},
 			"items": [
 				{
 					"path": "docs/developers/architecture/runtime-data.md",
@@ -333,10 +303,6 @@
 		},
 		{
 			"id": "operators",
-			"title": {
-				"zh": "部署与运维",
-				"en": "Deployment and operations"
-			},
 			"items": [
 				{
 					"path": "docs/operators/deployment/README.md",
@@ -617,10 +583,6 @@
 		},
 		{
 			"id": "maintainers",
-			"title": {
-				"zh": "维护者与规范",
-				"en": "Maintainers and conventions"
-			},
 			"items": [
 				{
 					"path": "docs/maintainers/release-versioning.md",

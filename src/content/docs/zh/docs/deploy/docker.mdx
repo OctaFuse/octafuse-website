@@ -1,7 +1,6 @@
 ---
 title: "Docker 自托管部署"
 description: "使用 GHCR 预构建镜像或 Compose 模板完成 Docker + Postgres / MySQL 部署、环境变量配置、HTTPS 反代与上线验收。"
-gatewayRef: v2.24.0
 ---
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
@@ -175,7 +174,7 @@ docker compose -f docker/compose/node-mysql.yml up -d gateway-proxy gateway-admi
 
 ## 5. 导入目录与内网部署
 
-管理后台默认出站从 `https://octafuse.dev` 加载供应商和模型导入目录（`CATALOG_BASE_URL`），并在内存中按 `CATALOG_TTL_MS` 缓存。如果 Admin 所在环境**无法访问公网**，请搭建内部 HTTPS 目录镜像并配置 `CATALOG_BASE_URL`，镜像需提供三个接口：
+管理后台默认出站从 `https://octafuse.dev` 加载供应商和模型导入目录（`CATALOG_BASE_URL`），并在内存中按 `CATALOG_TTL_MS` 缓存。如果 Admin 所在环境**无法访问公网**，请搭建内部 HTTPS 目录镜像并配置 `CATALOG_BASE_URL`，镜像提供以下接口。
 
 - `/api/catalog/providers`
 - `/api/catalog/models`
@@ -237,15 +236,14 @@ gateway-admin.example.com {
 
 ## 7. 上线后验收
 
-```bash
-# 1. Proxy 就绪检查
-curl -fsS https://gateway.example.com/health
+先按[生产上线前检查清单](/zh/docs/deploy/overview/#生产上线前检查清单)核对凭证。将下方域名换成自己的地址。第一条请求检查代理服务能否响应。第二条验证管理接口，请将 `GATEWAY_MASTER_KEY` 设为具有 `config.read` 权限的具名集成密钥。
 
-# 2. 用在后台「系统 → 集成密钥」创建的具名 Admin API Key 验证管理接口
-curl -fsS https://gateway-admin.example.com/api/admin/config \
-  -H 'Authorization: Bearer <ADMIN_API_KEY>'
+```bash
+curl -fsS https://gateway.example.com/health
+curl -fsS https://gateway-admin.example.com/api/admin/business-timezone \
+  -H "Authorization: Bearer $GATEWAY_MASTER_KEY"
 ```
 
-随后登录 Admin 浏览器控制台，使用测试用户密钥发起一条真实调用，确认请求日志、额度扣减及（如有）WebSocket 实时音频、MCP OAuth 授权均正常。
+随后用测试用户密钥发送[真实模型请求](/zh/docs/quick-start/#3-发送第一次真实请求)，确认请求日志、额度扣减及（如有）WebSocket 实时音频、MCP OAuth 授权均正常。
 
 完整构建细节及排障说明见 [GitHub docker.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/operators/deployment/docker.md)。

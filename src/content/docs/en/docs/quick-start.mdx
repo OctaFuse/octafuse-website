@@ -1,7 +1,6 @@
 ---
 title: "Quick Start"
 description: "Boot OctaFuse Gateway locally in 5 minutes, configure one upstream model, and complete your first authenticated request."
-gatewayRef: v2.24.0
 ---
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
@@ -63,7 +62,7 @@ Sign in to Admin and complete these five steps:
 
 1. **Import a Provider**: Go to **Providers → Import**, pick a preset you have credentials for (or create a custom provider), paste your upstream API key, and save.
    - Admin loads presets from `https://octafuse.dev` by default; for air-gapped networks see [Docker catalog mirror settings](/en/docs/deploy/docker/#5-catalog-mirror-and-offline-networks).
-2. **Import a Model**: Go to **Models → Import** and add a model supported by that provider. Importing a model creates only the model record—**it does not create routes automatically**.
+2. **Import a Model**: Go to **Models → Import** and choose a chat model your upstream account can access. Importing a model creates only the model record—**it does not create routes automatically**.
 3. **Add a Route**: Go to **Routes → Add route**, bind the model to the provider, verify the enabled request surface (e.g., `/v1/chat/completions`), protocol adapter, and upstream model ID. Leave the route group as `default` for your first test.
 4. **Verify in Playground**: Open **Playground**, pick the route you just added, and send a direct upstream test prompt to confirm reachability and credentials.
 5. **Create a User & API Key**: Open **Users**, create a user with a [periodic budget or permanent wallet balance](/en/docs/guides/billing/), and generate an `sk-...` user API key.

@@ -1,7 +1,6 @@
 ---
 title: "Cloudflare Deployment"
 description: "Deploy Proxy Worker, Admin Worker, and shared D1 via the CLI bootstrap script or Cloudflare Workers Builds (Connect to Git)."
-gatewayRef: v2.24.0
 ---
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
@@ -77,7 +76,7 @@ Bind **Proxy** and **Admin** separately in Cloudflare Dashboard → **Settings �
 </dl>
 
 <Aside type="caution">
-  Do not put `npm run deploy:proxy` or `npm run deploy:admin` in Deploy command—`gen:wrangler` already runs in Build. Git builds do not apply D1 SQL migrations automatically; run `npm run db:migrate:remote` (or `deploy:cloudflare -- <instance> --migrate`) before pushing new schema changes.
+  The build step already generates the configuration. Use the deploy commands above. Workers Builds does not apply D1 migrations. For releases with new SQL, verify the target database and follow the [upgrade guide](/en/docs/deploy/upgrades/) to migrate before pushing the code that triggers the build.
 </Aside>
 
 **Build variables (configure per Worker; never commit production `D1_DATABASE_ID`)**:
@@ -110,6 +109,8 @@ Suggested **Build watch paths (Include)** to avoid unnecessary rebuilds:
 
 1. Open `<proxy-url>/health` and confirm HTTP 200 with `"status":"ok"`.
 2. Open `<admin-url>`, sign in as `admin` with your password, create scoped keys under **System → Integration Keys** as needed, and follow [Configure one model](/en/docs/quick-start/#2-configure-one-model) to verify an end-to-end call.
+
+Before opening traffic, review passwords and integration keys in the [production checklist](/en/docs/deploy/overview/#production-readiness-checklist).
 
 ## Updating & Returning to Local Dev
 

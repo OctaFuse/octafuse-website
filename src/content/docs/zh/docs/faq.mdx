@@ -1,19 +1,13 @@
 ---
 title: "常见问题与环境变量"
 description: "汇总 OctaFuse Gateway 部署、反向代理、登录锁定、目录同步、客户端路径与 RBAC 迁移的高频排障解答。"
-gatewayRef: v2.24.0
 ---
 
 ## 部署与反向代理
 
-### 1. 内网无法访问 `octafuse.dev`，供应商和模型导入弹窗报错怎么办？
+### 1. 内网无法访问官网，为什么还能看到目录却无法导入？
 
-管理后台默认通过 `CATALOG_BASE_URL=https://octafuse.dev` 读取官方目录（内存缓存由 `CATALOG_TTL_MS` 控制，默认 5 分钟）。内网环境请架设内部 HTTPS 目录镜像，暴露以下 JSON 端点后配置到 `gateway-admin` 环境变量：
-
-- `/api/catalog/providers`
-- `/api/catalog/models`
-- `/api/catalog/models-by-vendor/{vendor}`
-- `/api/catalog/provider-models`（可选，用于路由编辑器的「供应商模型名称」候选；未提供时保持手工输入）
+管理后台可能仍在显示已过期的缓存。先检查管理后台能否访问目录服务，再按[内网镜像说明](/zh/docs/deploy/docker/#5-导入目录与内网部署)设置 `CATALOG_BASE_URL`。恢复连接后刷新目录，再确认导入或同步。详见[目录缓存与离线行为](/zh/docs/guides/providers/#内网与离线)。
 
 ### 2. 登录管理后台提示 `429` 或 HTTPS 下登录后跳转回登录页？
 

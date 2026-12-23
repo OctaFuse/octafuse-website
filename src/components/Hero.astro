@@ -11,7 +11,7 @@ import mistral from '@lobehub/icons-static-svg/icons/mistral.svg?url';
 import flowZh from '../assets/gateway-flow-zh.svg?raw';
 import flowEn from '../assets/gateway-flow-en.svg?raw';
 import { modelCatalog, providerCatalog } from '../lib/catalog';
-import manifest from '../../sync/manifest.json';
+import version from '../config/gateway-version.json';
 
 const brands = [
 	[openai, 'OpenAI'],
@@ -30,7 +30,7 @@ const base = en ? '/en' : '/zh';
 	<div class="of-home-hero">
 		<div class="of-intro">
 			<a class="release-link" href={base + '/updates/'}>
-				<strong>{manifest.ref}</strong>
+				<strong>{version.ref}</strong>
 				{en ? 'See what’s new' : '查看版本更新'}
 				<Icon name="right-arrow" size="1rem" />
 			</a>

@@ -1,7 +1,6 @@
 ---
 title: "路由与故障转移"
 description: "配置客户端入口、路由池和上游目标，管理策略、粘性、自定义头及计费倍率。"
-gatewayRef: v2.24.0
 ---
 
 一条调用先匹配客户端的**请求入口（Request Surface）**，进入**路由池（Route Pool）**，再尝试其中的**上游目标（Upstream Target）**。模型 ID、路由组、协议和操作共同决定入口。
@@ -67,6 +66,8 @@ gatewayRef: v2.24.0
 
 ## 失败后会发生什么
 
-可重试的供应商故障会触发后续候选尝试；双层熔断避免反复请求不可用账号。11 类异常的故障转移开关、最多切换次数、熔断退避阶梯与客户端取消（499）策略均可在「[系统配置 → 异常策略](/zh/docs/guides/system-config/)」按需热配置。流式首事件判断不把注释心跳当成有效内容；原独立首事件超时已合并入首包等待上限（默认 120 秒，可在「路由与超时」热配置），有备用候选时直接用首包等待上限预读首个有效 SSE 事件，超时 `524` 即切换并重新计时。
+一次请求能否切换上游，取决于这类错误是否允许故障转移、是否达到切换次数上限（`max_switches`）以及是否还有可用候选。熔断决定后续请求是否暂时跳过故障目标。两者可在[异常策略](/zh/docs/guides/system-config/)中分别设置。
+
+例如，流式请求预读首个有效事件时，注释心跳不会结束等待。预读超时记为 `524`，只有满足上述条件才会尝试下一个目标。
 
 用[请求流程与时间线](/zh/docs/guides/request-logs/)查看实际尝试，不要只凭最终供应商猜测路由过程。详细错误、超时与重试条件见 [请求生命周期](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/architecture/proxy-request-lifecycle.md) 与 [异常处理矩阵](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/architecture/error-handling-matrix.md)。
