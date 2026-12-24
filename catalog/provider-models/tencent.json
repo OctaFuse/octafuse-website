@@ -4,7 +4,7 @@
 		"models": [
 			{
 				"id": "hy4-flash",
-				"label": "Hy4 flash",
+				"label": "Hy4.1 flash",
 				"model_id": "hy4-flash",
 				"operations": [
 					"chat",
