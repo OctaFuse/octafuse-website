@@ -28,6 +28,8 @@ description: "接入 ASR、TTS 与已支持的实时 WebSocket，按模型和适
 
 ## 配置和验证
 
+`qwen-audio-3.1-understanding` 用于音频理解。在路由中选择「透传 Qwen-Audio」（Passthrough Qwen-Audio），通过 `audio.transcriptions.multimodal` 发送非流式 JSON 请求。Flash 文件转写有单独的适配器。
+
 1. 为供应商启用所需音频端点，导入 ASR 或 TTS 模型。
 2. 根据模型系列选择适配器，检查上传文件、公网音频 URL、流式输出等限制。
 3. 核对计费单位：识别可能按秒或 Token，合成可能按字符或 Token，以该模型配置为准。
@@ -46,4 +48,4 @@ curl -sS http://localhost:8787/v1/audio/speech \
 
 列表分别使用 `kind=asr` 和 `kind=tts`；`kind=audio` 同时列出两者。预设没有列出的厂商功能不能据此视为网关已支持。ElevenLabs `scribe_v3_live` 走实时语音转写，不命中文件转写规则；ASR 与 TTS 均受上游超时约束（默认各 2 分钟，可在「[系统配置 → 路由与超时](/zh/docs/guides/system-config/)」或 `ASR_TIMEOUT_MS` / `TTS_TIMEOUT_MS` 调整，超时返回 `504`、客户端取消返回 `499`）。
 
-厂商与操作覆盖见 [能力矩阵](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/native-provider-coverage.md)，调用字段见 [用户 API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/user.md)。
+厂商与操作覆盖见 [能力矩阵](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/reference/native-provider-coverage.md)，调用字段见 [用户 API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/user.md)。

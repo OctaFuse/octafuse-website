@@ -1,0 +1,101 @@
+---
+title: "OctaFuse 2.25.0 adds routing previews, session ID forwarding and integration key ownership"
+description: "Preview a round of weighted routing, sync missing session headers without overwriting custom values, and check who owns your integration keys after the two required migrations."
+publishDate: 2026-12-24
+updateLabel: VERSION 2.25.0
+featuredUpdate: true
+template: splash
+prev: false
+next: false
+lastUpdated: false
+sidebar:
+  hidden: true
+---
+
+Three providers serve the same model. You give them weights of 6, 3 and 1. Will the first provider get six of the next ten requests?
+
+With weighted round-robin, the first provider gets six first picks in a full round on one instance. With weighted random, it has a 60% chance on each draw. In a sample of ten, it might get four picks or eight.
+
+OctaFuse 2.25.0 lets you try both strategies with the providers in your routing tier before you save a change.
+
+**Upgrading from 2.24.0 requires two database migrations.** MySQL databases created with older scripts also need a rebuild. Review the upgrade steps below before updating either service.
+
+## 01 | Compare weighted round-robin and weighted random routing
+
+On the [Routes page](/en/docs/guides/routing/), open a priority tier and select **Weighted round-robin**. In this example, the weights for Alpha, Beta and Gamma add up to ten. Select **Finish round** to see the totals without waiting for each request to play out.
+
+<figure class="of-update-screenshot">
+
+[![Weighted round-robin preview with six first picks for Alpha, three for Beta and one for Gamma](/screenshots/v2-25-0-routing-en.webp)](/screenshots/v2-25-0-routing-en.webp)
+
+</figure>
+
+*Gamma gets the tenth simulated request. The counters on the right show how often each provider was the first choice in this round.*
+
+If only two providers appear, check that the third is enabled, has a key and serves the selected endpoint. For a wildcard entry, switch endpoints to see how the eligible targets change.
+
+The global preview in [System Config](/en/docs/guides/system-config/) uses sample providers to illustrate four strategies and failover. The tier preview uses your configuration and shows where the strategy comes from. In a live deployment, each instance counts independently. Stickiness and failover can also affect which provider ultimately serves a request.
+
+## 02 | Sync headers by protocol and reuse session IDs across turns
+
+Suppose you use the same OpenCode Go account for OpenAI and Anthropic requests. You already set a custom session header for Anthropic. How do you add the missing OpenAI header without losing that setting?
+
+Select **Sync** on the [Providers page](/en/docs/guides/providers/). The dialog selects missing headers by default and keeps existing values for matching names. You can change either choice for each protocol.
+
+<figure class="of-update-screenshot">
+
+[![OpenCode Go sync adds OpenAI and Gemini headers while keeping the existing Anthropic value](/screenshots/v2-25-0-providers-en.webp)](/screenshots/v2-25-0-providers-en.webp)
+
+</figure>
+
+*The two sample accounts have three differences. Two are selected. Alpha keeps its existing Anthropic header.*
+
+The OpenCode Go template sets `x-opencode-session` on import. Command Code uses `CommandCode-Session-Id`. To configure a provider or route manually, set the entire header value to `{{session_id}}`. The gateway substitutes the ID when it forwards a request.
+
+For a stable ID, have your [client](/en/docs/guides/clients/) generate one per conversation and send it in `X-OctaFuse-Session-Id` on every turn. For Chat, Responses, Messages and Gemini text generation, the gateway derives a missing session ID from the user, API key and first available user text. If there is no usable text, it generates a random ID.
+
+Two conversations that start with “Hello” under the same user and key can therefore share an ID. Give them separate IDs from the first turn to keep them distinct. If a text response contains a gateway-generated ID, save it and send it back on later turns so trimming the conversation history preserves that ID.
+
+## 03 | Staff can only manage their own integration keys
+
+Two teams can now each create a key called `Reports` under different owners. In **Integration Keys**, staff can only see and manage their own keys. This also applies to staff with the built-in `administrator` role.
+
+<figure class="of-update-screenshot">
+
+[![Two Reports keys in the super admin view with the demo-west account disabled](/screenshots/v2-25-0-keys-en.webp)](/screenshots/v2-25-0-keys-en.webp)
+
+</figure>
+
+*Both key switches are on. Calls with the key owned by demo-west return 401 because that staff account is disabled.*
+
+Every call checks the status of the key and its owner. An operation requires permission from both the key and the owner’s role. After a role change, other instances may briefly use cached permissions.
+
+The super admin configured through environment variables can see all keys and reveal their values. For staff-owned keys, this account can enable or revoke a key but cannot rename it, change its permissions or rotate it.
+
+**All pre-upgrade keys belong to the environment super admin.** Disabling the employee who originally created one of these keys leaves it active.
+
+## 04 | Model queries, audio support and admin console updates
+
+- `GET /v1/models` and `GET /catalog/models` make fewer database calls and avoid repeated calculations on cold starts.
+- `qwen-audio-3.1-understanding` uses native DashScope passthrough, with separate settings for Flash file transcription.
+- Disabling a route keeps its card in place within the tier. JSON editors now offer one-click formatting and immediate syntax checks.
+- The sign-in screen illustrates request routing and billing. After sign-in, the sidebar shows your account and role. On desktop, the version number is now at the top right.
+
+## 05 | MySQL fixes for concurrent billing and parameter escaping
+
+- The release fixes MySQL deadlocks during concurrent charges or wallet credits for the same user.
+- It also upgrades `mysql2` to 3.27.0 to address a [parameter escaping issue](https://github.com/advisories/GHSA-f763-mv98-7rv9) when `NO_BACKSLASH_ESCAPES` is enabled.
+
+## Database migrations and existing keys when upgrading from 2.24.0
+
+1. **Back up your database.** Applying pending migrations alone leaves older MySQL tables with their original collations. Create a separate database with the new `utf8mb4_bin` schema, transfer and verify the data, then switch over. Keep the original database and backup available.
+2. **Run migrations before updating services.** On D1, PostgreSQL and MySQL, apply `0042` for the active route index, then `0043` for integration key ownership. Wait for both to complete before starting the new Admin. Pin the proxy, admin and migrate Docker images to `v2.25.0`. See [Upgrades & Migrations](/en/docs/deploy/upgrades/) for commands and key revocation steps before rollback.
+3. **Verify existing integrations.** To transfer an integration to a staff account, have the new owner create a replacement key. Switch the caller and verify it before the super admin revokes the old key. For ElevenLabs, move credentials out of custom `xi-api-key` headers into the provider’s API Key field.
+
+---
+
+- [Full 2.25.0 release notes](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.25.0)
+- [OctaFuse website](https://octafuse.dev/en/)
+- [GitHub repository](https://github.com/OctaFuse/octafuse-gateway)
+
+If OctaFuse helps your project, please give it a **star** on GitHub. Pull requests are welcome too.

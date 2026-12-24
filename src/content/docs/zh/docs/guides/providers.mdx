@@ -28,7 +28,13 @@ description: "配置上游账号与协议端点，导入模板，并有选择地
 
 ## 与官方模板比较更新
 
-在供应商页点击「同步」（Sync），按协议检查地址、鉴权方式和各项能力的端点。**采用官方值会替换所选协议的整组配置**。如果官网模板不再包含该协议，确认采用后会移除本地对应配置。保存前先检查自定义端点和受影响的路由。
+从 OpenCode Go 或 Command Code 模板导入账号时，网关按协议填入预设请求头。已有账号在「同步」（Sync）中逐项检查。缺少的请求头默认采用模板值，已有同名头默认保留本地值。手动创建账号或刷新目录缓存不会改写这些字段。
+
+[![OpenCode Go 模板同步，选中两个缺少的请求头，保留已有的 Anthropic 请求头](/screenshots/v2-25-0-providers-zh.webp)](/screenshots/v2-25-0-providers-zh.webp)
+
+将请求头的完整值设为 `{{session_id}}` 可转发[客户端会话 ID](/zh/docs/guides/clients/)。ElevenLabs 的 `xi-api-key` 由网关管理。请删除自定义参数中的同名头，将凭证填写在供应商的 API Key 字段。
+
+同步端点时，按协议检查地址、鉴权方式和各项能力的端点。**采用官方端点会替换所选协议的整组端点配置**。如果官网模板不再包含该协议，确认采用后会移除本地对应配置。保存前先检查自定义端点和受影响的路由。
 
 介绍由目录提供，不参与比对。账号别名、密钥、状态和备注也不会被同步改写。如果导入时提示所选模板已不存在，请刷新目录后重新选择。
 
@@ -38,7 +44,7 @@ description: "配置上游账号与协议端点，导入模板，并有选择地
 
 Gemini 端点支持 query-key 或 Bearer 鉴权；项目级 Vertex AI 使用服务账号换取访问令牌。导入项目级模板后替换项目与区域占位符，并按模板要求填写完整服务账号 JSON。
 
-原生 Gemini 内容生成使用统一的 `models.generate` 模板，流式和非流式在运行时选择对应 action。供应商端点、鉴权和 URL 覆盖的准确写法见 [管理 API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/admin.md)。
+原生 Gemini 内容生成使用统一的 `models.generate` 模板，流式和非流式在运行时选择对应 action。供应商端点、鉴权和 URL 覆盖的准确写法见 [管理 API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/admin.md)。
 
 ## 内网与离线
 

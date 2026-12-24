@@ -18,7 +18,7 @@ description: "发放用户调用密钥，配置用户与密钥两层限流，并
 
 收到 `429 gateway.rate_limited` 时，同时检查两层配置。未设上限表示该层不限，**`rpm: 0` 会一直拒绝计次请求**。上限为正时按 `Retry-After` 等待后再试。
 
-模型列表和用户额度查询不消耗用户/密钥 RPM，可用于错误后的只读诊断。具体计数入口与返回字段见 [用户 API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/user.md)。
+模型列表和用户额度查询不消耗用户/密钥 RPM，可用于错误后的只读诊断。具体计数入口与返回字段见 [用户 API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/user.md)。
 
 ## 四种凭证的用途
 
@@ -33,7 +33,7 @@ description: "发放用户调用密钥，配置用户与密钥两层限流，并
   <dd>OAuth 客户端访问 MCP，仅限 MCP 作用域</dd>
 
   <dt>Admin 集成密钥</dt>
-  <dd>受信任服务端调用管理接口，按最小权限分发</dd>
+  <dd>供受信任服务端调用管理接口。员工名下的密钥受归属人状态和角色权限限制</dd>
 </dl>
 
 [用户管理](/zh/docs/guides/users/) · [系统集成](/zh/docs/guides/integration/) · [MCP OAuth](/zh/docs/guides/oauth/)

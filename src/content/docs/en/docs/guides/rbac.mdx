@@ -11,7 +11,7 @@ Starting in **v2.22.0**, Admin includes built-in role-based access control (RBAC
 
 <dl>
   <dt>Super Admin (env account)</dt>
-  <dd>Full access to every Admin surface and API. Defined by `ADMIN_USERNAME` / `ADMIN_PASSWORD`; remains the single console root account.</dd>
+  <dd>Has all Admin permissions and can view all integration keys and their secret values. For staff-owned keys, the super admin can enable or revoke them, but cannot rename, rotate or change permissions. Defined by `ADMIN_USERNAME` / `ADMIN_PASSWORD`; remains the single console root account.</dd>
 
   <dt>Built-in `administrator` role</dt>
   <dd>Includes all current Admin permissions and allows staff to manage all roles and accounts, including assigning `administrator`. The role **cannot be edited or deleted**. Audit logs identify the individual staff account.</dd>
@@ -23,6 +23,8 @@ Starting in **v2.22.0**, Admin includes built-in role-based access control (RBAC
 <Aside type="note">
   `/api/admin/rbac/*` and `/api/admin/access-keys/*` are browser-session only and reject Integration Keys (`api_key`).
 </Aside>
+
+**Integration keys are scoped to their owners.** Staff, including anyone with the built-in `administrator` role, can only view and manage [their own keys](/en/docs/guides/integration/). Each call requires permission from both the key and the owner’s role. Disabling an account takes effect immediately. Other instances may cache previous role permissions briefly.
 
 ## 2. Permission Matrix & Four Independent Secret Permissions
 
@@ -47,7 +49,7 @@ Four modules handling sensitive credentials define **independent secret-read per
 </dl>
 
 - `user_keys.read` allows access to user API keys in plaintext.
-- The integration key list shows masked values. To view an existing secret, the browser session calls `GET /api/admin/access-keys/:id/secret`. The operator needs `admin_keys.read` and must be able to manage all permissions granted to the target key.
+- The integration key list shows masked values. To view an existing secret, the browser session calls `GET /api/admin/access-keys/:id/secret`. Staff with `admin_keys.read` can reveal only their own keys. If their role loses other permissions, they can still reveal the key while they retain read access. API calls with that key remain subject to the current role permissions.
 - Playground and Simulator require `routes.write`. Maintenance mode uses `config.read` and `config.write`.
 
 ## 3. Managing Roles & Staff Accounts
@@ -62,4 +64,4 @@ Four modules handling sensitive credentials define **independent secret-read per
 
 Admins with `rbac.audit.read` can open **Permission Audit** to filter role/account changes by business-timezone window, action, outcome, actor, or target ID. Expand any entry to inspect before/after diffs, and copy `actor_id` or `target_id` directly into filters.
 
-Architecture details: [admin-rbac-design.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/architecture/admin-rbac-design.md) · [admin-rbac-implementation.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/admin-rbac-implementation.md).
+Architecture details: [admin-rbac-design.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/architecture/admin-rbac-design.md) · [admin-rbac-implementation.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/reference/admin-rbac-implementation.md).

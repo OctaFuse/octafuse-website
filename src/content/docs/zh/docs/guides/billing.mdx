@@ -19,7 +19,7 @@ description: "理解周期额度、永久额度、三种成本口径，以及路
 
 ![用户详情中的周期额度与永久额度](/screenshots/v2-8-0-user-dual-quota.webp)
 
-日常加购应通过 Admin 的永久额度加额接口完成，并传入唯一业务流水号保证幂等；不要通过反复增加周期预算发放购买额度。接口契约见 [Admin API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/admin.md)。
+日常加购应通过 Admin 的永久额度加额接口完成，并传入唯一业务流水号保证幂等；不要通过反复增加周期预算发放购买额度。接口契约见 [Admin API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/admin.md)。
 
 ## 三种金额各自代表什么
 
@@ -42,7 +42,7 @@ description: "理解周期额度、永久额度、三种成本口径，以及路
 | `multiply` | 0.8 × 0.5 | **0.4** |
 | `min` | 取较小值 | **0.5** |
 
-**用户计费 = 本次目录标准金额 × 合成后的用户计费倍率**。用户折扣不会修改供应成本；字段级规则见 [用户 API 与计费语义](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/user.md)。
+**用户计费 = 本次目录标准金额 × 合成后的用户计费倍率**。用户折扣不会修改供应成本；字段级规则见 [用户 API 与计费语义](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/user.md)。
 
 ![按模型与路由组配置用户倍率](/screenshots/v2-14-0-user-group-factors.webp)
 
@@ -58,7 +58,7 @@ REST 工具与 MCP 使用自己的标准价和倍率，不套用模型路由时�
 
 Chat、Responses、Messages 和 Gemini 文本流每次收到有效 SSE 内容都会重新计算等待用量的时间。默认窗口为 10 分钟，注释心跳和空行不会延长它。若记账超时，网关仍会保留已解析的用量。客户端断开后另有等待上限，默认 90 秒。
 
-遇到 `incomplete` 或 `cancelled`，请在[请求日志](/zh/docs/guides/request-logs/)核对实际用量和用户计费。详见[流式计费与取消](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/streaming-billing.md)。
+遇到 `incomplete` 或 `cancelled`，请在[请求日志](/zh/docs/guides/request-logs/)核对实际用量和用户计费。详见[流式计费与取消](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/reference/streaming-billing.md)。
 
 ## 配好后怎么验证
 

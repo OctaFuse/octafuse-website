@@ -22,7 +22,7 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 
 <CardGrid>
   <Card title="跨供应商路由" icon="random">
-    按模型和请求类型分配流量，优先复用提示词缓存。上游不可用时，自动切换到备用线路。
+    按模型和请求类型分配流量，预览各供应商按权重分到的请求数。上游不可用时，自动切换到备用线路。
 
     [配置路由策略 →](/zh/docs/guides/routing/)
   </Card>
@@ -44,6 +44,11 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 <TabItem label="路由拓扑">
 
 [![按请求入口、路由组、策略与分时倍率展示的多协议模型路由](/screenshots/v2-21-0-route-list.webp)](/screenshots/v2-21-0-route-list.webp)
+
+</TabItem>
+<TabItem label="策略预览">
+
+[![加权轮询预览，Alpha、Beta、Gamma 一轮分别首选 6、3、1 次](/screenshots/v2-25-0-routing-zh.webp)](/screenshots/v2-25-0-routing-zh.webp)
 
 </TabItem>
 <TabItem label="实时仪表盘">
@@ -69,7 +74,7 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 <TabItem label="Docker Compose">
 
 ```bash
-git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.25.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 docker compose -f docker/compose/quickstart.yml up --build
 ```
@@ -80,7 +85,7 @@ docker compose -f docker/compose/quickstart.yml up --build
 <TabItem label="Cloudflare Workers + D1">
 
 ```bash
-git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.25.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 npm ci
 npx wrangler login

@@ -578,6 +578,28 @@
 						"zh": "旧版 MiniMax image-01* 迁至 images.generations.legacy 及适配器名称统一。",
 						"en": "Migrate legacy MiniMax image-01* routes/surfaces to images.generations.legacy and unify adapter IDs."
 					}
+				},
+				{
+					"path": "docs/operators/migrations/0042-model-routes-status-index.md",
+					"label": {
+						"zh": "0042 活跃路由索引",
+						"en": "0042 Active route index"
+					},
+					"description": {
+						"zh": "加速模型列表查询，说明 PostgreSQL 大表建索引的时机。",
+						"en": "Speed up model listings and plan index creation on large PostgreSQL tables."
+					}
+				},
+				{
+					"path": "docs/operators/migrations/0043-admin-api-key-owner.md",
+					"label": {
+						"zh": "0043 集成密钥归属",
+						"en": "0043 Integration key ownership"
+					},
+					"description": {
+						"zh": "核对旧密钥归属、新版后台部署顺序和回滚前的吊销步骤。",
+						"en": "Check existing key ownership, deployment order and revocation before rollback."
+					}
 				}
 			]
 		},

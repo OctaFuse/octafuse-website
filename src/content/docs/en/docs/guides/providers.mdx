@@ -28,7 +28,13 @@ On the Custom parameters tab of the provider dialog you can set default request 
 
 ## Review official template updates
 
-Select **Sync** on the Providers page to review the base URL, authentication method and operation endpoints by protocol. **Applying the official settings replaces the entire selected protocol configuration.** If the template no longer includes a protocol, accepting its removal deletes the local configuration for that protocol. Check custom endpoints and affected routes before confirming.
+Importing an OpenCode Go or Command Code account from a template fills in the headers for each protocol. For existing accounts, **Sync** selects missing headers and preserves existing values by default. Creating a provider manually or refreshing the catalog leaves these fields alone.
+
+[![OpenCode Go sync adds two missing headers and keeps the existing Anthropic value](/screenshots/v2-25-0-providers-en.webp)](/screenshots/v2-25-0-providers-en.webp)
+
+Set the entire header value to `{{session_id}}` to forward the [client session ID](/en/docs/guides/clients/). For ElevenLabs, remove any custom `xi-api-key` header and put the credential in the provider’s API Key field.
+
+For endpoint changes, review the base URL, authentication method and operation endpoints by protocol. **Applying official endpoints replaces the endpoint configuration for that protocol.** If the template no longer includes a protocol, accepting its removal deletes the local configuration for that protocol. Check custom endpoints and affected routes before confirming.
 
 Descriptions come from the catalog and are excluded from the comparison. Sync leaves account aliases, credentials, status and notes unchanged. If a selected template disappears during import, reload the catalog and select again.
 
@@ -38,7 +44,7 @@ Review model changes separately under [Models](/en/docs/guides/models/). See [pr
 
 Gemini supports query-key and Bearer authentication. Project-scoped Vertex AI exchanges service-account credentials for an access token. Replace project and region placeholders and provide the complete service-account JSON required by that template.
 
-Native Gemini content generation uses a unified `models.generate` template; the runtime chooses streaming or non-streaming actions. See the [Admin API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/admin.md) for exact authentication and URL rules.
+Native Gemini content generation uses a unified `models.generate` template; the runtime chooses streaming or non-streaming actions. See the [Admin API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/admin.md) for exact authentication and URL rules.
 
 ## Private networks and offline
 

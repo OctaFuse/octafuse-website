@@ -7,6 +7,8 @@ import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
 This guide walks you through one complete **Client → Gateway Proxy → Upstream Model → Request Logs & Billing** loop locally.
 
+These steps assume a fresh installation. For an existing instance, review [Upgrades & Migrations](/en/docs/deploy/upgrades/) first, especially the rebuild requirements for older MySQL databases.
+
 ## 1. Start the Gateway
 
 <Tabs>
@@ -15,7 +17,7 @@ This guide walks you through one complete **Client → Gateway Proxy → Upstrea
 Requires Docker and Docker Compose (v2.20+):
 
 ```bash
-git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.25.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 docker compose -f docker/compose/quickstart.yml up --build
 ```
@@ -31,7 +33,7 @@ Once running:
 Requires Node.js 24.x and npm. Initialize the repository, then start Proxy and Admin in two terminals:
 
 ```bash
-git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.25.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 npm ci
 npm run db:migrate
@@ -99,4 +101,4 @@ You can also use the [Simulator](/en/docs/features/simulator/) inside Admin to i
 - [Connect SDKs & Clients](/en/docs/guides/clients/): OpenAI / Anthropic SDK, Cursor, and Claude Code examples
 - [Choose a Deployment](/en/docs/deploy/overview/): Move to production Docker (Postgres / MySQL) or Cloudflare Workers + D1
 - [Capabilities & Limits](/en/docs/capabilities/): Review multimodal, REST tools, MCP, and RBAC boundaries
-- Low-level reference: [GitHub quickstart.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/users/quickstart.md)
+- Low-level reference: [GitHub quickstart.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/users/quickstart.md)

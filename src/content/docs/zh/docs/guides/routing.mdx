@@ -38,7 +38,15 @@ description: "配置客户端入口、路由池和上游目标，管理策略、
   <dd>按权重轮转；运行实例间不共享计数器</dd>
 </dl>
 
-支持按优先级层覆盖策略。没有有效覆盖时逐层继承路由池、模型和全局规则，准确优先级见 [路由策略参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/route-strategies.md)。
+支持按优先级层覆盖策略。没有有效覆盖时逐层继承路由池、模型和全局规则，准确优先级见 [路由策略参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/reference/route-strategies.md)。
+
+### 按当前层的权重预览
+
+打开某一优先级层的策略选择器，先核对继承来源和预览中的供应商。通配入口可切换端点。停用、缺少密钥或没有匹配端点的目标不参与本次演示。要撤销本层覆盖，选择「继承」（Inherit）。
+
+选中「加权轮询」（Weighted round-robin），在较长的轮次中点击「跑完本轮」（Finish round）。下图中的权重为 6、3、1，十次模拟请求分别首选 Alpha 六次、Beta 三次、Gamma 一次。各实例独立计数，实际流量还会受到粘性与故障转移影响。
+
+[![本层加权轮询一轮结束，三家供应商模拟首选次数为 6、3、1](/screenshots/v2-25-0-routing-zh.webp)](/screenshots/v2-25-0-routing-zh.webp)
 
 ## 供应商粘性
 
@@ -49,6 +57,8 @@ description: "配置客户端入口、路由池和上游目标，管理策略、
 解绑后会重新选路，仍可能选回原目标。绑定跨实例共享，`hash_affinity` 则是无状态哈希，两者用途不同。
 
 ## 自定义请求头与请求体
+
+请求头的值可以填 `{{session_id}}`。例如，在 OpenCode Go 路由中把 `x-opencode-session` 设为这个变量。只替换完整的头值，带前后缀的字符串和请求体保持原样。详见[会话 ID 规则](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/user.md#session-header)。
 
 请求头和 JSON 请求体分别配置，默认客户端显式值优先。两侧各有独立的强制覆盖（Force override）开关：启用哪一侧，哪一侧使用路由值优先。不要把需要发送给上游的请求头误写入 JSON。
 
@@ -70,4 +80,4 @@ description: "配置客户端入口、路由池和上游目标，管理策略、
 
 例如，流式请求预读首个有效事件时，注释心跳不会结束等待。预读超时记为 `524`，只有满足上述条件才会尝试下一个目标。
 
-用[请求流程与时间线](/zh/docs/guides/request-logs/)查看实际尝试，不要只凭最终供应商猜测路由过程。详细错误、超时与重试条件见 [请求生命周期](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/architecture/proxy-request-lifecycle.md) 与 [异常处理矩阵](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/architecture/error-handling-matrix.md)。
+用[请求流程与时间线](/zh/docs/guides/request-logs/)查看实际尝试，不要只凭最终供应商猜测路由过程。详细错误、超时与重试条件见 [请求生命周期](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/architecture/proxy-request-lifecycle.md) 与 [异常处理矩阵](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/architecture/error-handling-matrix.md)。

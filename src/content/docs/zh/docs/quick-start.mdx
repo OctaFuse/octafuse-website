@@ -7,6 +7,8 @@ import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
 本指南帮你在本地完成一次 **客户端 → 网关（Proxy）→ 上游模型 → 请求日志与扣费** 的完整闭环。
 
+下面的步骤用于全新安装。已有实例请先阅读[升级与数据库迁移](/zh/docs/deploy/upgrades/)，尤其是旧 MySQL 库的重建要求。
+
 ## 1. 启动网关
 
 <Tabs>
@@ -15,7 +17,7 @@ import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 提前安装 Docker 与 Docker Compose（v2.20+）：
 
 ```bash
-git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.25.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 docker compose -f docker/compose/quickstart.yml up --build
 ```
@@ -31,7 +33,7 @@ docker compose -f docker/compose/quickstart.yml up --build
 提前安装 Node.js 24.x 与 npm，在仓库根目录初始化并打开两个终端：
 
 ```bash
-git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.25.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 npm ci
 npm run db:migrate
@@ -99,4 +101,4 @@ curl -sS http://localhost:8787/v1/me \
 - [接入 SDK 与 IDE 客户端](/zh/docs/guides/clients/)：OpenAI / Anthropic SDK、Cursor、Claude Code 配置模板
 - [生产部署选择](/zh/docs/deploy/overview/)：切换到生产级 Docker（Postgres / MySQL）或 Cloudflare Workers + D1
 - [支持能力与边界](/zh/docs/capabilities/)：查看多模态、Agent REST 工具、MCP 与 RBAC 覆盖范围
-- 完整底层命令参考见 [GitHub quickstart.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/users/quickstart.md)
+- 完整底层命令参考见 [GitHub quickstart.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/users/quickstart.md)

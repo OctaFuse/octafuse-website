@@ -1,4 +1,5 @@
 ---
+import { Icon } from '@astrojs/starlight/components';
 import EditLink from 'virtual:starlight/components/EditLink';
 import LastUpdated from 'virtual:starlight/components/LastUpdated';
 import Pagination from 'virtual:starlight/components/Pagination';
@@ -74,9 +75,17 @@ const groups = isEnglish
 		];
 ---
 
-<footer class="site-footer">
+<footer class:list={["site-footer", { "update-footer": isUpdate }]}>
 	{isUpdate && <Pagination />}
 	<div class="page-meta sl-flex">
+		{
+			isUpdate && (
+				<a class="updates-back sl-flex print:hidden" href={`${localePrefix}/updates/`}>
+					<Icon name="list-format" size="1.2em" />
+					{isEnglish ? 'Back to updates' : '返回动态'}
+				</a>
+			)
+		}
 		<EditLink />
 		<LastUpdated />
 	</div>
@@ -130,6 +139,25 @@ const groups = isEnglish
 			flex-direction: column;
 			gap: 1.5rem;
 			margin-top: clamp(4rem, 8vw, 7rem);
+		}
+
+		.update-footer {
+			margin-top: clamp(2rem, 4vw, 3rem);
+		}
+
+		.update-footer .page-meta {
+			column-gap: 1rem;
+		}
+
+		.updates-back {
+			align-items: center;
+			gap: 0.5rem;
+			color: var(--of-accent-strong);
+			text-decoration: none;
+		}
+
+		.updates-back:hover {
+			text-decoration: underline;
 		}
 
 		.page-meta {

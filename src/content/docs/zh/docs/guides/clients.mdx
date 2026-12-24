@@ -27,6 +27,18 @@ import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
   不同 SDK 对是否自动追加 `/v1` 行为不一致（例如 Anthropic SDK 默认请求 `{BASE_URL}/v1/messages`）。保存前请检查最终路径，避免出现 `/v1/v1/...` 重复前缀。
 </Aside>
 
+## 多轮对话的会话 ID
+
+若[供应商](/zh/docs/guides/providers/)或[路由](/zh/docs/guides/routing/)使用 `{{session_id}}`，建议每次新对话生成一个 UUID，同一对话每轮都发送相同的头。例如为一轮测试指定以下值。
+
+```http
+X-OctaFuse-Session-Id: 0ff76429-4a8a-48b4-bffa-1f3070bef8f7
+```
+
+网关优先读取请求头中的有效会话 ID。Chat、Responses、Messages 和 Gemini 文本生成请求还会检查请求体中的会话字段。两处都没有有效 ID 时，网关根据用户、密钥和首条可用的用户文本推算。同一用户使用同一密钥时，相同开场可能得到相同 ID。没有可用文本，或其他类型的请求没有有效会话头时，网关为本次请求生成随机 ID。
+
+若文本响应带有 `X-OctaFuse-Session-Id`，按对话保存并回传，避免裁剪历史导致 ID 改变。会话 ID 不改变鉴权、计费或供应商粘性。
+
 ## 常见 SDK 与 CLI 配置模板
 
 <Tabs>
@@ -142,4 +154,4 @@ curl -sS -N "http://localhost:8787/v1beta/models/your-route-model:streamGenerate
   模型能在 `/v1/chat/completions` 调用，不代表它自动支持 `/v1/responses`、`/v1/messages` 或 Gemini 入口；遇到协议报错或 `404` 时，先在[路由配置](/zh/docs/guides/routing/)核对该模型是否已配置对应请求入口，再到[请求日志](/zh/docs/guides/request-logs/)排查上游细节。
 </Aside>
 
-完整客户端请求字段与多模态示例见 [用户 API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/user.md)。
+完整客户端请求字段与多模态示例见 [用户 API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/user.md)。

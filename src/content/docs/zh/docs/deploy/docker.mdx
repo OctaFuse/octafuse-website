@@ -7,16 +7,18 @@ import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
 Docker 方案由三个匹配版本的容器组成，**代理（Proxy）与管理后台（Admin）必须连接同一个数据库**。容器内 Proxy 监听 `8787`，Admin 监听 `8789`。宿主机端口取决于所选模板。
 
-## 1. 官方容器镜像（v2.24.0）
+**升级已有实例时**，先阅读[迁移顺序与回滚要求](/zh/docs/deploy/upgrades/)。旧脚本创建的 MySQL 库需要重建。仅替换镜像和追加迁移无法统一旧表的排序规则。
+
+## 1. 官方容器镜像（v2.25.0）
 
 仓库在 GitHub Container Registry 发布 `linux/amd64` 与 `linux/arm64` 双架构镜像：
 
-- `ghcr.io/octafuse/octafuse-gateway-proxy:v2.24.0`
-- `ghcr.io/octafuse/octafuse-gateway-admin:v2.24.0`
-- `ghcr.io/octafuse/octafuse-gateway-migrate:v2.24.0`
+- `ghcr.io/octafuse/octafuse-gateway-proxy:v2.25.0`
+- `ghcr.io/octafuse/octafuse-gateway-admin:v2.25.0`
+- `ghcr.io/octafuse/octafuse-gateway-migrate:v2.25.0`
 
 <Aside type="tip">
-  生产环境建议固定具体版本标签（如 `:v2.24.0`）或镜像 Digest，不要混跑不同版本的 Proxy、Admin 与 migrate。
+  生产环境建议固定具体版本标签（如 `:v2.25.0`）或镜像 Digest，不要混跑不同版本的 Proxy、Admin 与 migrate。
 </Aside>
 
 ## 2. 按场景选择 Compose 启动方式
@@ -27,10 +29,10 @@ Docker 方案由三个匹配版本的容器组成，**代理（Proxy）与管理
 使用官方 `docker/examples/` 下的预构建模板与外置 Postgres：
 
 ```bash
-git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.25.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 cp docker/examples/env.compose.external.example docker/examples/.env.gateway
-# 编辑 docker/examples/.env.gateway，设置三个镜像的 v2.24.0 标签、数据库地址和管理员凭证
+# 编辑 docker/examples/.env.gateway，设置三个镜像的 v2.25.0 标签、数据库地址和管理员凭证
 
 # 1. 先执行一次性数据库迁移
 docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate run --rm migrate
@@ -246,4 +248,4 @@ curl -fsS https://gateway-admin.example.com/api/admin/business-timezone \
 
 随后用测试用户密钥发送[真实模型请求](/zh/docs/quick-start/#3-发送第一次真实请求)，确认请求日志、额度扣减及（如有）WebSocket 实时音频、MCP OAuth 授权均正常。
 
-完整构建细节及排障说明见 [GitHub docker.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/operators/deployment/docker.md)。
+完整构建细节及排障说明见 [GitHub docker.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/operators/deployment/docker.md)。

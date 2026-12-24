@@ -13,6 +13,8 @@ description: "维护基础与计费、路由与上游超时、11 类异常故障
 
 ## 路由与超时
 
+这里的预览使用示例供应商演示四种策略和主备切换。要核对实际账号、端点与权重，打开[路由页](/zh/docs/guides/routing/)中对应优先级层的策略预览。
+
 - **全局路由策略**决定没有更具体规则时如何选择上游。
 - **用户倍率合成模式**可选 `multiply`（路由倍率与用户倍率相乘）或 `min`（取较小值）。
 - **上游超时**（`UPSTREAM_TIMEOUT_POLICY`）优先于环境变量，缓存 30 秒。文本流分别设置响应头、首包和空闲超时。图片、语音识别、语音合成和向量请求可单独设置超时。
@@ -39,6 +41,6 @@ description: "维护基础与计费、路由与上游超时、11 类异常故障
 2. 每张卡片或标签页独立保存或重置，检查未保存提示。
 3. 使用新请求确认路由、超时、异常策略、价格预览与日志结果；旧请求仍使用当时的计价快照。
 
-维护窗口详见[维护模式](/zh/docs/deploy/maintenance/)；Admin 凭证在系统 → 集成密钥中管理，见[系统集成](/zh/docs/guides/integration/)；MCP 授权服务器在 MCP 服务页配置，见[MCP OAuth](/zh/docs/guides/oauth/)；11 类异常与熔断/告警规则见 [Proxy 异常处理、熔断与告警策略矩阵](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/architecture/error-handling-matrix.md)。
+维护窗口详见[维护模式](/zh/docs/deploy/maintenance/)；Admin 凭证在系统 → 集成密钥中管理，见[系统集成](/zh/docs/guides/integration/)；MCP 授权服务器在 MCP 服务页配置，见[MCP OAuth](/zh/docs/guides/oauth/)；11 类异常与熔断/告警规则见 [Proxy 异常处理、熔断与告警策略矩阵](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/architecture/error-handling-matrix.md)。
 
 [价格与折扣](/zh/docs/guides/billing/) · [路由](/zh/docs/guides/routing/) · [技术参考](/zh/docs/github-reference/)

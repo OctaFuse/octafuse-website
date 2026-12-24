@@ -20,6 +20,14 @@ description: "通过服务端管理 API 开通用户、发放密钥与永久额�
 
 在 **系统 → 集成密钥** 中为每个业务系统创建独立密钥，只授予所需权限。集成密钥仅保存在服务端。`/api/admin/rbac/*` 和 `/api/admin/access-keys/*` 仅允许已登录的管理员通过浏览器会话操作。权限范围见 [RBAC 指南](/zh/docs/guides/rbac/)。
 
+## 集成密钥的归属与停用
+
+在「集成密钥」（Integration Keys）中，只有环境变量配置的超级管理员可以按归属人筛选。员工只能看到自己的密钥。密钥名称在同一归属人名下必须唯一。下图中两把 `Reports` 属于不同员工，停用 `demo-west` 后，即使它的密钥开关仍然开启，调用也会返回 `401`。`demo-east` 名下的密钥不受影响。
+
+[![超级管理员视图中两把名为 Reports 的集成密钥，demo-west 账号已停用](/screenshots/v2-25-0-keys-zh.webp)](/screenshots/v2-25-0-keys-zh.webp)
+
+权限不足时返回 `403`。密钥和员工状态每次请求都会检查。为减少写入，同一把密钥的「最近使用」（Last used）时间约每 60 秒才更新一次。
+
 ## 给 CRM 用户开通 AI 助手
 
 用户首次打开助手时，CRM 后端用系统标识 `crm` 和用户编号 `U-1024` 查找或创建网关用户，并为助手签发一把用户密钥。以下请求需要 `user_keys.write`。
@@ -48,6 +56,8 @@ curl -sS "$GATEWAY_MASTER_URL/api/admin/keys" \
 
 ## 升级老集成
 
+迁移 `0043` 将已有集成密钥归到环境变量超级管理员。员工停用不会使这些旧密钥失效。要移交给员工，请让员工创建替代密钥，切换并验证业务系统后由超级管理员吊销旧密钥。详见[升级指南](/zh/docs/deploy/upgrades/)。
+
 确认具名集成密钥已替换历史 `legacy-master` 后，再按实际迁移计划轮换或吊销旧密钥。周期额度和永久额度分开管理，不要继续用累加周期预算的方式充值。
 
-接口字段和幂等规则以 [系统集成参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/integration.md) 与 [Admin API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/admin.md) 为准。
+接口字段和幂等规则以 [系统集成参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/integration.md) 与 [Admin API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/admin.md) 为准。

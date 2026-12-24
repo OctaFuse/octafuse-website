@@ -7,6 +7,8 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 升级前请先确认当前版本与目标版本；跨多个小版本升级时，迁移工具会按编号依次执行所有尚未应用的 SQL（但版本间的兼容性边界仍须提前核对）。
 
+**旧 MySQL 库需单独安排重建。** 2.25.0 的建表脚本统一使用 `utf8mb4_bin`。只追加 `0042` 和 `0043` 不会转换旧表。请先备份并演练恢复，在独立新库按新版脚本建表，迁入并核对数据后再切换。切换后保留原库和备份，以便回退。
+
 ## 1. 标准升级流程与命令
 
 通用升级顺序：**备份数据库 →（按需）开启[维护模式](/zh/docs/deploy/maintenance/) → 执行数据库迁移 → 滚动更新同版本 Proxy 与 Admin → 验收后关闭维护**。
@@ -14,13 +16,13 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <Tabs>
 <TabItem label="Docker GHCR 预构建镜像">
 
-在仓库根目录下，修改 `docker/examples/.env.gateway` 中的 `GATEWAY_PROXY_IMAGE`、`GATEWAY_ADMIN_IMAGE` 与 `GATEWAY_MIGRATE_IMAGE` 标签为目标版本（例如 `:v2.24.0`）后依次执行：
+在仓库根目录下，修改 `docker/examples/.env.gateway` 中的 `GATEWAY_PROXY_IMAGE`、`GATEWAY_ADMIN_IMAGE` 与 `GATEWAY_MIGRATE_IMAGE` 标签为目标版本（例如 `:v2.25.0`）后依次执行：
 
 ```bash
 # 1. 拉取目标版本三镜像
 docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate pull
 
-# 2. 有待执行的迁移时先运行此步。从 2.23.0 升级至 2.24.0 可跳过
+# 2. 从 2.24.0 升级必须先完成 0042 和 0043
 docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate run --rm migrate
 
 # 3. 更新并重启 Proxy 与 Admin
@@ -34,7 +36,7 @@ docker compose --env-file docker/examples/.env.gateway -f docker/examples/gatewa
 
 ```bash
 git fetch --tags
-git checkout v2.24.0
+git checkout v2.25.0
 
 # Postgres：
 docker compose -f docker/compose/node-pg.yml --profile migrate run --rm --build migrate
@@ -48,7 +50,7 @@ docker compose -f docker/compose/node-pg.yml up -d --build gateway-proxy gateway
 
 ```bash
 git fetch --tags
-git checkout v2.24.0
+git checkout v2.25.0
 npm ci
 
 # 先执行远程 D1 迁移，再部署同版本 Proxy 与 Admin Worker
@@ -65,6 +67,13 @@ npx dotenv -e ./cloudflare-worker/production.env -- npm run db:migrate:remote
 </Tabs>
 
 ## 2. 近期版本迁移入口
+
+### 2.25.0（先执行 0042 和 0043）
+
+1. **迁移数据库**。在 D1、PostgreSQL 或 MySQL 上依次执行 [0042 活跃路由索引](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/operators/migrations/0042-model-routes-status-index.md) 和 [0043 集成密钥归属](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/operators/migrations/0043-admin-api-key-owner.md)。PostgreSQL 路由表较大时，按 0042 说明在低峰建索引。确认 0043 成功后再启动新版管理后台。
+2. **核对调用方**。旧集成密钥统一归环境变量超级管理员。若希望密钥随员工停用而失效，请由员工重新创建，切换并验证调用方后再吊销旧密钥。参见[系统集成](/zh/docs/guides/integration/)。
+3. **检查 ElevenLabs**。自定义参数中的 `xi-api-key` 不再转发。请先将凭证填入供应商的 API Key 字段，删除自定义同名头后再保存并验证。
+4. **回滚前吊销员工密钥**。旧后台不检查归属，可能恢复已停用员工的密钥访问权限。若要恢复全局名称唯一约束，还要先处理不同归属人名下的重名密钥。
 
 ### 2.24.0（无新增迁移）
 

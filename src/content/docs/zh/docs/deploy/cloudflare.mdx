@@ -12,7 +12,7 @@ Cloudflare 部署由 **Proxy Worker**、**Admin Worker**（OpenNext Cloudflare�
 在本机准备 Git、Node.js 24 与 npm，并登录 Cloudflare：
 
 ```bash
-git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.25.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 npm ci
 npx wrangler login
@@ -114,6 +114,8 @@ unset BOOTSTRAP_ADMIN_PASSWORD
 
 ## 日常更新与切换回本地开发
 
+从 2.24.0 升级时，先备份目标 D1 库，按序执行 `0042`、`0043`。后者会重建集成密钥表，完成后再上线新版管理后台。详见[升级指南](/zh/docs/deploy/upgrades/)。
+
 - **后续 CLI 更新实例**：当版本不含新迁移时执行 `npm run deploy:cloudflare -- <instance>`；含新 D1 迁移时加 `--migrate`：
 
 ```bash
@@ -127,4 +129,4 @@ npm run gen:wrangler
 npm run db:migrate
 ```
 
-完整单步说明与排障细节见 [cloudflare.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/operators/deployment/cloudflare.md) 与 [cloudflare-quickstart.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/operators/deployment/cloudflare-quickstart.md)。
+完整单步说明与排障细节见 [cloudflare.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/operators/deployment/cloudflare.md) 与 [cloudflare-quickstart.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/operators/deployment/cloudflare-quickstart.md)。

@@ -20,6 +20,8 @@ description: "导入模型、维护能力与目录价，比较官方变更，并
 
 ## 与官方目录同步
 
+同步弹窗会提示采用官方价格对路由分时倍率的影响。确认前请逐项检查时段和倍率。
+
 在模型页点击「同步」（Sync），按模型 ID 比较显示名称、厂商、上下文长度、最大输出、发布日期、输入输出模态和价格。可以逐个或批量选择要采用的字段。**价格默认保留本地值**，改价前先核对相关路由。
 
 目录介绍、运营备注、标签和路由策略不参与比对。官网未提供的名称、规格或模态会保留本地值。
@@ -49,4 +51,4 @@ description: "导入模型、维护能力与目录价，比较官方变更，并
 
 `kind=all` 只取消模型类型筛选。假如一个模型只配置在 `web` 组，客户端要同时发现它和默认两组的模型，可请求 `GET /v1/models?kind=all&route_groups=default,free,web`。调用时在模型 ID 后加 `:web`。
 
-协议、模态和类型判定见 [模型类型参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/model-kinds.md)；[接入客户端](/zh/docs/guides/clients/)说明模型 ID 和路由组的写法。
+协议、模态和类型判定见 [模型类型参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/reference/model-kinds.md)；[接入客户端](/zh/docs/guides/clients/)说明模型 ID 和路由组的写法。

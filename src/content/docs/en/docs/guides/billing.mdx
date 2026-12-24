@@ -19,7 +19,7 @@ Requests consume the periodic budget first, then the wallet for any shortfall. A
 
 ![Separate periodic budget and permanent wallet credit](/screenshots/v2-8-0-user-dual-quota.webp)
 
-Use the Admin wallet credit operation for top-ups, with a unique business reference for idempotency. Do not repeatedly increase the periodic cap to distribute purchased credit. See the [Admin API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/admin.md).
+Use the Admin wallet credit operation for top-ups, with a unique business reference for idempotency. Do not repeatedly increase the periodic cap to distribute purchased credit. See the [Admin API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/admin.md).
 
 ## Three separate amounts
 
@@ -42,7 +42,7 @@ A user may have one factor per model or different factors per route group. An ex
 | `multiply` | 0.8 × 0.5 | **0.4** |
 | `min` | Minimum | **0.5** |
 
-**User charge = Standard amount for this request × the combined Charged factor**. A user discount does not change supplier cost. See the [user API and billing reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/user.md) for exact rules.
+**User charge = Standard amount for this request × the combined Charged factor**. A user discount does not change supplier cost. See the [user API and billing reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/user.md) for exact rules.
 
 ![Model and route-group user discounts](/screenshots/v2-14-0-user-group-factors.webp)
 
@@ -58,7 +58,7 @@ The gateway uses the token counts the provider reports. It never estimates usage
 
 For Chat, Responses, Messages, and Gemini, each meaningful SSE event restarts the wait for usage. The default window is 10 minutes. Comment heartbeats and blank lines do not extend it. If this timer expires, the gateway keeps any usage it has already parsed. A separate limit applies after a client disconnects, with a default of 90 seconds.
 
-For an `incomplete` or `cancelled` request, check the recorded usage and charge in [Request Logs](/en/docs/guides/request-logs/). See [Streaming billing and cancellation](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/streaming-billing.md) for details.
+For an `incomplete` or `cancelled` request, check the recorded usage and charge in [Request Logs](/en/docs/guides/request-logs/). See [Streaming billing and cancellation](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/reference/streaming-billing.md) for details.
 
 ## Verify the result
 

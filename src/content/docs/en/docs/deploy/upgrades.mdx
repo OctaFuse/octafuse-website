@@ -1,11 +1,13 @@
 ---
 title: "Upgrades & Migrations"
-description: "Copy-paste upgrade commands for Docker GHCR, Compose, and Cloudflare Workers plus migration checklists through Gateway v2.24.0."
+description: "Copy-paste upgrade commands for Docker GHCR, Compose, and Cloudflare Workers plus migration checklists through Gateway v2.25.0."
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 Record your current and target versions before upgrading. When spanning multiple minor releases, review every intermediate version's notes before running schema migrations.
+
+**Older MySQL installations require a rebuild.** The 2.25.0 schema uses `utf8mb4_bin` throughout. Applying only `0042` and `0043` does not convert existing table collations. Back up and test recovery, create a separate database with the new scripts, then transfer and verify the data before switching over. Keep the original database and backup available.
 
 ## 1. Standard Upgrade Commands
 
@@ -14,13 +16,13 @@ Standard sequence: **Back up database → (optional) enable [Maintenance Mode](/
 <Tabs>
 <TabItem label="Docker GHCR Prebuilt Images">
 
-From the repository root, update `GATEWAY_PROXY_IMAGE`, `GATEWAY_ADMIN_IMAGE`, and `GATEWAY_MIGRATE_IMAGE` tags in `docker/examples/.env.gateway` (e.g., `:v2.24.0`), then run:
+From the repository root, update `GATEWAY_PROXY_IMAGE`, `GATEWAY_ADMIN_IMAGE`, and `GATEWAY_MIGRATE_IMAGE` tags in `docker/examples/.env.gateway` (e.g., `:v2.25.0`), then run:
 
 ```bash
 # 1. Pull target images
 docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate pull
 
-# 2. Apply pending migrations. Skip this step for 2.23.0 to 2.24.0.
+# 2. Apply 0042 and 0043 before starting Admin 2.25.0.
 docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate run --rm migrate
 
 # 3. Roll Proxy and Admin
@@ -34,7 +36,7 @@ The external Postgres template uses a separate migration job. Setting `AUTO_MIGR
 
 ```bash
 git fetch --tags
-git checkout v2.24.0
+git checkout v2.25.0
 
 # Postgres:
 docker compose -f docker/compose/node-pg.yml --profile migrate run --rm --build migrate
@@ -48,7 +50,7 @@ docker compose -f docker/compose/node-pg.yml up -d --build gateway-proxy gateway
 
 ```bash
 git fetch --tags
-git checkout v2.24.0
+git checkout v2.25.0
 npm ci
 
 # Run remote D1 migrations, then deploy Proxy & Admin Workers
@@ -65,6 +67,13 @@ npx dotenv -e ./cloudflare-worker/production.env -- npm run db:migrate:remote
 </Tabs>
 
 ## 2. Recent Release Migration Notes
+
+### 2.25.0 (run 0042 and 0043 first)
+
+1. **Migrate the database.** For D1, PostgreSQL and MySQL, apply [0042, the active route index](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/operators/migrations/0042-model-routes-status-index.md), then [0043, integration key ownership](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/operators/migrations/0043-admin-api-key-owner.md). Schedule index creation off peak for large PostgreSQL route tables. Wait for 0043 to finish before starting the new Admin.
+2. **Review integrations.** Existing keys belong to the environment super admin. To tie a key to a staff account, have that person create a replacement, switch the caller, verify access and revoke the old key. See [System integration](/en/docs/guides/integration/).
+3. **Check ElevenLabs.** The gateway ignores custom `xi-api-key` headers. Put the credential in the provider’s API Key field, remove the custom header and verify a request.
+4. **Revoke staff-owned keys before rollback.** Older Admin versions ignore ownership and could restore access for disabled staff. Resolve duplicate names before reinstating global name uniqueness.
 
 ### 2.24.0 (no new migrations)
 

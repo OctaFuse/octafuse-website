@@ -22,7 +22,7 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 
 <CardGrid>
   <Card title="Model routing" icon="random">
-    Route requests across providers, keep prompt caches warm, and switch to a backup when a service fails.
+    Preview how weights distribute requests across providers. Switch to a backup automatically when an upstream fails.
 
     [Explore routing →](/en/docs/guides/routing/)
   </Card>
@@ -44,6 +44,11 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 <TabItem label="Route Topology">
 
 [![Model routes grouped by request surface, route group, strategy, and scheduled multipliers](/screenshots/v2-21-0-route-list.webp)](/screenshots/v2-21-0-route-list.webp)
+
+</TabItem>
+<TabItem label="Strategy Preview">
+
+[![Weighted round-robin preview with 6 first picks for Alpha, 3 for Beta and 1 for Gamma](/screenshots/v2-25-0-routing-en.webp)](/screenshots/v2-25-0-routing-en.webp)
 
 </TabItem>
 <TabItem label="Live Dashboard">
@@ -69,7 +74,7 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 <TabItem label="Docker Compose">
 
 ```bash
-git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.25.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 docker compose -f docker/compose/quickstart.yml up --build
 ```
@@ -80,7 +85,7 @@ Proxy listens on `http://localhost:8787` and Admin Console on `http://localhost:
 <TabItem label="Cloudflare Workers + D1">
 
 ```bash
-git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.25.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 npm ci
 npx wrangler login

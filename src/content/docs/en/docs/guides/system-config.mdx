@@ -13,6 +13,8 @@ Use the five tabs in **System → Config** to set global defaults. Model and rou
 
 ## Routing & Timeouts
 
+The global preview uses sample providers to illustrate the four strategies and failover. To check your configured providers, endpoints and weights, open a priority tier on the [Routes page](/en/docs/guides/routing/).
+
 - **Global routing strategy** determines which upstream to select when no more specific rule applies.
 - **User factor composition** either multiplies the route and user factors (`multiply`) or takes the smaller of the two (`min`).
 - **Upstream timeouts** (`UPSTREAM_TIMEOUT_POLICY`) take precedence over environment variables and are cached for 30 seconds. Set separate limits for response headers, the first chunk and idle time in text streams. Images, ASR, TTS and embeddings each have their own timeout.
@@ -39,6 +41,6 @@ Set the maintenance switch, expected duration and client message. Viewing these 
 2. Save or reset each tab/card independently; check unsaved indicators.
 3. Verify with new requests, price previews, and logs. Old requests keep their recorded pricing snapshots.
 
-See [Maintenance](/en/docs/deploy/maintenance/) for maintenance windows, [Integration Keys](/en/docs/guides/integration/) for Admin credentials, [MCP OAuth](/en/docs/guides/oauth/) for MCP authorization, and [Proxy error handling, circuits, and alert matrix](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/architecture/error-handling-matrix.md) for all 11 exception classes and circuit/alert rules.
+See [Maintenance](/en/docs/deploy/maintenance/) for maintenance windows, [Integration Keys](/en/docs/guides/integration/) for Admin credentials, [MCP OAuth](/en/docs/guides/oauth/) for MCP authorization, and [Proxy error handling, circuits, and alert matrix](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/architecture/error-handling-matrix.md) for all 11 exception classes and circuit/alert rules.
 
 [Pricing](/en/docs/guides/billing/) · [Routing](/en/docs/guides/routing/) · [Technical reference](/en/docs/github-reference/)

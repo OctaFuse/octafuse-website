@@ -11,10 +11,10 @@ import { Aside } from '@astrojs/starlight/components';
 
 <dl>
   <dt>超级管理员（环境账号）</dt>
-  <dd>拥有全部后台权限，无管理范围限制。来自环境变量 `ADMIN_USERNAME` / `ADMIN_PASSWORD`，是唯一环境控制台账号。</dd>
+  <dd>由环境变量 `ADMIN_USERNAME` / `ADMIN_PASSWORD` 配置，拥有全部后台权限。可查看全部集成密钥的明文，对员工名下的密钥仅可启用或吊销，不能改名、调整权限或轮换。</dd>
 
   <dt>系统内置 `administrator` 角色</dt>
-  <dd>动态拥有全部后台权限，可管理全部角色与员工账号（含分配 `administrator`）。该角色**不可编辑或删除**。每位管理者使用独立账号，操作可在审计日志中追溯。</dd>
+  <dd>拥有全部后台模块权限，但只能管理自己的集成密钥。可管理全部角色与员工账号（含分配 `administrator`）。该角色**不可编辑或删除**。每位管理者使用独立账号，操作可在审计日志中追溯。</dd>
 
   <dt>自定义角色账号</dt>
   <dd>按所授模块权限访问对应页面；若授予 `rbac.read` / `rbac.write`，受**权限子集约束**。只能查看或管理权限完全被自己覆盖的自定义角色，不可修改/分配 `administrator`，也不能给自己改派角色。</dd>
@@ -23,6 +23,8 @@ import { Aside } from '@astrojs/starlight/components';
 <Aside type="note">
   `/api/admin/rbac/*` 与 `/api/admin/access-keys/*` 仅允许浏览器登录会话访问，**不允许使用集成密钥（`api_key`）调用**。
 </Aside>
+
+**集成密钥另按归属人隔离。** 员工（包括内置 `administrator` 角色）只能查看和管理自己的[集成密钥](/zh/docs/guides/integration/)。调用时，权限取密钥获授权限与员工角色权限的交集。停用账号立即生效，角色调整在其他实例上可能要等权限缓存刷新。
 
 ## 2. 权限体系与四项独立明文权限
 
@@ -47,7 +49,7 @@ import { Aside } from '@astrojs/starlight/components';
 </dl>
 
 - `user_keys.read` 允许查看用户 API Key 明文。
-- 集成密钥列表只显示掩码。查看已有密钥明文时，浏览器会话需单独请求 `GET /api/admin/access-keys/:id/secret`。操作人需有 `admin_keys.read` 且管理范围覆盖目标密钥的权限。
+- 集成密钥列表只显示掩码。查看已有密钥明文时，浏览器会话需单独请求 `GET /api/admin/access-keys/:id/secret`。有 `admin_keys.read` 权限的员工只能查看本人名下密钥的明文。角色权限缩减后，只要保留该读取权限，员工仍能查看明文，但密钥调用接口时受当前角色权限限制。
 - 调试台与模拟器需要 `routes.write`。维护模式沿用 `config.read` 和 `config.write`。
 
 ## 3. 创建角色与管理员工账号
@@ -62,4 +64,4 @@ import { Aside } from '@astrojs/starlight/components';
 
 拥有 `rbac.audit.read` 权限的管理员可在 **权限审计（Permission Audit）** 页面按时间范围（按业务时区）、操作类型、结果、操作者与目标 ID 检索历史变更；展开条目可查看字段前后值与权限增减明细，并支持一键复制 `actor_id` 与 `target_id` 到筛选栏继续追踪。
 
-底层实现与权限清单见 [admin-rbac-design.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/architecture/admin-rbac-design.md) 与 [admin-rbac-implementation.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/admin-rbac-implementation.md)。
+底层实现与权限清单见 [admin-rbac-design.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/architecture/admin-rbac-design.md) 与 [admin-rbac-implementation.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/reference/admin-rbac-implementation.md)。

@@ -20,6 +20,14 @@ Applications call **Proxy** with user credentials. A trusted backend uses a name
 
 Create a separate key for each backend under **System → Integration Keys**. Grant only the permissions it needs and keep the key on the server. Only signed-in administrators using browser sessions can manage `/api/admin/rbac/*` and `/api/admin/access-keys/*`. See [roles and permissions](/en/docs/guides/rbac/).
 
+## Key ownership and deactivation
+
+Only the super admin configured through environment variables can filter **Integration Keys** by owner. Staff see only their own keys. Names must be unique per owner. In this example, two staff accounts each have a key named `Reports`. Disabling `demo-west` makes its key return `401` even though the key switch is still on. The key owned by `demo-east` continues to work.
+
+[![Super admin view of two Reports keys with the demo-west owner disabled](/screenshots/v2-25-0-keys-en.webp)](/screenshots/v2-25-0-keys-en.webp)
+
+Insufficient permissions return `403`. Each request checks both key and owner status. **Last used** can lag because the gateway limits timestamp writes for the same key to roughly once a minute.
+
 ## Give a CRM user access to an AI assistant
 
 When U-1024 first opens the assistant, the CRM backend uses the pair `crm` and `U-1024` to find or create the gateway user and issue a user key. The request requires `user_keys.write`.
@@ -48,6 +56,8 @@ See [Models](/en/docs/guides/models/) for the distinction between public discove
 
 ## Existing integrations
 
+Migration `0043` assigns existing integration keys to the environment super admin. Disabling a staff account leaves those keys active. Have the intended owner create a replacement, switch and verify the caller, then have the super admin revoke the old key. See [Upgrades & Migrations](/en/docs/deploy/upgrades/).
+
 After confirming named integration keys have replaced `legacy-master`, rotate or revoke the legacy key under your migration plan. Use wallet credit for purchases rather than incrementing a periodic budget cap.
 
-See the [integration reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/integration.md) and [Admin API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/admin.md) for fields and idempotency.
+See the [integration reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/integration.md) and [Admin API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/admin.md) for fields and idempotency.

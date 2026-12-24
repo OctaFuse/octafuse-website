@@ -1,0 +1,99 @@
+---
+title: "OctaFuse 2.25.0：路由策略可预览，会话 ID 可透传，集成密钥按账号隔离"
+description: "给三条路由设置 6、3、1 的权重，十次请求会怎么分？用一轮模拟看懂加权轮询，了解会话 ID 如何跨轮次传递，以及升级后谁能管理原有的集成密钥。"
+publishDate: 2026-12-24
+updateLabel: VERSION 2.25.0
+featuredUpdate: true
+template: splash
+prev: false
+next: false
+lastUpdated: false
+sidebar:
+  hidden: true
+---
+
+同一个模型接了三家供应商，权重分别设为 6、3、1。接下来十次请求，第一家一定会分到六次吗？
+
+用「加权轮询」（Weighted round-robin）在同一个实例上跑完一轮，网关会优先选择第一家六次。换成「加权随机」（Weighted random），它每次被首选的概率是 60%，十次下来可能只有四次，也可能有八次。
+
+OctaFuse 2.25.0 把这两种策略的区别放进了路由编辑界面。你可以用当前配置模拟一轮，看看哪些供应商参与分配，再决定要不要保存。
+
+**从 2.24.0 升级需要先执行两项数据库迁移。** 用旧脚本创建的 MySQL 库还需要重建。请在更新服务前先看文末的升级步骤。
+
+## 01｜预览加权轮询和加权随机如何分配请求
+
+在[路由页](/zh/docs/guides/routing/)打开一个优先级层，选择「加权轮询」。下图的演示账号 Alpha、Beta 和 Gamma 权重之和是 10。点击「跑完本轮」（Finish round），就能直接看到这一轮的计数。
+
+<figure class="of-update-screenshot">
+
+[![加权轮询预览完成第一轮，Alpha、Beta、Gamma 分别被首选 6、3、1 次](/screenshots/v2-25-0-routing-zh.webp)](/screenshots/v2-25-0-routing-zh.webp)
+
+</figure>
+
+*第 10 次模拟请求首选 Gamma。右侧的 6、3、1 统计这一轮中每家供应商被首选的次数。*
+
+如果预览里只出现两家，先检查第三家是否启用、有没有配置密钥、上游端点是否匹配。通配入口可以切换端点，分别看哪些目标可用。
+
+[系统配置](/zh/docs/guides/system-config/)里的预览用示例讲解四种策略和主备切换。路由页则使用当前层的配置，还会显示策略继承自哪里。实际运行时，各实例独立计数，供应商粘性和故障转移也会影响最终由谁响应。
+
+## 02｜按协议同步请求头，多轮对话沿用同一会话 ID
+
+同一个 OpenCode Go 账号用来接入 OpenAI 和 Anthropic 两种协议。如果你已经给 Anthropic 手动填过会话头，导入新的模板值时，怎样才能只补上 OpenAI 缺的那一项？
+
+在[供应商](/zh/docs/guides/providers/)页面点击「同步」（Sync）。缺少的请求头默认采用模板值，已有同名头默认保留当前值。每一项都能单独调整。
+
+<figure class="of-update-screenshot">
+
+[![OpenCode Go 同步窗口，Alpha 保留 Anthropic 的自定义值，补齐 OpenAI 请求头，Beta 补齐 Gemini 请求头](/screenshots/v2-25-0-providers-zh.webp)](/screenshots/v2-25-0-providers-zh.webp)
+
+</figure>
+
+*两个演示账号共有三处差异。默认选中了两处，Alpha 原来配置的 Anthropic 请求头保持不变。*
+
+从模板新建账号时，OpenCode Go 会自动填入 `x-opencode-session`，Command Code 则使用 `CommandCode-Session-Id`。手动配置供应商或路由时，把对应请求头的完整值设为 `{{session_id}}`，网关会在转发时替换它。
+
+建议[客户端](/zh/docs/guides/clients/)为每段新对话生成一个 ID，每轮都通过 `X-OctaFuse-Session-Id` 发送。对于 Chat、Responses、Messages 和 Gemini 文本生成请求，如果没有有效的会话 ID，网关会根据用户、密钥和首条可用的用户文本推算。缺少可用文本时，网关会生成随机 ID。
+
+同一用户使用同一把密钥时，两段都以「你好」开头的对话可能得到相同的 ID。需要区分时，从第一轮就分别指定。若文本响应带回网关生成的 ID，保存后逐轮回传，即使裁剪了开头的历史消息，也能沿用同一个 ID。
+
+## 03｜员工各自管理集成密钥，密钥权限受角色限制
+
+两个团队都想给自己的报表任务创建一把名为 `Reports` 的密钥。现在不同管理员可以使用相同的密钥名称。在「集成密钥」（Integration Keys）中，员工只能查看和管理自己名下的密钥，内置 `administrator` 角色也遵循这条规则。
+
+<figure class="of-update-screenshot">
+
+[![超级管理员看到两把 Reports 集成密钥，其中 demo-west 的归属账号已停用](/screenshots/v2-25-0-keys-zh.webp)](/screenshots/v2-25-0-keys-zh.webp)
+
+</figure>
+
+*演示中的两把 Reports 密钥都处于开启状态。由于 demo-west 账号已停用，它名下的密钥调用接口会返回 401。*
+
+每次调用都要检查密钥和归属员工的状态。只有员工角色和密钥都获准的操作才会放行。角色调整后，其他实例可能要等权限缓存刷新。
+
+环境变量配置的超级管理员可以查看所有集成密钥及明文，对员工的密钥可以启用或吊销，不能改名、改权限或轮换。接手旧系统时还要注意，**升级前已存在的集成密钥统一归超级管理员**。停用当初创建它们的员工不会让这些旧密钥失效。
+
+## 04｜优化模型列表查询、音频接入和后台操作
+
+- `GET /v1/models` 和 `GET /catalog/models` 减少了冷启动时的数据库查询和重复计算。
+- `qwen-audio-3.1-understanding` 使用 DashScope 原生透传，与 Flash 文件转写分开配置。
+- 同一优先级内，停用一条路由后卡片会留在原位。编辑 JSON 时可以一键格式化并检查语法。
+- 登录页新增调用和计费演示。登录后可在侧栏底部查看当前账号和角色，桌面版的版本号移到了右上角。
+
+## 05｜修复 MySQL 并发扣费死锁和参数转义问题
+
+- 修复了同一用户并发扣费或钱包并发入账时可能发生的 MySQL 死锁。
+- 将 `mysql2` 更新至 3.27.0，修复 `NO_BACKSLASH_ESCAPES` 模式下的[参数转义问题](https://github.com/advisories/GHSA-f763-mv98-7rv9)。
+
+## 从 2.24.0 升级时如何迁移数据库和处理旧密钥
+
+1. **备份并核对数据库。** 旧 MySQL 库仅追加迁移无法将原有表统一为 `utf8mb4_bin`。请用新版脚本在独立新库建表，迁入并核验数据后再切换，保留原库和备份。
+2. **先迁移，再更新服务。** D1、PostgreSQL 和 MySQL 都要按顺序完成 `0042` 活跃路由索引、`0043` 集成密钥归属。确认成功后再启动新版管理后台。Docker 的 proxy、admin 和 migrate 三个镜像统一使用 `v2.25.0`。具体命令及回滚前的密钥处理见[升级指南](/zh/docs/deploy/upgrades/)。
+3. **验证已有集成。** 需要按员工管理的旧密钥，由员工重新创建。切换并验证调用方后，再由超级管理员吊销旧密钥。使用 ElevenLabs 时，请移除自定义请求头中的 `xi-api-key`，改用供应商的 API Key 字段。
+
+---
+
+- [2.25.0 完整发布说明](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.25.0)
+- [OctaFuse 官网](https://octafuse.dev/zh/)
+- [GitHub 仓库](https://github.com/OctaFuse/octafuse-gateway)
+
+如果 OctaFuse 对你的项目有帮助，欢迎在 GitHub 上点一个 **Star** 支持，也欢迎提交 PR。

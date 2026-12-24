@@ -7,16 +7,18 @@ import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
 Run matching versions of **Proxy** and **Admin** against a **shared Postgres or MySQL database**. They listen on ports `8787` and `8789` inside their containers. Host ports depend on the template.
 
-## 1. Official Container Images (`v2.24.0`)
+**Upgrading an existing instance?** Review [migration order and rollback](/en/docs/deploy/upgrades/) first. MySQL databases created with older scripts require a rebuild. Updating the images and applying pending migrations alone leaves the old table collations in place.
+
+## 1. Official Container Images (`v2.25.0`)
 
 Multi-arch images (`linux/amd64` and `linux/arm64`) are published to GHCR:
 
-- `ghcr.io/octafuse/octafuse-gateway-proxy:v2.24.0`
-- `ghcr.io/octafuse/octafuse-gateway-admin:v2.24.0`
-- `ghcr.io/octafuse/octafuse-gateway-migrate:v2.24.0`
+- `ghcr.io/octafuse/octafuse-gateway-proxy:v2.25.0`
+- `ghcr.io/octafuse/octafuse-gateway-admin:v2.25.0`
+- `ghcr.io/octafuse/octafuse-gateway-migrate:v2.25.0`
 
 <Aside type="tip">
-  Pin matching release tags (e.g., `:v2.24.0`) or digests in production; never mix versions across Proxy, Admin, and migrate.
+  Pin matching release tags (e.g., `:v2.25.0`) or digests in production; never mix versions across Proxy, Admin, and migrate.
 </Aside>
 
 ## 2. Deployment Templates
@@ -25,10 +27,10 @@ Multi-arch images (`linux/amd64` and `linux/arm64`) are published to GHCR:
 <TabItem label="External Postgres + Prebuilt Images (Recommended)">
 
 ```bash
-git clone --branch v2.24.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.25.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 cp docker/examples/env.compose.external.example docker/examples/.env.gateway
-# Edit docker/examples/.env.gateway to set all three v2.24.0 image tags, DATABASE_URL and Admin credentials
+# Edit docker/examples/.env.gateway to set all three v2.25.0 image tags, DATABASE_URL and Admin credentials
 
 # 1. Run one-shot schema migration first
 docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate run --rm migrate
@@ -242,4 +244,4 @@ curl -fsS https://gateway-admin.example.com/api/admin/business-timezone \
 
 Then send a [real model request](/en/docs/quick-start/#3-send-your-first-real-request) with a test user key and confirm Request Logs, quota deductions, and any WebSocket audio or MCP OAuth flows.
 
-Full build internals and PaaS notes: [GitHub docker.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/operators/deployment/docker.md).
+Full build internals and PaaS notes: [GitHub docker.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/operators/deployment/docker.md).

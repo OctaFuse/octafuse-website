@@ -38,7 +38,15 @@ Higher `priority` is attempted first. Within one tier:
   <dd>Weighted rotation; counters are not shared between runtime instances</dd>
 </dl>
 
-A tier may override the strategy. Otherwise pool, model and global rules are inherited. See the [strategy reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/route-strategies.md) for exact precedence.
+A tier may override the strategy. Otherwise pool, model and global rules are inherited. See the [strategy reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/reference/route-strategies.md) for exact precedence.
+
+### Preview the current tier
+
+Open the strategy picker for a priority tier. Check where the strategy comes from and which providers appear. For a wildcard entry, select an endpoint. Disabled targets, targets without a key and targets without a matching endpoint are excluded. Select **Inherit** to clear the tier override.
+
+Choose **Weighted round-robin**. For longer rounds, select **Finish round**. With weights of 6, 3 and 1, the preview picks Alpha first six times, Beta three times and Gamma once in ten simulated requests. Instances count separately. Stickiness and failover can also change the observed split.
+
+[![A complete weighted round-robin cycle with 6, 3 and 1 first picks](/screenshots/v2-25-0-routing-en.webp)](/screenshots/v2-25-0-routing-en.webp)
 
 ## Provider Sticky
 
@@ -49,6 +57,8 @@ Sticky routing remembers the last successful target for a configured lifetime. I
 Unbinding re-runs selection and may still choose the same target. Bindings are persisted across instances, whereas `hash_affinity` is a stateless hash.
 
 ## Custom headers and body
+
+For an OpenCode Go route, set `x-opencode-session` to `{{session_id}}`. Only a complete header value is substituted. Prefixes, suffixes and request bodies stay literal. See the [session ID rules](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/user.md#session-header).
 
 Headers and JSON body have separate configuration. Explicit client values win by default. Each side has its own Force override switch, making route values take precedence on that side only. Do not place HTTP headers inside the JSON request body.
 
@@ -70,4 +80,4 @@ Failover requires an enabled rule for the error, room within the switch limit (`
 
 For example, comment heartbeats do not end the wait for the first valid stream event. A timeout during this check is recorded as `524`. The gateway tries another target only when the conditions above hold.
 
-Inspect actual attempts in the [request timeline](/en/docs/guides/request-logs/). See the [request lifecycle](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/architecture/proxy-request-lifecycle.md) and [error-handling matrix](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/architecture/error-handling-matrix.md) for precise timeout and retry conditions.
+Inspect actual attempts in the [request timeline](/en/docs/guides/request-logs/). See the [request lifecycle](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/architecture/proxy-request-lifecycle.md) and [error-handling matrix](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/architecture/error-handling-matrix.md) for precise timeout and retry conditions.

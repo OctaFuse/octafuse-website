@@ -20,6 +20,8 @@ Open **Related routes** in the model editor to review providers, upstream models
 
 ## Sync with the official catalog
 
+The sync dialog explains how adopting official pricing affects scheduled route multipliers. Check each time window and multiplier before confirming.
+
 Select **Sync** on the Models page to compare display name, vendor, context length, maximum output, release date, input and output modalities, and pricing by model ID. Choose fields for one model or in bulk. **Local prices are kept by default.** Review affected routes before applying price changes.
 
 Catalog descriptions, local notes, tags and routing policies are excluded. Local names, specifications and modalities are preserved when omitted from the catalog.
@@ -49,4 +51,4 @@ Imported records and the website catalog are different data sets. Refreshing the
 
 `kind=all` removes only the type filter. To discover models that exist only in `web` alongside both default groups, request `GET /v1/models?kind=all&route_groups=default,free,web`. Append `:web` to the model ID when calling that group.
 
-See the [model-kind reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/reference/model-kinds.md) and [client configuration](/en/docs/guides/clients/) for IDs and route groups.
+See the [model-kind reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/reference/model-kinds.md) and [client configuration](/en/docs/guides/clients/) for IDs and route groups.

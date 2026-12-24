@@ -27,6 +27,18 @@ Applications connect to the **Proxy Base URL** using a **User API Key (`sk-...`)
   SDKs differ on whether they append `/v1` automatically (for instance, Anthropic SDKs append `/v1/messages` to the base URL). Double-check the resolved request path to avoid `/v1/v1/...`.
 </Aside>
 
+## Session IDs across turns
+
+If a [provider](/en/docs/guides/providers/) or [route](/en/docs/guides/routing/) uses `{{session_id}}`, generate one UUID per conversation and send it on every turn. For example, a single test conversation could use this header.
+
+```http
+X-OctaFuse-Session-Id: 0ff76429-4a8a-48b4-bffa-1f3070bef8f7
+```
+
+The gateway checks request headers for a valid session ID first. For Chat, Responses, Messages and Gemini text generation, it also checks the request body. If neither source provides an ID, the gateway derives one from the user, API key and first available user text. Identical openings under the same user and key can share an ID. If there is no usable text, or if another request type lacks a valid session header, the gateway generates a random ID for that request.
+
+If a text response includes `X-OctaFuse-Session-Id`, store it for that conversation and send it back on later turns so trimming history keeps the same ID. Session IDs leave authentication, billing and provider stickiness unchanged.
+
 ## SDK & CLI Snippets
 
 <Tabs>
@@ -142,4 +154,4 @@ Static User Key configuration in Cursor `mcp.json`:
   Having a working `/v1/chat/completions` route does not automatically enable `/v1/responses`, `/v1/messages`, or Gemini endpoints. If a request returns `404`, check the route's enabled surfaces in [Routing & Failover](/en/docs/guides/routing/) and inspect [Request Logs](/en/docs/guides/request-logs/).
 </Aside>
 
-See [user API reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/user.md) for full request schemas across multimodal endpoints.
+See [user API reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/user.md) for full request schemas across multimodal endpoints.

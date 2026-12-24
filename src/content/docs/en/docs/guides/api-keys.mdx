@@ -18,7 +18,7 @@ Model requests must pass both the key limit and the user limit. All keys belongi
 
 For `429 gateway.rate_limited`, check both settings. Leaving a limit unset allows unlimited requests at that layer. **`rpm: 0` blocks all counted requests**. For positive limits, wait for the interval in `Retry-After` before retrying.
 
-Model listing and user quota queries do not consume key/user RPM and can support read-only diagnostics. See the [user API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.24.0/docs/developers/api/user.md) for endpoint-specific counting.
+Model listing and user quota queries do not consume key/user RPM and can support read-only diagnostics. See the [user API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/user.md) for endpoint-specific counting.
 
 ## Four credential types
 
@@ -33,7 +33,7 @@ Model listing and user quota queries do not consume key/user RPM and can support
   <dd>OAuth access to MCP endpoints only</dd>
 
   <dt>Admin integration key</dt>
-  <dd>Trusted server calls to scoped management APIs</dd>
+  <dd>Trusted backend access to management APIs. Staff-owned keys depend on the owner’s status and role permissions.</dd>
 </dl>
 
 [Users](/en/docs/guides/users/) · [System integration](/en/docs/guides/integration/) · [MCP OAuth](/en/docs/guides/oauth/)
