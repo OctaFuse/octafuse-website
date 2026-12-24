@@ -2,6 +2,7 @@
 /** Validate the actual build: routes, fragments, assets, language pairs and public catalog contracts. */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import reference from '../src/config/gateway-reference.json' with { type: 'json' };
 import version from '../src/config/gateway-version.json' with { type: 'json' };
 
@@ -133,8 +134,9 @@ for (const name of ['models', 'providers', 'provider-models']) {
     if (!modelKinds.has(item.kind)) errors.push(`Unknown model kind: ${item.id}`);
     if (!vendorKeys.has(item.vendor)) errors.push(`Model vendor missing from catalog/vendors.json: ${item.id} (${item.vendor})`);
   }
-  if (name === 'providers') for (const item of first.items) {
+  if (name === 'providers') for (const [index, item] of first.items.entries()) {
     if (Object.keys(item.endpoints).some((protocol) => !item.protocols.includes(protocol))) errors.push(`Omitted provider protocol: ${item.name}`);
+    if (!isDeepStrictEqual(item.custom_params, providerTemplates[index]?.custom_params)) errors.push(`Provider custom_params differ from template: ${item.name}`);
   }
   if (name === 'provider-models') for (const item of first.items) {
     if (!providerNames.has(item.provider)) errors.push(`Unknown provider in provider-models: ${item.provider}`);

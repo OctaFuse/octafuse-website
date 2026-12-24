@@ -43,6 +43,7 @@ export interface CatalogProviderItem {
 	links: Record<string, string>;
 	protocols: string[];
 	endpoints: Record<string, unknown>;
+	custom_params?: Record<string, { headers: Record<string, string> }>;
 	description: string | null;
 	source_path: string;
 }
@@ -79,6 +80,7 @@ interface ProviderTemplateRow {
 	vendor_key?: string;
 	description?: string | null;
 	endpoints?: Record<string, unknown>;
+	custom_params?: CatalogProviderItem['custom_params'];
 	catalog?: { i18n?: CatalogProviderItem['i18n']; links?: CatalogProviderItem['links'] };
 }
 
@@ -93,11 +95,42 @@ function trimmed(value: unknown): string {
 	return String(value ?? '').trim();
 }
 
+function isObject(value: unknown): value is Record<string, unknown> {
+	return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+/** Only publish header presets for protocols the provider actually exposes. */
+function validateProviderHeaders(row: ProviderTemplateRow) {
+	if (row.custom_params === undefined) return;
+	const field = `${PROVIDER_SOURCE_PATH} (${row.name}).custom_params`;
+	if (!isObject(row.custom_params)) throw new Error(`${field} must be an object`);
+	for (const [protocol, config] of Object.entries(row.custom_params)) {
+		if (!row.endpoints || !Object.hasOwn(row.endpoints, protocol) || !isObject(row.endpoints[protocol])) {
+			throw new Error(`${field} has no matching endpoint for ${protocol}`);
+		}
+		if (!isObject(config) || Object.keys(config).length !== 1 || !isObject(config.headers)) {
+			throw new Error(`${field}.${protocol} must contain only a headers object`);
+		}
+		const names = new Set<string>();
+		for (const [name, value] of Object.entries(config.headers)) {
+			const lower = name.toLowerCase();
+			if (!/^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/.test(name) || lower === '__proto__' || names.has(lower)) {
+				throw new Error(`${field}.${protocol} has an invalid or duplicate header name: ${name}`);
+			}
+			if (typeof value !== 'string' || /[^\x20-\x7e]/.test(value)) {
+				throw new Error(`${field}.${protocol} has an invalid header value for ${name}`);
+			}
+			names.add(lower);
+		}
+	}
+}
+
 function loadProviders(): CatalogEnvelope<CatalogProviderItem> {
 	const rows = providerRows as ProviderTemplateRow[];
 	if (rows.length === 0) throw new Error(`${PROVIDER_SOURCE_PATH} must not be empty`);
 
 	const items = rows.map((row, index): CatalogProviderItem => {
+		validateProviderHeaders(row);
 		const name = trimmed(row.name);
 		const vendorKey = trimmed(row.vendor_key ?? 'other') || 'other';
 		const description = row.description != null && trimmed(row.description) ? trimmed(row.description) : null;
@@ -115,6 +148,7 @@ function loadProviders(): CatalogEnvelope<CatalogProviderItem> {
 				.filter((protocol) => Boolean(row.endpoints?.[protocol]))
 				.sort(),
 			endpoints: row.endpoints ?? {},
+			custom_params: row.custom_params,
 			description,
 			source_path: PROVIDER_SOURCE_PATH,
 		};

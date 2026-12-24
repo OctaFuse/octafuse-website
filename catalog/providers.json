@@ -3246,6 +3246,11 @@
 	{
 		"name": "OpenCode Go",
 		"vendor_key": "opencode",
+		"custom_params": {
+			"openai": { "headers": { "x-opencode-session": "{{session_id}}" } },
+			"anthropic": { "headers": { "x-opencode-session": "{{session_id}}" } },
+			"gemini": { "headers": { "x-opencode-session": "{{session_id}}" } }
+		},
 		"endpoints": {
 			"openai": {
 				"endpoints": {
@@ -3292,6 +3297,10 @@
 	{
 		"name": "Command Code",
 		"vendor_key": "commandcode",
+		"custom_params": {
+			"openai": { "headers": { "CommandCode-Session-Id": "{{session_id}}" } },
+			"anthropic": { "headers": { "CommandCode-Session-Id": "{{session_id}}" } }
+		},
 		"endpoints": {
 			"openai": {
 				"endpoints": {
@@ -3303,7 +3312,7 @@
 				"base": "https://api.commandcode.ai/provider"
 			}
 		},
-		"description": "Command Code Provider API: OpenAI chat/completions and responses for GPT/open-source/Gemini-shaped models; Anthropic Messages for Claude (root appends /v1/messages). Sending a Claude model to /chat/completions or /responses (or the reverse) returns 400. The typesafe/jev decision endpoint /provider/v1/systemone is not part of this template. Optional ZDR header x-cmd-zdr is not configured. See commandcode.ai/docs/provider.",
+		"description": "Command Code Provider API supports OpenAI chat/completions and responses for GPT, open-source and Gemini models. Use Anthropic Messages for Claude (the root appends /v1/messages). Send one stable CommandCode-Session-Id per conversation. The template omits the typesafe/jev decision endpoint /provider/v1/systemone and optional ZDR header x-cmd-zdr. See commandcode.ai/docs/provider.",
 		"catalog": {
 			"i18n": {
 				"zh": {
