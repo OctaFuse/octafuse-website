@@ -15,6 +15,7 @@
   { "key": "elevenlabs", "label": "ElevenLabs" },
   { "key": "fireworks", "label": "Fireworks AI" },
   { "key": "google", "label": "Google" },
+  { "key": "greenpt", "label": "GreenPT" },
   { "key": "groq", "label": "Groq" },
   { "key": "huggingface", "label": "Hugging Face" },
   { "key": "huawei", "label": "Huawei Cloud" },

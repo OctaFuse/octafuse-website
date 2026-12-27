@@ -2506,6 +2506,43 @@
 		}
 	},
 	{
+		"name": "GreenPT",
+		"vendor_key": "greenpt",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://api.greenpt.ai/v1/chat/completions",
+					"embeddings": "https://api.greenpt.ai/v1/embeddings"
+				}
+			}
+		},
+		"description": "OpenAI-compatible chat completions and embeddings through the default GreenPT EU endpoint.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "GreenPT",
+					"description": "GreenPT 的默认欧盟端点，支持 OpenAI 兼容的对话和文本向量生成。"
+				},
+				"en": {
+					"name": "GreenPT",
+					"description": "OpenAI-compatible chat completions and embeddings through the default GreenPT EU endpoint."
+				},
+				"ja": {
+					"name": "GreenPT",
+					"description": "GreenPT の標準 EU エンドポイント。OpenAI 互換のチャット補完と埋め込みに対応しています。"
+				},
+				"ko": {
+					"name": "GreenPT",
+					"description": "GreenPT의 기본 EU 엔드포인트로 OpenAI 호환 채팅 완성과 임베딩을 지원합니다."
+				}
+			},
+			"links": {
+				"platform": "https://www.greenpt.com/api",
+				"api_keys": "https://account.greenpt.ai/api/keys"
+			}
+		}
+	},
+	{
 		"name": "Logits",
 		"vendor_key": "logits",
 		"endpoints": {
