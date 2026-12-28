@@ -61,6 +61,16 @@
 					"responses",
 					"messages"
 				]
+			},
+			{
+				"id": "kimi-k3.2-flash",
+				"label": "Kimi K3.2 Flash",
+				"model_id": "kimi-k3.2-flash",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
 			}
 		]
 	},
@@ -121,6 +131,16 @@
 				"id": "kimi-k3.1-pro-highspeed",
 				"label": "Kimi K3.1 Pro Highspeed",
 				"model_id": "kimi-k3.1-pro-highspeed",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
+				"id": "kimi-k3.2-flash",
+				"label": "Kimi K3.2 Flash",
+				"model_id": "kimi-k3.2-flash",
 				"operations": [
 					"chat",
 					"responses",
