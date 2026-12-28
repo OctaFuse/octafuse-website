@@ -2583,6 +2583,51 @@
 		}
 	},
 	{
+		"name": "MartLLM",
+		"vendor_key": "martllm",
+		"endpoints": {
+			"openai": {
+				"endpoints": {
+					"chat": "https://api.martllm.com/v1/chat/completions",
+					"responses": "https://api.martllm.com/v1/responses",
+					"embeddings": "https://api.martllm.com/v1/embeddings",
+					"images.generations": "https://api.martllm.com/v1/images/generations",
+					"images.edits": "https://api.martllm.com/v1/images/edits",
+					"audio.speech": "https://api.martllm.com/v1/audio/speech",
+					"audio.transcriptions": "https://api.martllm.com/v1/audio/transcriptions"
+				}
+			},
+			"anthropic": {
+				"base": "https://api.martllm.com"
+			}
+		},
+		"description": "MartLLM explicit OpenAI-compatible endpoints under https://api.martllm.com/v1: chat/completions, responses, embeddings, images/generations, images/edits, audio/speech and audio/transcriptions, plus the Anthropic Messages root. One prepaid key for models from many makers; model IDs use maker/model slugs such as deepseek/deepseek-v4-flash. Video and music use MartLLM's own job endpoints and are not covered by this template. See martllm.com/docs.",
+		"catalog": {
+			"i18n": {
+				"zh": {
+					"name": "MartLLM",
+					"description": "MartLLM 的 OpenAI 兼容接口（https://api.martllm.com/v1）：对话、Responses、文本向量、图片生成与编辑、语音合成和语音转写，另有 Anthropic Messages 根地址。一个预付费密钥调用多家厂商的模型，模型 ID 采用 厂商/模型 格式，例如 deepseek/deepseek-v4-flash。视频和音乐走 MartLLM 自己的任务接口，本模板不包含。"
+				},
+				"en": {
+					"name": "MartLLM",
+					"description": "MartLLM explicit OpenAI-compatible endpoints under https://api.martllm.com/v1: chat/completions, responses, embeddings, images/generations, images/edits, audio/speech and audio/transcriptions, plus the Anthropic Messages root. One prepaid key for models from many makers; model IDs use maker/model slugs such as deepseek/deepseek-v4-flash. Video and music use MartLLM's own job endpoints and are not covered by this template. See martllm.com/docs."
+				},
+				"ja": {
+					"name": "MartLLM",
+					"description": "MartLLM の OpenAI 互換エンドポイント（https://api.martllm.com/v1）：チャット補完、Responses、埋め込み、画像の生成と編集、音声合成、文字起こし。Anthropic Messages のルートにも対応。1 つの前払いキーで複数メーカーのモデルを使え、モデル ID は deepseek/deepseek-v4-flash のような メーカー/モデル 形式です。動画と音楽は MartLLM 独自のジョブ API を使うため、このテンプレートには含まれません。"
+				},
+				"ko": {
+					"name": "MartLLM",
+					"description": "MartLLM의 OpenAI 호환 엔드포인트(https://api.martllm.com/v1): 채팅 완성, Responses, 임베딩, 이미지 생성과 편집, 음성 합성, 음성 전사, 그리고 Anthropic Messages 루트. 선불 키 하나로 여러 제조사의 모델을 쓰며, 모델 ID는 deepseek/deepseek-v4-flash 같은 제조사/모델 형식입니다. 동영상과 음악은 MartLLM 자체 작업 API를 쓰므로 이 템플릿에 포함되지 않습니다."
+				}
+			},
+			"links": {
+				"platform": "https://martllm.com/",
+				"api_keys": "https://martllm.com/signup?ref=agent:octafuse&next=/dashboard/keys"
+			}
+		}
+	},
+	{
 		"name": "Novita AI",
 		"vendor_key": "novita",
 		"endpoints": {

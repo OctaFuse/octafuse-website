@@ -22,6 +22,7 @@
   { "key": "ibm", "label": "IBM" },
   { "key": "kingsoft", "label": "Kingsoft Cloud" },
   { "key": "logits", "label": "Logits" },
+  { "key": "martllm", "label": "MartLLM" },
   { "key": "meta", "label": "Meta" },
   { "key": "meituan", "label": "Meituan LongCat" },
   { "key": "minimax", "label": "MiniMax" },
