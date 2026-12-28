@@ -160,7 +160,7 @@
 				]
 			},
 			{
-				"id": "deepseek-v4-1-flash-1214-261214",
+				"id": "deepseek-v4-1-flash-261214",
 				"label": "DeepSeek V4.1 Flash (1214)",
 				"model_id": "deepseek-v4.1-flash",
 				"operations": [

@@ -33,16 +33,6 @@
 				]
 			},
 			{
-				"id": "qwen3.8-max-prime",
-				"label": "Qwen3.8 Max Prime",
-				"model_id": "qwen3.8-max-prime",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
 				"id": "qwen3.8-2.4t-a95b",
 				"label": "Qwen3.8 2.4T-A95B",
 				"model_id": "qwen3.8-2.4t-a95b",
@@ -611,16 +601,6 @@
 				]
 			},
 			{
-				"id": "qwen3.8-max-prime",
-				"label": "Qwen3.8 Max Prime",
-				"model_id": "qwen3.8-max-prime",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
 				"id": "qwen3.8-2.4t-a95b",
 				"label": "Qwen3.8 2.4T-A95B",
 				"model_id": "qwen3.8-2.4t-a95b",
@@ -1099,16 +1079,6 @@
 				]
 			},
 			{
-				"id": "qwen3.8-max-prime",
-				"label": "Qwen3.8 Max Prime",
-				"model_id": "qwen3.8-max-prime",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
 				"id": "qwen3.8-2.4t-a95b",
 				"label": "Qwen3.8 2.4T-A95B",
 				"model_id": "qwen3.8-2.4t-a95b",
@@ -1572,16 +1542,6 @@
 				"id": "qwen3.8-max",
 				"label": "Qwen3.8 Max",
 				"model_id": "qwen3.8-max",
-				"operations": [
-					"chat",
-					"responses",
-					"messages"
-				]
-			},
-			{
-				"id": "qwen3.8-max-prime",
-				"label": "Qwen3.8 Max Prime",
-				"model_id": "qwen3.8-max-prime",
 				"operations": [
 					"chat",
 					"responses",
