@@ -150,6 +150,16 @@
 				]
 			},
 			{
+				"id": "kimi-k3-2-flash-261221",
+				"label": "Kimi K3.2 Flash",
+				"model_id": "kimi-k3.2-flash",
+				"operations": [
+					"chat",
+					"responses",
+					"messages"
+				]
+			},
+			{
 				"id": "kimi-k3-1-pro-261024",
 				"label": "Kimi K3.1 Pro",
 				"model_id": "kimi-k3.1-pro",
