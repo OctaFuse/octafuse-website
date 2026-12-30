@@ -173,6 +173,15 @@
 				]
 			},
 			{
+				"id": "qwen-image-3.5",
+				"label": "Qwen Image 3.5",
+				"model_id": "qwen-image-3.5",
+				"operations": [
+					"images.generations",
+					"images.generations.multimodal"
+				]
+			},
+			{
 				"id": "qwen-image-3.0-pro",
 				"label": "Qwen Image 3.0 Pro",
 				"model_id": "qwen-image-3.0-pro",
@@ -248,6 +257,16 @@
 				"model_id": "qwen3.7-text-embedding-flash",
 				"operations": [
 					"embeddings"
+				]
+			},
+			{
+				"id": "qwen-audio-4-tts",
+				"label": "Qwen Audio 4 TTS",
+				"model_id": "qwen-audio-4-tts",
+				"operations": [
+					"audio.speech",
+					"audio.speech.multimodal",
+					"audio.realtime.inference"
 				]
 			},
 			{
@@ -366,6 +385,26 @@
 					"audio.transcriptions",
 					"audio.realtime.inference",
 					"audio.realtime.session"
+				]
+			},
+			{
+				"id": "qwen-audio-4-asr-streaming",
+				"label": "Qwen Audio 4 ASR Streaming",
+				"model_id": "qwen-audio-4-asr-streaming",
+				"operations": [
+					"audio.transcriptions",
+					"audio.realtime.inference",
+					"audio.realtime.session"
+				]
+			},
+			{
+				"id": "qwen-audio-4-asr",
+				"label": "Qwen Audio 4 ASR",
+				"model_id": "qwen-audio-4-asr",
+				"operations": [
+					"audio.transcriptions",
+					"audio.transcriptions.multimodal",
+					"audio.transcriptions.tasks"
 				]
 			},
 			{
@@ -741,6 +780,15 @@
 				]
 			},
 			{
+				"id": "qwen-image-3.5",
+				"label": "Qwen Image 3.5",
+				"model_id": "qwen-image-3.5",
+				"operations": [
+					"images.generations",
+					"images.generations.multimodal"
+				]
+			},
+			{
 				"id": "qwen-image-3.0-pro",
 				"label": "Qwen Image 3.0 Pro",
 				"model_id": "qwen-image-3.0-pro",
@@ -816,6 +864,16 @@
 				"model_id": "qwen3.7-text-embedding-flash",
 				"operations": [
 					"embeddings"
+				]
+			},
+			{
+				"id": "qwen-audio-4-tts",
+				"label": "Qwen Audio 4 TTS",
+				"model_id": "qwen-audio-4-tts",
+				"operations": [
+					"audio.speech",
+					"audio.speech.multimodal",
+					"audio.realtime.inference"
 				]
 			},
 			{
@@ -934,6 +992,26 @@
 					"audio.transcriptions",
 					"audio.realtime.inference",
 					"audio.realtime.session"
+				]
+			},
+			{
+				"id": "qwen-audio-4-asr-streaming",
+				"label": "Qwen Audio 4 ASR Streaming",
+				"model_id": "qwen-audio-4-asr-streaming",
+				"operations": [
+					"audio.transcriptions",
+					"audio.realtime.inference",
+					"audio.realtime.session"
+				]
+			},
+			{
+				"id": "qwen-audio-4-asr",
+				"label": "Qwen Audio 4 ASR",
+				"model_id": "qwen-audio-4-asr",
+				"operations": [
+					"audio.transcriptions",
+					"audio.transcriptions.multimodal",
+					"audio.transcriptions.tasks"
 				]
 			},
 			{
@@ -1216,6 +1294,15 @@
 					"chat",
 					"responses",
 					"messages"
+				]
+			},
+			{
+				"id": "qwen-image-3.5",
+				"label": "Qwen Image 3.5",
+				"model_id": "qwen-image-3.5",
+				"operations": [
+					"images.generations",
+					"images.generations.multimodal"
 				]
 			},
 			{
@@ -1686,6 +1773,15 @@
 					"chat",
 					"responses",
 					"messages"
+				]
+			},
+			{
+				"id": "qwen-image-3.5",
+				"label": "Qwen Image 3.5",
+				"model_id": "qwen-image-3.5",
+				"operations": [
+					"images.generations",
+					"images.generations.multimodal"
 				]
 			},
 			{

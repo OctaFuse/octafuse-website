@@ -1,5 +1,38 @@
 [
 	{
+		"id": "qwen-audio-4-tts",
+		"display_name": "Qwen Audio 4 TTS",
+		"description": "DashScope multilingual text-to-speech with voice and speaking-style control, voice cloning, and duration or emphasis tags. Billed by generated characters.",
+		"i18n": {
+			"en": "DashScope multilingual text-to-speech with voice and speaking-style control, voice cloning, and duration or emphasis tags. Billed by generated characters.",
+			"zh": "DashScope 多语言语音合成，支持音色与说话风格控制、声音复刻，以及时长和重音等标签。按生成字符数计费。",
+			"ja": "DashScope の多言語音声合成です。音色と話し方の制御、ボイスクローン、長さや強調のタグに対応し、生成した文字数で課金します。",
+			"ko": "DashScope 다국어 음성 합성입니다. 음색과 말투 제어, 보이스 클로닝, 길이와 강세 태그를 지원하고, 생성한 글자 수로 과금합니다."
+		},
+		"vendor": "aliyun",
+		"pricing": {
+			"usd": {
+				"audio_billing_mode": "per_character",
+				"audio": {
+					"price_per_character": 0.00002,
+					"minimum_characters": 0
+				}
+			},
+			"cny": {
+				"audio_billing_mode": "per_character",
+				"audio": {
+					"price_per_character": 0.00014,
+					"minimum_characters": 0
+				}
+			}
+		},
+		"modalities": {
+			"input": ["text"],
+			"output": ["audio"]
+		},
+		"released": "2026-12-30"
+	},
+	{
 		"id": "qwen-audio-3.1-tts-flash",
 		"display_name": "Qwen Audio 3.1 TTS Flash",
 		"description": "DashScope low-latency text-to-speech with instruction control and voice cloning. Billed by input and output tokens.",
