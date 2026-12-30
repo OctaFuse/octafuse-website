@@ -2507,7 +2507,7 @@
 	},
 	{
 		"name": "GreenPT",
-		"vendor_key": "greenpt",
+		"vendor_key": "other",
 		"endpoints": {
 			"openai": {
 				"endpoints": {
@@ -2584,7 +2584,7 @@
 	},
 	{
 		"name": "MartLLM",
-		"vendor_key": "martllm",
+		"vendor_key": "other",
 		"endpoints": {
 			"openai": {
 				"endpoints": {
@@ -2623,7 +2623,8 @@
 			},
 			"links": {
 				"platform": "https://martllm.com/",
-				"api_keys": "https://martllm.com/signup?ref=agent:octafuse&next=/dashboard/keys"
+				"api_keys": "https://martllm.com/dashboard/keys",
+				"referral": "https://martllm.com/?ref=48a8v5b"
 			}
 		}
 	},
