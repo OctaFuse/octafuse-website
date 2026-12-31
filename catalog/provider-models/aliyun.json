@@ -265,7 +265,6 @@
 				"model_id": "qwen-audio-4-tts",
 				"operations": [
 					"audio.speech",
-					"audio.speech.multimodal",
 					"audio.realtime.inference"
 				]
 			},
@@ -393,8 +392,7 @@
 				"model_id": "qwen-audio-4-asr-streaming",
 				"operations": [
 					"audio.transcriptions",
-					"audio.realtime.inference",
-					"audio.realtime.session"
+					"audio.realtime.inference"
 				]
 			},
 			{
@@ -403,8 +401,7 @@
 				"model_id": "qwen-audio-4-asr",
 				"operations": [
 					"audio.transcriptions",
-					"audio.transcriptions.multimodal",
-					"audio.transcriptions.tasks"
+					"audio.transcriptions.multimodal"
 				]
 			},
 			{
@@ -872,7 +869,6 @@
 				"model_id": "qwen-audio-4-tts",
 				"operations": [
 					"audio.speech",
-					"audio.speech.multimodal",
 					"audio.realtime.inference"
 				]
 			},
@@ -1000,8 +996,7 @@
 				"model_id": "qwen-audio-4-asr-streaming",
 				"operations": [
 					"audio.transcriptions",
-					"audio.realtime.inference",
-					"audio.realtime.session"
+					"audio.realtime.inference"
 				]
 			},
 			{
@@ -1010,8 +1005,7 @@
 				"model_id": "qwen-audio-4-asr",
 				"operations": [
 					"audio.transcriptions",
-					"audio.transcriptions.multimodal",
-					"audio.transcriptions.tasks"
+					"audio.transcriptions.multimodal"
 				]
 			},
 			{
