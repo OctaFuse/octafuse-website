@@ -102,6 +102,7 @@ const modelRetiredById = new Map(
 );
 const today = new Date().toISOString().slice(0, 10);
 const providerTemplates = JSON.parse(read(join(root, 'catalog/providers.json')));
+const mcpServerTemplates = JSON.parse(read(join(root, 'catalog/mcp-servers.json')));
 const providerTemplateDir = join(root, 'catalog/provider-models');
 const providerModelRows = readdirSync(providerTemplateDir)
   .filter((file) => file.endsWith('.json'))
@@ -116,8 +117,9 @@ const expected = {
   models: { count: modelTemplateIds.length, ids: modelTemplateIds, key: (item) => item.id },
   providers: { count: providerTemplates.length, ids: providerTemplates.map((row) => row.name.trim()), key: (item) => item.name },
   'provider-models': { count: providerModelIds.length, ids: providerModelIds, key: (item) => item.provider },
+  'mcp-servers': { count: mcpServerTemplates.length, ids: mcpServerTemplates.map((row) => row.id.trim()), key: (item) => item.id },
 };
-for (const name of ['models', 'providers', 'provider-models']) {
+for (const name of ['models', 'providers', 'provider-models', 'mcp-servers']) {
   const aliases = {};
   for (const alias of [`api/catalog/${name}`, `catalog/${name}.json`]) {
     if (!existsSync(join(dist, alias))) { errors.push(`Missing public JSON alias: ${alias}`); continue; }
@@ -151,4 +153,4 @@ const report = { pages: reviewed.length, languagePairs: pairs.length, errors, re
 const output = process.argv.indexOf('--report');
 if (output >= 0) writeFileSync(resolve(process.argv[output + 1]), JSON.stringify(report, null, 2) + '\n');
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-console.log(`Verified ${reviewed.length} HTML pages, ${pairs.length} language pairs, internal links/fragments/assets and 6 catalog JSON aliases.`);
+console.log(`Verified ${reviewed.length} HTML pages, ${pairs.length} language pairs, internal links/fragments/assets and 8 catalog JSON aliases.`);

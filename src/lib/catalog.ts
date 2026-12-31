@@ -5,11 +5,13 @@
  * - `catalog/providers.json`：供应商导入模板
  * - `catalog/models/*.json`：模型模板，按厂商和模型类型拆分
  * - `catalog/provider-models/*.json`：各供应商支持的上游模型与标准模型映射
+ * - `catalog/mcp-servers.json`：远程 MCP 服务接入模板（由 `octafuse-gateway` 同步）
  * - `catalog/vendors.json`：厂商 key 与显示名
  *
  * 这里在构建时读取并补齐派生字段（`vendor_label`、`kind`、`source_path`、`count`），
  * 页面和 `/api/catalog/*` 接口共用同一份结果，不再生成并提交中间文件。
  */
+import mcpServerRows from '../../catalog/mcp-servers.json';
 import providerRows from '../../catalog/providers.json';
 import vendorRows from '../../catalog/vendors.json';
 
@@ -62,9 +64,29 @@ export interface CatalogProviderModelsItem {
 	source_path: string;
 }
 
+export type CatalogMcpCategory = 'docs' | 'search' | 'dev' | 'design' | 'productivity' | 'other';
+export type CatalogMcpAuthType = 'none' | 'headers' | 'query' | 'oauth';
+
+export interface CatalogMcpServerItem {
+	id: string;
+	slug: string;
+	category: CatalogMcpCategory;
+	url: string | null;
+	url_is_template?: boolean;
+	auth: {
+		type: CatalogMcpAuthType;
+		headers?: Array<{ key: string; value_prefix?: string; required?: boolean }>;
+		oauth?: { recommended_scopes?: string[] };
+	};
+	defaults?: { timeout_ms?: number; max_response_bytes?: number };
+	i18n: Record<string, { name: string; description: string; setup_hint?: string }>;
+	links?: Record<string, string>;
+	source_path: string;
+}
+
 export interface CatalogEnvelope<T> {
 	schema_version: number;
-	catalog: 'models' | 'providers' | 'provider-models';
+	catalog: 'models' | 'providers' | 'provider-models' | 'mcp-servers';
 	source_path: string;
 	count: number;
 	items: T[];
@@ -88,6 +110,7 @@ const SCHEMA_VERSION = 2;
 export const MODEL_SOURCE_DIR = 'catalog/models';
 export const PROVIDER_SOURCE_PATH = 'catalog/providers.json';
 export const PROVIDER_MODELS_SOURCE_DIR = 'catalog/provider-models';
+export const MCP_SERVERS_SOURCE_PATH = 'catalog/mcp-servers.json';
 
 const vendorLabels = new Map((vendorRows as Array<{ key: string; label: string }>).map((row) => [row.key, row.label]));
 
@@ -285,6 +308,47 @@ function loadProviderModels(
 	return { schema_version: SCHEMA_VERSION, catalog: 'provider-models', source_path: PROVIDER_MODELS_SOURCE_DIR, count: items.length, items };
 }
 
+const MCP_CATEGORIES = new Set<CatalogMcpCategory>(['docs', 'search', 'dev', 'design', 'productivity', 'other']);
+const MCP_AUTH_TYPES = new Set<CatalogMcpAuthType>(['none', 'headers', 'query', 'oauth']);
+const MCP_SLUG_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/;
+
+function loadMcpServers(): CatalogEnvelope<CatalogMcpServerItem> {
+	const rows = mcpServerRows as Array<Omit<CatalogMcpServerItem, 'source_path'>>;
+	if (!Array.isArray(rows) || rows.length === 0) throw new Error(`${MCP_SERVERS_SOURCE_PATH} must not be empty`);
+
+	const seenIds = new Set<string>();
+	const seenSlugs = new Set<string>();
+	const items = rows.map((row): CatalogMcpServerItem => {
+		const id = trimmed(row.id);
+		const slug = trimmed(row.slug);
+		if (!MCP_SLUG_PATTERN.test(id) || id === 'builtin') throw new Error(`Invalid MCP id "${id}" in ${MCP_SERVERS_SOURCE_PATH}`);
+		if (!MCP_SLUG_PATTERN.test(slug) || slug === 'builtin') throw new Error(`Invalid MCP slug "${slug}" in ${MCP_SERVERS_SOURCE_PATH}`);
+		if (seenIds.has(id)) throw new Error(`Duplicate MCP id "${id}" in ${MCP_SERVERS_SOURCE_PATH}`);
+		if (seenSlugs.has(slug)) throw new Error(`Duplicate MCP slug "${slug}" in ${MCP_SERVERS_SOURCE_PATH}`);
+		seenIds.add(id);
+		seenSlugs.add(slug);
+		if (!MCP_CATEGORIES.has(row.category)) throw new Error(`Invalid MCP category "${row.category}" for "${id}"`);
+		if (!isObject(row.auth) || !MCP_AUTH_TYPES.has(row.auth.type)) {
+			throw new Error(`Invalid MCP auth type for "${id}" in ${MCP_SERVERS_SOURCE_PATH}`);
+		}
+		if (row.url !== null) {
+			const url = new URL(trimmed(row.url));
+			if (url.protocol !== 'https:' || url.username || url.password) {
+				throw new Error(`Invalid MCP URL for "${id}" in ${MCP_SERVERS_SOURCE_PATH}`);
+			}
+		}
+		return {
+			...row,
+			id,
+			slug,
+			source_path: MCP_SERVERS_SOURCE_PATH,
+		};
+	});
+
+	return { schema_version: SCHEMA_VERSION, catalog: 'mcp-servers', source_path: MCP_SERVERS_SOURCE_PATH, count: items.length, items };
+}
+
 export const providerCatalog = loadProviders();
 export const modelCatalog = loadModels();
 export const providerModelsCatalog = loadProviderModels(providerCatalog, modelCatalog);
+export const mcpServerCatalog = loadMcpServers();
