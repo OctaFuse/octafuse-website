@@ -1,6 +1,6 @@
 # 模型模板样例
 
-`catalog/models/` 里的 JSON 会进入公开目录。本目录只说明各类型的字段结构，构建和 `check:site` 不读取这里的文件。
+`catalog/models/` 里的 JSON 会进入公开目录。本目录只说明各类型的字段结构，构建、`check:catalog` 和官网 `check:site` 不读取这里的文件。
 
 真实条目按厂商和类型分文件：
 

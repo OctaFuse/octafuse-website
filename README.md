@@ -82,21 +82,19 @@ src/content/docs/
 - 官网负责中英文产品教程、常用参数、操作示例、排障步骤与截图。Gateway 仓内保留当前代码的最短运行路径和最小请求，详细技术规则由对应版本的仓内文档维护。
 - 官网 [GitHub 技术参考](src/content/docs/zh/docs/github-reference.mdx) 由 Astro 在构建时渲染。新增入口或切换正式版本见[版本与技术参考](#版本与技术参考)。
 
-### 供应商和模型模板
+### 供应商、模型与 MCP 目录模板
 
-Gateway 管理后台通过目录 API 读取「导入」和「同步」使用的模板，默认访问 `https://octafuse.dev`。两类模板都在本仓库维护，Gateway 仓库不再保存副本。修改模板后，在同级 Gateway 仓库运行 `npm run check:website-catalog` 核对兼容性。仓库位置不同时，用 `OCTAFUSE_WEBSITE_ROOT` 指向本仓库根目录。内网镜像配置见 [Gateway 目录说明](https://github.com/OctaFuse/octafuse-gateway/blob/main/docs/developers/reference/provider-import-presets.md#数据来源)。
+Gateway 管理后台通过官网目录 API 读取「导入」和「同步」使用的模板，默认访问 `https://octafuse.dev`。**所有目录源文件统一维护在 [`octafuse-gateway/catalog/`](https://github.com/OctaFuse/octafuse-gateway/tree/main/catalog)**，合入 `octafuse-gateway` `main` 分支后由 `.github/workflows/sync-catalog.yml` 自动同步至本仓库 `catalog/`，再由 Cloudflare Pages 构建发布。**请勿直接在本仓库手动修改 `catalog/` 下的 JSON 文件**，以免下次同步被覆盖。内网镜像配置见 [Gateway 目录说明](https://github.com/OctaFuse/octafuse-gateway/blob/main/docs/developers/reference/provider-import-presets.md#数据来源)。
 
-| 修改内容 | 编辑位置 |
+| 修改内容 | 权威编辑位置（`octafuse-gateway`） |
 | --- | --- |
-| 供应商稳定键（`name`）、多语言展示名（`catalog.i18n.*.name`）、协议端点、预设请求头、介绍与链接 | [catalog/providers.json](catalog/providers.json) |
-| 模型 ID、上下文、输入输出模态和价格 | [catalog/models/](catalog/models/) 下对应厂商和模型类型的 JSON 文件，例如 [DeepSeek 模型](catalog/models/deepseek.json)。字段结构见 [catalog/examples/](catalog/examples/README.md) |
-| 各供应商当前仍支持的上游模型名称、操作与标准模型 ID 映射（不保留已下线模型） | [catalog/provider-models/](catalog/provider-models/) 下对应厂商的 JSON 文件，例如 [MiniMax 映射](catalog/provider-models/minimax.json) |
+| 供应商稳定键（`name`）、多语言展示名（`catalog.i18n.*.name`）、协议端点、预设请求头、介绍与链接 | `catalog/providers.json` |
+| 模型 ID、上下文、输入输出模态和价格 | `catalog/models/` 下对应厂商和模型类型的 JSON 文件（字段结构见 `catalog/examples/README.md`） |
+| 各供应商当前仍支持的上游模型名称、操作与标准模型 ID 映射（不保留已下线模型） | `catalog/provider-models/` 下对应厂商的 JSON 文件 |
+| 远程 Streamable HTTP MCP 服务预设 | `catalog/mcp-servers.json` |
+| 厂商 `key` 与显示名 | `catalog/vendors.json` |
 
-`catalog/providers.json` 中每条记录的顶层 `name` 是写入 Gateway 数据库 `providers.kind` 的稳定主键（含额度适配器与供应商模型清单索引，没有迁移前不可改名）；`catalog.i18n.{zh,en,ja,ko}.name` 定义界面各语言展示名，四种语言均必填且在同一语言内不可重名。展示名在导入目录、筛选器、请求日志与分析页中共用，需简短易读（不在名称中重复中英文或塞入技术/协议括号，国际后缀中文统一为「国际」、英文统一为 `Intl`），协议兼容性与域名说明写在 `description` 中。
-
-供应商可在 `custom_params.<协议>.headers` 中预设公开请求头，例如 `{"openai":{"headers":{"x-opencode-session":"{{session_id}}"}}}`。协议须在 `endpoints` 中配置对应的端点对象。头名不区分大小写且不能重复，取值仅允许可打印 ASCII 字符。目录会原样公开这些值，不要写入密钥、凭证或真实会话 ID。变量由支持它的网关在转发时解析。
-
-**检查。** 目录没有生成步骤：构建时由 [src/lib/catalog.ts](src/lib/catalog.ts) 直接读取模板，补上 `vendor_label`、`kind`、`source_path` 和 `count`。厂商显示名在 [catalog/vendors.json](catalog/vendors.json)，新增厂商时一并补充。修改后在官网仓库根目录执行：
+**检查。** 目录没有生成步骤：官网构建时由 [src/lib/catalog.ts](src/lib/catalog.ts) 直接读取 `catalog/`，补上 `vendor_label`、`kind`、`source_path` 和 `count`。在 Gateway 仓库改完目录后执行 `npm run check:catalog`；在官网仓库验证构建执行：
 
 ```bash
 npm run build && npm run check:site
@@ -104,9 +102,9 @@ npm run build && npm run check:site
 
 `check:site` 会核对接口条数、条目和预设请求头与 `catalog/` 一致、模型类型有效、厂商都在 `catalog/vendors.json` 中，并校验 `provider-models` 引用的供应商有效且仅映射未退役的 `model_id`。
 
-**发布。** 把 `catalog/` 下改动的源文件提交到官网 PR。合并到配置的生产分支后，Cloudflare Pages Git 集成自动构建发布。
+**发布。** 目录 PR 提交到 `octafuse-gateway`。合入 `main` 后同步工作流自动推送至本仓库 `main`，Cloudflare Pages Git 集成自动构建发布。
 
-部署成功后，在对应 API 的 `items` 中按供应商 `name` 或模型 `id` 找到条目，核对本次改动。[供应商目录 API](https://octafuse.dev/api/catalog/providers) · [模型目录 API](https://octafuse.dev/api/catalog/models) · [供应商模型映射 API](https://octafuse.dev/api/catalog/provider-models)
+部署成功后，在对应 API 的 `items` 中按供应商 `name`、模型 `id` 或 MCP `id` 核对本次改动：[供应商目录 API](https://octafuse.dev/api/catalog/providers) · [模型目录 API](https://octafuse.dev/api/catalog/models) · [供应商模型映射 API](https://octafuse.dev/api/catalog/provider-models) · [MCP 目录 API](https://octafuse.dev/api/catalog/mcp-servers)
 
 Agent 指令见 [AGENTS.md](AGENTS.md)。
 

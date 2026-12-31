@@ -1,11 +1,11 @@
 /**
  * 公开目录的唯一加载入口。
  *
- * 数据只在仓库根目录的 `catalog/` 维护：
+ * 根目录 `catalog/` 下的全部数据由 `octafuse-gateway/catalog/` 经同步工作流自动同步至此，请勿直接在此手动编辑：
  * - `catalog/providers.json`：供应商导入模板
  * - `catalog/models/*.json`：模型模板，按厂商和模型类型拆分
  * - `catalog/provider-models/*.json`：各供应商支持的上游模型与标准模型映射
- * - `catalog/mcp-servers.json`：远程 MCP 服务接入模板（由 `octafuse-gateway` 同步）
+ * - `catalog/mcp-servers.json`：远程 MCP 服务接入模板
  * - `catalog/vendors.json`：厂商 key 与显示名
  *
  * 这里在构建时读取并补齐派生字段（`vendor_label`、`kind`、`source_path`、`count`），
