@@ -1,5 +1,57 @@
 [
 	{
+		"id": "qwen-image-3.5",
+		"display_name": "Qwen Image 3.5",
+		"description": "Alibaba Qwen Image 3.5 unifies generation and editing. Supports up to 10 reference images, multi-round edits, transparent RGBA output, and multilingual text rendering. Billed per input and output image, with separate 1K and 2K output prices.",
+		"i18n": {
+			"en": "Alibaba Qwen Image 3.5 unifies generation and editing. Supports up to 10 reference images, multi-round edits, transparent RGBA output, and multilingual text rendering. Billed per input and output image, with separate 1K and 2K output prices.",
+			"zh": "阿里云千问图像 3.5，统一生成与编辑。支持最多 10 张参考图、多轮编辑、透明 RGBA 输出与多语言文字渲染。按输入和输出张数计费，1K 与 2K 输出单价不同。",
+			"ja": "Alibaba の Qwen Image 3.5 です。生成と編集を一つのモデルで扱い、参照画像は最大 10 枚、連続編集、透明な RGBA 出力、多言語の文字入れに対応します。入力と出力の枚数で課金し、1K と 2K の出力単価は異なります。",
+			"ko": "Alibaba Qwen Image 3.5입니다. 생성과 편집을 한 모델에서 다루며, 참조 이미지는 최대 10장, 연속 편집, 투명 RGBA 출력, 다국어 글자 렌더링을 지원합니다. 입력과 출력 장수로 과금하고, 1K와 2K 출력 단가가 다릅니다."
+		},
+		"vendor": "aliyun",
+		"pricing": {
+			"usd": {
+				"image_billing_mode": "per_image",
+				"image": {
+					"default": 0.012,
+					"by_size": {
+						"1k": 0.012,
+						"2k": 0.024
+					},
+					"input": {
+						"default": 0.008
+					},
+					"uncertain_result_policy": "requested"
+				}
+			},
+			"cny": {
+				"image_billing_mode": "per_image",
+				"image": {
+					"default": 0.08,
+					"by_size": {
+						"1k": 0.08,
+						"2k": 0.16
+					},
+					"input": {
+						"default": 0.05
+					},
+					"uncertain_result_policy": "requested"
+				}
+			}
+		},
+		"modalities": {
+			"input": [
+				"text",
+				"image"
+			],
+			"output": [
+				"image"
+			]
+		},
+		"released": "2026-12-30"
+	},
+	{
 		"id": "qwen-image-3.0-pro",
 		"display_name": "Qwen Image 3.0 Pro",
 		"description": "Alibaba's flagship Qwen Image 3.0 model for dense layouts, multilingual text rendering, and photographic detail. Supports text-to-image and image editing up to 2K.",

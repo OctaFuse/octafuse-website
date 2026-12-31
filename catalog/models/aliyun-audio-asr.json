@@ -1,5 +1,71 @@
 [
 	{
+		"id": "qwen-audio-4-asr-streaming",
+		"display_name": "Qwen Audio 4 ASR Streaming",
+		"description": "DashScope real-time speech recognition for streaming transcription, with optional speaker labels. Billed by input audio duration.",
+		"i18n": {
+			"en": "DashScope real-time speech recognition for streaming transcription, with optional speaker labels. Billed by input audio duration.",
+			"zh": "DashScope 实时语音识别，适合流式转写，可按需开启说话人标识。按输入音频时长计费。",
+			"ja": "DashScope のリアルタイム音声認識です。ストリーミング文字起こし向けで、必要に応じて話者ラベルを付けられます。入力音声の長さで課金します。",
+			"ko": "DashScope 실시간 음성 인식입니다. 스트리밍 받아쓰기에 맞고, 필요하면 화자 표시를 켤 수 있습니다. 입력 오디오 길이로 과금합니다."
+		},
+		"vendor": "aliyun",
+		"pricing": {
+			"usd": {
+				"audio_billing_mode": "per_second",
+				"audio": {
+					"price_per_second": 0.00005,
+					"minimum_seconds": 1
+				}
+			},
+			"cny": {
+				"audio_billing_mode": "per_second",
+				"audio": {
+					"price_per_second": 0.00025,
+					"minimum_seconds": 1
+				}
+			}
+		},
+		"modalities": {
+			"input": ["audio"],
+			"output": ["text"]
+		},
+		"released": "2026-12-30"
+	},
+	{
+		"id": "qwen-audio-4-asr",
+		"display_name": "Qwen Audio 4 ASR",
+		"description": "DashScope speech recognition for recorded audio, with speaker-attributed transcription. Billed by input audio duration.",
+		"i18n": {
+			"en": "DashScope speech recognition for recorded audio, with speaker-attributed transcription. Billed by input audio duration.",
+			"zh": "DashScope 录音语音识别，支持分角色转写。按输入音频时长计费。",
+			"ja": "DashScope の録音向け音声認識です。話者別の文字起こしに対応し、入力音声の長さで課金します。",
+			"ko": "DashScope 녹음용 음성 인식입니다. 화자별 받아쓰기를 지원하고, 입력 오디오 길이로 과금합니다."
+		},
+		"vendor": "aliyun",
+		"pricing": {
+			"usd": {
+				"audio_billing_mode": "per_second",
+				"audio": {
+					"price_per_second": 0.00003,
+					"minimum_seconds": 1
+				}
+			},
+			"cny": {
+				"audio_billing_mode": "per_second",
+				"audio": {
+					"price_per_second": 0.0002,
+					"minimum_seconds": 1
+				}
+			}
+		},
+		"modalities": {
+			"input": ["audio"],
+			"output": ["text"]
+		},
+		"released": "2026-12-30"
+	},
+	{
 		"id": "qwen-audio-3.1-understanding",
 		"display_name": "Qwen Audio 3.1 Understanding",
 		"description": "DashScope audio language model for speech recognition, speaker-attributed transcription, and general audio understanding of speech, environmental sound, and music. Accepts text and audio and returns text. Billed by input and output tokens. Context 64K, max output 64K.",
