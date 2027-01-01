@@ -82,6 +82,7 @@ export const docsSidebar: StarlightUserConfig['sidebar'] = [
 			{ label: '常见问题与环境变量', slug: 'docs/faq', translations: { en: 'FAQ & environment variables' } },
 			{ label: '供应商目录', slug: 'catalog/providers', translations: { en: 'Provider catalog' } },
 			{ label: '模型目录', slug: 'catalog/models', translations: { en: 'Model catalog' } },
+			{ label: 'MCP 目录', slug: 'catalog/mcp', translations: { en: 'MCP catalog' } },
 			{ label: 'GitHub 技术参考', slug: 'docs/github-reference', translations: { en: 'GitHub technical reference' } },
 		],
 	},

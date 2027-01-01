@@ -10,7 +10,7 @@ import qwen from '@lobehub/icons-static-svg/icons/qwen.svg?url';
 import mistral from '@lobehub/icons-static-svg/icons/mistral.svg?url';
 import flowZh from '../assets/gateway-flow-zh.svg?raw';
 import flowEn from '../assets/gateway-flow-en.svg?raw';
-import { modelCatalog, providerCatalog } from '../lib/catalog';
+import { mcpServerCatalog, modelCatalog, providerCatalog } from '../lib/catalog';
 import version from '../config/gateway-version.json';
 
 const brands = [
@@ -50,6 +50,8 @@ const base = en ? '/en' : '/zh';
 			<a href={base + '/catalog/providers/'}><strong>{providerCatalog.count}</strong>{en ? ' providers' : ' 家供应商'}</a>
 			<span>·</span>
 			<a href={base + '/catalog/models/'}><strong>{modelCatalog.count}</strong>{en ? ' models' : ' 个模型'}</a>
+			<span>·</span>
+			<a href={base + '/catalog/mcp/'}><strong>{mcpServerCatalog.count}</strong>{en ? ' MCP servers' : ' 个 MCP 服务'}</a>
 		</div>
 		<div class="brand-strip">
 			{brands.map(([icon, name]) => (

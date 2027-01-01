@@ -102,7 +102,7 @@ npm run build && npm run check:site
 
 `check:site` 会核对接口条数、条目和预设请求头与 `catalog/` 一致、模型类型有效、厂商都在 `catalog/vendors.json` 中，并校验 `provider-models` 引用的供应商有效且仅映射未退役的 `model_id`。
 
-**发布。** 目录 PR 提交到 `octafuse-gateway` 的 `develop` 分支。合入 `develop` 后同步工作流自动推送至本仓库 `main`，Cloudflare Pages Git 集成自动构建发布。
+**发布。** 根据 [`octafuse-gateway` 贡献指南](https://github.com/OctaFuse/octafuse-gateway/blob/develop/CONTRIBUTING.md)的分支规则，目录 PR 统一提交到 `octafuse-gateway` 的 `develop` 分支。合入 `develop` 后同步工作流自动推送至本仓库 `main`，Cloudflare Pages Git 集成自动构建发布。
 
 部署成功后，在对应 API 的 `items` 中按供应商 `name`、模型 `id` 或 MCP `id` 核对本次改动：[供应商目录 API](https://octafuse.dev/api/catalog/providers) · [模型目录 API](https://octafuse.dev/api/catalog/models) · [供应商模型映射 API](https://octafuse.dev/api/catalog/provider-models) · [MCP 目录 API](https://octafuse.dev/api/catalog/mcp-servers)
 
@@ -118,10 +118,10 @@ Agent 指令见 [AGENTS.md](AGENTS.md)。
 日常指南直接编辑 `src/content/docs/zh/docs/` 与 `src/content/docs/en/docs/`。普通页面、样式和目录改动只需在本站构建检查。
 
 - MDX 提示框使用 Starlight 的 `Aside` 组件，示例见 [快速开始](src/content/docs/zh/docs/quick-start.mdx)。构建检查会拦截正文中未渲染的 GitHub 提示标记。
-- 执行 `npm run build && npm run check:site`。检查器逐页验证语言配对、唯一标题、站内链接、锚点、静态资源、目录协议与六个 JSON 地址的一致性。
+- 执行 `npm run build && npm run check:site`。检查器逐页验证语言配对、唯一标题、站内链接、锚点、静态资源、目录协议与八个 JSON 地址的一致性。
 - 启动 `npm run dev`，逐页确认内容与截图，并在桌面和手机宽度检查导航、表格、代码块与目录筛选。
 
-公共目录 API `/api/catalog/models`、`/api/catalog/providers`、`/api/catalog/provider-models` 与 `/catalog/models.json`、`/catalog/providers.json`、`/catalog/provider-models.json` 在构建时由同一份模板生成静态响应，不依赖运行时限流绑定。跨域与缓存头由 `public/_headers` 提供；客户端应缓存公开快照。
+公共目录 API `/api/catalog/models`、`/api/catalog/providers`、`/api/catalog/provider-models`、`/api/catalog/mcp-servers` 与 `/catalog/models.json`、`/catalog/providers.json`、`/catalog/provider-models.json`、`/catalog/mcp-servers.json` 在构建时由同一份模板生成静态响应，不依赖运行时限流绑定。跨域与缓存头由 `public/_headers` 提供；客户端应缓存公开快照。
 
 ## 版本与技术参考
 

@@ -40,6 +40,7 @@ These guides cover OctaFuse Gateway v2.25.0. Start with the [quick start](/en/do
     - [FAQ and environment variables](/en/docs/faq/)
     - [Provider catalog](/en/catalog/providers/)
     - [Model catalog](/en/catalog/models/)
+    - [MCP catalog](/en/catalog/mcp/)
     - [GitHub technical reference](/en/docs/github-reference/)
   </Card>
 </div>
@@ -69,6 +70,6 @@ After go-live, inspect [Request flows & logs](/en/docs/guides/request-logs/) to 
 
 ## Three Different Catalogs
 
-- **Official preset catalog**: Admin fetches [Provider catalog](/en/catalog/providers/) and [Model catalog](/en/catalog/models/) from `https://octafuse.dev` for one-click import and field-by-field sync (with automatic exchange-rate conversion).
+- **Official preset catalog**: Admin fetches the [Provider catalog](/en/catalog/providers/), [Model catalog](/en/catalog/models/), and [MCP catalog](/en/catalog/mcp/) from `https://octafuse.dev` for quick prefill, one-click import, and field-by-field sync (with automatic exchange-rate conversion for models).
 - **Gateway public catalog `GET /catalog/models`**: Unauthenticated endpoint listing models with active routes and public group discounts on your instance, intended for storefront portals.
 - **Client model list `GET /v1/models`** uses a user key. It defaults to language models in `default` and `free` and includes user discounts. Filter by [model type and route group](/en/docs/guides/models/).

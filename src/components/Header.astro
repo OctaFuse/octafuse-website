@@ -16,13 +16,21 @@ const localePrefix = isEnglish ? '/en' : '/zh';
 const catalogLinks = [
 	{
 		label: isEnglish ? 'Provider Catalog' : '供应商目录',
+		subtitle: isEnglish ? 'Platforms and endpoints' : '平台与 Endpoint',
 		href: `${localePrefix}/catalog/providers/`,
 		match: `${localePrefix}/catalog/providers`,
 	},
 	{
 		label: isEnglish ? 'Model Catalog' : '模型目录',
+		subtitle: isEnglish ? 'Models and pricing' : '模型与目录价格',
 		href: `${localePrefix}/catalog/models/`,
 		match: `${localePrefix}/catalog/models`,
+	},
+	{
+		label: isEnglish ? 'MCP Catalog' : 'MCP 目录',
+		subtitle: isEnglish ? 'Remote Streamable HTTP servers' : '远程 Streamable HTTP 服务',
+		href: `${localePrefix}/catalog/mcp/`,
+		match: `${localePrefix}/catalog/mcp`,
 	},
 ];
 const isCatalogPage = Astro.url.pathname.startsWith(`${localePrefix}/catalog/`);
@@ -53,15 +61,7 @@ const isUpdatesPage = Astro.url.pathname.startsWith(`${localePrefix}/updates`);
 								aria-current={Astro.url.pathname.startsWith(item.match) ? 'page' : undefined}
 							>
 								<strong>{item.label}</strong>
-								<small>
-									{item.match.endsWith('providers')
-										? isEnglish
-											? 'Platforms and endpoints'
-											: '平台与 Endpoint'
-										: isEnglish
-											? 'Models and pricing'
-											: '模型与目录价格'}
-								</small>
+								<small>{item.subtitle}</small>
 							</a>
 						))
 					}

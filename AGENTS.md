@@ -13,7 +13,7 @@ npm run build
 npm run preview
 ```
 
-本仓库的 `catalog/` 为 `octafuse-gateway/catalog/` 的自动同步分发镜像；修改目录请前往 `octafuse-gateway` 编辑并运行 `npm run check:catalog`，官网侧构建检查运行 `npm run build && npm run check:site`。详见 [README「供应商、模型与 MCP 目录模板」](README.md#供应商模型与-mcp-目录模板)。
+本仓库的 `catalog/` 为 `octafuse-gateway/catalog/` 的自动同步分发镜像；依据 Gateway 贡献规则，修改目录请前往 `octafuse-gateway` 的 `develop` 分支编辑并运行 `npm run check:catalog`，官网侧构建检查运行 `npm run build && npm run check:site`。详见 [README「供应商、模型与 MCP 目录模板」](README.md#供应商模型与-mcp-目录模板)。
 
 ## 边界
 
