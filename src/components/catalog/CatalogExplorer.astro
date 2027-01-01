@@ -63,8 +63,8 @@ const catalog = isProviders ? providerCatalog : modelCatalog;
 const items = catalog.items;
 const catalogRepo = 'https://github.com/OctaFuse/octafuse-gateway';
 const editRoot = isProviders
-	? `${catalogRepo}/edit/main/${providerCatalog.source_path}`
-	: `${catalogRepo}/tree/main/${modelCatalog.source_path}`;
+	? `${catalogRepo}/edit/develop/${providerCatalog.source_path}`
+	: `${catalogRepo}/tree/develop/${modelCatalog.source_path}`;
 
 const copy = {
 	zh: {
@@ -503,7 +503,7 @@ function modalityLabel(modality: string) {
 }
 
 function contributionUrl(item: ProviderItem | ModelItem) {
-	return `${catalogRepo}/edit/main/${item.source_path}`;
+	return `${catalogRepo}/edit/develop/${item.source_path}`;
 }
 
 ---

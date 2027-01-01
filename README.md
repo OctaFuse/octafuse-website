@@ -84,7 +84,7 @@ src/content/docs/
 
 ### 供应商、模型与 MCP 目录模板
 
-Gateway 管理后台通过官网目录 API 读取「导入」和「同步」使用的模板，默认访问 `https://octafuse.dev`。**所有目录源文件统一维护在 [`octafuse-gateway/catalog/`](https://github.com/OctaFuse/octafuse-gateway/tree/main/catalog)**，合入 `octafuse-gateway` `main` 分支后由 `.github/workflows/sync-catalog.yml` 自动同步至本仓库 `catalog/`，再由 Cloudflare Pages 构建发布。**请勿直接在本仓库手动修改 `catalog/` 下的 JSON 文件**，以免下次同步被覆盖。内网镜像配置见 [Gateway 目录说明](https://github.com/OctaFuse/octafuse-gateway/blob/main/docs/developers/reference/provider-import-presets.md#数据来源)。
+Gateway 管理后台通过官网目录 API 读取「导入」和「同步」使用的模板，默认访问 `https://octafuse.dev`。**所有目录源文件统一维护在 [`octafuse-gateway/catalog/`](https://github.com/OctaFuse/octafuse-gateway/tree/develop/catalog)**，合入 `octafuse-gateway` `develop` 分支后由 `.github/workflows/sync-catalog.yml` 自动同步至本仓库 `catalog/`，再由 Cloudflare Pages 构建发布。**请勿直接在本仓库手动修改 `catalog/` 下的 JSON 文件**，以免下次同步被覆盖。内网镜像配置见 [Gateway 目录说明](https://github.com/OctaFuse/octafuse-gateway/blob/develop/docs/developers/reference/provider-import-presets.md#数据来源)。
 
 | 修改内容 | 权威编辑位置（`octafuse-gateway`） |
 | --- | --- |
@@ -102,7 +102,7 @@ npm run build && npm run check:site
 
 `check:site` 会核对接口条数、条目和预设请求头与 `catalog/` 一致、模型类型有效、厂商都在 `catalog/vendors.json` 中，并校验 `provider-models` 引用的供应商有效且仅映射未退役的 `model_id`。
 
-**发布。** 目录 PR 提交到 `octafuse-gateway`。合入 `main` 后同步工作流自动推送至本仓库 `main`，Cloudflare Pages Git 集成自动构建发布。
+**发布。** 目录 PR 提交到 `octafuse-gateway` 的 `develop` 分支。合入 `develop` 后同步工作流自动推送至本仓库 `main`，Cloudflare Pages Git 集成自动构建发布。
 
 部署成功后，在对应 API 的 `items` 中按供应商 `name`、模型 `id` 或 MCP `id` 核对本次改动：[供应商目录 API](https://octafuse.dev/api/catalog/providers) · [模型目录 API](https://octafuse.dev/api/catalog/models) · [供应商模型映射 API](https://octafuse.dev/api/catalog/provider-models) · [MCP 目录 API](https://octafuse.dev/api/catalog/mcp-servers)
 
