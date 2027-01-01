@@ -29,6 +29,7 @@ import {
 	type CatalogMcpCategory,
 	type CatalogMcpServerItem,
 	type CatalogModelItem,
+	type CatalogProviderCategory,
 	type CatalogProviderItem,
 } from '../../lib/catalog';
 
@@ -101,7 +102,18 @@ const copy = {
 		searchHint: '按 / 快速搜索',
 		all: '全部',
 		allVendors: '全部厂商',
+		allProtocols: '全部协议',
 		allAuthTypes: '全部鉴权方式',
+		providerCategoryFilterLabel: '按供应商分类筛选',
+		providerProtocolFilterLabel: '按协议筛选',
+		providerCategories: {
+			model_vendor: '模型原厂',
+			cloud: '云平台',
+			aggregator: '聚合平台',
+			other: '其他',
+		},
+		planOnly: '仅看套餐',
+		planBadge: '套餐',
 		authFilterLabel: '按鉴权方式筛选',
 		mcpCategoryFilterLabel: '按 MCP 分类筛选',
 		mcpCategories: {
@@ -211,7 +223,18 @@ const copy = {
 		searchHint: 'Press / to search',
 		all: 'All',
 		allVendors: 'All vendors',
+		allProtocols: 'All protocols',
 		allAuthTypes: 'All auth types',
+		providerCategoryFilterLabel: 'Filter by provider category',
+		providerProtocolFilterLabel: 'Filter by protocol',
+		providerCategories: {
+			model_vendor: 'Model Vendor',
+			cloud: 'Cloud Platform',
+			aggregator: 'Aggregator',
+			other: 'Other',
+		},
+		planOnly: 'Plans only',
+		planBadge: 'Plan',
 		authFilterLabel: 'Filter by auth type',
 		mcpCategoryFilterLabel: 'Filter by MCP category',
 		mcpCategories: {
@@ -344,6 +367,10 @@ const vendorVisuals: Record<string, { logo?: string; accent: string; monogram?: 
 	zhipu: { logo: zhipuLogo, accent: '#1f5eff' },
 };
 
+const providerItems = providerCatalog.items as ProviderItem[];
+const providerCategoryOrder: CatalogProviderCategory[] = ['model_vendor', 'cloud', 'aggregator', 'other'];
+const providerCategories = providerCategoryOrder.filter((category) => providerItems.some((item) => item.category === category));
+const hasProviderPlans = providerItems.some((item) => item.plan === true);
 const providerProtocols = [...new Set(providerCatalog.items.flatMap((item) => item.protocols))].sort();
 const protocolLabels: Record<string, string> = { openai: 'OpenAI', anthropic: 'Anthropic', gemini: 'Gemini', dashscope: 'DashScope', minimax: 'MiniMax', volcengine: 'Volcengine', elevenlabs: 'ElevenLabs' };
 const mcpItems = mcpServerCatalog.items as McpItem[];
@@ -755,12 +782,39 @@ const contributeBody = isProviders ? t.contributeProviderBody : isModels ? t.con
 				<div class="catalog-controls">
 					{
 						isProviders ? (
-							<div class="catalog-chips" role="group" aria-label="Protocol">
-								<button type="button" class="active" data-catalog-filter="all" aria-pressed="true"><span>{t.all}</span></button>
-								{providerProtocols.map((protocol) => (
-									<button type="button" data-catalog-filter={protocol} aria-pressed="false"><span>{protocolLabels[protocol] ?? protocol}</span></button>
-								))}
-							</div>
+							providerCategories.length > 0 ? (
+								<>
+									<div class="catalog-chips" role="group" aria-label={t.providerCategoryFilterLabel}>
+										<button type="button" class="active" data-catalog-category="all" aria-pressed="true"><span>{t.all}</span></button>
+										{providerCategories.map((category) => (
+											<button type="button" data-catalog-category={category} aria-pressed="false">
+												<span>{t.providerCategories[category]}</span>
+											</button>
+										))}
+									</div>
+									{hasProviderPlans && (
+										<button type="button" class="catalog-toggle" data-catalog-plan aria-pressed="false">
+											<span>{t.planOnly}</span>
+										</button>
+									)}
+									<label class="catalog-select">
+										<span class="sr-only">{t.providerProtocolFilterLabel}</span>
+										<select data-catalog-protocol aria-label={t.providerProtocolFilterLabel}>
+											<option value="all">{t.allProtocols}</option>
+											{providerProtocols.map((protocol) => (
+												<option value={protocol}>{protocolLabels[protocol] ?? protocol}</option>
+											))}
+										</select>
+									</label>
+								</>
+							) : (
+								<div class="catalog-chips" role="group" aria-label={t.providerProtocolFilterLabel}>
+									<button type="button" class="active" data-catalog-filter="all" aria-pressed="true"><span>{t.all}</span></button>
+									{providerProtocols.map((protocol) => (
+										<button type="button" data-catalog-filter={protocol} aria-pressed="false"><span>{protocolLabels[protocol] ?? protocol}</span></button>
+									))}
+								</div>
+							)
 						) : isMcp ? (
 							<>
 								<div class="catalog-chips" role="group" aria-label={t.mcpCategoryFilterLabel}>
@@ -838,6 +892,8 @@ const contributeBody = isProviders ? t.contributeProviderBody : isModels ? t.con
 								data-catalog-card
 								data-key={item.catalog_key}
 								data-search={search}
+								data-category={item.category ?? 'other'}
+								data-plan={item.plan ? '1' : '0'}
 								data-protocols={item.protocols.join(' ')}
 							>
 								<div class="card-head">
@@ -845,7 +901,10 @@ const contributeBody = isProviders ? t.contributeProviderBody : isModels ? t.con
 										{visual.logo ? <span class="vendor-logo-mark"></span> : <span class="vendor-logo-fallback">{visual.monogram}</span>}
 									</div>
 									<div class="card-identity">
-										<p>{item.vendor_label}</p>
+										<p>
+											{item.vendor_label}
+											{item.plan ? ` · ${t.planBadge}` : ''}
+										</p>
 										<h2>{displayName}</h2>
 									</div>
 									<div class="protocol-stack" aria-label="Protocols">
@@ -1328,11 +1387,16 @@ const contributeBody = isProviders ? t.contributeProviderBody : isModels ? t.con
 			const empty = root.querySelector<HTMLElement>('[data-catalog-empty]');
 			const sort = root.querySelector<HTMLSelectElement>('[data-catalog-sort]');
 			const authSelect = root.querySelector<HTMLSelectElement>('[data-catalog-auth]');
+			const protocolSelect = root.querySelector<HTMLSelectElement>('[data-catalog-protocol]');
+			const categoryButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-catalog-category]'));
+			const planButton = root.querySelector<HTMLButtonElement>('[data-catalog-plan]');
 			const filterButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-catalog-filter]'));
 			const vendorButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-catalog-vendor]'));
 			const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-catalog-card]'));
 			const filterParam = kind === 'providers' ? 'protocol' : kind === 'mcp' ? 'category' : 'type';
 			let activeFilter = 'all';
+			let activeCategory = 'all';
+			let planOnly = false;
 			let activeVendor = 'all';
 
 			const normalize = (value: string) =>
@@ -1344,6 +1408,7 @@ const contributeBody = isProviders ? t.contributeProviderBody : isModels ? t.con
 			const update = () => {
 				const query = normalize(search?.value.trim() ?? '');
 				const activeAuth = authSelect?.value ?? 'all';
+				const activeProtocol = protocolSelect?.value ?? 'all';
 				let visible = 0;
 				for (const card of cards) {
 					const matchesSearch = !query || normalize(card.dataset.search ?? '').includes(query);
@@ -1354,9 +1419,20 @@ const contributeBody = isProviders ? t.contributeProviderBody : isModels ? t.con
 							: kind === 'mcp'
 								? card.dataset.category === activeFilter
 								: card.dataset.modelKind === activeFilter);
+					const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+					const matchesPlan = !planOnly || card.dataset.plan === '1';
+					const matchesProtocol =
+						activeProtocol === 'all' || (card.dataset.protocols ?? '').split(' ').includes(activeProtocol);
 					const matchesVendor = activeVendor === 'all' || card.dataset.vendor === activeVendor;
 					const matchesAuth = activeAuth === 'all' || card.dataset.auth === activeAuth;
-					const show = matchesSearch && matchesFilter && matchesVendor && matchesAuth;
+					const show =
+						matchesSearch &&
+						matchesFilter &&
+						matchesCategory &&
+						matchesPlan &&
+						matchesProtocol &&
+						matchesVendor &&
+						matchesAuth;
 					card.hidden = !show;
 					if (show) visible += 1;
 				}
@@ -1365,7 +1441,18 @@ const contributeBody = isProviders ? t.contributeProviderBody : isModels ? t.con
 
 				const url = new URL(window.location.href);
 				query ? url.searchParams.set('q', search?.value.trim() ?? '') : url.searchParams.delete('q');
-				activeFilter !== 'all' ? url.searchParams.set(filterParam, activeFilter) : url.searchParams.delete(filterParam);
+				if (filterButtons.length > 0) {
+					activeFilter !== 'all' ? url.searchParams.set(filterParam, activeFilter) : url.searchParams.delete(filterParam);
+				}
+				if (categoryButtons.length > 0) {
+					activeCategory !== 'all' ? url.searchParams.set('category', activeCategory) : url.searchParams.delete('category');
+				}
+				if (planButton) {
+					planOnly ? url.searchParams.set('plan', '1') : url.searchParams.delete('plan');
+				}
+				if (protocolSelect) {
+					activeProtocol !== 'all' ? url.searchParams.set('protocol', activeProtocol) : url.searchParams.delete('protocol');
+				}
 				activeVendor !== 'all' ? url.searchParams.set('vendor', activeVendor) : url.searchParams.delete('vendor');
 				if (authSelect) {
 					activeAuth !== 'all' ? url.searchParams.set('auth', activeAuth) : url.searchParams.delete('auth');
@@ -1402,6 +1489,40 @@ const contributeBody = isProviders ? t.contributeProviderBody : isModels ? t.con
 			if (authSelect && requestedAuth && Array.from(authSelect.options).some((option) => option.value === requestedAuth)) {
 				authSelect.value = requestedAuth;
 			}
+			const requestedCategory = params.get('category');
+			if (requestedCategory && categoryButtons.some((button) => button.dataset.catalogCategory === requestedCategory)) {
+				activeCategory = requestedCategory;
+			}
+			const requestedPlan = params.get('plan');
+			if (planButton && (requestedPlan === '1' || requestedPlan === 'true')) {
+				planOnly = true;
+			}
+			const requestedProtocol = params.get('protocol');
+			if (protocolSelect && requestedProtocol && Array.from(protocolSelect.options).some((option) => option.value === requestedProtocol)) {
+				protocolSelect.value = requestedProtocol;
+			}
+			categoryButtons.forEach((button) => {
+				button.classList.toggle('active', button.dataset.catalogCategory === activeCategory);
+				button.setAttribute('aria-pressed', String(button.dataset.catalogCategory === activeCategory));
+				button.addEventListener('click', () => {
+					activeCategory = button.dataset.catalogCategory ?? 'all';
+					categoryButtons.forEach((candidate) => {
+						candidate.classList.toggle('active', candidate === button);
+						candidate.setAttribute('aria-pressed', String(candidate === button));
+					});
+					update();
+				});
+			});
+			if (planButton) {
+				planButton.classList.toggle('active', planOnly);
+				planButton.setAttribute('aria-pressed', String(planOnly));
+				planButton.addEventListener('click', () => {
+					planOnly = !planOnly;
+					planButton.classList.toggle('active', planOnly);
+					planButton.setAttribute('aria-pressed', String(planOnly));
+					update();
+				});
+			}
 			filterButtons.forEach((button) => {
 				button.classList.toggle('active', button.dataset.catalogFilter === activeFilter);
 				button.setAttribute('aria-pressed', String(button.dataset.catalogFilter === activeFilter));
@@ -1430,11 +1551,24 @@ const contributeBody = isProviders ? t.contributeProviderBody : isModels ? t.con
 			search?.addEventListener('input', update);
 			sort?.addEventListener('change', applySort);
 			authSelect?.addEventListener('change', update);
+			protocolSelect?.addEventListener('change', update);
 			root.querySelector('[data-catalog-clear]')?.addEventListener('click', () => {
 				if (search) search.value = '';
 				if (authSelect) authSelect.value = 'all';
+				if (protocolSelect) protocolSelect.value = 'all';
 				activeFilter = 'all';
+				activeCategory = 'all';
+				planOnly = false;
 				activeVendor = 'all';
+				categoryButtons.forEach((button) => {
+					const active = button.dataset.catalogCategory === 'all';
+					button.classList.toggle('active', active);
+					button.setAttribute('aria-pressed', String(active));
+				});
+				if (planButton) {
+					planButton.classList.remove('active');
+					planButton.setAttribute('aria-pressed', 'false');
+				}
 				filterButtons.forEach((button) => {
 					const active = button.dataset.catalogFilter === 'all';
 					button.classList.toggle('active', active);
@@ -1891,6 +2025,40 @@ const contributeBody = isProviders ? t.contributeProviderBody : isModels ? t.con
 
 	.catalog-chips button.active,
 	.currency-switch button.active {
+		color: var(--of-text-invert);
+		background: var(--catalog-cyan);
+		box-shadow: 0 3px 10px color-mix(in srgb, var(--catalog-cyan) 22%, transparent);
+	}
+
+	.catalog-toggle {
+		display: inline-flex;
+		box-sizing: border-box;
+		align-items: center;
+		justify-content: center;
+		height: 2.7rem;
+		margin: 0;
+		padding: 0 0.85rem;
+		border: 1px solid var(--of-border-default);
+		border-radius: 0.58rem;
+		color: var(--of-text-secondary);
+		background: color-mix(in srgb, var(--of-bg-base) 64%, transparent);
+		font: 600 0.72rem/1 var(--sl-font);
+		white-space: nowrap;
+		cursor: pointer;
+	}
+
+	.catalog-toggle:hover {
+		color: var(--of-text-primary);
+		border-color: color-mix(in srgb, var(--of-border-default) 60%, var(--of-text-primary));
+	}
+
+	.catalog-toggle > span {
+		display: block;
+		transform: translateY(-1px);
+	}
+
+	.catalog-toggle.active {
+		border-color: var(--catalog-cyan);
 		color: var(--of-text-invert);
 		background: var(--catalog-cyan);
 		box-shadow: 0 3px 10px color-mix(in srgb, var(--catalog-cyan) 22%, transparent);

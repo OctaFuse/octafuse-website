@@ -16,6 +16,7 @@ import providerRows from '../../catalog/providers.json';
 import vendorRows from '../../catalog/vendors.json';
 
 export type CatalogModelKind = 'llm' | 'image' | 'asr' | 'tts' | 'embedding';
+export type CatalogProviderCategory = 'model_vendor' | 'cloud' | 'aggregator' | 'other';
 export type CatalogLocale = 'zh' | 'en' | 'ja' | 'ko';
 
 export interface CatalogModelItem {
@@ -40,6 +41,9 @@ export interface CatalogProviderItem {
 	catalog_key: string;
 	name: string;
 	vendor_key: string;
+	icon_key?: string;
+	category?: CatalogProviderCategory;
+	plan?: boolean;
 	vendor_label: string;
 	i18n: Record<string, { name: string; description: string }>;
 	links: Record<string, string>;
@@ -100,11 +104,16 @@ type ModelTemplateRow = Omit<CatalogModelItem, 'vendor_label' | 'kind' | 'source
 interface ProviderTemplateRow {
 	name?: string;
 	vendor_key?: string;
+	icon_key?: string;
+	category?: string;
+	plan?: boolean;
 	description?: string | null;
 	endpoints?: Record<string, unknown>;
 	custom_params?: CatalogProviderItem['custom_params'];
 	catalog?: { i18n?: CatalogProviderItem['i18n']; links?: CatalogProviderItem['links'] };
 }
+
+const PROVIDER_CATEGORIES = new Set<CatalogProviderCategory>(['model_vendor', 'cloud', 'aggregator', 'other']);
 
 const SCHEMA_VERSION = 2;
 export const MODEL_SOURCE_DIR = 'catalog/models';
@@ -156,11 +165,25 @@ function loadProviders(): CatalogEnvelope<CatalogProviderItem> {
 		validateProviderHeaders(row);
 		const name = trimmed(row.name);
 		const vendorKey = trimmed(row.vendor_key ?? 'other') || 'other';
+		const iconKey = trimmed(row.icon_key) || undefined;
+		let category: CatalogProviderCategory | undefined;
+		if (row.category !== undefined) {
+			if (typeof row.category !== 'string' || !PROVIDER_CATEGORIES.has(row.category as CatalogProviderCategory)) {
+				throw new Error(`${PROVIDER_SOURCE_PATH} (${name}).category has an invalid value: ${String(row.category)}`);
+			}
+			category = row.category as CatalogProviderCategory;
+		}
+		if (row.plan !== undefined && typeof row.plan !== 'boolean') {
+			throw new Error(`${PROVIDER_SOURCE_PATH} (${name}).plan must be a boolean`);
+		}
 		const description = row.description != null && trimmed(row.description) ? trimmed(row.description) : null;
 		return {
 			catalog_key: String(index),
 			name,
 			vendor_key: vendorKey,
+			...(iconKey ? { icon_key: iconKey } : {}),
+			...(category ? { category } : {}),
+			...(row.plan !== undefined ? { plan: row.plan } : {}),
 			vendor_label: vendorLabels.get(vendorKey) ?? vendorKey,
 			i18n: row.catalog?.i18n ?? {
 				zh: { name, description: description ?? '可直接导入的 Gateway Provider 预设。' },

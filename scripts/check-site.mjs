@@ -137,8 +137,13 @@ for (const name of ['models', 'providers', 'provider-models', 'mcp-servers']) {
     if (!vendorKeys.has(item.vendor)) errors.push(`Model vendor missing from catalog/vendors.json: ${item.id} (${item.vendor})`);
   }
   if (name === 'providers') for (const [index, item] of first.items.entries()) {
+    const template = providerTemplates[index];
     if (Object.keys(item.endpoints).some((protocol) => !item.protocols.includes(protocol))) errors.push(`Omitted provider protocol: ${item.name}`);
-    if (!isDeepStrictEqual(item.custom_params, providerTemplates[index]?.custom_params)) errors.push(`Provider custom_params differ from template: ${item.name}`);
+    if (!isDeepStrictEqual(item.custom_params, template?.custom_params)) errors.push(`Provider custom_params differ from template: ${item.name}`);
+    if (item.category !== template?.category) errors.push(`Provider category differs from template: ${item.name}`);
+    if (item.plan !== template?.plan) errors.push(`Provider plan differs from template: ${item.name}`);
+    const expectedIconKey = typeof template?.icon_key === 'string' && template.icon_key.trim() ? template.icon_key.trim() : undefined;
+    if (item.icon_key !== expectedIconKey) errors.push(`Provider icon_key differs from template: ${item.name}`);
   }
   if (name === 'provider-models') for (const item of first.items) {
     if (!providerNames.has(item.provider)) errors.push(`Unknown provider in provider-models: ${item.provider}`);
