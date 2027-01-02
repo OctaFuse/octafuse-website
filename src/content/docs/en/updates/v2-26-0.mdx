@@ -22,7 +22,9 @@ Before connecting the server, choose a team account and check which assets it ca
 
 ## 01 | New upstream MCP server presets and OAuth support
 
-Open [MCP Servers](/en/docs/guides/mcp/) in Admin, select **Add server** and filter by OAuth 2.0. Find Open Design and select **Use preset** to fill in the upstream URL and suggested scopes.
+Adding an MCP server to OctaFuse used to mean looking up the upstream URL and authentication headers, then entering them by hand or importing an existing client configuration. A URL and a key alone couldn’t connect a service that required browser-based authorization.
+
+OctaFuse 2.26.0 adds an **MCP server catalog** with presets for GitHub, Notion, Sentry, Open Design and other popular services. In [MCP Servers](/en/docs/guides/mcp/), select **Add server**, find the service and choose **Use preset**. The preset fills in the server URL and timeout along with the relevant header names and prefixes or suggested OAuth scopes. If a server is missing from the catalog, you can still add it manually.
 
 <figure class="of-update-screenshot">
 
@@ -30,9 +32,9 @@ Open [MCP Servers](/en/docs/guides/mcp/) in Admin, select **Add server** and fil
 
 </figure>
 
-*This catalog lists servers you can connect. You choose which tools to share after connecting and syncing a server.*
+*Filter by OAuth 2.0 to see which servers support it. For a coding assistant that investigates errors and searches code, start with the Sentry and GitHub presets.*
 
-Leave the authentication header empty for OAuth. When you create the server or sync its catalog, Admin checks whether the upstream service requires authorization. If your team only needs to generate images, check whether it also needs permission to read assets. **Leaving the scopes field blank can request every scope the server advertises.** Review the permissions on the upstream consent page.
+**OctaFuse can now connect to upstream servers that require OAuth.** For Open Design, an administrator reviews the requested scopes in OctaFuse, selects **Continue to authorization**, then confirms the team account and workspace in Open Design. If the service issues a refresh token, OctaFuse renews access as needed.
 
 <figure class="of-update-screenshot">
 
@@ -40,19 +42,21 @@ Leave the authentication header empty for OAuth. When you create the server or s
 
 </figure>
 
-*The preset includes `assets:read`. After selecting **Continue to authorization**, check the signed-in account and workspace.*
+*The Open Design preset suggests `assets:read`. Everyone using this server shares the upstream account’s permissions and quota, so check whether the team needs access to those assets.*
 
-If the upstream service provides a refresh token, the gateway renews access as needed.
+Once connected, the administrator syncs the catalog, reviews the tools and enables the ones the team needs. **Each client or agent needs just one gateway URL (such as `https://gateway.example.com/mcp`) and one OctaFuse user API key** to call tools across servers. Upstream credentials stay with the gateway.
 
-Sync the catalog after authorization. Admin opens a review dialog when it finds new or changed tools, prompts or resources. New entries start disabled. Review their parameters and prices, then enable individual entries or approve a batch for use.
+For example, a coding assistant can look up a stack trace in Sentry and search GitHub for the relevant code. Want it to consult your incident response guide in Notion, too? Connect Notion to the gateway and enable the relevant tools. The assistant can use them after refreshing its tool list, with the same URL and key.
 
-Finally, open **Connect clients**. Choose all servers or a single server, then select a user API key or [OAuth sign-in](/en/docs/guides/oauth/). This step identifies the caller to the gateway. Switching gateway users leaves the upstream account unchanged.
+OctaFuse handles **authentication, logging and billing** for these tool calls. The gateway bills successful calls at the rate set for the server or tool. When each teammate connects with their own gateway user API key, the request log shows who called each tool and how much it cost, even if everyone shares one upstream account.
 
-## 02 | Find models that take an image and return text
+## 02 | Filter models by input and output modality
 
-Suppose a support assistant needs to read a screenshot of an error and suggest a fix. Searching for “image” alone could lead you to an image generator.
+As the OctaFuse catalog has grown, broad categories like LLM, Image and ASR have become less useful for finding a model for a specific task.
 
-In [Models](/en/docs/guides/models/), select **Add**, set **In** to **Image** and **Out** to **Text**, then search for `gpt-5.4`. Now you can compare context windows and prices across models that support the task.
+Suppose a support assistant needs to read a screenshot of an error and suggest a fix in writing. Selecting **LLM** still leaves you with models that only accept text. You used to have to check individual models to see which ones could read a screenshot.
+
+You can now filter by **input and output modality**. In [Models](/en/docs/guides/models/), select **Add**, set **In** to **Image** and **Out** to **Text**. The results show models that can answer questions about images. Narrow the list by vendor or model name to compare context windows and prices.
 
 <figure class="of-update-screenshot">
 
@@ -60,21 +64,28 @@ In [Models](/en/docs/guides/models/), select **Add**, set **In** to **Image** an
 
 </figure>
 
-*Four models match in this example. After importing a model, configure a route so that clients can call it.*
+*With image input and text output selected, filtering by OpenAI and searching for `gpt-5.4` returns four matches in this example.*
 
-If your app has its own model picker, query the models available to the current user with their API key.
+If your app has a model picker, you can tailor the list to what the user is doing. When someone uploads a screenshot, for example, use their gateway API key to request models that accept images and return text.
 
 ```http wrap
 GET /v1/models?kind=llm&input_modality=image&output_modality=text
 ```
 
-If users also send a written description, set `input_modality=text,image`. Each result must support **both** inputs. Omitting the modality parameters preserves the existing query behavior.
+To send a written description along with the screenshot, set `input_modality=text,image`. Each result must support **both text and image input**. Omitting the modality parameters preserves the existing query behavior.
 
-## 03 | Match a provider endpoint to your subscription
+## 03 | Filter providers by category
 
-Volcengine Ark offers Coding Plan and Agent Plan. Both support the OpenAI and Anthropic protocols, so the protocol badges alone won’t tell you which endpoint goes with your subscription.
+When adding a provider, you may know the platform but not the name of its preset. Searching by platform can turn up several matches, especially when a provider offers both pay-as-you-go access and multiple subscription plans.
 
-In [Providers](/en/docs/guides/providers/), select **Add**, choose **Cloud Platform** and turn on **Plans only**. Look for the plan name and region on your subscription.
+The [provider catalog](/en/docs/guides/providers/) now has four categories. Select **Add** and choose the category that matches how you access models.
+
+- **Model Vendor** for direct access from a model developer such as DeepSeek.
+- **Cloud Platform** for access through a cloud service such as Volcengine Ark.
+- **Aggregator** for access to multiple vendors through a single platform such as OpenRouter.
+- **Other** for options such as a local Ollama instance.
+
+Subscription presets carry a **Plan** badge. If you have a Volcengine Ark Coding Plan subscription, select **Cloud Platform** and turn on **Plans only** to hide pay-as-you-go presets.
 
 <figure class="of-update-screenshot">
 
@@ -82,9 +93,9 @@ In [Providers](/en/docs/guides/providers/), select **Add**, choose **Cloud Platf
 
 </figure>
 
-*Coding Plan is on the left and Agent Plan is on the right in the first row. Check the plan name before importing.*
+*The first row shows Volcengine Ark Coding Plan on the left and Agent Plan on the right. Both support the same protocols, so choose the one that matches your subscription.*
 
-When troubleshooting existing providers, combine category, plan, status and protocol filters. The provider list keeps the filters in the URL so a teammate can open the same view.
+You can also combine category, plan, status and protocol filters when managing existing providers. To see which cloud subscriptions are enabled, select **Cloud Platform**, **Plans only** and **Active**.
 
 ## 04 | Qwen-Audio 4 support and corrected DashScope image charges
 
