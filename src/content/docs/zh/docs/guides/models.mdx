@@ -7,10 +7,14 @@ description: "导入模型、维护能力与目录价，比较官方变更，并
 
 ## 导入和配置
 
-1. 从[模型目录](/zh/catalog/models/)导入，或新建自定义模型。导入弹窗默认加载全部模型，可以再按「模型厂商」筛选，并与功能分类、搜索和生命周期筛选组合使用。目录由管理后台从官网读取，内网部署见[供应商指南](/zh/docs/guides/providers/#内网与离线)。
+1. 点击「添加」（Add），从[模型目录](/zh/catalog/models/)批量导入，或切换到手动添加。手动添加时会沿用选中的厂商与模型类型。目录由管理后台从官网读取，内网部署见[供应商指南](/zh/docs/guides/providers/#内网与离线)。
 2. 核对模型类型：LLM、图片、语音识别、语音合成或向量；类型由模态和计费规则共同判定。
 3. 维护上下文、最大输出、发布日期、备注和目录价格。标签由管理员维护，导入不自动创建路由。
 4. 在[路由](/zh/docs/guides/routing/)中添加至少一个可用上游和已启用入口，再执行真实调用。
+
+要找能读图并返回文字的模型，可以同时选择「输入：图像」和「输出：文本」，再按厂商、模型类型、生命周期或关键字缩小范围。调试台、模拟器和用户模型预览也支持按输入、输出筛选。
+
+[![筛选允许图像输入、文本输出的 GPT-5.4 系列模型](/screenshots/v2-26-0-models-zh.webp)](/screenshots/v2-26-0-models-zh.webp)
 
 ## 删除模型前检查关联路由
 
@@ -49,6 +53,8 @@ description: "导入模型、维护能力与目录价，比较官方变更，并
 - `GET /catalog/models` 公开列出当前实例有活跃路由的模型，默认覆盖所有活跃路由组。
 - `GET /v1/models` 使用用户密钥查询，返回用户折扣，默认只列出 `default` 和 `free` 组的语言模型。
 
+要按输入和输出模态缩小范围，使用 `input_modality` 和 `output_modality`。多个值要同时满足，见[客户端查询示例](/zh/docs/guides/clients/)。
+
 `kind=all` 只取消模型类型筛选。假如一个模型只配置在 `web` 组，客户端要同时发现它和默认两组的模型，可请求 `GET /v1/models?kind=all&route_groups=default,free,web`。调用时在模型 ID 后加 `:web`。
 
-协议、模态和类型判定见 [模型类型参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/reference/model-kinds.md)；[接入客户端](/zh/docs/guides/clients/)说明模型 ID 和路由组的写法。
+协议、模态和类型判定见 [模型类型参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/reference/model-kinds.md)；[接入客户端](/zh/docs/guides/clients/)说明模型 ID 和路由组的写法。

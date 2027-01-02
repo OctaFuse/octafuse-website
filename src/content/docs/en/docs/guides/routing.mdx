@@ -38,7 +38,7 @@ Higher `priority` is attempted first. Within one tier:
   <dd>Weighted rotation; counters are not shared between runtime instances</dd>
 </dl>
 
-A tier may override the strategy. Otherwise pool, model and global rules are inherited. See the [strategy reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/reference/route-strategies.md) for exact precedence.
+A tier may override the strategy. Otherwise pool, model and global rules are inherited. See the [strategy reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/reference/route-strategies.md) for exact precedence.
 
 ### Preview the current tier
 
@@ -58,7 +58,7 @@ Unbinding re-runs selection and may still choose the same target. Bindings are p
 
 ## Custom headers and body
 
-For an OpenCode Go route, set `x-opencode-session` to `{{session_id}}`. Only a complete header value is substituted. Prefixes, suffixes and request bodies stay literal. See the [session ID rules](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/user.md#session-header).
+For an OpenCode Go route, set `x-opencode-session` to `{{session_id}}`. Only a complete header value is substituted. Prefixes, suffixes and request bodies stay literal. See the [session ID rules](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/api/user.md#session-header).
 
 Headers and JSON body have separate configuration. Explicit client values win by default. Each side has its own Force override switch, making route values take precedence on that side only. Do not place HTTP headers inside the JSON request body.
 
@@ -67,6 +67,8 @@ Providers can also set default headers and body per protocol (see [Providers](/e
 ![Independent header and body force override](/screenshots/v2-10-0-route-force-override.webp)
 
 ## Browsing and filtering
+
+Filter by both input and output modalities to find routes for a task. For example, select image input and text output to review routes for visual question answering.
 
 The Routes page switches between Overview and By model. On wide screens the card or list view, compact or flat layout and multiplier options sit in the toolbar; on narrow screens they move into Display settings. Models and providers support search, grouped multi-select and removing selections one by one, and the filters are stored in the URL so you can share them. Switching between cards and list keeps the current surface and route group. Click a model name to edit the model, or the plus icon beside the heading to add a provider for the current surface and group.
 
@@ -80,4 +82,4 @@ Failover requires an enabled rule for the error, room within the switch limit (`
 
 For example, comment heartbeats do not end the wait for the first valid stream event. A timeout during this check is recorded as `524`. The gateway tries another target only when the conditions above hold.
 
-Inspect actual attempts in the [request timeline](/en/docs/guides/request-logs/). See the [request lifecycle](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/architecture/proxy-request-lifecycle.md) and [error-handling matrix](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/architecture/error-handling-matrix.md) for precise timeout and retry conditions.
+Inspect actual attempts in the [request timeline](/en/docs/guides/request-logs/). See the [request lifecycle](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/architecture/proxy-request-lifecycle.md) and [error-handling matrix](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/architecture/error-handling-matrix.md) for precise timeout and retry conditions.

@@ -7,12 +7,16 @@ One **Provider** record represents one upstream account: protocol endpoints, one
 
 ## Import and connect
 
-1. Choose a pay-as-you-go, Coding / Token Plan or private-compatible template from the [catalog](/en/catalog/providers/). Do not mix plan-specific and ordinary endpoints. The import dialog loads the official catalog by default, so the network that runs Admin must reach `https://octafuse.dev`; see "Private networks and offline" below for internal deployments.
+1. Select **Add** and choose a [provider preset](/en/catalog/providers/) that matches your account, region and plan. Import multiple presets or choose **Add manually**. The import dialog loads the official catalog by default, so the network that runs Admin must reach `https://octafuse.dev`; see "Private networks and offline" below for internal deployments.
 2. Supply credentials and replace project, region or resource placeholders. API keys and Vertex AI service-account JSON are different credential types.
 3. Configure the OpenAI, Anthropic, Gemini, DashScope, MiniMax, Volcengine or ElevenLabs endpoints needed by the workload.
 4. Use a Base URL only when the upstream implements the relevant capabilities. Use individual endpoints for partial support.
 5. When creating or duplicating a Custom Provider, Admin generates a distinct deterministic geometric icon from its ID (with live preview and a randomize button); once saved, the same icon appears consistently across provider cards, route topology, and sticky-session labels.
 6. Configure [models and routes](/en/docs/guides/routing/), test the target in Playground, then verify a real Proxy call.
+
+For Volcengine Ark Coding Plan, select **Cloud Platform**, turn on **Plans only** and filter by protocol. Check the plan name to avoid using the pay-as-you-go endpoint.
+
+[![Cloud platform plans with Volcengine Ark Coding Plan selected](/screenshots/v2-26-0-providers-en.webp)](/screenshots/v2-26-0-providers-en.webp)
 
 ## Custom request parameters
 
@@ -44,7 +48,7 @@ Review model changes separately under [Models](/en/docs/guides/models/). See [pr
 
 Gemini supports query-key and Bearer authentication. Project-scoped Vertex AI exchanges service-account credentials for an access token. Replace project and region placeholders and provide the complete service-account JSON required by that template.
 
-Native Gemini content generation uses a unified `models.generate` template; the runtime chooses streaming or non-streaming actions. See the [Admin API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/admin.md) for exact authentication and URL rules.
+Native Gemini content generation uses a unified `models.generate` template; the runtime chooses streaming or non-streaming actions. See the [Admin API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/api/admin.md) for exact authentication and URL rules.
 
 ## Private networks and offline
 

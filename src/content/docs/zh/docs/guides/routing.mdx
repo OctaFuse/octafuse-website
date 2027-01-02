@@ -38,7 +38,7 @@ description: "配置客户端入口、路由池和上游目标，管理策略、
   <dd>按权重轮转；运行实例间不共享计数器</dd>
 </dl>
 
-支持按优先级层覆盖策略。没有有效覆盖时逐层继承路由池、模型和全局规则，准确优先级见 [路由策略参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/reference/route-strategies.md)。
+支持按优先级层覆盖策略。没有有效覆盖时逐层继承路由池、模型和全局规则，准确优先级见 [路由策略参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/reference/route-strategies.md)。
 
 ### 按当前层的权重预览
 
@@ -58,7 +58,7 @@ description: "配置客户端入口、路由池和上游目标，管理策略、
 
 ## 自定义请求头与请求体
 
-请求头的值可以填 `{{session_id}}`。例如，在 OpenCode Go 路由中把 `x-opencode-session` 设为这个变量。只替换完整的头值，带前后缀的字符串和请求体保持原样。详见[会话 ID 规则](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/user.md#session-header)。
+请求头的值可以填 `{{session_id}}`。例如，在 OpenCode Go 路由中把 `x-opencode-session` 设为这个变量。只替换完整的头值，带前后缀的字符串和请求体保持原样。详见[会话 ID 规则](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/api/user.md#session-header)。
 
 请求头和 JSON 请求体分别配置，默认客户端显式值优先。两侧各有独立的强制覆盖（Force override）开关：启用哪一侧，哪一侧使用路由值优先。不要把需要发送给上游的请求头误写入 JSON。
 
@@ -67,6 +67,8 @@ description: "配置客户端入口、路由池和上游目标，管理策略、
 ![路由请求头、请求体和强制覆盖](/screenshots/v2-10-0-route-force-override.webp)
 
 ## 浏览与筛选
+
+需要按能力查找路由时，可同时筛选模型的输入和输出模态。例如选择图像输入和文本输出，检查哪些路由可以处理看图问答。
 
 路由配置页可在「总览」和「按模型」之间切换，宽屏直接展示卡片或列表、紧凑或平铺布局以及倍率选项，窄屏收入「显示设置」。模型和供应商支持搜索、分组多选和逐项移除，筛选条件会写入链接，方便分享给同事；切换卡片和列表会保留当前入口和路由组。点击模型名称可编辑模型，点击标题旁的加号可为当前入口和路由组添加供应商。
 
@@ -80,4 +82,4 @@ description: "配置客户端入口、路由池和上游目标，管理策略、
 
 例如，流式请求预读首个有效事件时，注释心跳不会结束等待。预读超时记为 `524`，只有满足上述条件才会尝试下一个目标。
 
-用[请求流程与时间线](/zh/docs/guides/request-logs/)查看实际尝试，不要只凭最终供应商猜测路由过程。详细错误、超时与重试条件见 [请求生命周期](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/architecture/proxy-request-lifecycle.md) 与 [异常处理矩阵](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/architecture/error-handling-matrix.md)。
+用[请求流程与时间线](/zh/docs/guides/request-logs/)查看实际尝试，不要只凭最终供应商猜测路由过程。详细错误、超时与重试条件见 [请求生命周期](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/architecture/proxy-request-lifecycle.md) 与 [异常处理矩阵](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/architecture/error-handling-matrix.md)。

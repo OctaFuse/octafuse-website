@@ -5,23 +5,33 @@ description: "Connect remote MCP servers, review catalogs, price tool calls and 
 
 Use **MCP Servers** to connect remote Streamable HTTP services. Clients use `/mcp` for all enabled servers, or `/mcp/server-slug` for one server.
 
-## Connect, review and publish
+## Add a remote server
 
-1. Create a server using presets from the [MCP catalog](/en/catalog/mcp/) or enter a slug, remote URL, and required static headers manually. Supported remote-client JSON can also prefill these fields.
-2. Test connectivity and manually sync tools, prompts and resources.
-3. Review the catalog. New items start disabled; changes to a published definition need approval before clients see them. After a sync you can compare tool definitions and parameter schemas item by item and accept, enable or skip each one; with many changes, accept definition changes or enable new items in bulk.
-4. Configure the server's default price, with optional per-tool overrides.
-5. Enable the intended items, then run the public catalog test to inspect the client's view.
+Select **Add server** and filter the [MCP catalog](/en/catalog/mcp/) by category or authentication method. Choose **Use preset** and check the URL, header names and prefixes, timeout and suggested OAuth scopes. Replace placeholders and supply any required credentials. Alternatively, choose **Add manually** to enter a URL or paste a supported client JSON configuration.
 
-![MCP server and catalog management](/screenshots/v2-15-0-mcp-services.webp)
+[![MCP servers filtered by OAuth 2.0](/screenshots/v2-26-0-mcp-en.webp)](/screenshots/v2-26-0-mcp-en.webp)
+
+## Authorize the gateway to access the upstream server
+
+For a static key, configure the authentication header shown in the preset. For OAuth 2.0, sign in to Admin with `mcp.write` permission. When creating the server, leave all request headers empty and use the upstream OAuth endpoint without a query string or fragment. Otherwise, Admin skips automatic detection.
+
+1. Create the server or sync its catalog. Review the scopes when Admin detects an authorization requirement. If you close the dialog, choose **Authorize OAuth** in the server details to resume.
+2. Separate scopes with spaces. Leaving the field empty can request every scope the server advertises. If the server does not support dynamic registration, use a pre-registered client and register the exact callback URL `https://<admin-host>/gateway/mcp/oauth/callback` with the upstream service.
+3. Select **Continue to authorization**. Check the account, workspace and scopes on the upstream consent page. **Everyone calling this server shares that account’s permissions, resources and quota.** Use a team account with only the permissions your tools need.
+
+[![Suggested scopes for Open Design](/screenshots/v2-26-0-oauth-en.webp)](/screenshots/v2-26-0-oauth-en.webp)
+
+The gateway renews access on demand if the server issues a refresh token. Authorize again if the grant becomes invalid. Disconnecting or deleting the server triggers a revocation attempt. Check with the upstream service if the gateway cannot confirm it. Credentials are stored as plaintext JSON, so restrict access to the database, backups and exports.
+
+## Review tools, prompts and resources
+
+Test the connection and sync the catalog. New or changed entries open a review dialog. New entries start disabled. Check tool parameters and server and tool prices before enabling entries individually or in bulk. Published definitions remain in place until you accept changes. Skip any changes that need further review.
 
 ## Connect clients
 
-Open Client access & authorization and pick a connection method: API Key access uses a gateway user API key, while OAuth 2.0 authorization lets the client sign in through the browser without a key. Then choose all servers or one server and copy the client configuration; the connection documentation is expanded below. The default Proxy address comes from the deployment (Admin's `GATEWAY_PROXY_URL`) and can be overridden in the browser. A service's details can open its connection method directly, and the server, view and scope are restored from the URL. For sign-in clients, complete the [OAuth setup](/en/docs/guides/oauth/) first.
+In **Connect clients**, choose all servers or one server, then select a gateway user API key or [OAuth 2.0 sign-in](/en/docs/guides/oauth/). Copy the configuration and follow the verification steps. Admin uses `GATEWAY_PROXY_URL` as the default Proxy address. You can override it in the browser. Signing in identifies the gateway user and leaves the upstream account unchanged.
 
-![MCP client access and OAuth preset menu](/screenshots/v2-21-0-oauth-presets.webp)
-
-The public catalog test reads lists and protocol capabilities only. It does not execute a tool or validate its result. Viewing plaintext upstream URLs and auth headers for saved MCP servers requires both `mcp.read` and the independent `mcp.secrets.read` permission (see [Roles, Accounts & RBAC](/en/docs/guides/rbac/)). Test a real tool call from a client and check request logs afterward.
+Use a gateway user API key to test the public catalog. The public catalog test reads lists and protocol capabilities only. It does not execute a tool or validate its result. Viewing plaintext upstream URLs and auth headers for saved MCP servers requires both `mcp.read` and the independent `mcp.secrets.read` permission (see [Roles, Accounts & RBAC](/en/docs/guides/rbac/)). Test a real tool call from a client and check request logs afterward.
 
 ## Pricing and observability
 
@@ -32,8 +42,7 @@ Request logs identify MCP calls and OAuth applications. Missing valid tool resul
 ## Boundaries
 
 - No hosted local stdio processes or automatic conversion of built-in REST tools.
-- Importing connection settings does not import upstream OAuth; use supported remote URLs and static upstream credentials.
 - The public interface is stateless Streamable HTTP. Upstream-initiated sampling, elicitation and roots are unsupported.
 - JSON-RPC batch arrays are rejected; send individual requests.
 
-See the [MCP architecture reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/architecture/mcp-gateway.md) for lifecycle, naming and accounting.
+See the [MCP architecture reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/architecture/mcp-gateway.md) for lifecycle, naming and accounting.

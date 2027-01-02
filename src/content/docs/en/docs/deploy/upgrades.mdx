@@ -1,13 +1,13 @@
 ---
 title: "Upgrades & Migrations"
-description: "Copy-paste upgrade commands for Docker GHCR, Compose, and Cloudflare Workers plus migration checklists through Gateway v2.25.0."
+description: "Copy-paste upgrade commands for Docker GHCR, Compose, and Cloudflare Workers plus migration checklists through Gateway v2.26.0."
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 Record your current and target versions before upgrading. When spanning multiple minor releases, review every intermediate version's notes before running schema migrations.
 
-**Older MySQL installations require a rebuild.** The 2.25.0 schema uses `utf8mb4_bin` throughout. Applying only `0042` and `0043` does not convert existing table collations. Back up and test recovery, create a separate database with the new scripts, then transfer and verify the data before switching over. Keep the original database and backup available.
+**Rebuild MySQL databases created with pre-2.25.0 scripts.** The 2.25.0 schema uses `utf8mb4_bin` throughout. Applying pending migrations alone does not convert existing table collations. Back up and test recovery, create a separate database with the new scripts, then transfer and verify the data before switching over. Keep the original database and backup available.
 
 ## 1. Standard Upgrade Commands
 
@@ -16,13 +16,13 @@ Standard sequence: **Back up database → (optional) enable [Maintenance Mode](/
 <Tabs>
 <TabItem label="Docker GHCR Prebuilt Images">
 
-From the repository root, update `GATEWAY_PROXY_IMAGE`, `GATEWAY_ADMIN_IMAGE`, and `GATEWAY_MIGRATE_IMAGE` tags in `docker/examples/.env.gateway` (e.g., `:v2.25.0`), then run:
+From the repository root, update `GATEWAY_PROXY_IMAGE`, `GATEWAY_ADMIN_IMAGE`, and `GATEWAY_MIGRATE_IMAGE` tags in `docker/examples/.env.gateway` (e.g., `:v2.26.0`), then run:
 
 ```bash
 # 1. Pull target images
 docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate pull
 
-# 2. Apply 0042 and 0043 before starting Admin 2.25.0.
+# 2. Apply 0044 before starting Admin and Proxy 2.26.0.
 docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate run --rm migrate
 
 # 3. Roll Proxy and Admin
@@ -36,7 +36,7 @@ The external Postgres template uses a separate migration job. Setting `AUTO_MIGR
 
 ```bash
 git fetch --tags
-git checkout v2.25.0
+git checkout v2.26.0
 
 # Postgres:
 docker compose -f docker/compose/node-pg.yml --profile migrate run --rm --build migrate
@@ -50,7 +50,7 @@ docker compose -f docker/compose/node-pg.yml up -d --build gateway-proxy gateway
 
 ```bash
 git fetch --tags
-git checkout v2.25.0
+git checkout v2.26.0
 npm ci
 
 # Run remote D1 migrations, then deploy Proxy & Admin Workers
@@ -67,6 +67,13 @@ npx dotenv -e ./cloudflare-worker/production.env -- npm run db:migrate:remote
 </Tabs>
 
 ## 2. Recent Release Migration Notes
+
+### 2.26.0 (apply 0044 first)
+
+1. **Back up and migrate.** From 2.25.0, apply [0044 for upstream MCP OAuth](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/operators/migrations/0044-mcp-upstream-oauth.md) on D1, PostgreSQL or MySQL. Both Admin and Proxy read the new columns when loading MCP servers, even with OAuth disabled. No new environment variables are required.
+2. **Update and verify.** Once all instances are current, sync a server that uses static headers before enabling [upstream MCP OAuth](/en/docs/guides/mcp/). Everyone using a server shares the upstream account’s permissions and quota. Restrict access to the database, backups and exports because credentials are stored as plaintext JSON.
+3. **Check image charges.** If you use `by_size` or `image.input`, review native DashScope requests with 2K output or reference images. Charges may increase now that the gateway accounts for previously missed usage.
+4. **Disable servers that rely on upstream OAuth before rolling back.** Older versions only use static settings. Keep the new columns. If a restored backup contains a refresh token that has since rotated, authorize the server again.
 
 ### 2.25.0 (run 0042 and 0043 first)
 

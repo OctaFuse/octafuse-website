@@ -27,7 +27,7 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
     [Explore routing →](/en/docs/guides/routing/)
   </Card>
   <Card title="Tools for agents" icon="puzzle">
-    Give agents search, web access, and approved MCP tools through one endpoint. Use OAuth to connect your IDE.
+    Pick a remote MCP server, authorize the upstream account and review which tools your team can use.
 
     [Connect MCP tools →](/en/docs/guides/mcp/)
   </Card>
@@ -58,7 +58,7 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 </TabItem>
 <TabItem label="MCP & OAuth 2.0">
 
-[![MCP Servers and built-in OAuth 2.0 authorization server with app presets and user grants](/screenshots/v2-20-0-mcp-oauth-modes.webp)](/screenshots/v2-20-0-mcp-oauth-modes.webp)
+[![Remote MCP servers filtered by OAuth 2.0 support](/screenshots/v2-26-0-mcp-en.webp)](/screenshots/v2-26-0-mcp-en.webp)
 
 </TabItem>
 <TabItem label="Three-Ledger Usage">
@@ -74,7 +74,7 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 <TabItem label="Docker Compose">
 
 ```bash
-git clone --branch v2.25.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.26.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 docker compose -f docker/compose/quickstart.yml up --build
 ```
@@ -85,7 +85,7 @@ Proxy listens on `http://localhost:8787` and Admin Console on `http://localhost:
 <TabItem label="Cloudflare Workers + D1">
 
 ```bash
-git clone --branch v2.25.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.26.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 npm ci
 npx wrangler login

@@ -7,12 +7,16 @@ description: "配置上游账号与协议端点，导入模板，并有选择地
 
 ## 导入并连接上游
 
-1. 从[供应商目录](/zh/catalog/providers/)选择普通按量、Coding / Token Plan 或私有兼容服务；套餐端点不要与按量模板混用。导入弹窗默认从官网目录加载，管理后台所在网络需要能访问 `https://octafuse.dev`；内网部署见下文「内网与离线」。
+1. 点击「添加」（Add），从[供应商目录](/zh/catalog/providers/)选择与账号、地域和套餐匹配的模板，可批量导入或切换到手动添加。导入弹窗默认从官网目录加载，管理后台所在网络需要能访问 `https://octafuse.dev`；内网部署见下文「内网与离线」。
 2. 补齐真实凭证和项目、区域或资源名。普通 API Key 与 Vertex AI 的服务账号 JSON 是不同凭证类型。
 3. 按实际需要配置 OpenAI、Anthropic、Gemini、DashScope、MiniMax、火山方舟或 ElevenLabs 端点。
 4. Base 模式仅适合该上游覆盖相应能力的情况；部分支持时选择独立端点，避免派生出不存在的地址。
 5. 创建或复制「自定义」供应商时，系统会基于 ID 自动生成高区分度的对称几何图标（支持实时预览与随机切换），保存后在供应商卡片、路由拓扑与粘性会话标识间保持一致。
 6. 配好[模型与路由](/zh/docs/guides/routing/)后，用调试台验证单条上游，再验证真实代理调用。
+
+例如，接入火山方舟 Coding Plan 时，选择「云平台」（Cloud Platform），打开「仅看套餐」（Plans only），再按协议筛选。核对套餐名称，避免填入按量计费的端点。
+
+[![筛选云平台套餐并选择火山方舟 Coding Plan](/screenshots/v2-26-0-providers-zh.webp)](/screenshots/v2-26-0-providers-zh.webp)
 
 ## 自定义请求参数
 
@@ -44,7 +48,7 @@ description: "配置上游账号与协议端点，导入模板，并有选择地
 
 Gemini 端点支持 query-key 或 Bearer 鉴权；项目级 Vertex AI 使用服务账号换取访问令牌。导入项目级模板后替换项目与区域占位符，并按模板要求填写完整服务账号 JSON。
 
-原生 Gemini 内容生成使用统一的 `models.generate` 模板，流式和非流式在运行时选择对应 action。供应商端点、鉴权和 URL 覆盖的准确写法见 [管理 API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/admin.md)。
+原生 Gemini 内容生成使用统一的 `models.generate` 模板，流式和非流式在运行时选择对应 action。供应商端点、鉴权和 URL 覆盖的准确写法见 [管理 API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/api/admin.md)。
 
 ## 内网与离线
 

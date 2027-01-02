@@ -1,0 +1,109 @@
+---
+title: "OctaFuse 2.26.0: Connect to upstream MCP servers with OAuth, filter models by modality, and find providers by plan"
+description: "Whose quota do two teammates use when they call the same MCP server? Connect Open Design, find a model that can read screenshots, and check your provider plan and image charges."
+publishDate: 2027-01-02
+updateLabel: VERSION 2.26.0
+featuredUpdate: true
+template: splash
+prev: false
+next: false
+lastUpdated: false
+sidebar:
+  hidden: true
+---
+
+Two teammates sign in to the gateway with separate accounts. Each generates an image through the same Open Design MCP server. Whose quota does Open Design charge?
+
+With upstream OAuth in OctaFuse 2.26.0, both calls use **the account an administrator authorized for that server**. The gateway can still tell the two users apart. Open Design sees one account.
+
+Before connecting the server, choose a team account and check which assets it can access. Once connected, decide which tools to make available to the team.
+
+**Upgrading from 2.25.0 requires migration `0044` before you update Admin or Proxy**, even if you leave OAuth off. The upgrade steps are at the end of this article.
+
+## 01 | New upstream MCP server presets and OAuth support
+
+Open [MCP Servers](/en/docs/guides/mcp/) in Admin, select **Add server** and filter by OAuth 2.0. Find Open Design and select **Use preset** to fill in the upstream URL and suggested scopes.
+
+<figure class="of-update-screenshot">
+
+[![MCP catalog filtered to Open Design, GitHub, Notion, Linear and Sentry](/screenshots/v2-26-0-mcp-en.webp)](/screenshots/v2-26-0-mcp-en.webp)
+
+</figure>
+
+*This catalog lists servers you can connect. You choose which tools to share after connecting and syncing a server.*
+
+Leave the authentication header empty for OAuth. When you create the server or sync its catalog, Admin checks whether the upstream service requires authorization. If your team only needs to generate images, check whether it also needs permission to read assets. **Leaving the scopes field blank can request every scope the server advertises.** Review the permissions on the upstream consent page.
+
+<figure class="of-update-screenshot">
+
+[![Open Design authorization dialog with suggested scopes and a shared account warning](/screenshots/v2-26-0-oauth-en.webp)](/screenshots/v2-26-0-oauth-en.webp)
+
+</figure>
+
+*The preset includes `assets:read`. After selecting **Continue to authorization**, check the signed-in account and workspace.*
+
+If the upstream service provides a refresh token, the gateway renews access as needed.
+
+Sync the catalog after authorization. Admin opens a review dialog when it finds new or changed tools, prompts or resources. New entries start disabled. Review their parameters and prices, then enable individual entries or approve a batch for use.
+
+Finally, open **Connect clients**. Choose all servers or a single server, then select a user API key or [OAuth sign-in](/en/docs/guides/oauth/). This step identifies the caller to the gateway. Switching gateway users leaves the upstream account unchanged.
+
+## 02 | Find models that take an image and return text
+
+Suppose a support assistant needs to read a screenshot of an error and suggest a fix. Searching for “image” alone could lead you to an image generator.
+
+In [Models](/en/docs/guides/models/), select **Add**, set **In** to **Image** and **Out** to **Text**, then search for `gpt-5.4`. Now you can compare context windows and prices across models that support the task.
+
+<figure class="of-update-screenshot">
+
+[![Four GPT-5.4 models matching the OpenAI vendor, image input and text output filters](/screenshots/v2-26-0-models-en.webp)](/screenshots/v2-26-0-models-en.webp)
+
+</figure>
+
+*Four models match in this example. After importing a model, configure a route so that clients can call it.*
+
+If your app has its own model picker, query the models available to the current user with their API key.
+
+```http wrap
+GET /v1/models?kind=llm&input_modality=image&output_modality=text
+```
+
+If users also send a written description, set `input_modality=text,image`. Each result must support **both** inputs. Omitting the modality parameters preserves the existing query behavior.
+
+## 03 | Match a provider endpoint to your subscription
+
+Volcengine Ark offers Coding Plan and Agent Plan. Both support the OpenAI and Anthropic protocols, so the protocol badges alone won’t tell you which endpoint goes with your subscription.
+
+In [Providers](/en/docs/guides/providers/), select **Add**, choose **Cloud Platform** and turn on **Plans only**. Look for the plan name and region on your subscription.
+
+<figure class="of-update-screenshot">
+
+[![Cloud platform plans in the provider catalog with Volcengine Ark Coding Plan selected](/screenshots/v2-26-0-providers-en.webp)](/screenshots/v2-26-0-providers-en.webp)
+
+</figure>
+
+*Coding Plan is on the left and Agent Plan is on the right in the first row. Check the plan name before importing.*
+
+When troubleshooting existing providers, combine category, plan, status and protocol filters. The provider list keeps the filters in the URL so a teammate can open the same view.
+
+## 04 | Qwen-Audio 4 support and corrected DashScope image charges
+
+[Qwen-Audio 4](/en/docs/guides/audio/) supports single-file transcription, streaming transcription and speech synthesis. For meeting recordings, enable speaker diarization to label each segment by speaker. Synchronous transcription accepts a single recording of up to five minutes.
+
+You can use the existing Qwen image adapter for `qwen-image-3.5`. Previously, native DashScope passthrough could charge the default rate for a 2K output or miss reference images. The gateway now uses upstream usage data to determine the output size tier and count reference images. If your pricing includes `by_size` or `image.input`, the same request may cost more after the upgrade.
+
+## Upgrading from 2.25.0 to 2.26.0
+
+1. **Back up the database and apply `0044`.** D1, PostgreSQL and MySQL all require this migration. Both Admin and Proxy read the new columns when loading MCP servers.
+2. **Update all instances.** Pin the proxy, admin and migrate Docker images to `v2.26.0`. No new environment variables are required. Verify that servers using static headers can still sync before enabling upstream OAuth. Credentials are stored as plaintext JSON, so restrict access to the database, backups and exports.
+3. **Verify charges.** If you use native DashScope image generation, check one request with a 2K output and one with a reference image against the upstream usage records.
+
+See [Upgrades & Migrations](/en/docs/deploy/upgrades/) for commands. Before rolling back, disable MCP servers that depend on upstream OAuth. Older versions only use static settings.
+
+---
+
+- [Full 2.26.0 release notes](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.26.0)
+- [OctaFuse website](https://octafuse.dev/en/)
+- [GitHub repository](https://github.com/OctaFuse/octafuse-gateway)
+
+If OctaFuse helps your project, please give it a **star** on GitHub. Pull requests are welcome too.

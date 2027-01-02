@@ -44,6 +44,8 @@ MiniMax 生图统一收口至 `minimax` 协议（新版 `POST /minimax/v1/images
 
 ## 计费与结果检查
 
+`qwen-image-3.5` 可使用现有千问生图适配器。DashScope 原生生图透传与转换入口按相同规则计费。配置 `by_size` 或 `image.input` 后，请对照上游用量核对 2K 输出的尺寸档位和参考图张数。
+
 成功后核对返回图片、张数、用量和当次价格快照。客户端取消、网关超时、明确的上游错误或空结果不扣用户额度；不要将“按图片输出”误解为所有模型均按张计费。
 
-模型参数、尺寸档位、原生路径和不扣费边界见 [图片技术参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/reference/image-models.md) 与 [厂商覆盖矩阵](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/reference/native-provider-coverage.md)。
+模型参数、尺寸档位、原生路径和不扣费边界见 [图片技术参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/reference/image-models.md) 与 [厂商覆盖矩阵](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/reference/native-provider-coverage.md)。

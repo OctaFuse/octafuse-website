@@ -1,9 +1,9 @@
 ---
 title: "Capabilities & Limits"
-description: "Explore Gateway v2.25.0 support for protocols, multimodal APIs, REST tools, MCP OAuth, RBAC, and operational boundaries."
+description: "Explore Gateway v2.26.0 support for protocols, multimodal APIs, REST tools, MCP OAuth, RBAC, and operational boundaries."
 ---
 
-This page summarizes what **OctaFuse Gateway v2.25.0** implements in code today, along with explicit architectural boundaries.
+This page summarizes what **OctaFuse Gateway v2.26.0** implements in code today, along with explicit architectural boundaries.
 
 ## Capability Matrix
 
@@ -62,7 +62,7 @@ This page summarizes what **OctaFuse Gateway v2.25.0** implements in code today,
 
   `/mcp` (aggregated), `/mcp/{slug}` (single server)
 
-  Aggregates remote Streamable HTTP MCP servers with tool review; User Keys or built-in/external OAuth 2.0.
+  Add remote Streamable HTTP servers with static headers or shared upstream OAuth. Review tools individually. Clients can use a user API key or OAuth 2.0.
 
   [MCP](/en/docs/guides/mcp/) · [OAuth](/en/docs/guides/oauth/)
 </details>
@@ -90,7 +90,7 @@ This page summarizes what **OctaFuse Gateway v2.25.0** implements in code today,
 3. **Playground vs. Simulator**: Playground talks directly to upstream (and from `v2.22.0` also lets you test disabled providers), bypassing auth, failover, and billing. Use [Simulator](/en/docs/features/simulator/) or a real key to test full gateway behavior.
 4. **RBAC & Integration Key separation**: `/api/admin/rbac/*` and `/api/admin/access-keys/*` are browser-session only and cannot be called with Integration Keys; the environment console account (`ADMIN_USERNAME`) remains the sole Super Admin.
 
-Low-level matrices: [Native provider coverage](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/reference/native-provider-coverage.md) · [Adapters and drivers](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/architecture/adapters-and-drivers.md).
+Low-level matrices: [Native provider coverage](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/reference/native-provider-coverage.md) · [Adapters and drivers](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/architecture/adapters-and-drivers.md).
 
 ## Next Steps
 

@@ -1,0 +1,109 @@
+---
+title: "OctaFuse 2.26.0：支持OAuth授权接入上游MCP服务、模型模态筛选与供应商套餐筛选"
+description: "两位同事各自登录网关，调用同一个 MCP 服务时用的是谁的额度？用 Open Design 看懂共享授权，再为截图问答挑选模型，核对套餐端点和生图费用。"
+publishDate: 2027-01-02
+updateLabel: VERSION 2.26.0
+featuredUpdate: true
+template: splash
+prev: false
+next: false
+lastUpdated: false
+sidebar:
+  hidden: true
+---
+
+两位同事各自登录网关，通过同一个 Open Design MCP 服务生成图片。上游会扣谁的额度？
+
+如果管理员在 OctaFuse 2.26.0 里为这个服务完成了 OAuth 授权，两次调用都会使用**同一个上游账号**。网关仍然能区分两位同事，Open Design 看到的则是管理员授权的账号。
+
+这意味着，接入前要先选好团队共用的账号，确认它可以访问哪些素材。接入后，还要决定把哪些工具开放给团队。
+
+**从 2.25.0 升级，请先执行数据库迁移 `0044`。** 即使暂时不用 OAuth，也要在更新 Admin 和 Proxy 之前完成，具体步骤见文末。
+
+## 01｜新增上游 MCP 服务模版、支持 OAuth 授权
+
+在管理后台打开 [MCP 服务](/zh/docs/guides/mcp/)，点击「添加服务」（Add server），把鉴权方式选为 OAuth 2.0。找到 Open Design 后，点击「使用模板」（Use preset），就能带入上游地址和建议的权限范围。
+
+<figure class="of-update-screenshot">
+
+[![按 OAuth 2.0 筛选后的 MCP 服务目录，包含 Open Design、GitHub、Notion、Linear 和 Sentry](/screenshots/v2-26-0-mcp-zh.webp)](/screenshots/v2-26-0-mcp-zh.webp)
+
+</figure>
+
+*这里选的是要连接的服务。团队最终能调用哪些工具，要等连接成功后同步目录再决定。*
+
+使用 OAuth 时留空鉴权头。创建服务或同步目录时，管理后台会检测上游是否要求授权。如果团队只需要生成图片，就先核对模板里建议的素材读取权限是否必要。**清空权限范围也可能申请上游声明的全部权限**，请在上游确认页逐项核对。
+
+<figure class="of-update-screenshot">
+
+[![Open Design 的上游 OAuth 授权窗口，列出建议权限和账号共享提示](/screenshots/v2-26-0-oauth-zh.webp)](/screenshots/v2-26-0-oauth-zh.webp)
+
+</figure>
+
+*模板建议的权限里包含 `assets:read`。点击「前往授权」后，还要确认当前登录的账号和工作区。*
+
+如果上游提供刷新令牌，网关会按需续期。
+
+授权完成后同步目录。发现新增或变更的工具、提示词和资源时，后台会自动打开审核窗口。新增条目默认停用，你可以先核对参数和价格，只启用需要的工具，也可以批量启用已核对的条目。
+
+最后，在「客户端接入」（Connect clients）中选择全部服务或单个服务，再选择用户 API Key 或 [OAuth 登录](/zh/docs/guides/oauth/)。这里的登录决定网关如何识别调用者，切换登录用户不会切换上游账号。
+
+## 02｜按输入和输出模态筛选模型
+
+假设你要让客服助手读懂一张报错截图，再用文字给出排查建议。如果只按「图片」找模型，很容易选到生成图片的模型。
+
+打开[模型](/zh/docs/guides/models/)，点击「添加」（Add），选择「输入：图像」和「输出：文本」，再搜索 `gpt-5.4`。这时就能在符合条件的模型之间比较上下文长度和价格。
+
+<figure class="of-update-screenshot">
+
+[![模型目录同时筛选 OpenAI、图像输入和文本输出，显示四个 GPT-5.4 系列模型](/screenshots/v2-26-0-models-zh.webp)](/screenshots/v2-26-0-models-zh.webp)
+
+</figure>
+
+*演示目录里有 4 个匹配项。导入模型后，还需要配置路由，客户端才能调用。*
+
+如果应用里也有模型选择器，可以直接用用户密钥查询可用模型：
+
+```http wrap
+GET /v1/models?kind=llm&input_modality=image&output_modality=text
+```
+
+如果用户还会同时发来文字说明，把输入条件改为 `input_modality=text,image`，返回的模型必须**同时支持两种输入**。省略模态参数时，原有查询行为保持不变。
+
+## 03｜按套餐筛选供应商端点
+
+火山方舟的 Coding Plan 和 Agent Plan 都支持 OpenAI 和 Anthropic 协议。只看协议，很难判断哪一个才对应手里的套餐。
+
+在[供应商](/zh/docs/guides/providers/)页面点击「添加」（Add），选择「云平台」（Cloud Platform），开启「仅看套餐」（Plans only），再按购买的套餐名称和区域选择模板。
+
+<figure class="of-update-screenshot">
+
+[![供应商目录只显示云平台套餐，已选中火山方舟 Coding Plan](/screenshots/v2-26-0-providers-zh.webp)](/screenshots/v2-26-0-providers-zh.webp)
+
+</figure>
+
+*第一行左侧是 Coding Plan，右侧是 Agent Plan。两者的协议标识相同，导入前请核对套餐名称。*
+
+排查已有配置时，还可以在供应商列表里组合筛选分类、套餐、状态和协议。把当前页面链接发给同事，对方打开后就能看到相同的筛选条件。
+
+## 04｜接入 Qwen-Audio 4，修正 DashScope 生图计费
+
+[Qwen-Audio 4](/zh/docs/guides/audio/) 支持单文件转写、流式转写和语音合成。转写会议录音时，启用说话人分离可以查看每段话对应的说话人。同步转写单条音频最长 5 分钟。
+
+`qwen-image-3.5` 可以沿用现有千问生图适配器。此前，DashScope 原生透传请求可能把 2K 输出按默认档计费，或者漏算参考图。现在网关会根据上游返回的用量核对尺寸档位和参考图张数。如果模型配置了 `by_size` 或 `image.input`，同样的请求可能比升级前扣费更多。
+
+## 从 2.25.0 升级到 2.26.0
+
+1. **备份数据库并执行 `0044`。** D1、PostgreSQL 和 MySQL 都要迁移。新版 Admin 和 Proxy 读取 MCP 服务时都会访问新增列。
+2. **更新全部实例。** Docker 的 proxy、admin 和 migrate 镜像统一使用 `v2.26.0`，无需新增环境变量。先确认原有静态鉴权服务仍能同步目录，再启用上游 OAuth。上游凭据以明文 JSON 存储，请限制数据库、备份和导出文件的访问权限。
+3. **核对账单。** 如果使用 DashScope 原生生图，分别抽查一笔 2K 输出和一笔带参考图的请求，对照上游用量检查扣费。
+
+具体命令见[升级与数据库迁移](/zh/docs/deploy/upgrades/)。如需回滚，先停用依赖上游 OAuth 的 MCP 服务，旧版只会使用静态配置。
+
+---
+
+- [2.26.0 完整发布说明](https://github.com/OctaFuse/octafuse-gateway/releases/tag/v2.26.0)
+- [OctaFuse 官网](https://octafuse.dev/zh/)
+- [GitHub 仓库](https://github.com/OctaFuse/octafuse-gateway)
+
+如果 OctaFuse 对你的项目有帮助，欢迎在 GitHub 上点一个 **Star** 支持，也欢迎提交 PR。

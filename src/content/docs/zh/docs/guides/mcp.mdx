@@ -5,23 +5,33 @@ description: "接入远程 MCP、同步审核目录、配置工具收费，并�
 
 在 MCP 服务（MCP Servers）中，把远程 Streamable HTTP 服务接入网关。客户端可以通过 `/mcp` 使用全部已启用服务，或通过 `/mcp/服务标识` 只访问一个服务。
 
-## 接入、审核和发布
+## 从目录添加远程服务
 
-1. 新建服务，参考[MCP 目录](/zh/catalog/mcp/)或手工填写服务标识、远程地址和所需静态请求头。也可导入支持的远程客户端 JSON。
-2. 测试连接并手动同步目录，查看工具、提示词和资源。
-3. 审核目录：新条目默认停用；已发布条目的说明或参数变更需要审核后才替换客户端定义。同步后可以逐项对比工具定义和参数结构的变化，选择接受、启用或跳过，再继续下一项；变更较多时可以批量接受定义变更，或批量启用新增条目。
-4. 为服务配置默认价格，需要时为单个工具设置独立价格。
-5. 启用要公开的条目，再使用「对外目录测试」确认客户端实际看到的清单。
+点击「添加服务」（Add server），在 [MCP 目录](/zh/catalog/mcp/)中按分类或鉴权方式筛选。点击「使用模板」（Use preset），核对上游地址、请求头名称和前缀、超时时间及建议的 OAuth 权限范围。替换所有占位符并填入所需凭据。也可选择「手动添加」（Add manually），填写地址或粘贴支持的客户端 JSON。
 
-![MCP 服务与目录管理](/screenshots/v2-15-0-mcp-services.webp)
+[![按 OAuth 2.0 筛选远程 MCP 服务](/screenshots/v2-26-0-mcp-zh.webp)](/screenshots/v2-26-0-mcp-zh.webp)
+
+## 授权网关访问上游
+
+如果上游使用静态密钥，请按模板配置鉴权头。使用 OAuth 2.0 时，请用具备 `mcp.write` 权限的账号登录管理后台。创建服务时，请将所有请求头留空，并使用上游提供的不含查询参数或片段的 OAuth 接入地址，否则后台会跳过自动检测。
+
+1. 创建服务或同步目录。检测到上游需要授权时，核对权限范围。关闭弹窗后，可在服务详情中继续「OAuth 授权」（Authorize OAuth）。
+2. 用空格分隔所需权限。留空时网关可能采用上游声明的全部权限。上游不支持动态注册时，请使用已注册的客户端，并在上游登记完整的回调地址 `https://<管理后台域名>/gateway/mcp/oauth/callback`。
+3. 点击「前往授权」（Continue to authorization），在上游确认账号、工作区和权限。**同一服务的所有调用者共享这个账号的权限、资源和额度。** 建议使用只具备所需权限的团队账号。
+
+[![Open Design 上游授权与建议权限范围](/screenshots/v2-26-0-oauth-zh.webp)](/screenshots/v2-26-0-oauth-zh.webp)
+
+上游提供刷新令牌时，网关会按需续期。授权失效后请重新授权。断开授权或删除服务时，网关会尝试撤销授权，若无法确认，请到上游核对。凭据以明文 JSON 存储，须限制数据库、备份和导出文件的访问权限。
+
+## 审核工具、提示词和资源
+
+测试连接并同步目录。发现新增或变更的条目时，审核窗口会自动打开。新增条目默认停用。核对工具参数、默认价格及单项价格后，可以逐项启用或批量启用。已发布的定义在接受变更后才会替换，暂时无法确认的变更可跳过。
 
 ## 配置客户端
 
-打开「客户端接入」分区，先选择接入方式：「API Key 接入」使用网关用户 API Key，「OAuth 2.0 授权接入」让客户端通过浏览器登录授权、无需填写 Key。再选择全部服务或单个服务，复制对应客户端的配置；接入文档直接展开在下方。默认 Proxy 地址取自部署配置（Admin 的 `GATEWAY_PROXY_URL`），也可在浏览器中临时覆盖。服务详情中能直接打开当前服务的接入方式，服务、视图和接入范围会随地址恢复。需要登录授权的客户端请先完成 [OAuth 配置](/zh/docs/guides/oauth/)。
+在「客户端接入」（Connect clients）中先选全部服务或单个服务，再选用户 API Key 或 [OAuth 2.0 登录](/zh/docs/guides/oauth/)。复制配置并按页面步骤验证。默认 Proxy 地址取自 Admin 的 `GATEWAY_PROXY_URL`，可在浏览器中临时覆盖。客户端登录只决定网关用户身份，无法切换上游账号。
 
-![MCP 客户端接入与 OAuth 预设菜单](/screenshots/v2-21-0-oauth-presets.webp)
-
-「对外目录测试」只查询目录和协议能力，不执行工具，也不验证实际工具结果。查看已保存 MCP 服务的上游地址与鉴权请求头明文需具备 `mcp.read` 与独立的 `mcp.secrets.read` 权限（见[角色、账号与 RBAC 权限](/zh/docs/guides/rbac/)）。完成配置后，应再用真实客户端调用一个工具并核对请求日志。
+使用网关用户的 API Key 进行「对外目录测试」。「对外目录测试」只查询目录和协议能力，不执行工具，也不验证实际工具结果。查看已保存 MCP 服务的上游地址与鉴权请求头明文需具备 `mcp.read` 与独立的 `mcp.secrets.read` 权限（见[角色、账号与 RBAC 权限](/zh/docs/guides/rbac/)）。完成配置后，应再用真实客户端调用一个工具并核对请求日志。
 
 ## 收费与观察
 
@@ -32,8 +42,7 @@ description: "接入远程 MCP、同步审核目录、配置工具收费，并�
 ## 支持边界
 
 - 不在网关托管本地 stdio 进程，不自动转换内置 REST 服务。
-- 导入连接配置不会导入上游 OAuth 流程；上游接入使用支持的远程地址和静态鉴权方式。
 - 对外为无会话的 Streamable HTTP；不支持上游反向发起的 sampling、elicitation、roots。
 - 不接受 JSON-RPC 批量数组，应逐条发送请求。
 
-完整生命周期、命名空间与计费语义见 [MCP 架构参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/architecture/mcp-gateway.md)。
+完整生命周期、命名空间与计费语义见 [MCP 架构参考](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/architecture/mcp-gateway.md)。

@@ -7,10 +7,14 @@ description: "Import models, maintain modalities and prices, review official cha
 
 ## Import and configure
 
-1. Import from the [model catalog](/en/catalog/models/) or create a custom model. The import dialog loads all models by default; you can then filter by model vendor and combine it with the kind, search and lifecycle filters. Admin reads the catalog from the official site; see [Providers](/en/docs/guides/providers/#private-networks-and-offline) for internal deployments.
+1. Select **Add** to import one or more entries from the [model catalog](/en/catalog/models/). **Add manually** retains the selected vendor and model kind. Admin reads the catalog from the official site; see [Providers](/en/docs/guides/providers/#private-networks-and-offline) for internal deployments.
 2. Check its kind: LLM, image, ASR, TTS or embedding. Modalities and valid pricing rules determine the kind together.
 3. Review context, maximum output, release date, notes and pricing. Tags are administrator-managed; import does not create routes.
 4. Add a usable upstream and active surface under [Routes](/en/docs/guides/routing/), then make a real call.
+
+To find models that describe an image in words, select **In: Image** and **Out: Text**. Narrow the results by vendor, kind, lifecycle or keyword. You can also filter by input and output in the playground, simulator and user model preview.
+
+[![GPT-5.4 models with image input and text output](/screenshots/v2-26-0-models-en.webp)](/screenshots/v2-26-0-models-en.webp)
 
 ## Check related routes before deleting a model
 
@@ -49,6 +53,8 @@ Imported records and the website catalog are different data sets. Refreshing the
 - Public `GET /catalog/models` lists models with active routes on this instance across all active groups by default.
 - Authenticated `GET /v1/models` includes user discounts and defaults to language models in the `default` and `free` groups.
 
+Use `input_modality` and `output_modality` to narrow results by capability. Models must support every selected value. See the [client query example](/en/docs/guides/clients/).
+
 `kind=all` removes only the type filter. To discover models that exist only in `web` alongside both default groups, request `GET /v1/models?kind=all&route_groups=default,free,web`. Append `:web` to the model ID when calling that group.
 
-See the [model-kind reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/reference/model-kinds.md) and [client configuration](/en/docs/guides/clients/) for IDs and route groups.
+See the [model-kind reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/reference/model-kinds.md) and [client configuration](/en/docs/guides/clients/) for IDs and route groups.

@@ -28,6 +28,12 @@ Realtime support does not cover every provider's speech-to-speech model and does
 
 ## Configure and verify
 
+Choose the Qwen-Audio 4 model and endpoint by task.
+
+- `qwen-audio-4-asr` transcribes a single file of up to five minutes synchronously. Enable diarization for speaker labels on all returned segments.
+- `qwen-audio-4-asr-streaming` uses the real-time inference `run-task` protocol for streaming transcription. The `/realtime` endpoint does not support it.
+- `qwen-audio-4-tts` supports HTTP speech synthesis and real-time inference passthrough.
+
 For audio understanding with `qwen-audio-3.1-understanding`, select **Passthrough Qwen-Audio** and send non-streaming JSON to `audio.transcriptions.multimodal`. Flash file transcription uses a separate adapter.
 
 1. Enable provider audio endpoints and import an ASR or TTS model.
@@ -48,4 +54,4 @@ curl -sS http://localhost:8787/v1/audio/speech \
 
 Use `kind=asr` or `kind=tts` for model listing; `kind=audio` includes both. A provider offering an operation does not by itself mean the gateway implements it. ElevenLabs `scribe_v3_live` routes to realtime transcription rather than file transcription; both ASR and TTS enforce upstream timeouts (default 2m each, configurable in [System Configuration → Routing & Timeouts](/en/docs/guides/system-config/) or via `ASR_TIMEOUT_MS` / `TTS_TIMEOUT_MS`, returning `504` on timeout and `499` on client cancel).
 
-Read the [coverage matrix](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/reference/native-provider-coverage.md) and [user API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/user.md) for exact operations and fields.
+Read the [coverage matrix](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/reference/native-provider-coverage.md) and [user API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/api/user.md) for exact operations and fields.

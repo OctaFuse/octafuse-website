@@ -144,6 +144,14 @@ Static User Key configuration in Cursor `mcp.json`:
 
 ## Route Groups, Model Discovery & Balance Check
 
+To find language models available to this user that can describe images in text, send this request with the user’s API key.
+
+```http wrap
+GET /v1/models?kind=llm&input_modality=image&output_modality=text
+```
+
+Repeat a parameter or separate values with commas. For example, `input_modality=text,image` requires support for both text and image input. Omit both filters to keep the existing behavior. Route groups and user permissions still apply.
+
 - **Target a route group**: Pass `model-id:route-group` (e.g., `your-model:free`) in `model`; omitting the suffix defaults to `default`.
 - **Discover models.** Call `GET /v1/models` with a user key. It defaults to language models in `default` and `free` and returns `billing_currency` at the top level. Supported kinds are `llm`, `image`, `asr`, `tts`, `audio` (ASR and TTS), `embedding` and `all`. For other groups, [specify `route_groups`](/en/docs/guides/models/). This query is exempt from user RPM limits.
 - **Browser CORS preflight**: Proxy CORS preflight automatically allows client-requested `Access-Control-Request-Headers` per request, so browser apps calling Anthropic (`anthropic-version`, `anthropic-beta`, `x-api-key`), Gemini (`x-goog-api-key`), or custom passthrough headers work without static whitelist issues.
@@ -154,4 +162,4 @@ Static User Key configuration in Cursor `mcp.json`:
   Having a working `/v1/chat/completions` route does not automatically enable `/v1/responses`, `/v1/messages`, or Gemini endpoints. If a request returns `404`, check the route's enabled surfaces in [Routing & Failover](/en/docs/guides/routing/) and inspect [Request Logs](/en/docs/guides/request-logs/).
 </Aside>
 
-See [user API reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/user.md) for full request schemas across multimodal endpoints.
+See [user API reference](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/api/user.md) for full request schemas across multimodal endpoints.

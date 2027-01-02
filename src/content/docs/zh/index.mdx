@@ -27,7 +27,7 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
     [配置路由策略 →](/zh/docs/guides/routing/)
   </Card>
   <Card title="智能体工具接入" icon="puzzle">
-    为智能体提供搜索、网页抓取和经过审核的 MCP 工具。开发者可通过 OAuth 授权 IDE 访问。
+    从目录添加远程 MCP 服务，授权上游账号，逐项审核团队可用的工具。
 
     [接入 MCP 工具 →](/zh/docs/guides/mcp/)
   </Card>
@@ -58,7 +58,7 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 </TabItem>
 <TabItem label="MCP 与 OAuth 2.0">
 
-[![MCP 服务与客户端接入：内置 OAuth 2.0 授权服务器、客户端预设与用户授权明细](/screenshots/v2-20-0-mcp-oauth-modes.webp)](/screenshots/v2-20-0-mcp-oauth-modes.webp)
+[![在 MCP 服务目录中筛选支持 OAuth 2.0 的服务](/screenshots/v2-26-0-mcp-zh.webp)](/screenshots/v2-26-0-mcp-zh.webp)
 
 </TabItem>
 <TabItem label="三账本用量分析">
@@ -74,7 +74,7 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 <TabItem label="Docker Compose">
 
 ```bash
-git clone --branch v2.25.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.26.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 docker compose -f docker/compose/quickstart.yml up --build
 ```
@@ -85,7 +85,7 @@ docker compose -f docker/compose/quickstart.yml up --build
 <TabItem label="Cloudflare Workers + D1">
 
 ```bash
-git clone --branch v2.25.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.26.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 npm ci
 npx wrangler login

@@ -600,6 +600,17 @@
 						"zh": "核对旧密钥归属、新版后台部署顺序和回滚前的吊销步骤。",
 						"en": "Check existing key ownership, deployment order and revocation before rollback."
 					}
+				},
+				{
+					"path": "docs/operators/migrations/0044-mcp-upstream-oauth.md",
+					"label": {
+						"zh": "0044 MCP 上游 OAuth 授权",
+						"en": "0044 Upstream MCP OAuth"
+					},
+					"description": {
+						"zh": "在更新 Admin 和 Proxy 前添加授权字段，核对凭据存储与回滚要求。",
+						"en": "Add authorization columns before updating Admin and Proxy, and review credential storage and rollback steps."
+					}
 				}
 			]
 		},

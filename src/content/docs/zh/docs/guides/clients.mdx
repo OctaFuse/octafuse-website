@@ -144,6 +144,14 @@ curl -sS -N "http://localhost:8787/v1beta/models/your-route-model:streamGenerate
 
 ## 指定模型、路由组与查询可用列表
 
+要列出当前用户可用、能看图并返回文字的语言模型，可用用户密钥请求：
+
+```http wrap
+GET /v1/models?kind=llm&input_modality=image&output_modality=text
+```
+
+同一参数可重复传入或用逗号分隔。`input_modality=text,image` 要求同时支持文本与图像输入。省略这两个参数时沿用原有规则，路由组和用户权限仍然生效。
+
 - **指定路由组**：在 `model` 字段中传入 `模型ID:路由组`（例如 `your-model:free`），即可将请求发往指定路由组；省略后缀时默认进入 `default` 路由组。
 - **查询模型列表**时，使用用户密钥请求 `GET /v1/models`。默认返回 `default` 和 `free` 组的语言模型，顶层包含 `billing_currency`。`kind` 支持 `llm`、`image`、`asr`、`tts`、`audio`（ASR 与 TTS）、`embedding` 和 `all`。其他分组需[显式指定 `route_groups`](/zh/docs/guides/models/)。查询不计入用户 RPM。
 - **浏览器跨域（CORS）兼容**：代理服务 CORS 预检按请求自动放行客户端声明的 `Access-Control-Request-Headers`，浏览器直连 Anthropic（`anthropic-version`、`anthropic-beta`、`x-api-key`）、Gemini（`x-goog-api-key`）及自定义透传头无需额外配置。
@@ -154,4 +162,4 @@ curl -sS -N "http://localhost:8787/v1beta/models/your-route-model:streamGenerate
   模型能在 `/v1/chat/completions` 调用，不代表它自动支持 `/v1/responses`、`/v1/messages` 或 Gemini 入口；遇到协议报错或 `404` 时，先在[路由配置](/zh/docs/guides/routing/)核对该模型是否已配置对应请求入口，再到[请求日志](/zh/docs/guides/request-logs/)排查上游细节。
 </Aside>
 
-完整客户端请求字段与多模态示例见 [用户 API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/developers/api/user.md)。
+完整客户端请求字段与多模态示例见 [用户 API](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/developers/api/user.md)。

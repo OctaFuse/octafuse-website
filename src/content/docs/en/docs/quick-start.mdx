@@ -17,7 +17,7 @@ These steps assume a fresh installation. For an existing instance, review [Upgra
 Requires Docker and Docker Compose (v2.20+):
 
 ```bash
-git clone --branch v2.25.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.26.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 docker compose -f docker/compose/quickstart.yml up --build
 ```
@@ -33,7 +33,7 @@ Once running:
 Requires Node.js 24.x and npm. Initialize the repository, then start Proxy and Admin in two terminals:
 
 ```bash
-git clone --branch v2.25.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
+git clone --branch v2.26.0 --depth 1 https://github.com/OctaFuse/octafuse-gateway.git
 cd octafuse-gateway
 npm ci
 npm run db:migrate
@@ -62,9 +62,9 @@ npm run dev:admin
 
 Sign in to Admin and complete these five steps:
 
-1. **Import a Provider**: Go to **Providers → Import**, pick a preset you have credentials for (or create a custom provider), paste your upstream API key, and save.
+1. **Import a Provider**: Go to **Providers → Add**, pick a preset you have credentials for (or create a custom provider), paste your upstream API key, and save.
    - Admin loads presets from `https://octafuse.dev` by default; for air-gapped networks see [Docker catalog mirror settings](/en/docs/deploy/docker/#5-catalog-mirror-and-offline-networks).
-2. **Import a Model**: Go to **Models → Import** and choose a chat model your upstream account can access. Importing a model creates only the model record—**it does not create routes automatically**.
+2. **Import a Model**: Go to **Models → Add** and choose a chat model your upstream account can access. Importing a model creates only the model record—**it does not create routes automatically**.
 3. **Add a Route**: Go to **Routes → Add route**, bind the model to the provider, verify the enabled request surface (e.g., `/v1/chat/completions`), protocol adapter, and upstream model ID. Leave the route group as `default` for your first test.
 4. **Verify in Playground**: Open **Playground**, pick the route you just added, and send a direct upstream test prompt to confirm reachability and credentials.
 5. **Create a User & API Key**: Open **Users**, create a user with a [periodic budget or permanent wallet balance](/en/docs/guides/billing/), and generate an `sk-...` user API key.
@@ -101,4 +101,4 @@ You can also use the [Simulator](/en/docs/features/simulator/) inside Admin to i
 - [Connect SDKs & Clients](/en/docs/guides/clients/): OpenAI / Anthropic SDK, Cursor, and Claude Code examples
 - [Choose a Deployment](/en/docs/deploy/overview/): Move to production Docker (Postgres / MySQL) or Cloudflare Workers + D1
 - [Capabilities & Limits](/en/docs/capabilities/): Review multimodal, REST tools, MCP, and RBAC boundaries
-- Low-level reference: [GitHub quickstart.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.25.0/docs/users/quickstart.md)
+- Low-level reference: [GitHub quickstart.md](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/users/quickstart.md)

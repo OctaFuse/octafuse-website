@@ -7,7 +7,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 升级前请先确认当前版本与目标版本；跨多个小版本升级时，迁移工具会按编号依次执行所有尚未应用的 SQL（但版本间的兼容性边界仍须提前核对）。
 
-**旧 MySQL 库需单独安排重建。** 2.25.0 的建表脚本统一使用 `utf8mb4_bin`。只追加 `0042` 和 `0043` 不会转换旧表。请先备份并演练恢复，在独立新库按新版脚本建表，迁入并核对数据后再切换。切换后保留原库和备份，以便回退。
+**使用 2.25.0 之前脚本建表的 MySQL 库需单独安排重建。** 2.25.0 的建表脚本统一使用 `utf8mb4_bin`。只追加迁移不会转换旧表。请先备份并演练恢复，在独立新库按新版脚本建表，迁入并核对数据后再切换。切换后保留原库和备份，以便回退。
 
 ## 1. 标准升级流程与命令
 
@@ -16,13 +16,13 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 <Tabs>
 <TabItem label="Docker GHCR 预构建镜像">
 
-在仓库根目录下，修改 `docker/examples/.env.gateway` 中的 `GATEWAY_PROXY_IMAGE`、`GATEWAY_ADMIN_IMAGE` 与 `GATEWAY_MIGRATE_IMAGE` 标签为目标版本（例如 `:v2.25.0`）后依次执行：
+在仓库根目录下，修改 `docker/examples/.env.gateway` 中的 `GATEWAY_PROXY_IMAGE`、`GATEWAY_ADMIN_IMAGE` 与 `GATEWAY_MIGRATE_IMAGE` 标签为目标版本（例如 `:v2.26.0`）后依次执行：
 
 ```bash
 # 1. 拉取目标版本三镜像
 docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate pull
 
-# 2. 从 2.24.0 升级必须先完成 0042 和 0043
+# 2. 从 2.25.0 升级时，在启动 Admin 和 Proxy 前完成 0044
 docker compose --env-file docker/examples/.env.gateway -f docker/examples/gateway.compose.yml --profile migrate run --rm migrate
 
 # 3. 更新并重启 Proxy 与 Admin
@@ -36,7 +36,7 @@ docker compose --env-file docker/examples/.env.gateway -f docker/examples/gatewa
 
 ```bash
 git fetch --tags
-git checkout v2.25.0
+git checkout v2.26.0
 
 # Postgres：
 docker compose -f docker/compose/node-pg.yml --profile migrate run --rm --build migrate
@@ -50,7 +50,7 @@ docker compose -f docker/compose/node-pg.yml up -d --build gateway-proxy gateway
 
 ```bash
 git fetch --tags
-git checkout v2.25.0
+git checkout v2.26.0
 npm ci
 
 # 先执行远程 D1 迁移，再部署同版本 Proxy 与 Admin Worker
@@ -67,6 +67,13 @@ npx dotenv -e ./cloudflare-worker/production.env -- npm run db:migrate:remote
 </Tabs>
 
 ## 2. 近期版本迁移入口
+
+### 2.26.0（先执行 0044）
+
+1. **备份并迁移**。从 2.25.0 升级时，在 D1、PostgreSQL 或 MySQL 上执行 [0044 MCP 上游 OAuth 授权](https://github.com/OctaFuse/octafuse-gateway/blob/v2.26.0/docs/operators/migrations/0044-mcp-upstream-oauth.md)。即使不开启 OAuth，新版 Admin 和 Proxy 读取 MCP 服务时也会访问新增列。无需新增环境变量。
+2. **更新并验证**。所有实例更新后，先用原有静态鉴权服务同步目录，再启用 [MCP 上游授权](/zh/docs/guides/mcp/)。同一服务的调用者共享上游账号的权限和额度。凭据以明文 JSON 存入数据库，请限制数据库、备份和导出文件的访问权限。
+3. **抽查生图费用**。如果配置了 `by_size` 或 `image.input`，请核对 DashScope 原生生图透传的 2K 输出和带参考图的请求。修复漏计后，扣费可能上升。
+4. **回滚前停用依赖上游 OAuth 的服务**。旧版仅使用静态配置，可以保留新增列。如果恢复的备份中包含已轮换的刷新令牌，请重新授权。
 
 ### 2.25.0（先执行 0042 和 0043）
 
